@@ -88,7 +88,9 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // November 27: Chriz BG Modpack alpha.19 adds default BG1 early-party XP boost 695.
         // November 27: Chriz BG Modpack alpha.20/alpha.21 add default Watcher's Keep teleporters
         // 697 and lingering room-effects cleanup 698 (plus optional Challenge Mode 696, off here).
-        474
+        // November 29: Rebalance v0.8.13 adds Ducal Palace Coronation 102; Modpack alpha.23 adds
+        // Rasaad/Gamaz guard 136 and default Fast Traps 690.
+        477
     );
     // Scroll policy 430 hashes the final scrolls and spells, so it follows BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
@@ -133,14 +135,14 @@ fn emotion_exclusivity_is_a_ready_optional_choice_with_an_independent_opt_in() {
     assert_eq!(feature.parent.as_deref(), Some("mod:chriz-bg-rebalance"));
     assert_eq!(
         manifest.mods["chriz-bg-rebalance"].artifact_id,
-        "chriz-bg-rebalance-0.8.12"
+        "chriz-bg-rebalance-0.8.13"
     );
     assert_eq!(
         baseline.plan.components_for("chriz-bg-rebalance-bg2"),
         Some(
             &[
-                100, 101, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302, 410,
-                411, 420, 421, 310, 130, 220, 320, 331, 332, 340, 360, 361,
+                100, 101, 102, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302,
+                410, 411, 420, 421, 310, 130, 220, 320, 331, 332, 340, 360, 361,
             ][..]
         )
     );
@@ -155,7 +157,7 @@ fn emotion_exclusivity_is_a_ready_optional_choice_with_an_independent_opt_in() {
         .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
         .unwrap()
         .components
-        .insert(8, 301);
+        .insert(9, 301);
     assert_eq!(enabled.plan, expected);
 
     let mut selection = enabled.normalized_selection.to_selection();

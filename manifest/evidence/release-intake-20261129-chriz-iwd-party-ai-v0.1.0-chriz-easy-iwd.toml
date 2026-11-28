@@ -1,0 +1,23 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-11-29"
+generator = "chriz-bg-author + check_native_component_order.py"
+command = "chriz-bg-author artifact inspect <release asset URL> --cache-root <fresh cache> --expected-tp2 <TP2 path>; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id <mod> --archive <fresh downloaded ZIP>"
+scope = "Chriz IWD Party AI v0.1.0 (published 2026-11-28 20:39 UTC, normal GitHub release, tag commit c702d6d) is added as chriz-iwd-party-ai-0.1.0 in recipes/iwd-current. The archive was downloaded anonymously into fresh caches for inspection and verification, passing the production acquisition and extraction contracts plus native WeiDU component-order verification. Owner verification in Chrizhermann/chriz-iwd-party-ai covers WeiDU 249 parse/synthetic install/uninstall checks and extracted-archive install/uninstall verification. This intake record is automated source/package verification, not a combined full-collection WeiDU install or full campaign gameplay acceptance."
+
+# 15 entries, 1,405,605 bytes uncompressed, largest entry 1,364,992 bytes, depth 3, compression ratio at most 5.3.
+[[artifacts]]
+mod_id = "chriz-iwd-party-ai"
+artifact_id = "chriz-iwd-party-ai-0.1.0"
+recipe_profiles = ["recipes/iwd-current"]
+source_reference = "v0.1.0"
+source_commit = "c702d6d85ea6c118daa04eb276d77d2b20f31420"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-iwd-party-ai/releases/download/v0.1.0/chriz-iwd-party-ai-v0.1.0.zip"
+actual_length = 1281195
+actual_sha256 = "30f8d759fd77f86ff8aea1f816f6a0a212e880235cec681e989e54229d7cbe78"
+tp2_sha256 = "36e3f2a1bf829c2450771ea83671a4e6055947304ee879eae3a72c1e253d068d"
+native_components = [0]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true

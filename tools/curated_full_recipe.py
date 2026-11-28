@@ -75,7 +75,7 @@ NATIVE_RUN_ORDERS = {
     # teleporters 697 and room-effects cleanup 698; alpha.21 adds Challenge Mode combat Quick Loot
     # disable 696 before 697; alpha.22 adds optional mutually exclusive Unpaused Inventory
     # choices 699 (always) and 700 (combat only) after 698.
-    "chriz-bg-modpack-bg2": [130, 135, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 695, 696, 697, 698, 699, 700],
+    "chriz-bg-modpack-bg2": [130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700],
     # Modpack alpha.13 (October 20) declares EET join XP 239 right after 238; it runs
     # after the NPC mods and EET_end and before the campaign XP run, as 650 requires.
     "chriz-bg-modpack-late-companions-bg2": [189, 237, 238, 239, 620],
@@ -89,7 +89,7 @@ NATIVE_RUN_ORDERS = {
     # Druid weapons 410 and Alaghor of Clangeddin weapons 411 between 302 and 420; v0.8.9
     # (November 2) keeps every component and the order, and so does v0.8.10 (November 3).
     # v0.8.12 adds Round Clock 361 after True Time Stop 360.
-    "chriz-bg-rebalance-bg2": [100, 101, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361],
+    "chriz-bg-rebalance-bg2": [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361],
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
     "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
@@ -775,16 +775,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA22_EVIDENCE = {
-    "commit": "ba2847db7c7c49d99ee5aa79e31feb4551bfea76",
-    "test_artifact": "tools/tests/test_nov27_modpack_alpha22_unpaused_inventory_recipe.py",
-    "date": "2026-11-27",
-    "scope": "Static alpha.22 pin, source, component (optional mutually exclusive EEex unpaused inventory 699 always / 700 combat only, keeping optional Challenge Mode 696, defaults 697 and 698, and omitting 690) and order assertions only; fresh source/package verification is in release-intake-20261127-chriz-bg-modpack-v0.2.0-alpha.22-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+_MODPACK_ALPHA23_EVIDENCE = {
+    "commit": "bcb544a6455f274ebc73cf76c93827528a4654b7",
+    "test_artifact": "tools/tests/test_nov29_sync_modpack_rebalance_artisan_iwd_ai_recipe.py",
+    "date": "2026-11-29",
+    "scope": "Static alpha.23 pin, source, component (adding Rasaad/Gamaz guard 136 and default EEex Fast Traps 690 alongside unpaused inventory 699/700, Challenge Mode 696, and defaults 697/698) and order assertions only; fresh source/package verification is in release-intake-20261129-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA22_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA22_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA22_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA23_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA23_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA23_EVIDENCE,
 }
 
 

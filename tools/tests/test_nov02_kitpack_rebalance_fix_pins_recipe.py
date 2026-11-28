@@ -44,7 +44,8 @@ PINS = {
                "v4.81a-dev.85928f9-chriz.6/ArtisansKitpack-Chriz-Balance-Patch-v4.81a-dev.85928f9-chriz.6.zip",
         "length": 89_856_136,
         "sha256": "9644f01cdeeebf56912723e53267e91feb4404fb5c8d7305e0b112189095777e",
-        "successor": "artisans-kitpack-4.81a-dev.85928f9-chriz.7",
+        # November 18 moves to chriz.7; November 29 moves to chriz.8.
+        "successor": "artisans-kitpack-4.81a-dev.85928f9-chriz.8",
     },
     "rebalance": {
         "mods": ("chriz-bg-rebalance",),
@@ -57,8 +58,8 @@ PINS = {
                "chriz-bg-rebalance-v0.8.9-windows.zip",
         "length": 1_844_195,
         "sha256": "da03fe9e2a36f5af155311197e68d6f82ead270426015363fa161ad56e8ea6f2",
-        # November 18 moves both BG profiles to v0.8.12 and appends Round Clock.
-        "successor": "chriz-bg-rebalance-0.8.12",
+        # November 18 moves to v0.8.12 (Round Clock); November 29 moves to v0.8.13 (102).
+        "successor": "chriz-bg-rebalance-0.8.13",
     },
 }
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"
@@ -171,6 +172,7 @@ class Nov02FixPinsTests(unittest.TestCase):
                     native = record["native_components"]
                     if mod_id == "chriz-bg-rebalance":
                         native = [*native, 361]
+                        native.insert(native.index(101) + 1, 102)
                     self.assertTrue({component["id"] for component in mod["components"]} <= set(native), mod_id)
                     for run in (run for run in collection["runs"] if run["mod_id"] == mod_id):
                         self.assertEqual(run["components"], [c for c in native if c in run["components"]],

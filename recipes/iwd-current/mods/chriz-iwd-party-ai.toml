@@ -1,0 +1,11 @@
+id = "chriz-iwd-party-ai"
+artifact_id = "chriz-iwd-party-ai-0.1.0"
+name = "Chriz IWD Party AI"
+tp2 = "chriz-iwd-party-ai/setup-chriz-iwd-party-ai.tp2"
+language = 0
+weidu_artifact_id = "weidu-249-amd64"
+invocation_mode = "setup-name"
+
+[[components]]
+id = 0
+name = "BG-style Advanced AI and repaired player scripts for IWD:EE"

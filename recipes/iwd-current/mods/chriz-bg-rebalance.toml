@@ -1,5 +1,5 @@
 id = "chriz-bg-rebalance"
-artifact_id = "chriz-bg-rebalance-0.8.12"
+artifact_id = "chriz-bg-rebalance-0.8.13"
 name = "BG Rebalance"
 tp2 = "setup-chriz-bg-rebalance.tp2"
 language = 0

@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.22"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.23"
 name = "chriz-bg-modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -17,6 +17,10 @@ name = "BG1NPC Kivan sea-elf quest: SCS dialogue-phase guard"
 [[components]]
 id = 135
 name = "Dorn's BG1 ambush: no camera lock on Senjak (prevents a crash after leaving the area)"
+
+[[components]]
+id = 136
+name = "Rasaad: restrict Gamaz's forced interactions to his BG1 quest areas"
 
 [[components]]
 id = 140
@@ -193,6 +197,10 @@ name = "Marek: carry the Boomerang Dagger +2 in BG1 (drops it when he dies)"
 [[components]]
 id = 680
 name = "EET: story-consistent campaign boundaries and SoD backtracking fixes"
+
+[[components]]
+id = 690
+name = "Fast Traps: Find Traps checks about once per second (BG:EE, SoD, BG2:EE, EET, IWD:EE; Windows EEex)"
 
 [[components]]
 id = 695

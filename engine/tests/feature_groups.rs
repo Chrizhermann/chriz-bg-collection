@@ -454,7 +454,13 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on November 27 to Modpack v0.2.0-alpha.22 (PR #30): adds optional mutually exclusive
     // EEex unpaused inventory choices 699 (always) and 700 (combat only) after 698; undoing
     // 699/700 and restoring alpha.21 reproduces `alpha21_digests`.
+    // Pinned on November 29 to Modpack v0.2.0-alpha.23 (Rasaad guard 136 and default Fast Traps
+    // 690), Rebalance v0.8.13 (Ducal Palace Coronation 102), and Artisan's Kitpack chriz.8
+    // (C0BER#I1 Enrage marker fix); undoing these reproduces `alpha22_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
+    const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
+    const RASAAD_GUARD: &str = "feature:chriz-bg-modpack:component-136";
+    const FAST_TRAPS: &str = "feature:chriz-bg-modpack:component-690";
     const SCROLL_LEARN_FIX: &str = "feature:chriz-bg-modpack:component-470";
     const BG1_EARLY_PARTY_XP: &str = "feature:chriz-bg-modpack:component-695";
     const NO_COMBAT_QUICKLOOT: &str = "feature:chriz-bg-modpack:component-696";
@@ -479,6 +485,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha22_digests,
         alpha21_digests,
         alpha19_digests,
         alpha18_digests,
@@ -491,6 +498,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "350329f094b2a84877a9dea4051460efb1ba3fba8bf9ad68b0d45b5960a43dde",
+                "8762a83b931608ea5fa258bc0ea68ec0ab2e7db01abe66a9d25c5cf1116d7391",
+                "c6f353511b2e74f3e00034374122eb073ca40c830ab38ee74e482ab1ffe1dae9",
+            ],
             [
                 "677fe9ee251a9d832566642872e5453db742848dcbc689028bc91a74708d4fb5",
                 "e324404e2713946dda41c7b06dc0d66ffe61b0628c04270e559d6cc3fd234796",
@@ -540,6 +552,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "e0d84c6c15611580f72dfb8181d7dce40c45b6d61630e09a83966f8cd2d9c782",
+                "75b06149cd20b7f583e996d70a8dad993c5f0c3183d6cabbd920254d669b16d1",
+                "8a519e367644307cdc63d25b3ff8df7ff4a61a6e6dabc5f0bcecc89cc0552524",
+            ],
             [
                 "b39393fcdae891da953fd290dd64b7f6d8af58bf66161b955d1dfddc8110cbb0",
                 "ce6e93185ac5bf34136aa9f06506eaaa021d26c56c447925ba58e483c25af149",
@@ -593,6 +610,75 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         assert_eq!(
             recommended_digests(&manifest, &evaluation),
             current_digests,
+            "{dir}"
+        );
+
+        // Undoing the November 29 sync batch (Modpack alpha.23 -> alpha.22 removing 136/690,
+        // Rebalance v0.8.13 -> v0.8.12 removing 102, Artisan chriz.8 -> chriz.7) must
+        // reproduce `alpha22_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.23");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.22".to_owned();
+        let components_before = modpack.components.len();
+        modpack
+            .components
+            .retain(|component| !matches!(component.id, 136 | 690));
+        assert_eq!(modpack.components.len() + 2, components_before);
+        let modpack_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-bg2")
+            .unwrap();
+        let run_components_before = modpack_run.components.len();
+        modpack_run.components.retain(|id| !matches!(id, 136 | 690));
+        assert_eq!(modpack_run.components.len() + 2, run_components_before);
+        let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+        assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.13");
+        rebalance.artifact_id = "chriz-bg-rebalance-0.8.12".to_owned();
+        let rebalance_before = rebalance.components.len();
+        rebalance.components.retain(|component| component.id != 102);
+        assert_eq!(rebalance.components.len() + 1, rebalance_before);
+        let rebalance_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
+            .unwrap();
+        let rebalance_run_before = rebalance_run.components.len();
+        rebalance_run.components.retain(|id| *id != 102);
+        assert_eq!(rebalance_run.components.len() + 1, rebalance_run_before);
+        let needs_before = manifest.collection.component_needs.len();
+        manifest.collection.component_needs.retain(|entry| {
+            !(entry.component.run_id == "chriz-bg-rebalance-bg2"
+                && entry.component.component == 102)
+        });
+        assert_eq!(manifest.collection.component_needs.len() + 1, needs_before);
+        for artisan_mod in [
+            "artisanskitpack",
+            "artisanskitpack-npc",
+            "artisanskitpack-tweak",
+        ] {
+            let entry = manifest.mods.get_mut(artisan_mod).unwrap();
+            assert_eq!(
+                entry.artifact_id,
+                "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+            );
+            entry.artifact_id = "artisans-kitpack-4.81a-dev.85928f9-chriz.7".to_owned();
+        }
+        let features_before = manifest.collection.features.len();
+        manifest.collection.features.retain(|feature| {
+            feature.id != RASAAD_GUARD && feature.id != FAST_TRAPS && feature.id != DUCAL_PALACE
+        });
+        assert_eq!(manifest.collection.features.len() + 3, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended.selections.remove(RASAAD_GUARD).is_some());
+        assert!(recommended.selections.remove(FAST_TRAPS).is_some());
+        assert!(recommended.selections.remove(DUCAL_PALACE).is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha22_digests,
             "{dir}"
         );
 

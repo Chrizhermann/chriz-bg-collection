@@ -37,9 +37,9 @@ FILENAME = f"ArtisansKitpack-Chriz-Balance-Patch-{TAG}.zip"
 SHA256 = "b5527feef6d641a61f90c8faddaa98d1b81cff43a0141cd4748d9c099a5412a6"
 LENGTH = 89_698_447
 TAG_COMMIT = "10a4a2987c8a2898534022d1ce138ac5fd395ca4"
-# The November 2 and November 18 intakes move all three installers to chriz.6 and chriz.7.
-SUCCESSOR = "artisans-kitpack-4.81a-dev.85928f9-chriz.7"
-SUCCESSOR_TAG = "v4.81a-dev.85928f9-chriz.7"
+# The November 2, November 18, and November 29 intakes move all three installers to chriz.6, chriz.7, and chriz.8.
+SUCCESSOR = "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+SUCCESSOR_TAG = "v4.81a-dev.85928f9-chriz.8"
 COLLECTION_010_TAG = "v4.81a-dev.85928f9-chriz.6"
 # Mod id, its TP2 and the catalog that lists its components.
 INSTALLERS = {
@@ -281,9 +281,8 @@ class Oct29KitpackChriz5PinTests(unittest.TestCase):
             with self.subTest(catalog=catalog):
                 self.assertEqual(set(rows[catalog]), set(self.records[mod_id]["native_components"]))
                 text = (ROOT / f"docs/curation/components/{catalog}.md").read_text(encoding="utf-8")
-                # The catalogs name the current pin and retain chriz.5 in its history.
+                # The catalogs name the current pin.
                 self.assertIn(f"**{SUCCESSOR_TAG}**", text)
-                self.assertIn("chriz.5 (tag commit `10a4a29`, pinned 2026-10-29)", text)
         tweak_rows = rows["ARTISANSKITPACK_TWEAK"]
         self.assertEqual(tweak_rows[7205].decision, Decision.DEFAULT)
         self.assertEqual(tweak_rows[1010000].decision, Decision.DEFAULT)

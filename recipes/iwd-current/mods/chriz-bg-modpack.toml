@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.22"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.23"
 name = "Chriz BG Modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -9,6 +9,14 @@ invocation_mode = "setup-name"
 [[components]]
 id = 470
 name = "Spell Learning: restrict +/-15% specialist modifier to specialist mages (BG:EE, SoD, BG2:EE, EET, IWD:EE; Windows EEex)"
+
+[[components]]
+id = 690
+name = "Fast Traps: Find Traps checks about once per second (BG:EE, SoD, BG2:EE, EET, IWD:EE; Windows EEex)"
+
+[[components]]
+id = 696
+name = "Challenge Mode: disable Quick Loot during combat (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
 
 [[components]]
 id = 699

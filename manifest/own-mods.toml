@@ -78,6 +78,11 @@ name = "Chriz IWD Party Dialog"
 repository = "Chrizhermann/chriz-iwd-party-dialog"
 
 [[mods]]
+id = "chriz-iwd-party-ai"
+name = "Chriz IWD Party AI"
+repository = "Chrizhermann/chriz-iwd-party-ai"
+
+[[mods]]
 id = "artisans-kitpack"
 name = "Artisan's Kitpack (our fork)"
 repository = "Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch"

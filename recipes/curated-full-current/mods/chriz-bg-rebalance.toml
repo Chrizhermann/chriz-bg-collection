@@ -1,5 +1,5 @@
 id = "chriz-bg-rebalance"
-artifact_id = "chriz-bg-rebalance-0.8.12"
+artifact_id = "chriz-bg-rebalance-0.8.13"
 name = "CHRIZ-BG-REBALANCE"
 tp2 = "setup-chriz-bg-rebalance.tp2"
 language = 0
@@ -13,6 +13,10 @@ name = "SCS: Telekinetic Storm save-for-half repair"
 [[components]]
 id = 101
 name = "SCS: restore Freedom scrolls to the Adventurer's Mart"
+
+[[components]]
+id = 102
+name = "Ducal Palace Coronation: fix Belt & Liia Confusion immunity and ally/confused friendly-fire hostility"
 
 [[components]]
 id = 110

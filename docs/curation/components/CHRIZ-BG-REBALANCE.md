@@ -14,9 +14,7 @@ The release retains component `120`
 weapon-protection repair, component `121` EEex/SCS ambient-readiness bridge, and the
 component `401` correction for Artisan CLAB cells packed into `ABILITY1`.
 
-Both installers pin **v0.8.12** (2026-11-18, Rebalance PR #28, commit `2cb1b14`).
-Round Clock `361` (`cbr_time_jump_round_cooldowns`) follows True Time Stop `360` in BG.
-It is the only BG Rebalance component selected in Chriz Easy IWD. Both enable it by default with EEex. Elapsed world
+Both installers pin **v0.8.13** (2026-11-29, Rebalance PR #29, commit `1b2d752`), updating from **v0.8.12** (2026-11-18, Rebalance PR #28, commit `2cb1b14`). Chriz Easy BG adds default component `102` (*Ducal Palace Coronation: hostility & Confusion fix*, `GAME_IS ~bgee eet~`) after `101`, granting Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken `op148` protection patch and protecting the Coronation scripts against one accidental or confused ally hit; Chriz Easy IWD keeps only Round Clock `361` (`cbr_time_jump_round_cooldowns`). Round Clock (`361`) follows True Time Stop `360` in BG and enables by default with EEex in both installers. Elapsed world
 time after travel, rest, `DayNight` or `AdvanceTime` counts toward the spell or item aura,
 the remainder of a completed attack swing's round, the Hide in Shadows lockout and the
 next contingency check. A thief can use Stealth on the first paused frame after the lockout
@@ -112,6 +110,7 @@ release-candidate provenance.
 | 320 | Combat cloud forms: replace damage immunity with 75% resistance | Combat balance |  | | default |
 | 100 | SCS: Telekinetic Storm — restore save vs. spell for half damage (+ bypass Mirror Image) | SCS adjustments |  | ✓ | mandatory |
 | 101 | SCS: Adventurer's Mart — restore the five Freedom scrolls (spell tweak orphaned in v35) | SCS adjustments |  | ✓ | default |
+| 102 | Ducal Palace Coronation: fix Belt & Liia Confusion immunity and ally/confused friendly-fire hostility | SCS adjustments |  |  | default |
 | 110 | SCS: dragon melee delivery and death-protection rebalance | SCS adjustments |  |  | optional |
 | 111 | SCS: dragon wing-buffet spacing rebalance | SCS adjustments |  |  | default |
 | 120 | SCS + Spell Revisions: repair false weapon-protection semantics | SCS adjustments |  | ✓ | mandatory |

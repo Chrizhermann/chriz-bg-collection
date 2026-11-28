@@ -1,0 +1,57 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-11-29"
+generator = "tools/prepare_own_mod_pin.py"
+command = "chriz-bg-author artifact inspect <release asset URL> --cache-root <fresh cache> --expected-tp2 <TP2 path>; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id <mod> --archive <fresh downloaded ZIP>"
+scope = "Artisan's Kitpack (our fork) v4.81a-dev.85928f9-chriz.8 (published 2026-11-28 20:40 UTC, a normal GitHub release, tag commit 84d915f) replaces artisans-kitpack-4.81a-dev.85928f9-chriz.7 in manifest, recipes/curated-full-current. Each archive was downloaded anonymously into a fresh cache for the inspection and for each recipe's artifact TOML, and passed the production acquisition and extraction contracts. The superseded evidence records stay as history, and so do the superseded artifact TOMLs in manifest, recipes/curated-full-current. This is automated source/package verification, not a WeiDU install or gameplay acceptance."
+
+# 2731 entries, 118,471,526 bytes uncompressed, largest entry 6,142,193 bytes, depth 7, compression ratio at most 431.1.
+[[artifacts]]
+mod_id = "artisanskitpack"
+artifact_id = "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v4.81a-dev.85928f9-chriz.8"
+source_commit = "84d915f3cb03474bdc26a6b198e3a831cbe617e7"
+immutable_source_url = "https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/download/v4.81a-dev.85928f9-chriz.8/ArtisansKitpack-Chriz-Balance-Patch-v4.81a-dev.85928f9-chriz.8.zip"
+actual_length = 89794591
+actual_sha256 = "e588ecf83afa92b49426038140a995ff1d593e82714cd7e34ff6b5b78df43a14"
+tp2_sha256 = "325a5f79e1a8a0e5bd69ccdc3a399132ab7ce0a36276e2e1d480ce98eca7d66f"
+native_components = [1, 2, 3, 20000, 20001, 8001, 8101, 8102, 8002, 8003, 8004, 10001, 10002, 10003, 10004, 1100, 1003, 1006, 1004, 1005, 1007, 1002, 1000, 1001, 1008, 1009, 1010, 2000, 2010, 2011, 2012, 2002, 2003, 3000, 3010, 3003, 3011, 3004, 3001, 3002, 3005, 5300, 5100, 5110, 5111, 5200, 5001, 5002, 7000, 7004, 7007, 7006, 7008, 7001, 7002, 7003, 7005, 9001, 30001]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
+
+# 2731 entries, 118,471,526 bytes uncompressed, largest entry 6,142,193 bytes, depth 7, compression ratio at most 431.1.
+[[artifacts]]
+mod_id = "artisanskitpack-npc"
+artifact_id = "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v4.81a-dev.85928f9-chriz.8"
+source_commit = "84d915f3cb03474bdc26a6b198e3a831cbe617e7"
+immutable_source_url = "https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/download/v4.81a-dev.85928f9-chriz.8/ArtisansKitpack-Chriz-Balance-Patch-v4.81a-dev.85928f9-chriz.8.zip"
+actual_length = 89794591
+actual_sha256 = "e588ecf83afa92b49426038140a995ff1d593e82714cd7e34ff6b5b78df43a14"
+tp2_sha256 = "2d9aa8274a9c4cf4beee4cdb65c7435390a2bad92a2ff5b6d395bffc03e23e38"
+native_components = [1101, 1102, 1103, 1104, 2001, 3101, 3102, 5101, 5102, 7101, 7102, 7104, 21001, 9101, 10004, 20002, 200010, 99001]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
+
+# 2731 entries, 118,471,526 bytes uncompressed, largest entry 6,142,193 bytes, depth 7, compression ratio at most 431.1.
+[[artifacts]]
+mod_id = "artisanskitpack-tweak"
+artifact_id = "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v4.81a-dev.85928f9-chriz.8"
+source_commit = "84d915f3cb03474bdc26a6b198e3a831cbe617e7"
+immutable_source_url = "https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/download/v4.81a-dev.85928f9-chriz.8/ArtisansKitpack-Chriz-Balance-Patch-v4.81a-dev.85928f9-chriz.8.zip"
+actual_length = 89794591
+actual_sha256 = "e588ecf83afa92b49426038140a995ff1d593e82714cd7e34ff6b5b78df43a14"
+tp2_sha256 = "809bac8759e008d629abfef6cf97280dc8ea72c189663ef921dbed4cd7322a1f"
+native_components = [51010, 20101, 12012, 20021, 3210, 1209, 1110, 3202, 3302, 7203, 7205, 8204, 110000, 1, 2, 300010, 1010000, 1020000, 2000001]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
