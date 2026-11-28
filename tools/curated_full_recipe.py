@@ -776,7 +776,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _MODPACK_ALPHA23_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "bcb544a6455f274ebc73cf76c93827528a4654b7",
     "test_artifact": "tools/tests/test_nov29_sync_modpack_rebalance_artisan_iwd_ai_recipe.py",
     "date": "2026-11-29",
     "scope": "Static alpha.23 pin, source, component (adding Rasaad/Gamaz guard 136 and default EEex Fast Traps 690 alongside unpaused inventory 699/700, Challenge Mode 696, and defaults 697/698) and order assertions only; fresh source/package verification is in release-intake-20261129-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
