@@ -52,9 +52,9 @@ RECOMMENDED = {100, 101, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 
 # against its own record; the November 2 intake replaces v0.8.8 with v0.8.9, and the
 # November 3 intake v0.8.9 with v0.8.10 and November 8 intake v0.8.10 with v0.8.11; neither
 # changes a component.
-# November 18 adds Round Clock (361) after the earlier weapon choices.
-SUCCESSOR = "chriz-bg-rebalance-0.8.12"
-LATER = {410, 411, 361}
+# November 18 adds Round Clock (361); November 29 (v0.8.13) adds Ducal Palace Coronation (102).
+SUCCESSOR = "chriz-bg-rebalance-0.8.13"
+LATER = {102, 410, 411, 361}
 
 
 def _load(path: Path) -> dict:

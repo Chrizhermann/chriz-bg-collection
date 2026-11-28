@@ -167,6 +167,12 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         &[0],
     ),
     (
+        "chriz-iwd-party-ai-main",
+        "chriz-iwd-party-ai",
+        Phase::Main,
+        &[0],
+    ),
+    (
         "chriz-bg-rebalance-main",
         "chriz-bg-rebalance",
         Phase::Main,
@@ -176,7 +182,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 699, 700],
+        &[470, 690, 696, 699, 700],
     ),
     ("eeexremote-main", "eeexremote", Phase::Main, &[0]),
 ];
@@ -217,18 +223,23 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-modpack",
-        "chriz-bg-modpack-0.2.0-alpha.22",
+        "chriz-bg-modpack-0.2.0-alpha.23",
         "setup-chriz-bg-modpack.tp2",
     ),
     (
         "chriz-bg-rebalance",
-        "chriz-bg-rebalance-0.8.12",
+        "chriz-bg-rebalance-0.8.13",
         "setup-chriz-bg-rebalance.tp2",
     ),
     (
         "chriz-iwd-encounters",
         "chriz-iwd-encounters-0.3.4",
         "chriz-iwd-encounters/setup-chriz-iwd-encounters.tp2",
+    ),
+    (
+        "chriz-iwd-party-ai",
+        "chriz-iwd-party-ai-0.1.0",
+        "chriz-iwd-party-ai/setup-chriz-iwd-party-ai.tp2",
     ),
     (
         "chriz-iwd-party-dialog",
@@ -398,24 +409,24 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
-        id: "chriz-bg-modpack-0.2.0-alpha.22",
-        version: "0.2.0-alpha.22",
+        id: "chriz-bg-modpack-0.2.0-alpha.23",
+        version: "0.2.0-alpha.23",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.22/chriz-bg-modpack-v0.2.0-alpha.22.zip",
-        reference: "v0.2.0-alpha.22",
-        filename: "chriz-bg-modpack-v0.2.0-alpha.22.zip",
-        length: 9_607_048,
-        sha256: "53044637cbd3259b3eabf8032b53137560aa2ae821074c8ecf8a64a42474a317",
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.23/chriz-bg-modpack-v0.2.0-alpha.23.zip",
+        reference: "v0.2.0-alpha.23",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.23.zip",
+        length: 9_612_234,
+        sha256: "cf54aa1264711853d6e93e216ecdc4833acb2dea8baffd39aefa1d9487b73568",
     },
     Pin {
-        id: "chriz-bg-rebalance-0.8.12",
-        version: "0.8.12",
+        id: "chriz-bg-rebalance-0.8.13",
+        version: "0.8.13",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.12/chriz-bg-rebalance-v0.8.12-windows.zip",
-        reference: "v0.8.12",
-        filename: "chriz-bg-rebalance-v0.8.12-windows.zip",
-        length: 1_825_506,
-        sha256: "f64314ab1462cef661dc4191e37e9d8911e95bd8df13ad44c3a09744b23847a8",
+        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.13/chriz-bg-rebalance-v0.8.13-windows.zip",
+        reference: "v0.8.13",
+        filename: "chriz-bg-rebalance-v0.8.13-windows.zip",
+        length: 1_810_682,
+        sha256: "8fc34f46cd9506515fe323c3d8d75bd7d862fa4aba14e5faeae1b5e2e4e67db8",
     },
     Pin {
         id: "chriz-iwd-encounters-0.3.4",
@@ -426,6 +437,16 @@ const ARTIFACTS: &[Pin] = &[
         filename: "chriz-iwd-encounters-v0.3.4.zip",
         length: 756_790,
         sha256: "8f6b5abf7f8a5af6ce22d99cabd0c4e5c188c09872d676f8542cf8456b5f83c6",
+    },
+    Pin {
+        id: "chriz-iwd-party-ai-0.1.0",
+        version: "0.1.0",
+        kind: SourceKind::GithubRelease,
+        url: "https://github.com/Chrizhermann/chriz-iwd-party-ai/releases/download/v0.1.0/chriz-iwd-party-ai-v0.1.0.zip",
+        reference: "v0.1.0",
+        filename: "chriz-iwd-party-ai-v0.1.0.zip",
+        length: 1_281_195,
+        sha256: "30f8d759fd77f86ff8aea1f816f6a0a212e880235cec681e989e54229d7cbe78",
     },
     Pin {
         id: "chriz-iwd-party-dialog-0.1.0",
@@ -860,8 +881,9 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("chriz-overhead-text-main", &[0]),
     ("chriz-multiplayer-fix-main", &[0, 1]),
     ("chriz-iwd-party-dialog-main", &[0]),
+    ("chriz-iwd-party-ai-main", &[0]),
     ("chriz-bg-rebalance-main", &[361]),
-    ("chriz-bg-modpack-main", &[470]),
+    ("chriz-bg-modpack-main", &[470, 690]),
 ];
 
 #[test]
@@ -881,7 +903,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 337);
+    assert_eq!(manifest.collection.features.len(), 341);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1010,6 +1032,10 @@ fn pins_the_exact_ordered_runs_and_component_lists() {
     );
     assert_eq!(
         position(&manifest, "chriz-iwd-party-dialog-main") + 1,
+        position(&manifest, "chriz-iwd-party-ai-main")
+    );
+    assert_eq!(
+        position(&manifest, "chriz-iwd-party-ai-main") + 1,
         position(&manifest, "chriz-bg-rebalance-main")
     );
     assert_eq!(
@@ -1155,7 +1181,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 148);
+    assert_eq!(components, 150);
 }
 
 #[test]
@@ -1890,7 +1916,7 @@ fn chriz_multiplayer_fix_installs_the_crash_fix_always_and_the_copy_button_by_de
 }
 
 #[test]
-fn chriz_bg_modpack_scroll_learning_fix_470_runs_by_default_with_eeex_and_omits_690() {
+fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let manifest = recipe();
     let evaluation = recommended(&manifest);
     let mod_control = evaluation.view.control("mod:chriz-bg-modpack").unwrap();
@@ -1905,30 +1931,60 @@ fn chriz_bg_modpack_scroll_learning_fix_470_runs_by_default_with_eeex_and_omits_
     assert_eq!(scroll_fix.decision, Decision::Mandatory);
     assert_eq!(scroll_fix.readiness, Readiness::Ready);
     assert!(scroll_fix.selected);
+    let fast_traps = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-690")
+        .unwrap();
+    assert_eq!(fast_traps.decision, Decision::Default);
+    assert_eq!(fast_traps.readiness, Readiness::Ready);
+    assert!(fast_traps.selected);
+    let combat_quickloot = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-696")
+        .unwrap();
+    assert_eq!(combat_quickloot.decision, Decision::Optional);
+    assert_eq!(combat_quickloot.readiness, Readiness::Ready);
+    assert!(!combat_quickloot.selected);
     assert_eq!(
         evaluation.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470][..])
+        Some(&[470, 690][..])
     );
 
-    let scroll_feature = manifest
-        .collection
-        .features
-        .iter()
-        .find(|feature| feature.id == "feature:chriz-bg-modpack:component-470")
-        .unwrap();
-    assert_eq!(scroll_feature.requires, ["feature:eeex:component-1"]);
+    for eeex_feature_id in [
+        "feature:chriz-bg-modpack:component-470",
+        "feature:chriz-bg-modpack:component-690",
+        "feature:chriz-bg-modpack:component-696",
+    ] {
+        let feature = manifest
+            .collection
+            .features
+            .iter()
+            .find(|feature| feature.id == eeex_feature_id)
+            .unwrap();
+        assert_eq!(
+            feature.requires,
+            ["feature:eeex:component-1"],
+            "{eeex_feature_id}"
+        );
+    }
     assert!(!manifest.collection.features.iter().any(|feature| matches!(
         feature.id.as_str(),
-        "feature:chriz-bg-modpack:component-690"
-            | "feature:chriz-bg-modpack:component-695"
-            | "feature:chriz-bg-modpack:component-696"
+        "feature:chriz-bg-modpack:component-695"
             | "feature:chriz-bg-modpack:component-697"
             | "feature:chriz-bg-modpack:component-698"
     )));
     assert!(!manifest.mods["chriz-bg-modpack"]
         .components
         .iter()
-        .any(|component| matches!(component.id, 690 | 695 | 696 | 697 | 698)));
+        .any(|component| matches!(component.id, 695 | 697 | 698)));
+
+    let mut with_quickloot = Selection::defaults("windows");
+    with_quickloot.set_feature("feature:chriz-bg-modpack:component-696", true);
+    let quickloot_eval = evaluate(&manifest, &with_quickloot).unwrap();
+    assert_eq!(
+        quickloot_eval.plan.components_for("chriz-bg-modpack-main"),
+        Some(&[470, 690, 696][..])
+    );
 
     for disabled in ["mod:chriz-bg-modpack", "mod:eeex"] {
         let mut selection = Selection::defaults("windows");
@@ -1955,7 +2011,7 @@ fn chriz_bg_modpack_scroll_learning_fix_470_runs_by_default_with_eeex_and_omits_
         let picked = evaluate(&manifest, &selection).unwrap();
         assert_eq!(
             picked.plan.components_for("chriz-bg-modpack-main"),
-            Some(&[470, expected_id][..])
+            Some(&[470, 690, expected_id][..])
         );
     }
 
@@ -1965,7 +2021,7 @@ fn chriz_bg_modpack_scroll_learning_fix_470_runs_by_default_with_eeex_and_omits_
     let conflict_eval = evaluate(&manifest, &both).unwrap();
     assert_eq!(
         conflict_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470][..])
+        Some(&[470, 690][..])
     );
     assert!(
         !conflict_eval
@@ -1981,4 +2037,52 @@ fn chriz_bg_modpack_scroll_learning_fix_470_runs_by_default_with_eeex_and_omits_
             .unwrap()
             .selected
     );
+}
+
+#[test]
+fn chriz_iwd_party_ai_is_on_by_default_without_eeex_and_runs_after_party_dialog() {
+    let manifest = recipe();
+    let evaluation = recommended(&manifest);
+    let mod_control = evaluation.view.control("mod:chriz-iwd-party-ai").unwrap();
+    assert_eq!(mod_control.decision, Decision::Default);
+    assert_eq!(mod_control.readiness, Readiness::Ready);
+    assert!(mod_control.selected);
+
+    let main_feature = evaluation
+        .view
+        .control("feature:chriz-iwd-party-ai:component-0")
+        .unwrap();
+    assert_eq!(main_feature.decision, Decision::Mandatory);
+    assert_eq!(main_feature.readiness, Readiness::Ready);
+    assert!(main_feature.selected);
+    assert!(main_feature.requires.is_empty());
+    assert_eq!(
+        evaluation.plan.components_for("chriz-iwd-party-ai-main"),
+        Some(&[0][..])
+    );
+
+    assert_eq!(
+        position(&manifest, "chriz-iwd-party-dialog-main") + 1,
+        position(&manifest, "chriz-iwd-party-ai-main")
+    );
+    assert!(
+        position(&manifest, "chriz-iwd-party-ai-main")
+            < position(&manifest, "chriz-bg-rebalance-main")
+    );
+
+    let mut no_eeex = Selection::defaults("windows");
+    no_eeex.set_feature("mod:eeex", false);
+    let no_eeex_eval = evaluate(&manifest, &no_eeex).unwrap();
+    assert_eq!(
+        no_eeex_eval.plan.components_for("chriz-iwd-party-ai-main"),
+        Some(&[0][..])
+    );
+
+    let mut disabled = Selection::defaults("windows");
+    disabled.set_feature("mod:chriz-iwd-party-ai", false);
+    let disabled_eval = evaluate(&manifest, &disabled).unwrap();
+    assert!(disabled_eval
+        .plan
+        .components_for("chriz-iwd-party-ai-main")
+        .is_none());
 }

@@ -64,15 +64,21 @@ candidate on 2026-11-01. The player-facing notes are in
   paused, so spellcasting recovers immediately without waiting for the round timer.
 
 - **Unpaused inventory: always or in combat only** (Chriz BG Modpack components 699 and 700, Optional mutually exclusive in BG and IWD, off by default, requires EEex). Lets you keep Inventory unpaused either always (`699`: cancels pause on open, suppresses pausing inside Inventory, keeps world unpaused on close) or during combat only (`700`: pauses normally out of combat and unpauses / suppresses pausing whenever combat is active, including auto-unpausing if combat starts while paused in Inventory).
+- **Rasaad's BG1 ambush stays in BG1 quest areas** (Chriz BG Modpack component 136, Default in BG only). Prevents Gamaz's BG1 quest script (`RSGAMAZ.BCS`) from forcing Rasaad's confrontation outside his intended BG1 quest areas.
+- **Fast Traps (~1s Find Traps checks)** (Chriz BG Modpack component 690, Default in BG and IWD, requires EEex). Speeds up active Find Traps checks to roughly once per second (15 AI ticks) without changing Detect Illusion, passive secret-door searches, or native detection rules.
+- **Ducal Palace Coronation: hostility & Confusion fix** (BG Rebalance component 102, Default in BG only). Grants Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken protection opcode and adds a 6-second one-hit friendly-fire / confused-ally guard to the Coronation betrayal scripts.
+- **Berserker Enrage consecutive-use immunity marker fix** (The Artisan's Kitpack fork chriz.8). Repairs `C0BER#I1.SPL` so `C0BER#H2` re-applies cleanly across consecutive rages.
+- **Chriz IWD Party AI** (Chriz IWD Party AI v0.1.0 component 0, Default in Chriz Easy IWD). Restores BG-style Advanced AI controls (`BDDEFAI.BCS` and `UI.MENU` Smart Script options) and repairs player scripts so idle AI actions never interrupt manual player commands or Shamanic Dance.
 
 ### Mod versions
 
-- The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.7 (was chriz.6), main, NPC and tweak
+- The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.8 (was chriz.7), main, NPC and tweak
   installers in both Chriz Easy BG recipes.
 - Bardic Wonders v2.9c-balance.9 (was balance.8), curated Chriz Easy BG.
-- BG Rebalance v0.8.12 (was v0.8.11), both Chriz Easy BG recipes (adds component 361; Chriz Easy IWD also adds component 361).
+- BG Rebalance v0.8.13 (was v0.8.12), both Chriz Easy BG recipes (adds component 102) and Chriz Easy IWD (keeps 361).
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
-- Chriz BG Modpack v0.2.0-alpha.22 (was v0.2.0-alpha.21; after v0.2.0-alpha.19/alpha.20), both Chriz Easy BG recipes (keeps optional Challenge Mode 680 and 696, keeps defaults 470, 695, 697, and 698, and adds optional mutually exclusive 699 always / 700 combat only) and Chriz Easy IWD (adds optional mutually exclusive 699 / 700 alongside default 470; omits 695–698). (Previously pinned v0.2.0-alpha.19 was v0.2.0-alpha.18, after v0.2.0-alpha.17.)
+- Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
+- Chriz BG Modpack v0.2.0-alpha.23 (was v0.2.0-alpha.22), both Chriz Easy BG recipes (adds default 136 and 690; keeps optional Challenge Mode 680 and 696, defaults 470, 695, 697, and 698, and optional mutually exclusive 699/700) and Chriz Easy IWD (enables default 690 and optional 696 alongside 470 and 699/700; keeps 136, 695, 697, 698 BG-only).
 
 ### Notes for the release integrator
 

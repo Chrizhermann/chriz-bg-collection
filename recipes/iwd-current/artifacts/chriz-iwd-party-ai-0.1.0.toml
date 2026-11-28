@@ -1,0 +1,32 @@
+id = "chriz-iwd-party-ai-0.1.0"
+name = "Chriz IWD Party AI"
+version = "0.1.0"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-iwd-party-ai/releases/download/v0.1.0/chriz-iwd-party-ai-v0.1.0.zip"
+reference = "v0.1.0"
+expected_filename = "chriz-iwd-party-ai-v0.1.0.zip"
+expected_length = 1281195
+sha256 = "30f8d759fd77f86ff8aea1f816f6a0a212e880235cec681e989e54229d7cbe78"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz-iwd-party-ai"]
+tp2_paths = ["chriz-iwd-party-ai/setup-chriz-iwd-party-ai.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 64
+max_entry_uncompressed_bytes = 4194304
+max_total_uncompressed_bytes = 8388608
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-iwd-party-ai"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/chriz-iwd-party-ai/releases/tag/v0.1.0"
+reviewed_on = "2026-11-29"

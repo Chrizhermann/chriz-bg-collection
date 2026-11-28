@@ -23,7 +23,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261123-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.19"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.18"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.22"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.23"
 TAG = "v0.2.0-alpha.19"
 SOURCE_COMMIT = "6e6b3643682d50a63abcfe99a958afeb0ae3a108"
 PIN_COMMIT = "864102896d76b54c5cdb6e4ca7ce68610dd0a77b"
@@ -134,16 +134,15 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
                 collection = _load(directory / "collection.toml")
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
                 features = {feature["id"]: feature for feature in collection["features"]}
-                self.assertNotIn(f"feature:{MOD}:component-{UNOFFERED}", features)
                 names = {item["id"]: item["name"] for item in mod["components"]}
-                self.assertNotIn(UNOFFERED, names)
+                self.assertIn(UNOFFERED, names)
+                self.assertIn(f"feature:{MOD}:component-{UNOFFERED}", features)
 
                 native = set(self.record["native_components"])
                 # Alpha.20/alpha.21 add 696, 697, and 698 after 695 in BG; alpha.22 adds 699 and 700;
-                # earlier declarations keep their order.
+                # alpha.23 adds 136 and offers 690; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {696, 697, 698, 699, 700} <= native, r["run_id"])
-                    self.assertNotIn(UNOFFERED, r["components"], r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 696, 697, 698, 699, 700} <= native, r["run_id"])
 
                 if is_iwd:
                     self.assertNotIn(FEATURE, features)
@@ -151,7 +150,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, 699, 700])
+                    self.assertEqual(run["components"], [470, UNOFFERED, 696, 699, 700])
                     self.assertNotIn(COMPONENT, run["components"])
                 else:
                     feature = features[FEATURE]
@@ -159,8 +158,8 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
                     (run,) = [run for run in collection["runs"] if run["run_id"] == BG_RUN]
                     self.assertEqual(run["phase"], "post-eet-end")
                     idx_680 = run["components"].index(680)
-                    self.assertEqual(run["components"][idx_680 + 1:idx_680 + 2], [COMPONENT])
-                    self.assertEqual(list(names)[list(names).index(680) + 1:list(names).index(680) + 2], [COMPONENT])
+                    self.assertEqual(run["components"][idx_680 + 1:idx_680 + 3], [UNOFFERED, COMPONENT])
+                    self.assertEqual(list(names)[list(names).index(680) + 1:list(names).index(680) + 3], [UNOFFERED, COMPONENT])
                     self.assertEqual(feature["category"], "rules")
                     self.assertEqual(feature["readiness"], "ready")
                     self.assertEqual(feature["parent"], f"mod:{MOD}")
@@ -178,7 +177,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
 
     def test_iwd_0_1_20_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.22", "0.1.23"))
+        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.20/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.20", "0.1.19"))
         (change,) = ledger["changes"]
@@ -207,7 +206,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
             "Modpack PR #26",
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "73 current or historical entries; the collection exposes 56.",
+            "75 current or historical entries; the collection exposes 58.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -220,9 +219,9 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
         self.assertNotIn(f"| chriz-bg-modpack | {TAG.removeprefix('v')} |", pin_list)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.19"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.19"),
-            ("docs/curation/iwdee/FOLLOW_UPS.md", "695, 696, 697, and 698 omitted from IWD"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.23"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.23"),
+            ("docs/curation/iwdee/FOLLOW_UPS.md", "BG-only 136, 695, 697, and 698 omitted"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)
 

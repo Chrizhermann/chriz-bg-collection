@@ -1,0 +1,23 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-11-29"
+generator = "tools/prepare_own_mod_pin.py"
+command = "chriz-bg-author artifact inspect <release asset URL> --cache-root <fresh cache> --expected-tp2 <TP2 path>; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id <mod> --archive <fresh downloaded ZIP>"
+scope = "Chriz BG Modpack v0.2.0-alpha.23 (published 2026-11-28 20:51 UTC, a normal GitHub release, tag commit 0cfb41c) replaces chriz-bg-modpack-0.2.0-alpha.22 in manifest, recipes/curated-full-current, recipes/iwd-current. Each archive was downloaded anonymously into a fresh cache for the inspection and for each recipe's artifact TOML, and passed the production acquisition and extraction contracts. The superseded evidence records stay as history, and so do the superseded artifact TOMLs in manifest, recipes/curated-full-current; in recipes/iwd-current the new artifact TOML replaces the superseded one. This is automated source/package verification, not a WeiDU install or gameplay acceptance."
+
+# 246 entries, 11,712,919 bytes uncompressed, largest entry 7,197,358 bytes, depth 5, compression ratio at most 10.4.
+[[artifacts]]
+mod_id = "chriz-bg-modpack"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.23"
+recipe_profiles = ["manifest", "recipes/curated-full-current", "recipes/iwd-current"]
+source_reference = "v0.2.0-alpha.23"
+source_commit = "0cfb41c96569cdb502328b505f2065f43d2c361c"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.23/chriz-bg-modpack-v0.2.0-alpha.23.zip"
+actual_length = 9612234
+actual_sha256 = "cf54aa1264711853d6e93e216ecdc4833acb2dea8baffd39aefa1d9487b73568"
+tp2_sha256 = "7fc0de8c2d23fb0c46da5a72c82bc5338d9ab5d5529ef5764e42722580f9a276"
+native_components = [110, 130, 135, 136, 140, 160, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221, 222, 223, 224, 225, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620, 630, 640, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 650, 651, 652]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true

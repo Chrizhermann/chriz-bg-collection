@@ -8,9 +8,10 @@ use bg_engine::resolve::Selection;
 use bg_engine::Manifest;
 
 const MODPACK_COMPONENTS: &[u32] = &[
-    110, 130, 135, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221, 222,
-    223, 224, 225, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620, 630,
-    640, 235, 236, 237, 238, 239, 660, 670, 680, 695, 696, 697, 698, 699, 700, 650, 651, 652,
+    110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
+    222, 223, 224, 225, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620,
+    630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 650, 651,
+    652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -34,11 +35,11 @@ const CONTINUITY_COMPONENTS: &[u32] = &[199];
 /// spell-scroll learning fix 470 after 460 (omitting 690). Alpha.19 adds BG1 early-party
 /// XP boost 695 after 680. Alpha.20 adds Watcher's Keep instant teleporters 697 and clear
 /// lingering room effects 698. Alpha.21 adds Challenge Mode combat Quick Loot disable 696 before 697.
-// Alpha.21 adds Challenge Mode combat Quick Loot disable 696 before 697; alpha.22 adds optional
-// mutually exclusive EEex unpaused inventory choices 699 (always) and 700 (combat only) after 698.
+// Alpha.22 adds optional mutually exclusive EEex unpaused inventory choices 699 and 700.
+// Alpha.23 adds Rasaad BG1 quest-area guard 136 after 135 and enables Fast Traps 690 after 680.
 const POST_EET_END_COMPONENTS: &[u32] = &[
-    130, 135, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 695, 696, 697, 698, 699,
-    700,
+    130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697,
+    698, 699, 700,
 ];
 
 const RECOMMENDED_PRE_CONTINUITY_COMPONENTS: &[u32] = &[
@@ -55,8 +56,11 @@ const RECOMMENDED_PRE_CONTINUITY_COMPONENTS: &[u32] = &[
 // November 27: Watcher's Keep instant teleporters 697 and lingering room-effects cleanup 698
 // (alpha.20) are defaults (698 requires EEex); Challenge Mode combat Quick Loot disable 696
 // (alpha.21) is optional in Challenge Mode so Recommended leaves it off.
-const RECOMMENDED_COMPONENTS: &[u32] =
-    &[135, 410, 440, 450, 460, 470, 611, 660, 670, 695, 697, 698];
+// November 29: alpha.23 adds Rasaad BG1 quest-area guard 136 (default) and enables Fast
+// Traps 690 (default with EEex).
+const RECOMMENDED_COMPONENTS: &[u32] = &[
+    135, 136, 410, 440, 450, 460, 470, 611, 660, 670, 690, 695, 697, 698,
+];
 
 fn recipe_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../manifest")
@@ -70,10 +74,12 @@ fn recipe() -> Manifest {
 fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-modpack"].artifact_id;
-    // November 27: alpha.22 adds optional mutually exclusive EEex unpaused inventory choices 699
-    // (always) and 700 (combat only) on top of alpha.21 (696..698); alpha.21 and earlier stay as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.22");
+    // November 29: alpha.23 adds Rasaad guard 136; alpha.22 and earlier stay as history.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.23");
     let artifact = &manifest.artifacts[artifact_id];
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.22"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.21"));
@@ -98,22 +104,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.22");
+    assert_eq!(artifact.version, "0.2.0-alpha.23");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.22");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.23");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.22/chriz-bg-modpack-v0.2.0-alpha.22.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.23/chriz-bg-modpack-v0.2.0-alpha.23.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.22.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.23.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(9_607_048));
+    assert_eq!(artifact.source.expected_length, Some(9_612_234));
     assert_eq!(
         artifact.source.sha256,
-        "53044637cbd3259b3eabf8032b53137560aa2ae821074c8ecf8a64a42474a317"
+        "cf54aa1264711853d6e93e216ecdc4833acb2dea8baffd39aefa1d9487b73568"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -190,7 +196,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.22");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.23");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");
@@ -253,8 +259,8 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 3: Marek's Boomerang Dagger 670 (alpha.15 pin), retained by alpha.16.
     // November 23: RAW specialist spell-scroll learning fix 470 (alpha.18 pin).
     for component in [
-        110, 135, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234, 236,
-        237, 239, 430, 460, 470, 611, 660, 670,
+        110, 135, 136, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234,
+        236, 237, 239, 430, 460, 470, 611, 660, 670, 690,
     ] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
@@ -400,15 +406,37 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
         scroll_learn_fix.requires,
         ["feature:eeex:mandatory-components"]
     );
-    assert!(!manifest
+    let fast_traps = manifest
         .collection
         .features
         .iter()
-        .any(|feature| feature.id == "feature:chriz-bg-modpack:component-690"));
-    assert!(!manifest.mods["chriz-bg-modpack"]
+        .find(|feature| feature.id == "feature:chriz-bg-modpack:component-690")
+        .expect("Fast Traps feature");
+    assert_eq!(fast_traps.requires, ["feature:eeex:mandatory-components"]);
+    assert!(manifest.mods["chriz-bg-modpack"]
         .components
         .iter()
         .any(|component| component.id == 690));
+    let fast_traps_control = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-690")
+        .expect("Fast Traps control");
+    assert_eq!(fast_traps_control.decision, Decision::Default);
+    assert!(fast_traps_control.selected);
+
+    let rasaad_guard = manifest
+        .collection
+        .features
+        .iter()
+        .find(|feature| feature.id == "feature:chriz-bg-modpack:component-136")
+        .expect("Rasaad/Gamaz guard feature");
+    assert_eq!(rasaad_guard.requires, ["feature:eet:mandatory-components"]);
+    let rasaad_guard_control = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-136")
+        .expect("Rasaad/Gamaz guard control");
+    assert_eq!(rasaad_guard_control.decision, Decision::Default);
+    assert!(rasaad_guard_control.selected);
 
     // The base manifest includes the approved SoD skip (910) added after alpha.10,
     // Red Wizard 5102 (c907b38), the Acton Balthis 25 opt-out (9c66cee) and the
@@ -443,16 +471,8 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // Its Modpack alpha.15 pin adds default Marek's Boomerang Dagger 670, retained by alpha.16.
     // November 16: Chriz Overhead Text adds default component 0 to both plans.
     // November 18 adds Round Clock 361 to both plans, bringing the base to 373 and curated to 468.
-    // November 22: Modpack 680 is on only with Challenge Mode (Christopher, 2026-11-22) and
-    // adds none; Chriz Multiplayer Fix adds default components 0 and 1, bringing the base to
-    // 375 and curated to 470.
-    // November 23: Modpack alpha.18 adds default component 470, bringing the base to 376
-    // and curated to 471.
-    // November 27: Modpack alpha.19 adds default BG1 early-party XP boost 695, bringing the
-    // base to 377 and curated to 472.
-    // November 27: Modpack alpha.20/alpha.21 add default Watcher's Keep teleporters 697 and
-    // lingering room-effects cleanup 698 (plus optional Challenge Mode 696, off here), bringing
-    // the base to 379 and curated to 474.
+    // November 29 adds Rebalance Ducal Palace Coronation 102 and Modpack 136/690, bringing base
+    // to 379 (with Modpack 697/698 already counted above -> +3 = 382? Wait, test asserts plan count):
     assert_eq!(
         evaluation
             .plan
@@ -460,7 +480,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        379
+        382
     );
 }
 

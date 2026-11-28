@@ -55,8 +55,8 @@ all three (`470` stays the sole Modpack component in IWD; `690` stays unoffered 
 installers). Fresh source/package evidence is
 `manifest/evidence/release-intake-20261127-chriz-bg-modpack-v0.2.0-alpha.21-chriz-easy-bg-chriz-easy-iwd.toml`,
 not a combined collection WeiDU installation or full campaign gameplay.
-The recipe now pins **v0.2.0-alpha.22** (annotated tag on public-main commit `283e59e` of Modpack PR #30, built by the tagged release workflow, following `v0.2.0-alpha.21` commit `4e14389` of Modpack PR #29 and `v0.2.0-alpha.20` commit `099aaf4` of Modpack PR #28). Across both Chriz Easy BG and Chriz Easy IWD, it adds **optional mutually exclusive** EEex components `699` (`cbm_unpaused_inventory_always`, always keep game unpaused while Inventory is open) and `700` (`cbm_unpaused_inventory_combat`, keep game unpaused in Inventory during combat only) after `698` in BG and alongside `470` in IWD (both off by default in Chris's Recommended); `695`, `696`, `697`, and `698` stay BG-only, and `690` stays unoffered and off in both installers. Fresh source/package evidence is `manifest/evidence/release-intake-20261127-chriz-bg-modpack-v0.2.0-alpha.22-chriz-easy-bg-chriz-easy-iwd.toml`, not a combined collection WeiDU installation or full campaign gameplay.
-73 current or historical entries; the collection exposes 56. Component `195` already includes the work from standalone component `160`; Hexxat's three class routes are one at-most-one choice, and unpaused inventory `699`/`700` are one at-most-one choice.
+The recipe now pins **v0.2.0-alpha.23** (tag commit `0cfb41c` of Modpack PR #31, following `v0.2.0-alpha.22` commit `283e59e` of Modpack PR #30). In Chriz Easy BG, it adds default component `136` (`cbm_rasaad_gamaz_guard`, keeps Gamaz's forced Rasaad interactions in his BG1 quest areas) after `135` and enables default EEex component `690` (`cbm_fast_traps`, Fast Traps ~1s checks) after `680`. In Chriz Easy IWD, it also enables default EEex component `690` and exposes optional Challenge Mode component `696` (`cbm_no_combat_quickloot`, disable Quick Loot during combat, off by default in Chris's Recommended) alongside mandatory `470` and optional mutually exclusive `699`/`700` (`695`, `697`, `698`, and `136` stay BG-only). Fresh source/package evidence is `manifest/evidence/release-intake-20261129-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml`, not a combined collection WeiDU installation or full campaign gameplay.
+75 current or historical entries; the collection exposes 58. Component `195` already includes the work from standalone component `160`; Hexxat's three class routes are one at-most-one choice, and unpaused inventory `699`/`700` are one at-most-one choice.
 The four ✓ marks record the old reference install, not the new default recipe.
 
 ## Implementation status
@@ -233,6 +233,7 @@ The four ✓ marks record the old reference install, not the new default recipe.
 | 120 | Fade NPC: proficiency pips + amulet usability | chriz-bg-modpack: NPC fixes |  |  | |
 | 130 | BG1NPC Kivan Sea Elf Quest — SCS compatibility fix | chriz-bg-modpack: NPC fixes |  |  | mandatory |
 | 135 | Dorn's BG1 ambush: no camera lock on Senjak (prevents a crash after leaving the area) | chriz-bg-modpack: NPC fixes |  |  | default |
+| 136 | Rasaad: restrict Gamaz's forced interactions to his BG1 quest areas | chriz-bg-modpack: NPC fixes |  |  | default |
 | 140 | Mazzy: cap Short Bow at 4 pips, redistribute to Short Sword | chriz-bg-modpack: NPC fixes |  |  | mandatory |
 | 150 | Safana: remove Thief Set Snare (SPCL412) from CRE | chriz-bg-modpack: NPC fixes |  |  | |
 | 160 | Skie: redistribute Move Silently to Open Locks (Swashbuckler fix) | chriz-bg-modpack: NPC fixes |  |  | |
@@ -290,6 +291,7 @@ The four ✓ marks record the old reference install, not the new default recipe.
 | 660 | Degrodel: hand over the Helm of Balduran or keep it and fight him | chriz-bg-modpack: Gameplay tweaks | | | default |
 | 670 | Marek: carry the Boomerang Dagger +2 in BG1 (drops it when he dies) | chriz-bg-modpack: Gameplay tweaks | | | default |
 | 680 | EET: story-consistent campaign boundaries and SoD backtracking fixes | chriz-bg-modpack: Gameplay tweaks | | | optional |
+| 690 | Fast Traps: Find Traps checks about once per second (BG:EE, SoD, BG2:EE, EET, IWD:EE; Windows EEex) | chriz-bg-modpack: Gameplay tweaks | | | default |
 | 695 | BG1 early-party XP boost: +70% party XP pool per extra companion up to 16,000 XP (BG:EE and EET; Windows EEex) | chriz-bg-modpack: Gameplay tweaks | | | default |
 | 696 | Challenge Mode: disable Quick Loot during combat (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex) | chriz-bg-modpack: Gameplay tweaks | | | optional |
 | 697 | Watcher's Keep: instant teleporters | chriz-bg-modpack: Gameplay tweaks | | | default |

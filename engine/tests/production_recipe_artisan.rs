@@ -22,9 +22,11 @@ use bg_engine::Manifest;
 // their VERSION, so components, order and this route are unchanged.
 // chriz.7 (November 18 intake) repairs passive kit auras that could block saves and
 // rest. The three installers retain the same components and declaration order.
-const ARTIFACT_ID: &str = "artisans-kitpack-4.81a-dev.85928f9-chriz.7";
-const ARTIFACT_SHA256: &str = "6148fa21b58e181db1673f143e10d45fa2cecd2513ae9efa72e7969d066ab709";
-const RELEASE_TAG: &str = "v4.81a-dev.85928f9-chriz.7";
+// chriz.8 (November 29 intake) fixes Berserker Enrage's self-replacing immunity marker
+// C0BER#I1.SPL so C0BER#H2 re-applies cleanly across consecutive rages.
+const ARTIFACT_ID: &str = "artisans-kitpack-4.81a-dev.85928f9-chriz.8";
+const ARTIFACT_SHA256: &str = "e588ecf83afa92b49426038140a995ff1d593e82714cd7e34ff6b5b78df43a14";
+const RELEASE_TAG: &str = "v4.81a-dev.85928f9-chriz.8";
 
 // The main TP2's declaration order (issue 77): 10001 before 10002, and 1100 right after
 // 10004. WeiDU installs a batch in this order whatever order the run requests, and the
@@ -74,7 +76,7 @@ fn freezes_the_upstream_based_release_identity_for_all_three_installers() {
             "https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/download/{RELEASE_TAG}/ArtisansKitpack-Chriz-Balance-Patch-{RELEASE_TAG}.zip"
         )
     );
-    assert_eq!(artifact.source.expected_length, Some(89_864_746));
+    assert_eq!(artifact.source.expected_length, Some(89_794_591));
     assert_eq!(artifact.source.sha256, ARTIFACT_SHA256);
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(

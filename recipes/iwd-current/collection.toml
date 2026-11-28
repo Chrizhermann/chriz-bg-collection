@@ -377,6 +377,16 @@ phase = "main"
 components = [0]
 args = []
 
+# Christopher's own IWD:EE quality-of-life mod (added 2026-11-29, on by default): restores BG-style
+# Advanced AI (`BDDEFAI.BCS` + `UI.MENU` Smart Script controls) and repairs built-in player scripts
+# so manual commands and Shamanic Dance are never interrupted. Does not require EEex.
+[[runs]]
+run_id = "chriz-iwd-party-ai-main"
+mod_id = "chriz-iwd-party-ai"
+phase = "main"
+components = [0]
+args = []
+
 [[runs]]
 run_id = "chriz-bg-rebalance-main"
 mod_id = "chriz-bg-rebalance"
@@ -384,13 +394,14 @@ phase = "main"
 components = [361]
 args = []
 
-# Chriz BG Modpack v0.2.0-alpha.22: mandatory RAW spell-scroll learning fix (470) plus optional
-# mutually exclusive unpaused-inventory choices (699 always / 700 combat only). Requires EEex (#1).
+# Chriz BG Modpack v0.2.0-alpha.23: mandatory RAW spell-scroll learning fix (470), default Fast
+# Traps (690), optional Challenge Mode combat Quick Loot disable (696), and optional mutually
+# exclusive unpaused-inventory choices (699 always / 700 combat only). All require EEex (#1).
 [[runs]]
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 699, 700]
+components = [470, 690, 696, 699, 700]
 args = []
 
 # Needs EEex #1 and #8 at install time.
@@ -4885,6 +4896,26 @@ components = [{ run_id = "chriz-iwd-party-dialog-main", component = 0 }]
 requires = ["feature:eeex:component-1"]
 
 [[features]]
+id = "mod:chriz-iwd-party-ai"
+title = "Chriz IWD Party AI"
+description = "Restores Baldur's Gate-style Advanced AI controls (`BDDEFAI.BCS`) and repairs player scripts so idle actions never interrupt manual commands or Shamanic Dance."
+category = "convenience"
+source_label = "Chriz IWD Party AI"
+decision = "default"
+readiness = "ready"
+
+[[features]]
+id = "feature:chriz-iwd-party-ai:component-0"
+title = "BG-Style Advanced AI & Repaired Player Scripts"
+description = "BG-Style Advanced AI & Repaired Player Scripts"
+category = "convenience"
+source_label = "Chriz IWD Party AI"
+decision = "mandatory"
+readiness = "ready"
+parent = "mod:chriz-iwd-party-ai"
+components = [{ run_id = "chriz-iwd-party-ai-main", component = 0 }]
+
+[[features]]
 id = "mod:chriz-bg-rebalance"
 title = "BG Rebalance"
 description = "Applies elapsed world time to personal rounds and cooldowns."
@@ -4908,7 +4939,7 @@ requires = ["feature:eeex:component-1"]
 [[features]]
 id = "mod:chriz-bg-modpack"
 title = "Chriz BG Modpack"
-description = "Fixes Enhanced Edition spell-scroll learning (470) and adds optional mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
+description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
 category = "rules"
 source_label = "Chriz BG Modpack"
 decision = "default"
@@ -4924,6 +4955,30 @@ decision = "mandatory"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 470 }]
+requires = ["feature:eeex:component-1"]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-690"
+title = "Fast Traps (Find Traps ~1s interval)"
+description = "Speeds up active Find Traps checks to roughly once per second (15 AI ticks) without altering Detect Illusion, passive secret-door searches, or native detection rules. Requires EEex."
+category = "convenience"
+source_label = "Chriz BG Modpack"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 690 }]
+requires = ["feature:eeex:component-1"]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-696"
+title = "Disable Quick Loot during combat"
+description = "Closes and blocks the Quick Loot bar while in combat so items must be looted directly from bodies, ground piles, or containers during fights, and automatically restores Quick Loot once combat ends if it was open beforehand. Requires EEex."
+category = "rules"
+source_label = "Chriz BG Modpack"
+decision = "optional"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 696 }]
 requires = ["feature:eeex:component-1"]
 
 [[features]]

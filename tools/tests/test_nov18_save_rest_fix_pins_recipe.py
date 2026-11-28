@@ -135,7 +135,12 @@ class Nov18SaveRestFixPinsTests(unittest.TestCase):
                         continue
                     mod = load(descriptor)
                     artifact = load(ROOT / profile / f"artifacts/{artifact_id}.toml")
-                    self.assertEqual((mod["artifact_id"], mod["tp2"]), (artifact_id, tp2_path))
+                    expected_mod_artifact = (
+                        "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+                        if artifact_id == ARTISAN
+                        else artifact_id
+                    )
+                    self.assertEqual((mod["artifact_id"], mod["tp2"]), (expected_mod_artifact, tp2_path))
                     self.assertEqual(artifact["id"], artifact_id)
                     self.assertEqual(artifact["version"], release["tag"].removeprefix("v"))
                     self.assertEqual(artifact["acquisition"], "fetch-only")

@@ -1,0 +1,45 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.24"
+published_at = "2026-11-29T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.23"
+
+[[changes]]
+id = "chriz-bg-modpack-0.2.0-alpha.23"
+title = "Chriz BG Modpack v0.2.0-alpha.23 enables Fast Traps (690) and adds optional Challenge Mode Quick Loot disable (696)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.23 (was v0.2.0-alpha.22), enabling default EEex component 690 (Fast Traps: Find Traps checks about once per second) and exposing optional component 696 (Challenge Mode: disable Quick Loot during combat, off by default in Chris's Recommended) alongside mandatory component 470 and optional mutually exclusive unpaused-inventory choices 699/700."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.22",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.23",
+  "feature:mod:chriz-bg-modpack",
+  "feature:feature:chriz-bg-modpack:component-690",
+  "feature:feature:chriz-bg-modpack:component-696",
+  "run:chriz-bg-modpack-main",
+]
+
+[[changes]]
+id = "chriz-bg-rebalance-0.8.13"
+title = "BG Rebalance v0.8.13 keeps Round Clock (361) in IWD:EE"
+summary = "Pins BG Rebalance v0.8.13 (was v0.8.12) across all installers in lockstep with the upstream release; IWD:EE keeps only Round Clock (361) untouched while component 102 stays BG:EE/EET-only."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.12",
+  "artifact:chriz-bg-rebalance-0.8.13",
+]
+
+[[changes]]
+id = "chriz-iwd-party-ai-0.1.0"
+title = "Chriz IWD Party AI v0.1.0 adds BG-style Advanced AI and repaired player scripts"
+summary = "Adds Chriz IWD Party AI v0.1.0 (default component 0), restoring BG-style Advanced AI (BDDEFAI.BCS and UI.MENU Smart Script options) and repairing player scripts so idle AI actions never interrupt manual player commands or Shamanic Dance."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-iwd-party-ai-0.1.0",
+  "feature:mod:chriz-iwd-party-ai",
+  "feature:feature:chriz-iwd-party-ai:component-0",
+  "run:chriz-iwd-party-ai-main",
+]

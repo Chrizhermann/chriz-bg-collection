@@ -442,7 +442,7 @@ args = []
 run_id = "chriz-bg-rebalance-bg2"
 mod_id = "chriz-bg-rebalance"
 phase = "post-eet-end"
-components = [100, 101, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361]
+components = [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361]
 args = []
 
 [[runs]]
@@ -477,7 +477,7 @@ args = []
 run_id = "chriz-bg-modpack-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [130, 135, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 695, 696, 697, 698, 699, 700]
+components = [130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700]
 args = []
 
 [[runs]]
@@ -5452,6 +5452,19 @@ requires = ["feature:stratagems:mandatory-components"]
 components = [{ run_id = "chriz-bg-rebalance-bg2", component = 101 }]
 
 [[features]]
+id = "feature:chriz-bg-rebalance:component-102"
+title = "Ducal Palace Coronation: hostility & Confusion fix"
+description = "Grants Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken protection opcode and protects the Coronation scripts against one accidental or confused ally hit."
+category = "fixes"
+source_label = "BG Rebalance"
+group_label = "SCS adjustments"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+requires = ["feature:stratagems:mandatory-components"]
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 102 }]
+
+[[features]]
 id = "feature:chriz-bg-rebalance:component-121"
 title = "Ambient caster readiness"
 description = "Let SCS ambient casters prepare one honest first-contact defense through EEex."
@@ -5828,6 +5841,19 @@ requires = ["feature:eet:mandatory-components"]
 components = [{ run_id = "chriz-bg-modpack-bg2", component = 135 }]
 
 [[features]]
+id = "feature:chriz-bg-modpack:component-136"
+title = "Keep Rasaad's BG1 ambush in BG1 quest areas"
+description = "Prevents Gamaz's BG1 quest script from forcing Rasaad's confrontation outside its intended BG1 quest areas."
+category = "fixes"
+source_label = "Collection fixes and NPC defaults"
+group_label = "chriz-bg-modpack: NPC fixes"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eet:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-bg2", component = 136 }]
+
+[[features]]
 id = "feature:chriz-bg-modpack:component-140"
 title = "Correct Mazzy's Divine Champion proficiencies"
 description = "Move Mazzy's illegal fifth Short Bow pip to Short Sword after her curated Divine Champion conversion."
@@ -6188,6 +6214,19 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eet:mandatory-components", "mod:eet-end"]
 components = [{ run_id = "chriz-bg-modpack-bg2", component = 680 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-690"
+title = "Fast Traps (Find Traps ~1s interval)"
+description = "Speeds up active Find Traps checks to roughly once per second (15 AI ticks) without altering Detect Illusion, passive secret-door searches, or native detection rules. Requires EEex."
+category = "convenience"
+source_label = "Collection fixes and NPC defaults"
+group_label = "chriz-bg-modpack: Gameplay tweaks"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-bg2", component = 690 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-695"
@@ -10071,6 +10110,10 @@ needs = [{ run_id = "stratagems-bg2", component = 2500 }]
 [[component_needs]]
 component = { run_id = "chriz-bg-rebalance-bg2", component = 101 }
 needs_any = [{ run_id = "stratagems-bg2", component = 2000 }, { run_id = "stratagems-bg2", component = 5900 }]
+
+[[component_needs]]
+component = { run_id = "chriz-bg-rebalance-bg2", component = 102 }
+needs_any = [{ run_id = "stratagems-bg2", component = 7000 }, { run_id = "stratagems-bg2", component = 7250 }]
 
 [[component_needs]]
 component = { run_id = "chriz-bg-rebalance-bg2", component = 110 }

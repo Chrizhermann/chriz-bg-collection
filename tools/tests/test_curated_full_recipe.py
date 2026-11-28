@@ -320,7 +320,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # November 27: alpha.19 adds BG1 early-party XP boost 695.
             # November 27: alpha.21 adds 696 (Challenge Mode Quick Loot), 697, and 698;
             # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.22")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.23")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -494,8 +494,10 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # November 27: Modpack alpha.21 (PR #29, following alpha.20 PR #28) adds optional
                 # Challenge Mode 696 (Quick Loot during combat, requiring EEex) plus defaults 697
                 # (Watcher's Keep instant teleporters) and 698 (clear lingering room effects on leave,
-                # requiring EEex) after 695; alpha.22 adds optional mutually exclusive 699 and 700.
-                "c1e99a364a4d7729ad68dd1ac16073b030396ffee8d0ed259fb1e94429a8e996",
+                # requiring EEex) after 695; alpha.22 adds optional mutually exclusive 699 and 700;
+                # Nov 29 intake (Rebalance v0.8.13 + Modpack alpha.23) adds Rebalance 102 and
+                # Modpack 136/690 as defaults.
+                "784cf85b98e425f980c22c00fa48c6528f0b08e56a0ece1f07821fbc7d42c6a8",
             )
 
             legacy_bg1npc_groups = {
@@ -815,21 +817,21 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertEqual(preset["selections"]["feature:evandra:component-1"], "on")
             bg_mod = tomllib.loads((output / "mods/chriz-bg-rebalance.toml").read_text(encoding="utf-8"))
             # Round Clock arrives in v0.8.12. Earlier BG artifacts remain as pin history.
-            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.12")
+            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.13")
             bg_artifact = tomllib.loads(
-                (output / "artifacts/chriz-bg-rebalance-0.8.12.toml").read_text(encoding="utf-8")
+                (output / "artifacts/chriz-bg-rebalance-0.8.13.toml").read_text(encoding="utf-8")
             )
-            for previous in ("0.8.11", "0.8.10", "0.8.9"):
+            for previous in ("0.8.12", "0.8.11", "0.8.10", "0.8.9"):
                 self.assertTrue((output / f"artifacts/chriz-bg-rebalance-{previous}.toml").exists())
             self.assertTrue((output / "artifacts/chriz-bg-rebalance-0.8.8.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.3.1.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.4.0.toml").exists())
-            self.assertEqual(bg_artifact["version"], "0.8.12")
-            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.12")
-            self.assertEqual(bg_artifact["source"]["expected_length"], 1825506)
+            self.assertEqual(bg_artifact["version"], "0.8.13")
+            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.13")
+            self.assertEqual(bg_artifact["source"]["expected_length"], 1810682)
             self.assertEqual(
                 bg_artifact["source"]["sha256"],
-                "f64314ab1462cef661dc4191e37e9d8911e95bd8df13ad44c3a09744b23847a8",
+                "8fc34f46cd9506515fe323c3d8d75bd7d862fa4aba14e5faeae1b5e2e4e67db8",
             )
             self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.4")
             for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4"):
