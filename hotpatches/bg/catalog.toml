@@ -35,6 +35,20 @@ runtime_files = [
     "override/eeex_remote_*",
     # BG Radar Overlay, which the app installs and updates itself.
     "bg radar overlay/**",
+    # BG Radar Overlay 3.0+ native injection (Ultimate ASI Loader, BG2Radar.asi, autostart symlink,
+    # EEex hooks/menus M_RDRCRT.lua, M_RDRFT.lua/RDRFEATS.MENU, M_BG2RDR.lua/BG2RDR.MENU, and backups).
+    "bg2radar.asi",
+    "scripts/bg2radar.asi",
+    "bg2radar.asi.*.bak",
+    "scripts/bg2radar.asi.*.bak",
+    "winmm.dll",
+    "bgradar/**",
+    "bg2radar/**",
+    "override/m_rdrcrt.lua",
+    "override/m_rdrft.lua",
+    "override/rdrfeats.menu",
+    "override/m_bg2rdr.lua",
+    "override/bg2rdr.menu",
 ]
 
 # The format asks for the rule hotpatches follow. Chriz Easy BG offers no hotpatches, so nothing
