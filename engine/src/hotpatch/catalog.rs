@@ -722,12 +722,19 @@ mod tests {
                 "override/eeex_remote_cmd.lua.run",
                 "bg radar overlay/bg radar overlay.exe",
                 "bg2radar.asi",
+                "scripts/bg2radar.asi",
+                "bg2radar.asi.20261129.bak",
+                "scripts/bg2radar.asi.20261129.bak",
                 "winmm.dll",
                 "bgradar",
                 "bgradar/bg radar overlay.exe",
                 "bg2radar",
                 "bg2radar/bg radar overlay.exe",
                 "override/m_rdrcrt.lua",
+                "override/m_rdrft.lua",
+                "override/rdrfeats.menu",
+                "override/m_bg2rdr.lua",
+                "override/bg2rdr.menu",
             ] {
                 assert!(catalog.runtime_files.matches(name), "{name}");
             }
