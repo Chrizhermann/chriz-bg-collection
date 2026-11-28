@@ -315,8 +315,12 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertFalse((output / "artifacts/chriz-bg-modpack-0.2.0-alpha.1.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-modpack-0.2.0-alpha.6.toml").exists())
             modpack = tomllib.loads((output / "mods/chriz-bg-modpack.toml").read_text(encoding="utf-8"))
-            # November 8: alpha.16 keeps alpha.15's Marek's Boomerang Dagger 670.
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.16")
+            # November 22: alpha.17 adds EET world progression and SoD backtracking 680.
+            # November 23: alpha.18 adds RAW specialist spell-scroll learning fix 470.
+            # November 27: alpha.19 adds BG1 early-party XP boost 695.
+            # November 27: alpha.21 adds 696 (Challenge Mode Quick Loot), 697, and 698;
+            # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.22")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -474,7 +478,24 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # 452ae6d86c228f1ca830c9f5c1462a7a7643f3316a9d877ca8e0b73f6b5acde6 returns.
                 # November 18 adds 361 to the Rebalance run, features and preset.
                 # Removing the addition restores the November 16 digest 962d203f….
-                "500c85f81fb179c00b9ae87b1f3f1188bf918b6cd9dd63a2e32767bdea47d937",
+                # Modpack 680 adds EET story-consistent campaign boundaries and SoD
+                # backtracking after 670; removing it restores the November 18 digest 500c85f8….
+                # November 22: Chriz Multiplayer Fix v0.1.0 adds default components 0 and 1
+                # in their own post-EET_end run after Chriz Overhead Text, each requiring
+                # EEex's core (Christopher, 2026-11-22), giving dfce2c4d…; without its run,
+                # features and preset entries main's alpha.17 digest e6a274c0… returns.
+                # November 22: Modpack 680 is on only with Challenge Mode (Christopher,
+                # 2026-11-22): optional, a group member, off in Recommended, plain description,
+                # giving 8b8b8b65….
+                # November 23: Modpack alpha.18 (PR #24/#25) adds default component 470
+                # (RAW specialist spell-scroll learning fix, requiring EEex) after 460.
+                # November 27: Modpack alpha.19 (PR #26) adds default BG1 early-party XP boost 695
+                # (requiring EEex and EET) after 680.
+                # November 27: Modpack alpha.21 (PR #29, following alpha.20 PR #28) adds optional
+                # Challenge Mode 696 (Quick Loot during combat, requiring EEex) plus defaults 697
+                # (Watcher's Keep instant teleporters) and 698 (clear lingering room effects on leave,
+                # requiring EEex) after 695; alpha.22 adds optional mutually exclusive 699 and 700.
+                "c1e99a364a4d7729ad68dd1ac16073b030396ffee8d0ed259fb1e94429a8e996",
             )
 
             legacy_bg1npc_groups = {
@@ -1261,6 +1282,10 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # Christopher, 2026-11-10: campaign XP caps with chapter caps (Modpack 650 + 652).
             "feature:chriz-bg-modpack:component-650",
             "feature:chriz-bg-modpack:component-652",
+            # Christopher, 2026-11-22: no travel back into an earlier campaign (Modpack 680).
+            "feature:chriz-bg-modpack:component-680",
+            # Christopher, 2026-11-27: disable Quick Loot during combat (Modpack 696).
+            "feature:chriz-bg-modpack:component-696",
         ]
         [authored] = base["feature_groups"]
         self.assertEqual(authored["members"], fallback_members)

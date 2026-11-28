@@ -155,6 +155,12 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         &[0],
     ),
     (
+        "chriz-multiplayer-fix-main",
+        "chriz-multiplayer-fix",
+        Phase::Main,
+        &[0, 1],
+    ),
+    (
         "chriz-iwd-party-dialog-main",
         "chriz-iwd-party-dialog",
         Phase::Main,
@@ -165,6 +171,12 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-rebalance",
         Phase::Main,
         &[361],
+    ),
+    (
+        "chriz-bg-modpack-main",
+        "chriz-bg-modpack",
+        Phase::Main,
+        &[470, 699, 700],
     ),
     ("eeexremote-main", "eeexremote", Phase::Main, &[0]),
 ];
@@ -204,19 +216,29 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
         "cdtweaks/setup-cdtweaks.tp2",
     ),
     (
+        "chriz-bg-modpack",
+        "chriz-bg-modpack-0.2.0-alpha.22",
+        "setup-chriz-bg-modpack.tp2",
+    ),
+    (
         "chriz-bg-rebalance",
         "chriz-bg-rebalance-0.8.12",
         "setup-chriz-bg-rebalance.tp2",
     ),
     (
         "chriz-iwd-encounters",
-        "chriz-iwd-encounters-0.3.1",
+        "chriz-iwd-encounters-0.3.4",
         "chriz-iwd-encounters/setup-chriz-iwd-encounters.tp2",
     ),
     (
         "chriz-iwd-party-dialog",
         "chriz-iwd-party-dialog-0.1.0",
         "chriz-iwd-party-dialog/setup-chriz-iwd-party-dialog.tp2",
+    ),
+    (
+        "chriz-multiplayer-fix",
+        "chriz-multiplayer-fix-0.1.0",
+        "chriz_multiplayer_fix/setup-chriz_multiplayer_fix.tp2",
     ),
     (
         "chriz-overhead-text",
@@ -376,6 +398,16 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
+        id: "chriz-bg-modpack-0.2.0-alpha.22",
+        version: "0.2.0-alpha.22",
+        kind: SourceKind::GithubRelease,
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.22/chriz-bg-modpack-v0.2.0-alpha.22.zip",
+        reference: "v0.2.0-alpha.22",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.22.zip",
+        length: 9_607_048,
+        sha256: "53044637cbd3259b3eabf8032b53137560aa2ae821074c8ecf8a64a42474a317",
+    },
+    Pin {
         id: "chriz-bg-rebalance-0.8.12",
         version: "0.8.12",
         kind: SourceKind::GithubRelease,
@@ -386,14 +418,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "f64314ab1462cef661dc4191e37e9d8911e95bd8df13ad44c3a09744b23847a8",
     },
     Pin {
-        id: "chriz-iwd-encounters-0.3.1",
-        version: "0.3.1",
+        id: "chriz-iwd-encounters-0.3.4",
+        version: "0.3.4",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.1/chriz-iwd-encounters-v0.3.1.zip",
-        reference: "v0.3.1",
-        filename: "chriz-iwd-encounters-v0.3.1.zip",
-        length: 680_143,
-        sha256: "63b69f39c8f06f7ce1dac151e418f1e17ca84d095cbd11bb6f35045c0a008eef",
+        url: "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.4/chriz-iwd-encounters-v0.3.4.zip",
+        reference: "v0.3.4",
+        filename: "chriz-iwd-encounters-v0.3.4.zip",
+        length: 756_790,
+        sha256: "8f6b5abf7f8a5af6ce22d99cabd0c4e5c188c09872d676f8542cf8456b5f83c6",
     },
     Pin {
         id: "chriz-iwd-party-dialog-0.1.0",
@@ -404,6 +436,16 @@ const ARTIFACTS: &[Pin] = &[
         filename: "chriz-iwd-party-dialog-v0.1.0.zip",
         length: 1_282_596,
         sha256: "d801101ca396b88b39995185bf4d784777a8f24a23bdb7e4746cda08a3bbe8e2",
+    },
+    Pin {
+        id: "chriz-multiplayer-fix-0.1.0",
+        version: "0.1.0",
+        kind: SourceKind::GithubRelease,
+        url: "https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip",
+        reference: "v0.1.0",
+        filename: "chriz-multiplayer-fix-v0.1.0.zip",
+        length: 1_824_127,
+        sha256: "5b85b267d33a7bc596bef54c38b3e6b7b57aa5b2239f6d5a337f744e4a42906a",
     },
     Pin {
         id: "chriz-overhead-text-0.1.0",
@@ -816,8 +858,10 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("klatu-armor-thieving-main", &[2150]),
     ("buffbot-main", &[1, 0]),
     ("chriz-overhead-text-main", &[0]),
+    ("chriz-multiplayer-fix-main", &[0, 1]),
     ("chriz-iwd-party-dialog-main", &[0]),
     ("chriz-bg-rebalance-main", &[361]),
+    ("chriz-bg-modpack-main", &[470]),
 ];
 
 #[test]
@@ -837,7 +881,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 330);
+    assert_eq!(manifest.collection.features.len(), 337);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -949,7 +993,8 @@ fn pins_the_exact_ordered_runs_and_component_lists() {
         position(&manifest, "klatu-armor-thieving-main") + 1,
         position(&manifest, "buffbot-main")
     );
-    // BuffBot, Chriz Overhead Text, and Chriz IWD Party Dialog run after EEex, late.
+    // BuffBot, Chriz Overhead Text, Chriz Multiplayer Fix and Chriz IWD Party Dialog run after
+    // EEex, late.
     assert!(position(&manifest, "eeex-main") < position(&manifest, "buffbot-main"));
     assert_eq!(
         position(&manifest, "buffbot-main") + 1,
@@ -957,6 +1002,10 @@ fn pins_the_exact_ordered_runs_and_component_lists() {
     );
     assert_eq!(
         position(&manifest, "chriz-overhead-text-main") + 1,
+        position(&manifest, "chriz-multiplayer-fix-main")
+    );
+    assert_eq!(
+        position(&manifest, "chriz-multiplayer-fix-main") + 1,
         position(&manifest, "chriz-iwd-party-dialog-main")
     );
     assert_eq!(
@@ -965,6 +1014,10 @@ fn pins_the_exact_ordered_runs_and_component_lists() {
     );
     assert_eq!(
         position(&manifest, "chriz-bg-rebalance-main") + 1,
+        position(&manifest, "chriz-bg-modpack-main")
+    );
+    assert_eq!(
+        position(&manifest, "chriz-bg-modpack-main") + 1,
         position(&manifest, "eeexremote-main")
     );
 }
@@ -1102,7 +1155,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 145);
+    assert_eq!(components, 148);
 }
 
 #[test]
@@ -1157,7 +1210,7 @@ fn every_choice_group_offers_exclusive_alternatives() {
             groups.entry(group).or_default().push(feature.id.as_str());
         }
     }
-    assert_eq!(groups.len(), 30);
+    assert_eq!(groups.len(), 31);
     let evaluation = recommended(&manifest);
     for (group, members) in &groups {
         assert!(members.len() > 1, "{group}");
@@ -1784,4 +1837,148 @@ fn round_clock_is_the_only_rebalance_component_and_needs_eeex() {
         let changed = evaluate(&manifest, &selection).unwrap();
         assert!(changed.plan.components_for(run).is_none(), "{disabled}");
     }
+}
+
+#[test]
+fn chriz_multiplayer_fix_installs_the_crash_fix_always_and_the_copy_button_by_default() {
+    let manifest = recipe();
+    let evaluation = recommended(&manifest);
+    let mod_control = evaluation
+        .view
+        .control("mod:chriz-multiplayer-fix")
+        .unwrap();
+    assert_eq!(mod_control.decision, Decision::Default);
+    assert_eq!(mod_control.readiness, Readiness::Ready);
+    assert!(mod_control.selected);
+    let copy = evaluation
+        .view
+        .control("feature:chriz-multiplayer-fix:component-1")
+        .unwrap();
+    assert_eq!(copy.decision, Decision::Default);
+    assert!(copy.selected);
+    assert_eq!(
+        evaluation.plan.components_for("chriz-multiplayer-fix-main"),
+        Some(&[0, 1][..])
+    );
+
+    // The save copy button can be turned off; the crash fix stays with the mod.
+    let mut without_copy = Selection::defaults("windows");
+    without_copy.set_feature("feature:chriz-multiplayer-fix:component-1", false);
+    let without_copy = evaluate(&manifest, &without_copy).unwrap();
+    assert_eq!(
+        without_copy
+            .plan
+            .components_for("chriz-multiplayer-fix-main"),
+        Some(&[0][..])
+    );
+
+    let mut without_mod = Selection::defaults("windows");
+    without_mod.set_feature("mod:chriz-multiplayer-fix", false);
+    let without_mod = evaluate(&manifest, &without_mod).unwrap();
+    assert!(without_mod
+        .plan
+        .components_for("chriz-multiplayer-fix-main")
+        .is_none());
+
+    let mut without_eeex = Selection::defaults("windows");
+    without_eeex.set_feature("mod:eeex", false);
+    let without_eeex = evaluate(&manifest, &without_eeex).unwrap();
+    assert!(without_eeex
+        .plan
+        .components_for("chriz-multiplayer-fix-main")
+        .is_none());
+}
+
+#[test]
+fn chriz_bg_modpack_scroll_learning_fix_470_runs_by_default_with_eeex_and_omits_690() {
+    let manifest = recipe();
+    let evaluation = recommended(&manifest);
+    let mod_control = evaluation.view.control("mod:chriz-bg-modpack").unwrap();
+    assert_eq!(mod_control.decision, Decision::Default);
+    assert_eq!(mod_control.readiness, Readiness::Ready);
+    assert!(mod_control.selected);
+
+    let scroll_fix = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-470")
+        .unwrap();
+    assert_eq!(scroll_fix.decision, Decision::Mandatory);
+    assert_eq!(scroll_fix.readiness, Readiness::Ready);
+    assert!(scroll_fix.selected);
+    assert_eq!(
+        evaluation.plan.components_for("chriz-bg-modpack-main"),
+        Some(&[470][..])
+    );
+
+    let scroll_feature = manifest
+        .collection
+        .features
+        .iter()
+        .find(|feature| feature.id == "feature:chriz-bg-modpack:component-470")
+        .unwrap();
+    assert_eq!(scroll_feature.requires, ["feature:eeex:component-1"]);
+    assert!(!manifest.collection.features.iter().any(|feature| matches!(
+        feature.id.as_str(),
+        "feature:chriz-bg-modpack:component-690"
+            | "feature:chriz-bg-modpack:component-695"
+            | "feature:chriz-bg-modpack:component-696"
+            | "feature:chriz-bg-modpack:component-697"
+            | "feature:chriz-bg-modpack:component-698"
+    )));
+    assert!(!manifest.mods["chriz-bg-modpack"]
+        .components
+        .iter()
+        .any(|component| matches!(component.id, 690 | 695 | 696 | 697 | 698)));
+
+    for disabled in ["mod:chriz-bg-modpack", "mod:eeex"] {
+        let mut selection = Selection::defaults("windows");
+        selection.set_feature(disabled, false);
+        let changed = evaluate(&manifest, &selection).unwrap();
+        assert!(
+            changed
+                .plan
+                .components_for("chriz-bg-modpack-main")
+                .is_none(),
+            "{disabled}"
+        );
+    }
+
+    for (choice_id, expected_id) in [
+        ("feature:chriz-bg-modpack:component-699", 699u32),
+        ("feature:chriz-bg-modpack:component-700", 700u32),
+    ] {
+        let ctrl = evaluation.view.control(choice_id).unwrap();
+        assert_eq!(ctrl.decision, Decision::Optional);
+        assert!(!ctrl.selected);
+        let mut selection = Selection::defaults("windows");
+        selection.set_feature(choice_id, true);
+        let picked = evaluate(&manifest, &selection).unwrap();
+        assert_eq!(
+            picked.plan.components_for("chriz-bg-modpack-main"),
+            Some(&[470, expected_id][..])
+        );
+    }
+
+    let mut both = Selection::defaults("windows");
+    both.set_feature("feature:chriz-bg-modpack:component-699", true);
+    both.set_feature("feature:chriz-bg-modpack:component-700", true);
+    let conflict_eval = evaluate(&manifest, &both).unwrap();
+    assert_eq!(
+        conflict_eval.plan.components_for("chriz-bg-modpack-main"),
+        Some(&[470][..])
+    );
+    assert!(
+        !conflict_eval
+            .view
+            .control("feature:chriz-bg-modpack:component-699")
+            .unwrap()
+            .selected
+    );
+    assert!(
+        !conflict_eval
+            .view
+            .control("feature:chriz-bg-modpack:component-700")
+            .unwrap()
+            .selected
+    );
 }

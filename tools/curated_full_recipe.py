@@ -69,7 +69,13 @@ NATIVE_RUN_ORDERS = {
     # Alpha.13 declares Dorn's ambush fix 135 after 130 and the party AI fix 460 after
     # 450; the collection offers both from the alpha.14 pin (October 26). Alpha.15
     # (November 3) declares Marek's Boomerang Dagger 670 after 660 and before 650.
-    "chriz-bg-modpack-bg2": [130, 135, 400, 410, 440, 450, 460, 610, 611, 630, 660, 670],
+    # Alpha.17 adds EET world progression and SoD backtracking 680 after 670.
+    # Alpha.18 adds RAW specialist spell-scroll learning 470 after 460.
+    # Alpha.19 adds BG1 early-party XP boost 695 after 680; alpha.20 adds Watcher's Keep
+    # teleporters 697 and room-effects cleanup 698; alpha.21 adds Challenge Mode combat Quick Loot
+    # disable 696 before 697; alpha.22 adds optional mutually exclusive Unpaused Inventory
+    # choices 699 (always) and 700 (combat only) after 698.
+    "chriz-bg-modpack-bg2": [130, 135, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 695, 696, 697, 698, 699, 700],
     # Modpack alpha.13 (October 20) declares EET join XP 239 right after 238; it runs
     # after the NPC mods and EET_end and before the campaign XP run, as 650 requires.
     "chriz-bg-modpack-late-companions-bg2": [189, 237, 238, 239, 620],
@@ -769,16 +775,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA16_EVIDENCE = {
-    "commit": "e0afccd7658c307dca82ad24b1891387b1f16b4d",
-    "test_artifact": "tools/tests/test_nov08_modpack_alpha16_pin_recipe.py",
-    "date": "2026-11-08",
-    "scope": "Static alpha.16 pin, source, component and order assertions only; fresh source/package verification is in release-intake-20261108-chriz-bg-modpack-chriz-easy-bg.toml; not a WeiDU installation or gameplay acceptance.",
+_MODPACK_ALPHA22_EVIDENCE = {
+    "commit": "ba2847db7c7c49d99ee5aa79e31feb4551bfea76",
+    "test_artifact": "tools/tests/test_nov27_modpack_alpha22_unpaused_inventory_recipe.py",
+    "date": "2026-11-27",
+    "scope": "Static alpha.22 pin, source, component (optional mutually exclusive EEex unpaused inventory 699 always / 700 combat only, keeping optional Challenge Mode 696, defaults 697 and 698, and omitting 690) and order assertions only; fresh source/package verification is in release-intake-20261127-chriz-bg-modpack-v0.2.0-alpha.22-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA16_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA16_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA16_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA22_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA22_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA22_EVIDENCE,
 }
 
 
