@@ -2,6 +2,45 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## November 29 — Chriz Easy BG 0.1.8 (collection 0.1.5) and Chriz Easy IWD 0.1.18 (collection 0.1.24) released
+
+Published from [main at a337be8](https://github.com/Chrizhermann/chriz-bg-collection/commit/a337be8491a72ea7d57e4008f37498435c16220b)
+after [PR #174](https://github.com/Chrizhermann/chriz-bg-collection/pull/174) (building on
+[PR #173](https://github.com/Chrizhermann/chriz-bg-collection/pull/173),
+[PR #171](https://github.com/Chrizhermann/chriz-bg-collection/pull/171), and
+[PR #162](https://github.com/Chrizhermann/chriz-bg-collection/pull/162)). Both GitHub releases,
+updater feeds (`alpha` on `chriz-easy-bg`, `updates` on `chriz-easy-iwd`), distribution
+READMEs ([3107d35](https://github.com/Chrizhermann/chriz-easy-bg/commit/3107d358651feed522787c38a99220eed2ae46c0)
+and [18b5db8](https://github.com/Chrizhermann/chriz-easy-iwd/commit/18b5db8dcedcc8280443ea8e79fd9a8de197a5cf)),
+and [website PR #119](https://github.com/Chrizhermann/twitch-setup-chriz/pull/119) (`55be569`)
+went live and passed anonymous SHA-256 verification on 2026-11-29.
+
+- **Chriz Easy BG 0.1.8** bundles collection **0.1.5** with **477 default components across 71 install
+  runs and 57 mods**.
+  - Ships **BG Rebalance v0.8.13** (component `102`: *Ducal Palace Coronation: hostility & Confusion fix*
+    with SCS), **Chriz BG Modpack v0.2.0-alpha.23** (`136`, `470`, `690` *Fast Traps*, `695`, `697`,
+    `698`, optional `680`/`696`/`699`/`700`), **The Artisan's Kitpack v4.81a-dev.85928f9-chriz.8**
+    (`C0BER#I1` Berserker Enrage fix), **Chriz Multiplayer Fix v0.1.0** (`0`, `1`), and
+    **BG Radar Overlay `3.0.3.1`** runtime compatibility.
+  - `Chriz.Easy.BG_0.1.8_x64-setup.exe` (7,236,917 bytes), SHA-256
+    `6c76af64a467b649a8b6950752216aea94ef6665b4e782452db6c314c2e1f97f`.
+  - `alpha/latest.json` (1,028 bytes), SHA-256
+    `32661672f404810d858d291e6b739d754f00fc4d97fa4be6ebb4e0a4f014d6d6`.
+  - [Package acceptance](package-acceptance-0.1.8-2026-11-29.md) and
+    [release notes](release-notes-0.1.8.md).
+- **Chriz Easy IWD 0.1.18** bundles collection **0.1.24** and hotpatch base `iwd-0.1.24`
+  (`750b41f5b7cb425239a2d2565ce0a8e4a12310dbd673ab5668a5443a3678df4c`) with **150 default
+  components across 37 install runs, 36 mods, and 18 companions**.
+  - Introduces **Chriz IWD Party AI v0.1.0** (`0`, default ON without EEex), updates **Chriz BG
+    Modpack v0.2.0-alpha.23** (`690` *Fast Traps* default ON with EEex, optional `696`/`699`/`700`),
+    pins **BG Rebalance v0.8.13**, and includes **BG Radar Overlay `3.0.3.1`** runtime support.
+  - `Chriz.Easy.IWD_0.1.18_x64-setup.exe` (7,153,034 bytes), SHA-256
+    `758c7d0f26b5f34c9bad2eef5f427bf125119cef0de0cabbcec5ffe01e9cfac0`.
+  - `updates/latest.json` (1,047 bytes), SHA-256
+    `05dd0077737f3b539df08e43729876b55e09af25fa957adec8d530b170fb399b`.
+  - [Package acceptance](package-acceptance-iwd-0.1.18-2026-11-29.md) and
+    [release notes](release-notes-iwd-0.1.18.md).
+
 ## November 27 — Chriz Easy IWD 0.1.17 (collection 0.1.22) released
 
 Published from [main at 16fecba](https://github.com/Chrizhermann/chriz-bg-collection/commit/16fecba94f0ba216a0b621f59636a6241dfb8bdd)
