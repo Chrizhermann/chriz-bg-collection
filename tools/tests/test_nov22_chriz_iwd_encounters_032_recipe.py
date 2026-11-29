@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261122-chriz-iwd-encounters-v0.3.2-chriz-easy-iwd.toml"
 MOD = "chriz-iwd-encounters"
 PIN = "chriz-iwd-encounters-0.3.2"
-SUCCESSOR = "chriz-iwd-encounters-0.3.4"
+SUCCESSOR = "chriz-iwd-encounters-0.3.5"
 PRIOR_PIN = "chriz-iwd-encounters-0.3.1"
 TAG = "v0.3.2"
 FILENAME = "chriz-iwd-encounters-v0.3.2.zip"
@@ -153,7 +153,7 @@ class Nov22ChrizIwdEncounters032RecipeTests(unittest.TestCase):
             self.assertIn("v0.3.2", record["scope"])
         else:
             self.assertEqual((record["kind"], record["status"]), ("static-test", "accepted"))
-            self.assertIn("v0.3.4", record["scope"])
+            self.assertTrue("v0.3.4" in record["scope"] or "v0.3.5" in record["scope"])
 
         # No hotpatch brings Encounters v0.3.2 to existing installations: it changes new games only.
         catalog = load("hotpatches/iwd/catalog.toml")
@@ -162,7 +162,7 @@ class Nov22ChrizIwdEncounters032RecipeTests(unittest.TestCase):
         inventory = (ROOT / "docs/curation/iwdee/INVENTORY.md").read_text(encoding="utf-8")
         self.assertTrue(
             f"{PIN} (100, 110, 120, 200, 300–420; optional 500)" in inventory
-            or f"{SUCCESSOR} (100, 110, 120, 200, 300–420; optional 500; hotpatch-only 425)" in inventory
+            or f"{SUCCESSOR} (100, 110, 120, 200, 300–420; optional 500; hotpatch-only 315, 425)" in inventory
         )
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(
             encoding="utf-8"
@@ -171,6 +171,7 @@ class Nov22ChrizIwdEncounters032RecipeTests(unittest.TestCase):
         self.assertTrue(
             "Chriz IWD Encounters v0.3.2 (was v0.3.1)" in changelog
             or "Chriz IWD Encounters v0.3.4 (was v0.3.2" in changelog
+            or "Chriz IWD Encounters v0.3.5 (was v0.3.4" in changelog
         )
 
 
