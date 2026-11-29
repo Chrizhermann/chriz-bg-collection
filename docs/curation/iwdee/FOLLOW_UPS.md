@@ -17,7 +17,7 @@ user's decisions. Started 2026-09-10.
 - [ ] The recipe generator does not know what was added to `collection.toml` by hand: Chriz IWD
   Encounters' fights 300-410, its banter guard 110, Arszyk's Wonderful Decay, Klatu's
   thievery in armor (2150), Chriz Overhead Text (0), Chriz IWD Party Dialog (0), Chriz IWD Party AI v0.1.0 (0), BG Rebalance v0.8.13
-  Round Clock (361, on by default with EEex), Chriz Multiplayer Fix (0, 1) and Chriz BG Modpack v0.2.0-alpha.23 (470 mandatory RAW Spell Learning, 690 default Fast Traps, optional 696 combat Quick Loot disable, optional mutually exclusive 699 always / 700 combat only unpaused inventory, all requiring EEex; BG-only 136, 695, 697, and 698 omitted). Add them before it
+  Round Clock (361, on by default with EEex), Chriz Multiplayer Fix (0, 1) and Chriz BG Modpack v0.2.0-alpha.24 (470 mandatory RAW Spell Learning, 690 default Fast Traps, 701 default Merchant Vigilance, Store Stealing & Fence Economy, optional 696 combat Quick Loot disable, optional mutually exclusive 699 always / 700 combat only unpaused inventory, all requiring EEex; BG-only 136, 695, 697, and 698 omitted). Add them before it
   regenerates the recipe.
 - [ ] Create the explicit IWD curation map and reconcile every catalog row to an outcome.
 

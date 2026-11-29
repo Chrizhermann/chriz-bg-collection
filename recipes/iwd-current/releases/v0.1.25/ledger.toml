@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.25"
+published_at = "2026-11-29T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.24"
+
+[[changes]]
+id = "chriz-bg-modpack-0.2.0-alpha.24"
+title = "Chriz BG Modpack v0.2.0-alpha.24 enables Merchant Vigilance, Store Stealing & Fence Economy (701)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.24 (was v0.2.0-alpha.23), enabling default EEex component 701 (Merchant Vigilance, Store Stealing & Fence Economy: shop stealing across Icewind Dale's merchants with security tiers I-IV, S-curve Pick Pockets checks, four vigilance stages, no-reload-safe fines/bans, relocated non-overlapping Steal button, and frontier fences including The Root Cellar in Kuldahar at a -65% commission) alongside mandatory 470, default 690, optional 696, and optional mutually exclusive 699/700."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.23",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.24",
+  "feature:mod:chriz-bg-modpack",
+  "feature:feature:chriz-bg-modpack:component-701",
+  "run:chriz-bg-modpack-main",
+]

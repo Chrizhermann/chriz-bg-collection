@@ -477,7 +477,7 @@ args = []
 run_id = "chriz-bg-modpack-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700]
+components = [130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701]
 args = []
 
 [[runs]]
@@ -6308,6 +6308,19 @@ choice_group = "choice:chriz-bg-modpack:unpaused-inventory-mode"
 requires = ["feature:eeex:mandatory-components"]
 conflicts = [{ feature_id = "feature:chriz-bg-modpack:component-699", reason = "Choose at most one unpaused-inventory mode: always (699) or combat only (700)." }]
 components = [{ run_id = "chriz-bg-modpack-bg2", component = 700 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-701"
+title = "Merchant vigilance, store stealing & fence economy"
+description = "Replaces vanilla shop stealing with security tiers I-IV, S-curve Pick Pockets checks against value and bulk (relieved by Bags of Holding), four visible merchant vigilance stages with persistent ledgers and anti-rest XP/purchase decay, no-reload-safe fines and shop bans instead of town-wide hostility, stack-laundering protection, and an underworld fence commission (-20% in BG). Toggleable in EEex Options. Requires EEex."
+category = "rules"
+source_label = "Collection fixes and NPC defaults"
+group_label = "chriz-bg-modpack: Gameplay tweaks"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-bg2", component = 701 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

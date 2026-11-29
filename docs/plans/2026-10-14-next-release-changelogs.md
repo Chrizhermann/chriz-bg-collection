@@ -69,6 +69,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Ducal Palace Coronation: hostility & Confusion fix** (BG Rebalance component 102, Default in BG only). Grants Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken protection opcode and adds a 6-second one-hit friendly-fire / confused-ally guard to the Coronation betrayal scripts.
 - **Berserker Enrage consecutive-use immunity marker fix** (The Artisan's Kitpack fork chriz.8). Repairs `C0BER#I1.SPL` so `C0BER#H2` re-applies cleanly across consecutive rages.
 - **Chriz IWD Party AI** (Chriz IWD Party AI v0.1.0 component 0, Default in Chriz Easy IWD). Restores BG-style Advanced AI controls (`BDDEFAI.BCS` and `UI.MENU` Smart Script options) and repairs player scripts so idle AI actions never interrupt manual player commands or Shamanic Dance.
+- **Merchant Vigilance, Store Stealing & Fence Economy** (Chriz BG Modpack component 701, Default in BG and IWD, requires EEex). Replaces exploitable shop stealing with four store security tiers (`Tier I`–`IV`), S-curve `Pick Pockets` checks against value and bulk (relieved by `Bags of Holding`), four visible vigilance stages (`Unnoticed`, `Watched`, `On Alert`, `Locked Down`) with persistent ledgers and anti-rest XP/purchase decay, no-reload-safe fines and shop bans instead of town-wide hostility, stack-laundering protection, and underworld fences (`-20%` commission in BG; `-65%` frontier commission in IWD across The Root Cellar in Kuldahar, Dirty Llew, Nym, and Hobart, plus a relocated non-overlapping `Steal` button). Toggleable in `EEex Options -> Store & Fence`.
 
 ### Mod versions
 
@@ -78,7 +79,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - BG Rebalance v0.8.13 (was v0.8.12), both Chriz Easy BG recipes (adds component 102) and Chriz Easy IWD (keeps 361).
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
-- Chriz BG Modpack v0.2.0-alpha.23 (was v0.2.0-alpha.22), both Chriz Easy BG recipes (adds default 136 and 690; keeps optional Challenge Mode 680 and 696, defaults 470, 695, 697, and 698, and optional mutually exclusive 699/700) and Chriz Easy IWD (enables default 690 and optional 696 alongside 470 and 699/700; keeps 136, 695, 697, 698 BG-only).
+- Chriz BG Modpack v0.2.0-alpha.24 (was v0.2.0-alpha.23), both Chriz Easy BG recipes (adds default 701 alongside defaults 136, 470, 690, 695, 697, and 698, optional Challenge Mode 680 and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (adds default 701 alongside mandatory 470, default 690, optional 696, and optional mutually exclusive 699/700; keeps 136, 695, 697, 698 BG-only).
 
 ### Notes for the release integrator
 
@@ -163,6 +164,10 @@ candidate on 2026-11-01. The player-facing notes are in
 - The next BG recipe update ledger must also cover `artifact:chriz-bg-modpack-0.2.0-alpha.22`,
   `feature:feature:chriz-bg-modpack:component-699`, and
   `feature:feature:chriz-bg-modpack:component-700`.
+- The Chriz BG Modpack v0.2.0-alpha.24 intake verified the fresh download, archive, TP2 declaration order (`701` after `700` and before `650`), and default wiring of `701` in both Chriz Easy BG recipes and Chriz Easy IWD (collection `0.1.25`). Upstream verified `701` live in quiet labs on both `BG2:EE 2.7.3.0` (`Magic-Lab-20261104\bg2ee`, `18/18` checks) and `IWD:EE 2.7.3.0` (`IWD-MP-Lab-20261122`, `4/4` checks, zero audio leak) alongside 2,938 offline CI checks; combined full-collection installation and campaign playthrough remain untested.
+  [Collection intake](../../manifest/evidence/release-intake-20261129-chriz-bg-modpack-v0.2.0-alpha.24-chriz-easy-bg-chriz-easy-iwd.toml)
+- The next BG recipe update ledger must also cover `artifact:chriz-bg-modpack-0.2.0-alpha.24` and
+  `feature:feature:chriz-bg-modpack:component-701`.
 
 ## Next Chriz Easy IWD release (draft)
 
@@ -201,12 +206,13 @@ candidate on 2026-11-01. The player-facing notes are in
   with BG-only/Challenge Mode 696, 697, and 698 omitted from IWD)
 
 - **Unpaused inventory: always or in combat only** (Optional mutually exclusive, off by default, requires EEex). Lets you keep Inventory unpaused either always (`699`) or during combat only (`700`: pauses normally out of combat and unpauses / suppresses pausing while combat is active, including auto-unpausing if combat starts while paused in Inventory). (Chriz BG Modpack v0.2.0-alpha.22, collection 0.1.23)
+- **Merchant Vigilance, Store Stealing & Fence Economy** (Default, requires EEex). Enables shop stealing across Icewind Dale's item merchants with security tiers `Tier I`–`IV`, S-curve `Pick Pockets` checks against value and bulk (relieved by `Bags of Holding`), four visible vigilance stages, no-reload-safe fines and shop bans instead of town-wide hostility, relocated non-overlapping `Steal` button, and frontier fences (Whitcomb at *The Root Cellar* in Kuldahar, Dirty Llew, Nym, and Hobart) at a strict `-65%` risk commission that protects Icewind Dale's gold economy. (Chriz BG Modpack v0.2.0-alpha.24 component 701, collection 0.1.25)
 
 ### Mod versions
 
 - Chriz IWD Encounters v0.3.4 (was v0.3.2; same recipe components 100..420 and optional 500, plus hotpatch-only 425).
 - Chriz Multiplayer Fix v0.1.0 (new).
-- Chriz BG Modpack v0.2.0-alpha.22 (was v0.2.0-alpha.21; component 470 default with EEex plus optional mutually exclusive 699/700; 695/696/697/698 omitted in IWD).
+- Chriz BG Modpack v0.2.0-alpha.24 (was v0.2.0-alpha.23; mandatory 470, default 690 and 701, optional 696, and optional mutually exclusive 699/700 with EEex; 136/695/697/698 omitted in IWD).
 
 ## Collection 0.1.2 (draft)
 

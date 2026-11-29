@@ -457,6 +457,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on November 29 to Modpack v0.2.0-alpha.23 (Rasaad guard 136 and default Fast Traps
     // 690), Rebalance v0.8.13 (Ducal Palace Coronation 102), and Artisan's Kitpack chriz.8
     // (C0BER#I1 Enrage marker fix); undoing these reproduces `alpha22_digests`.
+    // Pinned on November 29 to Modpack v0.2.0-alpha.24 (PR #32): adds default EEex Merchant
+    // Vigilance, Store Stealing & Fence Economy 701; undoing 701 and restoring alpha.23
+    // reproduces `alpha23_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const RASAAD_GUARD: &str = "feature:chriz-bg-modpack:component-136";
@@ -468,6 +471,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const NON_PARTY_CREATURE_RESILIENCE: &str = "feature:chriz-bg-modpack:component-698";
     const UNPAUSED_INVENTORY_ALWAYS: &str = "feature:chriz-bg-modpack:component-699";
     const UNPAUSED_INVENTORY_COMBAT: &str = "feature:chriz-bg-modpack:component-700";
+    const STORE_VIGILANCE: &str = "feature:chriz-bg-modpack:component-701";
     const EET_WORLD_PROGRESSION: &str = "feature:chriz-bg-modpack:component-680";
     const EET_WORLD_PROGRESSION_DEFAULT_TITLE: &str =
         "Story-consistent EET campaign boundaries and SoD backtracking";
@@ -485,6 +489,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha23_digests,
         alpha22_digests,
         alpha21_digests,
         alpha19_digests,
@@ -498,6 +503,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "af3624981bf1899b2825d9762fa42617ed55400f512737b2bf8cc331dda350ac",
+                "d701525e5253495ebc66edadbbe1ff070d0a499542a1a1ca01f2d23c3a7e6702",
+                "bb77346f4faabab479ecb72b0d9c0e7d5340357bec63b56620845345a2a7d04b",
+            ],
             [
                 "350329f094b2a84877a9dea4051460efb1ba3fba8bf9ad68b0d45b5960a43dde",
                 "8762a83b931608ea5fa258bc0ea68ec0ab2e7db01abe66a9d25c5cf1116d7391",
@@ -552,6 +562,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "83be9bab87a2ece5cbdb78d41bde39314ea18f345c355c1866bcd7cf3dd4f596",
+                "0e275cf34806588ac14c69721613a6b5a6f8399a84c4b0cede084bd865d11fb1",
+                "287ed3ba5819c94224666ab611270be2f7f9cf0d0fbdeaa775f29755f64d002a",
+            ],
             [
                 "e0d84c6c15611580f72dfb8181d7dce40c45b6d61630e09a83966f8cd2d9c782",
                 "75b06149cd20b7f583e996d70a8dad993c5f0c3183d6cabbd920254d669b16d1",
@@ -611,6 +626,38 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.24 -> alpha.23 (removing Store Vigilance 701) must reproduce
+        // `alpha23_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.24");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.23".to_owned();
+        let components_before = modpack.components.len();
+        modpack.components.retain(|component| component.id != 701);
+        assert_eq!(modpack.components.len() + 1, components_before);
+        let modpack_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-bg2")
+            .unwrap();
+        let run_components_before = modpack_run.components.len();
+        modpack_run.components.retain(|id| *id != 701);
+        assert_eq!(modpack_run.components.len() + 1, run_components_before);
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != STORE_VIGILANCE);
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended.selections.remove(STORE_VIGILANCE).is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha23_digests,
+            "{dir} without Modpack alpha.24"
         );
 
         // Undoing the November 29 sync batch (Modpack alpha.23 -> alpha.22 removing 136/690,

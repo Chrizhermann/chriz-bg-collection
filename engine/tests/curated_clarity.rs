@@ -89,8 +89,8 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // November 27: Chriz BG Modpack alpha.20/alpha.21 add default Watcher's Keep teleporters
         // 697 and lingering room-effects cleanup 698 (plus optional Challenge Mode 696, off here).
         // November 29: Rebalance v0.8.13 adds Ducal Palace Coronation 102; Modpack alpha.23 adds
-        // Rasaad/Gamaz guard 136 and default Fast Traps 690.
-        477
+        // Rasaad/Gamaz guard 136 and default Fast Traps 690; Modpack alpha.24 adds Store Vigilance 701.
+        478
     );
     // Scroll policy 430 hashes the final scrolls and spells, so it follows BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
