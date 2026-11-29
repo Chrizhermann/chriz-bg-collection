@@ -233,7 +233,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-iwd-encounters",
-        "chriz-iwd-encounters-0.3.4",
+        "chriz-iwd-encounters-0.3.5",
         "chriz-iwd-encounters/setup-chriz-iwd-encounters.tp2",
     ),
     (
@@ -429,14 +429,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "8fc34f46cd9506515fe323c3d8d75bd7d862fa4aba14e5faeae1b5e2e4e67db8",
     },
     Pin {
-        id: "chriz-iwd-encounters-0.3.4",
-        version: "0.3.4",
+        id: "chriz-iwd-encounters-0.3.5",
+        version: "0.3.5",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.4/chriz-iwd-encounters-v0.3.4.zip",
-        reference: "v0.3.4",
-        filename: "chriz-iwd-encounters-v0.3.4.zip",
-        length: 756_790,
-        sha256: "8f6b5abf7f8a5af6ce22d99cabd0c4e5c188c09872d676f8542cf8456b5f83c6",
+        url: "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.5/chriz-iwd-encounters-v0.3.5.zip",
+        reference: "v0.3.5",
+        filename: "chriz-iwd-encounters-v0.3.5.zip",
+        length: 776_942,
+        sha256: "83c838611358925aaa3e6cc3c6f83288319f8a0c20309fd1a894785d1690adfa",
     },
     Pin {
         id: "chriz-iwd-party-ai-0.1.0",

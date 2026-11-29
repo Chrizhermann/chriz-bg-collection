@@ -197,6 +197,12 @@ label = "Chriz Easy IWD 0.1.18"
 recipe_version = "0.1.25"
 content_sha256 = "eac6ce8dac4b5af3622d4bd61d8c9d32e3bd7acc33a01087e2fe8864c53614fe"
 
+[[bases]]
+id = "iwd-0.1.26"
+label = "Chriz Easy IWD 0.1.19"
+recipe_version = "0.1.26"
+content_sha256 = "fcbb1e606e7d647d8771dd796bf15cc01d2af2ddfbc77b4433e8f65201a8ae8e"
+
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party
 # has not been yet; the orog raid's changes also while the raid has not happened.
@@ -339,6 +345,26 @@ save_applicability = "current-save"
 title = "Lower Dorn's Deep salamander quests"
 summary = "Guello and the deep gnomes recognize thinned salamander counts (8001_Salamanders > 8 and 8008_Salamanders > 4), including in saves already in Dorn's Deep."
 save_applicability = "current-save"
+
+# Replaces SCS 35.21's infinite Throne of Bhaal Marilith Protection from Magical Weapons, Stoneskin,
+# and Animate Dead cooldown loops on Yxunomei with a Chapter 2 boss fight (Chriz IWD Encounters
+# 0.3.5, Christopher, 2026-11-30) for installations of 0.1.6-0.1.18 (recipes 0.1.6-0.1.25) before
+# collection 0.1.26, which pins 0.3.5 directly. Takes effect before Yxunomei transforms.
+[[hotpatches]]
+id = "chriz-iwd-encounters-0.3.5-yxunomei"
+title = "Yxunomei's sanctum loop fix & Chapter 2 overhaul"
+summary = "Replaces Yxunomei's infinite repeating Protection from Magical Weapons, Stoneskin, and Animate Dead loops with a calibrated 235 HP Chapter 2 boss fight (one opening weapon ward, Heartstone True Sight, paced Cloudkill/Level-11 Remove Magic/Defiled Histachii calls, a <50% HP six-armed Blood War frenzy jump, and two spawned Yuan-ti Mages instead of three)."
+bases = ["iwd-0.1.6", "iwd-0.1.8", "iwd-0.1.9", "iwd-0.1.10", "iwd-0.1.13", "iwd-0.1.14", "iwd-0.1.15", "iwd-0.1.16", "iwd-0.1.17", "iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25"]
+artifact = "chriz-iwd-encounters-0.3.5"
+mod = "chriz-iwd-encounters-0.3.5"
+components = [315]
+requires_components = [{ mod = "chriz-iwd-encounters", any_of = [310] }]
+
+[[hotpatches.changes]]
+title = "Yxunomei in Dragon's Eye Level 5"
+summary = "No more infinite Protection from Magical Weapons, Stoneskin, or Animate Dead cooldown loops; 235 HP at Caster Level 12, one opening weapon ward, <50% HP six-armed frenzy jump, Level-11 Remove Magic, Defiled Temple Histachii brood, and two spawned Yuan-ti Mages."
+save_applicability = "before-event"
+condition_note = "Takes effect in running games as long as Yxunomei has not transformed yet (including saves already on Dragon's Eye Level 5 before speaking with her)."
 
 # Stops the crash after leaving the multiplayer lobby and adds the Load screen button that copies
 # saves between single player and multiplayer (Chriz Multiplayer Fix 0.1.0, Christopher,

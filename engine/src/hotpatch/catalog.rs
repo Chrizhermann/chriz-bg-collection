@@ -630,6 +630,7 @@ mod tests {
                             | "iwd-0.1.23"
                             | "iwd-0.1.24"
                             | "iwd-0.1.25"
+                            | "iwd-0.1.26"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -662,6 +663,16 @@ mod tests {
             .changes
             .iter()
             .all(|change| change.save_applicability == SaveApplicability::CurrentSave));
+
+        let yxun_fix = catalog
+            .hotpatch("chriz-iwd-encounters-0.3.5-yxunomei")
+            .unwrap();
+        assert_eq!(yxun_fix.components, [315]);
+        assert_eq!(yxun_fix.changes.len(), 1);
+        assert_eq!(
+            yxun_fix.changes[0].save_applicability,
+            SaveApplicability::BeforeEvent
+        );
         assert!(hotpatch.requires.is_empty());
         assert_eq!(hotpatch.components, [0, 1]);
         assert_eq!(

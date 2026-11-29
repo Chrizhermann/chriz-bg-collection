@@ -219,7 +219,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_iwd_0_1_23_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25"))
+        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),

@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.26"
+published_at = "2026-11-30T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.25"
+
+[[changes]]
+id = "chriz-iwd-encounters-0.3.5"
+title = "Chriz IWD Encounters v0.3.5 overhauls Yxunomei for Chapter 2 and removes infinite PFMW/summon loops"
+summary = "Pins Chriz IWD Encounters v0.3.5 (was v0.3.4), replacing SCS 35.21's infinite Throne of Bhaal Marilith Protection from Magical Weapons, Stoneskin, and Animate Dead cooldown loops on Yxunomei (310) with a calibrated 235 HP Chapter 2 boss at Caster Level 12: one opening 24s Protection from Magical Weapons, Heartstone Gem True Sight, paced ~40s Cloudkill, Caster-Level-11 Remove Magic, and Defiled Temple Histachii brood calls, a one-time <50% HP six-armed Blood War frenzy backline jump (2nd Stoneskin, 18s Blade Barrier, 12s Improved Haste), and two spawned Yuan-ti Mages instead of three. Existing 0.1.6-0.1.18 installations receive the same overhaul via additive hotpatch component 315."
+save_applicability = "before-event"
+urgency = "recommended"
+condition_note = "Applies to new games and through the hotpatch to games in progress before Yxunomei transforms in Dragon's Eye Level 5."
+covers = [
+  "artifact:chriz-iwd-encounters-0.3.4",
+  "artifact:chriz-iwd-encounters-0.3.5",
+  "feature:feature:chriz-iwd-encounters:component-310",
+  "run:chriz-iwd-encounters-main",
+]
