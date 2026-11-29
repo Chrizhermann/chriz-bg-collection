@@ -776,7 +776,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _MODPACK_ALPHA24_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "18bbf8b68d4a306b23bc416ddce6f19104bbd82e",
     "test_artifact": "tools/tests/test_nov29_modpack_alpha24_store_vigilance_recipe.py",
     "date": "2026-11-29",
     "scope": "Static alpha.24 pin, source, component (adding default EEex Merchant Vigilance, Store Stealing & Fence Economy 701 alongside Rasaad guard 136, default Fast Traps 690, unpaused inventory 699/700, Challenge Mode 696, and defaults 470/695/697/698) and order assertions only; fresh source/package verification is in release-intake-20261129-chriz-bg-modpack-v0.2.0-alpha.24-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
