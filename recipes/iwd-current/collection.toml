@@ -394,14 +394,15 @@ phase = "main"
 components = [361]
 args = []
 
-# Chriz BG Modpack v0.2.0-alpha.23: mandatory RAW spell-scroll learning fix (470), default Fast
-# Traps (690), optional Challenge Mode combat Quick Loot disable (696), and optional mutually
-# exclusive unpaused-inventory choices (699 always / 700 combat only). All require EEex (#1).
+# Chriz BG Modpack v0.2.0-alpha.24: mandatory RAW spell-scroll learning fix (470), default Fast
+# Traps (690), optional Challenge Mode combat Quick Loot disable (696), optional mutually
+# exclusive unpaused-inventory choices (699 always / 700 combat only), and default Merchant
+# Vigilance, Store Stealing & Fence Economy (701). All require EEex (#1).
 [[runs]]
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700]
+components = [470, 690, 696, 699, 700, 701]
 args = []
 
 # Needs EEex #1 and #8 at install time.
@@ -4939,7 +4940,7 @@ requires = ["feature:eeex:component-1"]
 [[features]]
 id = "mod:chriz-bg-modpack"
 title = "Chriz BG Modpack"
-description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
+description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
 category = "rules"
 source_label = "Chriz BG Modpack"
 decision = "default"
@@ -5010,3 +5011,15 @@ parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 700 }]
 requires = ["feature:eeex:component-1"]
 conflicts = [{ feature_id = "feature:chriz-bg-modpack:component-699", reason = "Choose at most one option for Unpaused inventory: always (699) or combat only (700)." }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-701"
+title = "Merchant vigilance, store stealing & fence economy"
+description = "Enables shop stealing across Icewind Dale's merchants with security tiers I-IV, S-curve Pick Pockets checks against value and bulk (relieved by Bags of Holding), four visible vigilance stages with persistent ledgers, no-reload-safe fines and shop bans instead of town-wide hostility, stack-laundering protection, and frontier fences (including The Root Cellar in Kuldahar, Dirty Llew, Nym, and Hobart at a -65% risk commission). Toggleable in EEex Options. Requires EEex."
+category = "rules"
+source_label = "Chriz BG Modpack"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 701 }]
+requires = ["feature:eeex:component-1"]

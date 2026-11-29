@@ -88,7 +88,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         # Degrodel 660. Modpack 680 is on only with Challenge Mode (Christopher, 2026-11-22).
         # November 27: Modpack alpha.19 adds component 695 after 680 in the main post-EET_end run.
         # November 27: Modpack alpha.21 keeps optional 696 off and adds defaults 697, 698 after 695.
-        self.assertEqual(actual["chriz-bg-modpack-bg2"][-7:], [611, 660, 670, 690, 695, 697, 698])
+        # November 29: Modpack alpha.24 adds default Store Vigilance & Fence 701 after 698 (699/700 off).
+        self.assertEqual(actual["chriz-bg-modpack-bg2"][-8:], [611, 660, 670, 690, 695, 697, 698, 701])
         self.assertIn(136, actual["chriz-bg-modpack-bg2"])
         self.assertIn(102, actual["chriz-bg-rebalance-bg2"])
         self.assertNotIn(680, actual["chriz-bg-modpack-bg2"])
@@ -110,7 +111,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(695, actual["chriz-bg-modpack-bg2"])
         self.assertIn(697, actual["chriz-bg-modpack-bg2"])
         self.assertIn(698, actual["chriz-bg-modpack-bg2"])
-        self.assertEqual(self.result["componentCount"], 477)
+        self.assertIn(701, actual["chriz-bg-modpack-bg2"])
+        self.assertEqual(self.result["componentCount"], 478)
         self.assertEqual(len(actual), 71)
 
     def test_contains_only_public_credit_fields_and_distinct_versions(self) -> None:

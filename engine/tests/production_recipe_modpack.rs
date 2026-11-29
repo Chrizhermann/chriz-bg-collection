@@ -10,8 +10,8 @@ use bg_engine::Manifest;
 const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620,
-    630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 650, 651,
-    652,
+    630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 650,
+    651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -37,9 +37,10 @@ const CONTINUITY_COMPONENTS: &[u32] = &[199];
 /// lingering room effects 698. Alpha.21 adds Challenge Mode combat Quick Loot disable 696 before 697.
 // Alpha.22 adds optional mutually exclusive EEex unpaused inventory choices 699 and 700.
 // Alpha.23 adds Rasaad BG1 quest-area guard 136 after 135 and enables Fast Traps 690 after 680.
+// Alpha.24 adds default Merchant Vigilance, Store Stealing & Fence Economy 701 after 700.
 const POST_EET_END_COMPONENTS: &[u32] = &[
     130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697,
-    698, 699, 700,
+    698, 699, 700, 701,
 ];
 
 const RECOMMENDED_PRE_CONTINUITY_COMPONENTS: &[u32] = &[
@@ -57,9 +58,9 @@ const RECOMMENDED_PRE_CONTINUITY_COMPONENTS: &[u32] = &[
 // (alpha.20) are defaults (698 requires EEex); Challenge Mode combat Quick Loot disable 696
 // (alpha.21) is optional in Challenge Mode so Recommended leaves it off.
 // November 29: alpha.23 adds Rasaad BG1 quest-area guard 136 (default) and enables Fast
-// Traps 690 (default with EEex).
+// Traps 690 (default with EEex); alpha.24 adds Store Vigilance & Fence 701 (default with EEex).
 const RECOMMENDED_COMPONENTS: &[u32] = &[
-    135, 136, 410, 440, 450, 460, 470, 611, 660, 670, 690, 695, 697, 698,
+    135, 136, 410, 440, 450, 460, 470, 611, 660, 670, 690, 695, 697, 698, 701,
 ];
 
 fn recipe_root() -> PathBuf {
@@ -74,9 +75,12 @@ fn recipe() -> Manifest {
 fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-modpack"].artifact_id;
-    // November 29: alpha.23 adds Rasaad guard 136; alpha.22 and earlier stay as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.23");
+    // November 29: alpha.24 adds Store Vigilance & Fence 701; alpha.23 and earlier stay as history.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.24");
     let artifact = &manifest.artifacts[artifact_id];
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.23"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.22"));
@@ -104,22 +108,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.23");
+    assert_eq!(artifact.version, "0.2.0-alpha.24");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.23");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.24");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.23/chriz-bg-modpack-v0.2.0-alpha.23.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.24/chriz-bg-modpack-v0.2.0-alpha.24.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.23.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.24.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(9_612_234));
+    assert_eq!(artifact.source.expected_length, Some(9_638_379));
     assert_eq!(
         artifact.source.sha256,
-        "cf54aa1264711853d6e93e216ecdc4833acb2dea8baffd39aefa1d9487b73568"
+        "d3e49f697ff2ea944829b73786c4170b4dd4f11afbbe8fe39bd6e50e97782368"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -196,7 +200,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.23");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.24");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");
@@ -260,7 +264,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 23: RAW specialist spell-scroll learning fix 470 (alpha.18 pin).
     for component in [
         110, 135, 136, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234,
-        236, 237, 239, 430, 460, 470, 611, 660, 670, 690,
+        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701,
     ] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
@@ -480,7 +484,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        382
+        383
     );
 }
 

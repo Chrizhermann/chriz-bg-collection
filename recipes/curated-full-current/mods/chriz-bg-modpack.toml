@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.23"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.24"
 name = "chriz-bg-modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -225,6 +225,10 @@ name = "Inventory: always keep game unpaused while Inventory is open (BG:EE, SoD
 [[components]]
 id = 700
 name = "Inventory: keep game unpaused in Inventory during combat only (BG:EE, SoD, BG2:EE, EET, IWD:EE; Windows EEex)"
+
+[[components]]
+id = 701
+name = "Merchant Vigilance, Store Stealing & Fence Economy (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
 
 [[components]]
 id = 650

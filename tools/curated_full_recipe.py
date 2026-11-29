@@ -75,7 +75,7 @@ NATIVE_RUN_ORDERS = {
     # teleporters 697 and room-effects cleanup 698; alpha.21 adds Challenge Mode combat Quick Loot
     # disable 696 before 697; alpha.22 adds optional mutually exclusive Unpaused Inventory
     # choices 699 (always) and 700 (combat only) after 698.
-    "chriz-bg-modpack-bg2": [130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700],
+    "chriz-bg-modpack-bg2": [130, 135, 136, 400, 410, 440, 450, 460, 470, 610, 611, 630, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701],
     # Modpack alpha.13 (October 20) declares EET join XP 239 right after 238; it runs
     # after the NPC mods and EET_end and before the campaign XP run, as 650 requires.
     "chriz-bg-modpack-late-companions-bg2": [189, 237, 238, 239, 620],
@@ -775,16 +775,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA23_EVIDENCE = {
-    "commit": "bcb544a6455f274ebc73cf76c93827528a4654b7",
-    "test_artifact": "tools/tests/test_nov29_sync_modpack_rebalance_artisan_iwd_ai_recipe.py",
+_MODPACK_ALPHA24_EVIDENCE = {
+    "commit": "18bbf8b68d4a306b23bc416ddce6f19104bbd82e",
+    "test_artifact": "tools/tests/test_nov29_modpack_alpha24_store_vigilance_recipe.py",
     "date": "2026-11-29",
-    "scope": "Static alpha.23 pin, source, component (adding Rasaad/Gamaz guard 136 and default EEex Fast Traps 690 alongside unpaused inventory 699/700, Challenge Mode 696, and defaults 697/698) and order assertions only; fresh source/package verification is in release-intake-20261129-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+    "scope": "Static alpha.24 pin, source, component (adding default EEex Merchant Vigilance, Store Stealing & Fence Economy 701 alongside Rasaad guard 136, default Fast Traps 690, unpaused inventory 699/700, Challenge Mode 696, and defaults 470/695/697/698) and order assertions only; fresh source/package verification is in release-intake-20261129-chriz-bg-modpack-v0.2.0-alpha.24-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA23_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA23_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA23_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA24_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA24_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA24_EVIDENCE,
 }
 
 

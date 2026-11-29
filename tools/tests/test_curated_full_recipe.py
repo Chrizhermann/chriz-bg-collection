@@ -320,7 +320,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # November 27: alpha.19 adds BG1 early-party XP boost 695.
             # November 27: alpha.21 adds 696 (Challenge Mode Quick Loot), 697, and 698;
             # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.23")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.24")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -496,8 +496,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # (Watcher's Keep instant teleporters) and 698 (clear lingering room effects on leave,
                 # requiring EEex) after 695; alpha.22 adds optional mutually exclusive 699 and 700;
                 # Nov 29 intake (Rebalance v0.8.13 + Modpack alpha.23) adds Rebalance 102 and
-                # Modpack 136/690 as defaults.
-                "784cf85b98e425f980c22c00fa48c6528f0b08e56a0ece1f07821fbc7d42c6a8",
+                # Modpack 136/690 as defaults; Modpack alpha.24 adds default 701.
+                "1a080698a32344adda1c2c99da6acb88be8b3abfb39703fc9206e979898dd065",
             )
 
             legacy_bg1npc_groups = {
