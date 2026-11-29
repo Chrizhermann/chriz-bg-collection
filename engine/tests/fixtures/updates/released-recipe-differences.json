@@ -507,5 +507,38 @@
       "feature:feature:chriz-bg-rebalance:component-361",
       "run:chriz-bg-rebalance-bg2"
     ]
+  },
+  {
+    "version": "0.1.5",
+    "from_commit": "d9585d0",
+    "to_commit": "b83d6af",
+    "subjects": [
+      "artifact:artisans-kitpack-4.81a-dev.85928f9-chriz.8",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.17",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.18",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.19",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.20",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.21",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.22",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.23",
+      "artifact:chriz-bg-rebalance-0.8.13",
+      "artifact:chriz-multiplayer-fix-0.1.0",
+      "feature:feature:chriz-bg-modpack:component-136",
+      "feature:feature:chriz-bg-modpack:component-470",
+      "feature:feature:chriz-bg-modpack:component-680",
+      "feature:feature:chriz-bg-modpack:component-690",
+      "feature:feature:chriz-bg-modpack:component-695",
+      "feature:feature:chriz-bg-modpack:component-696",
+      "feature:feature:chriz-bg-modpack:component-697",
+      "feature:feature:chriz-bg-modpack:component-698",
+      "feature:feature:chriz-bg-modpack:component-699",
+      "feature:feature:chriz-bg-modpack:component-700",
+      "feature:feature:chriz-bg-rebalance:component-102",
+      "feature:feature:chriz-multiplayer-fix:component-0",
+      "feature:feature:chriz-multiplayer-fix:component-1",
+      "run:chriz-bg-modpack-bg2",
+      "run:chriz-bg-rebalance-bg2",
+      "run:chriz-multiplayer-fix-bg2"
+    ]
   }
 ]
