@@ -2,6 +2,34 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## November 30 — Chriz Easy IWD 0.1.19 (collection 0.1.26) released
+
+Published from [main at 419396f](https://github.com/Chrizhermann/chriz-bg-collection/commit/419396fd)
+after [PR #177](https://github.com/Chrizhermann/chriz-bg-collection/pull/177) (building on
+[PR #176](https://github.com/Chrizhermann/chriz-bg-collection/pull/176)). The GitHub release
+`v0.1.19`, `updates` channel feed, distribution `README.md`
+([2c04f47](https://github.com/Chrizhermann/chriz-easy-iwd/commit/2c04f4736773f9d1cecdd6724fde87b1b8266c3a)),
+and [website PR #126](https://github.com/Chrizhermann/twitch-setup-chriz/pull/126) (`cd369bc`)
+went live and passed anonymous SHA-256 verification.
+
+- **Chriz Easy IWD 0.1.19** bundles collection **0.1.26** and hotpatch base `iwd-0.1.26`
+  (`fcbb1e606e7d647d8771dd796bf15cc01d2af2ddfbc77b4433e8f65201a8ae8e`) with **151 default
+  components across 37 install runs, 36 mods, and 18 companions**.
+  - Pins **Chriz IWD Encounters v0.3.5** (`310` & hotpatch `315` `chriz-iwd-encounters-0.3.5-yxunomei`
+    for `0.1.6`–`0.1.18` installs), replacing SCS 35.21's repeating ToB Marilith cooldown loops on
+    Yxunomei with a calibrated `235 HP` Chapter 2 boss at Caster Level `12` (`1×` opening *Stoneskin*
+    & `24 s` *Protection from Magical Weapons*, Heartstone Gem *True Sight*, ~`40 s` *Cloudkill*,
+    Lv-`11` Abjuration *Remove Magic*, `2×` *Defiled Temple Histachii* at `0 XP`, `< 50 %` six-armed
+    Blood War frenzy, and `2` spawned Yuan-ti Mages).
+  - Ships **Chriz BG Modpack v0.2.0-alpha.24** (`701` *Merchant Vigilance, Store Stealing & Fence
+    Economy* default ON with EEex, pinned in collection `0.1.25`).
+  - `Chriz.Easy.IWD_0.1.19_x64-setup.exe` (7,158,279 bytes), SHA-256
+    `67514fb129516108f32e06462d8ebacd4a20a9e5f5be4dbb4e7ce1e0d2ae053d`.
+  - `updates/latest.json` (1,225 bytes), SHA-256
+    `cc72345cb2452ddd286a2fe9f44ef2c3e8a640821fc611359510d35030c5b1e9`.
+  - [Package acceptance](package-acceptance-iwd-0.1.19-2026-11-30.md) and
+    [release notes](release-notes-iwd-0.1.19.md).
+
 ## November 29 — Chriz Easy BG 0.1.8 (collection 0.1.5) and Chriz Easy IWD 0.1.18 (collection 0.1.24) released
 
 Published from [main at a337be8](https://github.com/Chrizhermann/chriz-bg-collection/commit/a337be8491a72ea7d57e4008f37498435c16220b)
