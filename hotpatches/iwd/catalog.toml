@@ -187,7 +187,7 @@ content_sha256 = "ff2e35f3f41b9b24569c1f31b47e185c4f6df70e0cee9a5846c921425ecabb
 
 [[bases]]
 id = "iwd-0.1.24"
-label = "Chriz Easy IWD 0.1.17"
+label = "Chriz Easy IWD 0.1.18"
 recipe_version = "0.1.24"
 content_sha256 = "750b41f5b7cb425239a2d2565ce0a8e4a12310dbd673ab5668a5443a3678df4c"
 

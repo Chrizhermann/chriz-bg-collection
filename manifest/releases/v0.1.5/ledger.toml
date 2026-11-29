@@ -1,0 +1,69 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.5"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-11-29T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.4"
+
+[[changes]]
+id = "chriz-multiplayer-fix-0-1-0"
+title = "Multiplayer lobby crash fix and single/multiplayer save copy"
+summary = "Chriz Multiplayer Fix v0.1.0 eliminates the random crash after leaving Beamdog's multiplayer lobby (component 0) and adds a Load-screen Copy button to copy saves between single player and multiplayer (component 1). Both are enabled by default with EEex."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-multiplayer-fix-0.1.0",
+  "feature:feature:chriz-multiplayer-fix:component-0",
+  "feature:feature:chriz-multiplayer-fix:component-1",
+  "run:chriz-multiplayer-fix-bg2",
+]
+
+[[changes]]
+id = "chriz-bg-modpack-alpha-23-updates"
+title = "Chriz BG Modpack updates fixes, rules and quality-of-life tweaks through alpha.23"
+summary = "Updates Chriz BG Modpack from v0.2.0-alpha.16 to v0.2.0-alpha.23: enables Rasaad's BG1 ambush guard (136), Rules-as-Written spell-scroll learning (470), Fast Traps ~1s interval (690), early-party BG1 XP boost up to 16,000 XP (695), instant Watcher's Keep teleporters (697) and leaving room hazard cleanup (698) by default; and adds optional Challenge Mode travel lock (680) and combat Quick Loot block (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.17",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.18",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.19",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.20",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.21",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.22",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.23",
+  "feature:feature:chriz-bg-modpack:component-136",
+  "feature:feature:chriz-bg-modpack:component-470",
+  "feature:feature:chriz-bg-modpack:component-680",
+  "feature:feature:chriz-bg-modpack:component-690",
+  "feature:feature:chriz-bg-modpack:component-695",
+  "feature:feature:chriz-bg-modpack:component-696",
+  "feature:feature:chriz-bg-modpack:component-697",
+  "feature:feature:chriz-bg-modpack:component-698",
+  "feature:feature:chriz-bg-modpack:component-699",
+  "feature:feature:chriz-bg-modpack:component-700",
+  "run:chriz-bg-modpack-bg2",
+]
+
+[[changes]]
+id = "rebalance-ducal-palace-coronation"
+title = "Ducal Palace Coronation fixes hostility and Confusion resets"
+summary = "BG Rebalance v0.8.13 adds component 102 (Ducal Palace Coronation: hostility & Confusion fix, enabled by default when Sword Coast Stratagems modifies Sarevok's coronation) so Greater Doppelgangers stay hostile cleanly without breaking script progression."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.13",
+  "feature:feature:chriz-bg-rebalance:component-102",
+  "run:chriz-bg-rebalance-bg2",
+]
+
+[[changes]]
+id = "kitpack-berserker-enrage-immunity"
+title = "Berserker Enrage consecutive-use immunity marker fix"
+summary = "The Artisan's Kitpack v4.81a-dev.85928f9-chriz.8 fixes the Berserker Enrage consecutive-use immunity marker (C0BER#I1) so back-to-back activations behave consistently."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:artisans-kitpack-4.81a-dev.85928f9-chriz.8",
+]
