@@ -32,7 +32,8 @@ WORLD_PROGRESSION_RUN = "chriz-bg-modpack-bg2"
 # November 27 adds Modpack alpha.19 default 695 to both profiles.
 # November 27 adds Modpack alpha.21 Challenge Mode 696 (off here) and defaults 697, 698.
 # November 29 adds Rebalance 102 and Modpack 136, 690, 701.
-PROFILES = {"manifest": 383, "recipes/curated-full-current": 478}
+# November 30 adds Rebalance 303.
+PROFILES = {"manifest": 384, "recipes/curated-full-current": 479}
 
 
 def _load(path: Path) -> dict:

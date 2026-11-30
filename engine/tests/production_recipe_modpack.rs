@@ -477,6 +477,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 18 adds Round Clock 361 to both plans, bringing the base to 373 and curated to 468.
     // November 29 adds Rebalance Ducal Palace Coronation 102 and Modpack 136/690, bringing base
     // to 379 (with Modpack 697/698 already counted above -> +3 = 382? Wait, test asserts plan count):
+    // November 30 adds BG Rebalance Fire Shield insect-swarm immunity 303 (+1 -> 384).
     assert_eq!(
         evaluation
             .plan
@@ -484,7 +485,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        383
+        384
     );
 }
 

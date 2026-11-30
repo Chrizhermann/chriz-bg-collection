@@ -80,10 +80,11 @@ SUCCESSORS.update({mod_id: "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
                    for mod_id in ("artisanskitpack", "artisanskitpack-npc", "artisanskitpack-tweak")})
 # The November 8 Rebalance intake (test_nov08_rebalance_0811_pin_recipe) replaces v0.8.10 with
 # v0.8.11, which keeps every component and the order.
-# November 18 adds Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102.
-SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.13"
-LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 361})
-LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 361})
+# November 18 adds Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102;
+# November 30 (v0.8.14) adds Fire Shield, Salamander & Elemental Transformation insect immunity 303.
+SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.14"
+LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 303, 361})
+LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 303, 361})
 # The November 3 intake (test_nov03_modpack_alpha15_marek_dagger_recipe) replaces Modpack
 # alpha.14 with alpha.15, which declares Marek's Boomerang Dagger 670 between 660 and 650;
 # alpha.16 keeps that declaration; alpha.17 adds 680 after 670; alpha.18 adds 470 after 460;

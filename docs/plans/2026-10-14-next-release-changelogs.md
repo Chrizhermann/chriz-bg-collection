@@ -70,13 +70,14 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Berserker Enrage consecutive-use immunity marker fix** (The Artisan's Kitpack fork chriz.8). Repairs `C0BER#I1.SPL` so `C0BER#H2` re-applies cleanly across consecutive rages.
 - **Chriz IWD Party AI** (Chriz IWD Party AI v0.1.0 component 0, Default in Chriz Easy IWD). Restores BG-style Advanced AI controls (`BDDEFAI.BCS` and `UI.MENU` Smart Script options) and repairs player scripts so idle AI actions never interrupt manual player commands or Shamanic Dance.
 - **Merchant Vigilance, Store Stealing & Fence Economy** (Chriz BG Modpack component 701, Default in BG and IWD, requires EEex). Replaces exploitable shop stealing with four store security tiers (`Tier I`–`IV`), S-curve `Pick Pockets` checks against value and bulk (relieved by `Bags of Holding`), four visible vigilance stages (`Unnoticed`, `Watched`, `On Alert`, `Locked Down`) with persistent ledgers and anti-rest XP/purchase decay, no-reload-safe fines and shop bans instead of town-wide hostility, stack-laundering protection, and underworld fences (`-20%` commission in BG; `-65%` frontier commission in IWD across The Root Cellar in Kuldahar, Dirty Llew, Nym, and Hobart, plus a relocated non-overlapping `Steal` button). Toggleable in `EEex Options -> Store & Fence`.
+- **Fire Shield, Salamander & Elemental Transformation immunity to insect swarms** (BG Rebalance component 303, Default in BG and IWD). Protects creatures and shapeshifted characters shrouded in any Fire Shield, Frost Shield, Aura of Flaming Death, or Salamander/Elemental flame or frost aura against *Summon Insects*, *Insect Plague*, *Creeping Doom*, and dragon insect swarms, and immediately disperses active insect swarms on shield activation.
 
 ### Mod versions
 
 - The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.8 (was chriz.7), main, NPC and tweak
   installers in both Chriz Easy BG recipes.
 - Bardic Wonders v2.9c-balance.9 (was balance.8), curated Chriz Easy BG.
-- BG Rebalance v0.8.13 (was v0.8.12), both Chriz Easy BG recipes (adds component 102) and Chriz Easy IWD (keeps 361).
+- BG Rebalance v0.8.14 (was v0.8.13), both Chriz Easy BG recipes (adds default 303 alongside 102 and 361) and Chriz Easy IWD (adds default 303 before 361).
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz BG Modpack v0.2.0-alpha.24 (was v0.2.0-alpha.23), both Chriz Easy BG recipes (adds default 701 alongside defaults 136, 470, 690, 695, 697, and 698, optional Challenge Mode 680 and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (adds default 701 alongside mandatory 470, default 690, optional 696, and optional mutually exclusive 699/700; keeps 136, 695, 697, 698 BG-only).

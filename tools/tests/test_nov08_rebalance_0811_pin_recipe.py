@@ -107,7 +107,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
                 mod = _load(directory / f"mods/{MOD}.toml")
                 artifact = _load(directory / f"artifacts/{PIN}.toml")
                 previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
-                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.13")
+                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.14")
                 self.assertEqual(artifact["id"], PIN)
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["acquisition"], "fetch-only")
@@ -130,10 +130,11 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
     def test_v0811_components_order_and_recommendations_precede_later_additions(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 361})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 303, 361})
         self.assertEqual(rows[420].decision, Decision.DEFAULT)
         expected_run = [*RUN_COMPONENTS]
         expected_run.insert(expected_run.index(101) + 1, 102)
+        expected_run.insert(expected_run.index(421) + 1, 303)
         expected_run.append(361)
         self.assertEqual(NATIVE_RUN_ORDERS[RUN], expected_run)
         for _, directory in self.directories:
@@ -143,7 +144,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
             self.assertEqual([run["run_id"] for run in runs], [RUN])
             self.assertEqual(runs[0]["components"], expected_run)
             selected = _selected(collection, preset)
-            self.assertEqual({component for run_id, component in selected if run_id == RUN}, RECOMMENDED | {102, 361})
+            self.assertEqual({component for run_id, component in selected if run_id == RUN}, RECOMMENDED | {102, 303, 361})
 
     def test_static_acceptance_records_name_the_pin_commit(self):
         # The November 8 pin (5de5d4b) was superseded by v0.8.12 (Round Clock 361) and

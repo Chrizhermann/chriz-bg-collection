@@ -391,7 +391,7 @@ args = []
 run_id = "chriz-bg-rebalance-main"
 mod_id = "chriz-bg-rebalance"
 phase = "main"
-components = [361]
+components = [303, 361]
 args = []
 
 # Chriz BG Modpack v0.2.0-alpha.24: mandatory RAW spell-scroll learning fix (470), default Fast
@@ -4919,11 +4919,22 @@ components = [{ run_id = "chriz-iwd-party-ai-main", component = 0 }]
 [[features]]
 id = "mod:chriz-bg-rebalance"
 title = "BG Rebalance"
-description = "Applies elapsed world time to personal rounds and cooldowns."
+description = "Applies elapsed world time to personal rounds and cooldowns, and protects Fire/Frost Shields, Salamanders, and Elemental forms from insect swarms."
 category = "spells"
 source_label = "BG Rebalance"
 decision = "default"
 readiness = "ready"
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-303"
+title = "Fire Shield, Salamander & Elemental Transformation insect immunity"
+description = "Ensures all Fire/Frost Shields, Salamander auras, Greater Sun, and Druid Elemental or Fire Salamander transformations block Summon Insects, Insect Plague, and Creeping Doom, and disperse active swarms."
+category = "spells"
+source_label = "BG Rebalance"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-main", component = 303 }]
 
 [[features]]
 id = "feature:chriz-bg-rebalance:component-361"

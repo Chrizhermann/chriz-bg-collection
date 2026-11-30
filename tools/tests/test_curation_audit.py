@@ -152,7 +152,8 @@ class CatalogParserTests(unittest.TestCase):
         # November 29: Rebalance v0.8.13 adds Ducal Palace Coronation 102;
         # Modpack alpha.23 adds Rasaad guard 136 and default Fast Traps 690;
         # Modpack alpha.24 adds default Store Vigilance & Fence 701.
-        self.assertEqual(len(rows), 1_368)
+        # November 30: Rebalance v0.8.14 adds default Fire Shield insect immunity 303.
+        self.assertEqual(len(rows), 1_369)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -220,7 +221,8 @@ class CatalogParserTests(unittest.TestCase):
                 # (Christopher, 2026-11-26).
                 # November 27: Modpack 697 and 698 are defaults (Christopher, 2026-11-27).
                 # November 29: Rebalance 102 and Modpack 136/690/701 are defaults.
-                Decision.DEFAULT: 346,
+                # November 30: Rebalance 303 is a default.
+                Decision.DEFAULT: 347,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 Decision.MANDATORY: 154,
             },
@@ -462,9 +464,10 @@ default = "none"
         # Modpack 680 maps to one feature; Chriz Multiplayer Fix 0 and 1 map to one each.
         # November 23: Modpack 470 maps to one feature.
         # November 27: Modpack 695 maps to one feature; 696, 697, 698, 699, and 700 map to one each.
-        self.assertEqual(result.mapped_rows, 1_368)
+        # November 30: Rebalance 303 maps to one feature.
+        self.assertEqual(result.mapped_rows, 1_369)
         self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 841)
+        self.assertEqual(result.feature_rows + result.omission_rows, 842)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -478,7 +481,7 @@ default = "none"
         self.assertEqual(result.choice_groups, 88)
         self.assertEqual(result.optional_none_groups, 33)
         self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1368", coverage_report(rows, result))
+        self.assertIn("rows=1369", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]

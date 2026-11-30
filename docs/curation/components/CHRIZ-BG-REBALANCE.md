@@ -14,7 +14,7 @@ The release retains component `120`
 weapon-protection repair, component `121` EEex/SCS ambient-readiness bridge, and the
 component `401` correction for Artisan CLAB cells packed into `ABILITY1`.
 
-Both installers pin **v0.8.13** (2026-11-29, Rebalance PR #29, commit `1b2d752`), updating from **v0.8.12** (2026-11-18, Rebalance PR #28, commit `2cb1b14`). Chriz Easy BG adds default component `102` (*Ducal Palace Coronation: hostility & Confusion fix*, `GAME_IS ~bgee eet~`) after `101`, granting Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken `op148` protection patch and protecting the Coronation scripts against one accidental or confused ally hit; Chriz Easy IWD keeps only Round Clock `361` (`cbr_time_jump_round_cooldowns`). Round Clock (`361`) follows True Time Stop `360` in BG and enables by default with EEex in both installers. Elapsed world
+Both installers pin **v0.8.14** (2026-11-30, Rebalance PR #30, commit `32f32af`), updating from **v0.8.13** (2026-11-29, Rebalance PR #29, commit `1b2d752`). Release `v0.8.14` adds default component `303` (*Fire Shield, Salamander & Elemental Transformation immunity to insect swarms*, `GAME_IS ~bgee bg2ee eet iwdee~`) after `421` in Chriz Easy BG and before `361` in Chriz Easy IWD, granting any Fire Shield / Frost Shield aura (arcane Fire Shields, Aura of Flaming Death, Blackguard Fire Shield, Fire/Frost Salamander forms & creatures, Elemental transformations, and kit Flame/Watery shields) retroactive immunity and mid-swarm dispersal against *Summon Insects*, *Insect Plague*, *Creeping Doom*, and dragon insect swarms. Chriz Easy BG also keeps default component `102` (*Ducal Palace Coronation: hostility & Confusion fix*, `GAME_IS ~bgee eet~`) after `101`, granting Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken `op148` protection patch and protecting the Coronation scripts against one accidental or confused ally hit; Round Clock (`361`) follows True Time Stop `360` in BG and enables by default with EEex in both installers. Elapsed world
 time after travel, rest, `DayNight` or `AdvanceTime` counts toward the spell or item aura,
 the remainder of a completed attack swing's round, the Hide in Shadows lockout and the
 next contingency check. A thief can use Stealth on the first paused frame after the lockout
@@ -71,7 +71,7 @@ Chris Revisions `340`; v0.8.3 added potion uniqueness `330`/`331` and the Herois
 `332`; v0.8.4 (2026-10-23) released the October 8 compatibility follow-ups for existing
 components (see below).
 
-37 curated entries, 28 recommended selections for the next release. Bard spell-level
+38 curated entries, 29 recommended selections for the next release. Bard spell-level
 ceilings `420`/`421` are one checked choice: **default (Christopher's decision,
 2026-10-13)** (see below).
 ✓ = selected and receipt-verified in the isolated
@@ -117,6 +117,7 @@ release-candidate provenance.
 | 121 | EEex + SCS: ambient caster readiness and one honest first-contact defense | SCS adjustments |  | ✓ | default |
 | 301 | Emotion, Courage / Emotion, Hope — mutually exclusive beneficial emotions | Cross-cutting audits |  |  | optional |
 | 302 | Flail of the Ages — tiered Slow saves and haste-compatible +5 | Item balance |  |  | default |
+| 303 | Fire Shield, Salamander & Elemental Transformation immunity to insect swarms | Spell balance |  |  | default |
 | 400 | Cleric of Tempus: weapon training — axe, longsword, crossbow, and two-pip mastery | Class and kit revisions |  | ✓ | default |
 | 401 | Cleric of Tempus: Holy Power — automatic semantic detection (recommended) | Class and kit revisions | Cleric of Tempus: Holy Power compatibility | ✓ | default |
 | 402 | Cleric of Tempus: Holy Power — force true-doubling compatibility | Class and kit revisions | Cleric of Tempus: Holy Power compatibility |  | |
