@@ -1,0 +1,21 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.28"
+published_at = "2026-12-01T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.27"
+
+[[changes]]
+id = "chriz-iwd-encounters-0.3.6"
+title = "Chriz IWD Encounters v0.3.6 rebalances Ch. 2-6 & HoW caster clusters, remixes the Upper Dorn's Deep Drow first bridge, and restores full chapter XP"
+summary = "Pins Chriz IWD Encounters v0.3.6 (was v0.3.5), replacing 16 generic Drow clone casters in Upper Dorn's Deep (AR6002) with a focused three-commander ambush on the first bridge (Drow Rift-Sorcerer with 1x Remove Magic & Spider Spawn, pure divine Priestess of Lolth without Stoneskin/Dispel, and Drow House Blademaster without Remove Magic) alongside cross-chasm archers and Orog flankers, trimming redundant SCS/placed caster pileups across Dragon's Eye (AR4002/4004/4005), Severed Hand (AR5104 8 -> 4 Bladesinger Circle), Marketh's Kraken Quarters (AR8007.BCS 4 -> 1), and optional Heart of Winter (AR9300/AR9800), and restoring full 102-115% base-game XP parity across Chapters 1-6. Existing 0.1.15-0.1.20 installations receive the same updates in unvisited areas via additive hotpatch component 426."
+save_applicability = "before-area-visit"
+urgency = "recommended"
+condition_note = "Applies to new games and through the hotpatch to games in progress for areas not yet visited (and lowers Dragon's Eye Level 2 Talonite quest thresholds to >4/<5 immediately)."
+covers = [
+  "artifact:chriz-iwd-encounters-0.3.5",
+  "artifact:chriz-iwd-encounters-0.3.6",
+  "feature:feature:chriz-iwd-encounters:component-420",
+  "feature:feature:chriz-iwd-encounters:component-500",
+  "run:chriz-iwd-encounters-main",
+]

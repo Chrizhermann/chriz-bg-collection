@@ -632,6 +632,7 @@ mod tests {
                             | "iwd-0.1.25"
                             | "iwd-0.1.26"
                             | "iwd-0.1.27"
+                            | "iwd-0.1.28"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -646,6 +647,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.25").is_some());
         assert!(catalog.base("iwd-0.1.26").is_some());
         assert!(catalog.base("iwd-0.1.27").is_some());
+        assert!(catalog.base("iwd-0.1.28").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -677,6 +679,16 @@ mod tests {
             yxun_fix.changes[0].save_applicability,
             SaveApplicability::BeforeEvent
         );
+
+        let caster_fix = catalog
+            .hotpatch("chriz-iwd-encounters-0.3.6-caster-clusters")
+            .unwrap();
+        assert_eq!(caster_fix.components, [426]);
+        assert_eq!(caster_fix.changes.len(), 2);
+        assert!(caster_fix
+            .changes
+            .iter()
+            .all(|change| change.save_applicability == SaveApplicability::BeforeAreaVisit));
         assert!(hotpatch.requires.is_empty());
         assert_eq!(hotpatch.components, [0, 1]);
         assert_eq!(

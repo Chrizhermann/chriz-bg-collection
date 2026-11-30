@@ -138,7 +138,7 @@ class Nov30Rebalance0814FireshieldInsectsTests(unittest.TestCase):
 
     def test_iwd_0_1_27_ledger_and_base(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(release["version"], "0.1.27")
+        self.assertIn(release["version"], ("0.1.27", "0.1.28"))
 
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.27/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.27", "0.1.26"))

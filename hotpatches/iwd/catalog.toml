@@ -209,6 +209,12 @@ label = "Chriz Easy IWD 0.1.20"
 recipe_version = "0.1.27"
 content_sha256 = "99ef6459531cca3a77abe359b36df4d0a15eae20f8070b4858f2409341902451"
 
+[[bases]]
+id = "iwd-0.1.28"
+label = "Chriz Easy IWD 0.1.21"
+recipe_version = "0.1.28"
+content_sha256 = "0c6cd4a4df73ca6f67a8bcdd7a16588858d6cffb594a6b5469fc7563645a91c8"
+
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party
 # has not been yet; the orog raid's changes also while the raid has not happened.
@@ -371,6 +377,32 @@ title = "Yxunomei in Dragon's Eye Level 5"
 summary = "No more infinite Protection from Magical Weapons, Stoneskin, or Animate Dead cooldown loops; 235 HP at Caster Level 12, one opening weapon ward, <50% HP six-armed frenzy jump, Level-11 Remove Magic, Defiled Temple Histachii brood, and two spawned Yuan-ti Mages."
 save_applicability = "before-event"
 condition_note = "Takes effect in running games as long as Yxunomei has not transformed yet (including saves already on Dragon's Eye Level 5 before speaking with her)."
+
+# Rebalances Ch. 2-6 & Heart of Winter caster clusters across placed, INI, and scripted spawns,
+# remixes the Upper Dorn's Deep (AR6002) first bridge into a focused three-commander Drow ambush,
+# and restores full 102-115% chapter XP parity (Chriz IWD Encounters 0.3.6, Christopher, 2026-12-01)
+# for installations of 0.1.15-0.1.20 (recipes 0.1.16-0.1.27) before collection 0.1.28.
+[[hotpatches]]
+id = "chriz-iwd-encounters-0.3.6-caster-clusters"
+title = "Upper Dorn's Deep Drow bridge remix, caster-cluster balance & chapter XP parity"
+summary = "Replaces 16 generic Drow clone casters in Upper Dorn's Deep with a focused three-commander ambush on the first bridge (Drow Rift-Sorcerer, Priestess of Lolth, and House Blademaster) backed by cross-chasm archers and Orog flankers, trims excessive SCS/placed caster pileups in Dragon's Eye, Severed Hand, Marketh's Kraken Quarters, and Heart of Winter, and restores full 102-115% base-game XP parity across Chapters 1-6."
+bases = ["iwd-0.1.16", "iwd-0.1.17", "iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27"]
+artifact = "chriz-iwd-encounters-0.3.6"
+mod = "chriz-iwd-encounters-0.3.6"
+components = [426]
+requires_components = [{ mod = "chriz-iwd-encounters", any_of = [420] }]
+
+[[hotpatches.changes]]
+title = "Upper Dorn's Deep first-bridge Drow ambush (AR6002)"
+summary = "Replaces 16 clone casters across the cavern with three distinct Drow commanders on the first bridge (Rift-Sorcerer with 1x Remove Magic & Spider Spawn, pure divine Priestess of Lolth without Stoneskin/Dispel, and House Blademaster without Remove Magic) alongside cross-chasm archers and Orog flankers, keeping one exit caster North and West."
+save_applicability = "before-area-visit"
+condition_note = "Takes effect if your party has not entered the Drow Vanguard cavern (AR6002) yet."
+
+[[hotpatches.changes]]
+title = "Caster-cluster balance & full Chapter 1-6 XP parity"
+summary = "Trims redundant placed and scripted caster pileups in Dragon's Eye (AR4002/4004/4005, updating Talonite quest thresholds to >4/<5), Severed Hand Labelas Tower (8 -> 4 Bladesinger Circle), Marketh's Kraken Quarters (4 -> 1 scripted mage), and Heart of Winter (Skaldar 6 -> 3, Gloomfrost 5 -> 3), while restoring full 102-115% XP parity in every chapter."
+save_applicability = "before-area-visit"
+condition_note = "Area placements take effect in unvisited areas; upgraded creature XP and Dragon's Eye Level 2 Talonite quest thresholds (>4/<5) apply immediately."
 
 # Stops the crash after leaving the multiplayer lobby and adds the Load screen button that copies
 # saves between single player and multiplayer (Chriz Multiplayer Fix 0.1.0, Christopher,
