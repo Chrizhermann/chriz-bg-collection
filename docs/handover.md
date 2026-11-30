@@ -2,6 +2,34 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 1 — Chriz Easy IWD 0.1.21 (collection 0.1.28) released
+
+Published from [main at d76f23c](https://github.com/Chrizhermann/chriz-bg-collection/commit/d76f23c50c3e3e9fa05f40271d31987166b809f0)
+after [PR #181](https://github.com/Chrizhermann/chriz-bg-collection/pull/181) (`74fe882b` +
+`e657f104`). The GitHub release `v0.1.21`, `updates` channel feed, distribution `README.md`
+([9788733](https://github.com/Chrizhermann/chriz-easy-iwd/commit/97887335ff470126329ef5aedfb9d95e53fa2bc5)),
+and [website PR #128](https://github.com/Chrizhermann/twitch-setup-chriz/pull/128) (`72d4bd9`)
+went live and passed anonymous SHA-256 verification.
+
+- **Chriz Easy IWD 0.1.21** bundles collection **0.1.28** and hotpatch base `iwd-0.1.28`
+  (`0c6cd4a4df73ca6f67a8bcdd7a16588858d6cffb594a6b5469fc7563645a91c8`) with **152 default
+  components across 37 install runs, 36 mods, and 18 companions**.
+  - Pins **Chriz IWD Encounters v0.3.6** (`chriz-iwd-encounters-0.3.6`, plus additive hotpatch
+    `426` `chriz-iwd-encounters-0.3.6-caster-clusters` for `0.1.15`–`0.1.20` installs): remixes
+    Upper Dorn's Deep (`AR6002`) at the first bridge into a three-commander Drow ambush
+    (*Drow Rift-Sorcerer*, *Priestess of Lolth*, *Drow House Blademaster*), rebalances placed and
+    scripted caster pileups across Dragon's Eye, Severed Hand, Marketh's Kraken Quarters, and Heart
+    of Winter, and restores full `102.6%–115.0%` Chapter 1–6 XP parity against Vanilla.
+  - `Chriz.Easy.IWD_0.1.21_x64-setup.exe` (7,158,260 bytes), SHA-256
+    `9f2007e1455c42e9ba8ad3b4cebd4bc932c1406538af618e11e0e177e9c682e3`.
+  - `updates/latest.json` (1,150 bytes), SHA-256
+    `ac0be40f82d9df06c8063740e791f1242249c74f2488a3d2ae14528d6b3c9f70`.
+  - [Package acceptance](package-acceptance-iwd-0.1.21-2026-12-01.md) and
+    [release notes](release-notes-iwd-0.1.21.md).
+- **Chriz Easy BG 0.1.9** readiness: `BG Rebalance v0.8.14` (`303`) is pinned on `main`; packaging
+  and publishing `Chriz Easy BG 0.1.9` waits only on `cebg-updater.key` (not present on disk or in
+  Bitwarden).
+
 ## November 30 — Chriz Easy IWD 0.1.20 (collection 0.1.27) released
 
 Published from [main at 5379040](https://github.com/Chrizhermann/chriz-bg-collection/commit/5379040a)
