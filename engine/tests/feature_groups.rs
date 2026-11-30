@@ -460,8 +460,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on November 29 to Modpack v0.2.0-alpha.24 (PR #32): adds default EEex Merchant
     // Vigilance, Store Stealing & Fence Economy 701; undoing 701 and restoring alpha.23
     // reproduces `alpha23_digests`.
+    // Pinned on November 30 to BG Rebalance v0.8.14 (PR #30): adds default Fire Shield,
+    // Salamander & Elemental Transformation insect-swarm immunity 303; undoing 303 and restoring
+    // v0.8.13 reproduces `alpha24_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
+    const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
     const RASAAD_GUARD: &str = "feature:chriz-bg-modpack:component-136";
     const FAST_TRAPS: &str = "feature:chriz-bg-modpack:component-690";
     const SCROLL_LEARN_FIX: &str = "feature:chriz-bg-modpack:component-470";
@@ -489,6 +493,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha24_digests,
         alpha23_digests,
         alpha22_digests,
         alpha21_digests,
@@ -503,6 +508,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "32dfa212bed80d24347476d023ffe5d713a08591214aa50c5cd50e454ddc70c1",
+                "d47880fcf0c2258547a037118625738d56e25e005b6c03c38fe22423aa1207fe",
+                "fa50fe1a496d7ba093b1027e32d91f7aeb6355dcea27fd818318a041b0ad2a6f",
+            ],
             [
                 "af3624981bf1899b2825d9762fa42617ed55400f512737b2bf8cc331dda350ac",
                 "d701525e5253495ebc66edadbbe1ff070d0a499542a1a1ca01f2d23c3a7e6702",
@@ -562,6 +572,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "759a2e019837c27d157bdb81a20da63e00eb8ac796016e5f25e8dba3ccab94da",
+                "708278c53bcb845a200cc9230b5be2d10d911fde5b3c6ac264c0a72088e7e94a",
+                "c7bdf55b03b9004e883c451dd4d6c70b528919984aa8722e064f7549a42b2f57",
+            ],
             [
                 "83be9bab87a2ece5cbdb78d41bde39314ea18f345c355c1866bcd7cf3dd4f596",
                 "0e275cf34806588ac14c69721613a6b5a6f8399a84c4b0cede084bd865d11fb1",
@@ -626,6 +641,37 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BG Rebalance v0.8.14 -> v0.8.13 (removing 303) must reproduce `alpha24_digests`.
+        let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+        assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.14");
+        rebalance.artifact_id = "chriz-bg-rebalance-0.8.13".to_owned();
+        let rebalance_before = rebalance.components.len();
+        rebalance.components.retain(|component| component.id != 303);
+        assert_eq!(rebalance.components.len() + 1, rebalance_before);
+        let rebalance_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
+            .unwrap();
+        let rebalance_run_before = rebalance_run.components.len();
+        rebalance_run.components.retain(|id| *id != 303);
+        assert_eq!(rebalance_run.components.len() + 1, rebalance_run_before);
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != FIRESHIELD_INSECTS);
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended.selections.remove(FIRESHIELD_INSECTS).is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha24_digests,
+            "{dir} without Rebalance v0.8.14"
         );
 
         // Undoing Modpack alpha.24 -> alpha.23 (removing Store Vigilance 701) must reproduce

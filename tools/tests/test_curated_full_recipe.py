@@ -89,7 +89,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
         run_id = "chriz-bg-rebalance-bg2"
         runs = tomllib.loads(collection)["runs"]
         run = next(run for run in runs if run["run_id"] == run_id)
-        self.assertEqual(run["components"][-16:], [408, 302, 410, 411, 420, 421, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361])
+        self.assertEqual(run["components"][-17:], [408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361])
         # Regression: sorting numerical IDs recreated the September 30 failure.
         sorted_source = collection.replace(
             f"components = {run['components']}",
@@ -496,8 +496,9 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # (Watcher's Keep instant teleporters) and 698 (clear lingering room effects on leave,
                 # requiring EEex) after 695; alpha.22 adds optional mutually exclusive 699 and 700;
                 # Nov 29 intake (Rebalance v0.8.13 + Modpack alpha.23) adds Rebalance 102 and
-                # Modpack 136/690 as defaults; Modpack alpha.24 adds default 701.
-                "1a080698a32344adda1c2c99da6acb88be8b3abfb39703fc9206e979898dd065",
+                # Modpack 136/690 as defaults; Modpack alpha.24 adds default 701;
+                # Nov 30 Rebalance v0.8.14 adds default 303 after 421.
+                "d8d14a33a747f51f1884e5f5e326f93d26d757f51ad47b9af45fa6eaad6f4ff7",
             )
 
             legacy_bg1npc_groups = {
@@ -816,22 +817,22 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertLess(order.index("cdtweaks-spell-save-penalties-bg2"), order.index("spell-rev-npc-spellbooks-bg2"))
             self.assertEqual(preset["selections"]["feature:evandra:component-1"], "on")
             bg_mod = tomllib.loads((output / "mods/chriz-bg-rebalance.toml").read_text(encoding="utf-8"))
-            # Round Clock arrives in v0.8.12. Earlier BG artifacts remain as pin history.
-            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.13")
+            # Fire Shield insect immunity arrives in v0.8.14. Earlier BG artifacts remain as pin history.
+            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.14")
             bg_artifact = tomllib.loads(
-                (output / "artifacts/chriz-bg-rebalance-0.8.13.toml").read_text(encoding="utf-8")
+                (output / "artifacts/chriz-bg-rebalance-0.8.14.toml").read_text(encoding="utf-8")
             )
-            for previous in ("0.8.12", "0.8.11", "0.8.10", "0.8.9"):
+            for previous in ("0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
                 self.assertTrue((output / f"artifacts/chriz-bg-rebalance-{previous}.toml").exists())
             self.assertTrue((output / "artifacts/chriz-bg-rebalance-0.8.8.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.3.1.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.4.0.toml").exists())
-            self.assertEqual(bg_artifact["version"], "0.8.13")
-            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.13")
-            self.assertEqual(bg_artifact["source"]["expected_length"], 1810682)
+            self.assertEqual(bg_artifact["version"], "0.8.14")
+            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.14")
+            self.assertEqual(bg_artifact["source"]["expected_length"], 1816761)
             self.assertEqual(
                 bg_artifact["source"]["sha256"],
-                "8fc34f46cd9506515fe323c3d8d75bd7d862fa4aba14e5faeae1b5e2e4e67db8",
+                "7c9f17ea12e9d6ca50226213f0ede622d3713b8ccf0489345d3e337b9c40b6a4",
             )
             self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.5")
             for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5"):
@@ -1197,7 +1198,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
         self.assertTrue(all(f"feature:chriz-bg-rebalance:component-{id_}" not in features for id_ in (420, 421)))
         run = next(run for run in collection["runs"] if run["run_id"] == "chriz-bg-rebalance-bg2")
         self.assertEqual(run["phase"], "post-eet-end")
-        self.assertEqual(run["components"][-16:], [408, 302, 410, 411, 420, 421, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361])
+        self.assertEqual(run["components"][-17:], [408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361])
 
     def test_shifted_dialogue_is_optional_and_requires_either_kit_without_eeex(self) -> None:
         collection = tomllib.loads((self.root / "manifest/collection.toml").read_text(encoding="utf-8"))

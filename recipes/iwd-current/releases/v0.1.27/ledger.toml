@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.27"
+published_at = "2026-11-30T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.26"
+
+[[changes]]
+id = "chriz-bg-rebalance-0.8.14"
+title = "BG Rebalance v0.8.14 protects Fire Shield, Salamander & Elemental forms from insect swarms (303)"
+summary = "Pins BG Rebalance v0.8.14 (was v0.8.13) and enables default component 303 before Round Clock 361 in new installations so all Fire Shield / Frost Shield auras, Fire and Frost Salamanders, shapeshifted Salamander forms, and Elemental Transformations block Summon Insects, Insect Plague, and Creeping Doom and disperse active swarms."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.13",
+  "artifact:chriz-bg-rebalance-0.8.14",
+  "feature:mod:chriz-bg-rebalance",
+  "feature:feature:chriz-bg-rebalance:component-303",
+  "run:chriz-bg-rebalance-main",
+]

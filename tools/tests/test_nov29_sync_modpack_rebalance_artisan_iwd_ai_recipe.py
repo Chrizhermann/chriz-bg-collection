@@ -107,7 +107,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
         for directory in self.bg_directories:
             with self.subTest(profile=str(directory)):
                 self.assertEqual(_load(directory / "mods/chriz-bg-modpack.toml")["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.24")
-                self.assertEqual(_load(directory / "mods/chriz-bg-rebalance.toml")["artifact_id"], "chriz-bg-rebalance-0.8.13")
+                self.assertEqual(_load(directory / "mods/chriz-bg-rebalance.toml")["artifact_id"], "chriz-bg-rebalance-0.8.14")
                 for mod_id in ("artisanskitpack", "artisanskitpack-npc", "artisanskitpack-tweak"):
                     self.assertEqual(
                         _load(directory / f"mods/{mod_id}.toml")["artifact_id"],
@@ -137,7 +137,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
     def test_iwd_profile_wires_modpack_690_696_rebalance_0813_party_ai_and_0124_ledger(self) -> None:
         iwd = ROOT / IWD_PROFILE
         self.assertEqual(_load(iwd / "mods/chriz-bg-modpack.toml")["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.24")
-        self.assertEqual(_load(iwd / "mods/chriz-bg-rebalance.toml")["artifact_id"], "chriz-bg-rebalance-0.8.13")
+        self.assertEqual(_load(iwd / "mods/chriz-bg-rebalance.toml")["artifact_id"], "chriz-bg-rebalance-0.8.14")
         self.assertEqual(_load(iwd / "mods/chriz-iwd-party-ai.toml")["artifact_id"], "chriz-iwd-party-ai-0.1.0")
 
         collection = _load(iwd / "collection.toml")
@@ -161,7 +161,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
         self.assertNotIn(("chriz-bg-modpack-main", 690), _selected(collection, {**choices, "mod:eeex": "off"}))
         self.assertIn(("chriz-bg-modpack-main", 696), _selected(collection, {**choices, "feature:chriz-bg-modpack:component-696": "on"}))
 
-        self.assertIn(json.loads((iwd / "release.json").read_text(encoding="utf-8"))["version"], ("0.1.24", "0.1.25", "0.1.26"))
+        self.assertIn(json.loads((iwd / "release.json").read_text(encoding="utf-8"))["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27"))
         ledger = _load(iwd / "releases/v0.1.24/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.24", "0.1.23"))
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
@@ -184,11 +184,15 @@ class Nov29SyncIntakeTests(unittest.TestCase):
                 if entry.get("subject_kind") == "run"
             }
             unchanged_targets = (
-                {"chriz-bg-rebalance-main", "chriz-iwd-party-ai-main"}
+                {"chriz-iwd-party-ai-main"}
                 if rel_path.startswith(IWD_PROFILE)
-                else BG_ARTISAN_RUNS | {"chriz-bg-rebalance-bg2"}
+                else BG_ARTISAN_RUNS
             )
-            modpack_targets = {"chriz-bg-modpack-main"} if rel_path.startswith(IWD_PROFILE) else BG_MODPACK_RUNS
+            modpack_targets = (
+                {"chriz-bg-modpack-main", "chriz-bg-rebalance-main"}
+                if rel_path.startswith(IWD_PROFILE)
+                else BG_MODPACK_RUNS | {"chriz-bg-rebalance-bg2"}
+            )
             for run_id in unchanged_targets:
                 entry = by_id[run_id]
                 self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")

@@ -112,7 +112,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(697, actual["chriz-bg-modpack-bg2"])
         self.assertIn(698, actual["chriz-bg-modpack-bg2"])
         self.assertIn(701, actual["chriz-bg-modpack-bg2"])
-        self.assertEqual(self.result["componentCount"], 478)
+        self.assertEqual(self.result["componentCount"], 479)
         self.assertEqual(len(actual), 71)
 
     def test_contains_only_public_credit_fields_and_distinct_versions(self) -> None:

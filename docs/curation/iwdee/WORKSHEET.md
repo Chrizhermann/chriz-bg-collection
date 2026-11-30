@@ -35,8 +35,7 @@ Added later:
   IWD. It copies only `override/M_CIPDLG.lua` after EEex and keeps personal companion talks bound
   to `Player1`.
 - Chriz IWD Party AI v0.1.0, component 0 (BG-style Advanced AI controls and repaired player scripts), 2026-11-29: on by default in Chriz Easy IWD after Chriz IWD Party Dialog (no EEex required).
-- BG Rebalance v0.8.13 (was v0.8.12), selected 2026-11-18. Both installers enable Round Clock (361) by default
-  with EEex. It is the sole component in the IWD run, immediately after Chriz IWD Party AI.
+- BG Rebalance v0.8.14 (was v0.8.13), updated 2026-11-30: selects default component 303 (Fire Shield, Salamander & Elemental Transformation insect-swarm immunity, no EEex required) followed by Round Clock (361, on by default with EEex) immediately after Chriz IWD Party AI.
 - Chriz Multiplayer Fix 0.1.0, 2026-11-22: on by default in both installers. Component 0 (the
   crash fix after leaving the multiplayer lobby) always comes with the mod; component 1 (a Copy
   button per save on the Load screen, between single player and multiplayer) is on by default

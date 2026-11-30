@@ -277,9 +277,9 @@ REBALANCE_COMMIT = "43b8811abe04ad71575c89d5589866919801bdff"
 # v0.8.8, which declares 410 and 411 (checked against its own record). The November 2
 # intake replaces v0.8.8 with v0.8.9, the November 3 intake v0.8.9 with v0.8.10, and the
 # November 8 intake v0.8.10 with v0.8.11; none changes a component.
-# November 18 adds Round Clock after 360.
-REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.13"
-REBALANCE_LATER = {102, 410, 411, 361}
+# November 18 adds Round Clock after 360; November 29 (v0.8.13) adds 102; November 30 (v0.8.14) adds 303.
+REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.14"
+REBALANCE_LATER = {102, 303, 410, 411, 361}
 CLOCKS_TITLE = "True Time Stop – fair Haste & Slow"
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"
 CLOCKS = "feature:chriz-bg-rebalance:component-360"
