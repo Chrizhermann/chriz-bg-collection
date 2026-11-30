@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## November 30 — Chriz Easy IWD 0.1.20 (collection 0.1.27) released
+
+Published from [main at 5379040](https://github.com/Chrizhermann/chriz-bg-collection/commit/5379040a)
+after [PR #179](https://github.com/Chrizhermann/chriz-bg-collection/pull/179) (`39789070` +
+`6611372`). The GitHub release `v0.1.20`, `updates` channel feed, and distribution `README.md`
+([f5b4784](https://github.com/Chrizhermann/chriz-easy-iwd/commit/f5b47847551ffc053db0742ddca368adc665c710))
+went live and passed anonymous SHA-256 verification.
+
+- **Chriz Easy IWD 0.1.20** bundles collection **0.1.27** and hotpatch base `iwd-0.1.27`
+  (`99ef6459531cca3a77abe359b36df4d0a15eae20f8070b4858f2409341902451`) with **152 default
+  components across 37 install runs, 36 mods, and 18 companions**.
+  - Pins **BG Rebalance v0.8.14** (component `303` *Fire Shield, Frost Shield, Salamander &
+    Elemental Transformation auras block and disperse insect spells* default ON for new
+    installations; standard multi-root package, no hotpatch).
+  - `Chriz.Easy.IWD_0.1.20_x64-setup.exe` (7,156,412 bytes), SHA-256
+    `15d6b5c2fae5376ca595f422c77893b8a3a4ee966929daf82f173707fd1f40fc`.
+  - `updates/latest.json` (1,066 bytes), SHA-256
+    `ff41b84de2057d43149ec2b461adf821ec33556be152d8cad29184f299fe5aa3`.
+  - [Package acceptance](package-acceptance-iwd-0.1.20-2026-11-30.md) and
+    [release notes](release-notes-iwd-0.1.20.md).
+- **Chriz Easy BG 0.1.9** readiness: `BG Rebalance v0.8.14` (`303`) is pinned on `main`; packaging
+  and publishing `Chriz Easy BG 0.1.9` waits only on `cebg-updater.key` (not present on disk or in
+  Bitwarden).
+
 ## November 30 — Chriz Easy IWD 0.1.19 (collection 0.1.26) released
 
 Published from [main at 419396f](https://github.com/Chrizhermann/chriz-bg-collection/commit/419396fd)
