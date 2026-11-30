@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261130-chriz-iwd-encounters-chriz-easy-iwd.toml"
 MOD = "chriz-iwd-encounters"
 PIN = "chriz-iwd-encounters-0.3.5"
+SUCCESSOR = "chriz-iwd-encounters-0.3.6"
 PRIOR_PIN = "chriz-iwd-encounters-0.3.4"
 TAG = "v0.3.5"
 FILENAME = "chriz-iwd-encounters-v0.3.5.zip"
@@ -49,7 +50,7 @@ class Nov30ChrizIwdEncounters035RecipeTests(unittest.TestCase):
 
     def test_iwd_recipe_pins_v0_3_5_and_hotpatch_315(self) -> None:
         mod = load(f"{RECIPE}/mods/{MOD}.toml")
-        self.assertEqual(mod["artifact_id"], PIN)
+        self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
         self.assertEqual([item["id"] for item in mod["components"]], COMPONENTS)
         self.assertFalse((ROOT / f"{RECIPE}/artifacts/{PRIOR_PIN}.toml").exists())
 
@@ -70,7 +71,7 @@ class Nov30ChrizIwdEncounters035RecipeTests(unittest.TestCase):
         self.assertEqual(hotpatch["requires_components"], [{"mod": MOD, "any_of": [310]}])
         self.assertEqual(hotpatch["changes"][0]["save_applicability"], "before-event")
 
-        if PIN_COMMIT:
+        if PIN_COMMIT and mod["artifact_id"] == PIN:
             acceptance = load(f"{RECIPE}/releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
             (record,) = [row for row in acceptance if row["subject_id"] == "chriz-iwd-encounters-main"]
             self.assertEqual(record["commit"], PIN_COMMIT)

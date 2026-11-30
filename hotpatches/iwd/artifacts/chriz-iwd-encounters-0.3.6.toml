@@ -1,15 +1,15 @@
-id = "chriz-iwd-encounters-0.3.5"
+id = "chriz-iwd-encounters-0.3.6"
 name = "Chriz IWD Encounters"
-version = "0.3.5"
+version = "0.3.6"
 acquisition = "fetch-only"
 
 [source]
 kind = "github-release"
-url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.5/chriz-iwd-encounters-v0.3.5.zip"
-reference = "v0.3.5"
-expected_filename = "chriz-iwd-encounters-v0.3.5.zip"
-expected_length = 776942
-sha256 = "83c838611358925aaa3e6cc3c6f83288319f8a0c20309fd1a894785d1690adfa"
+url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.6/chriz-iwd-encounters-v0.3.6.zip"
+reference = "v0.3.6"
+expected_filename = "chriz-iwd-encounters-v0.3.6.zip"
+expected_length = 802896
+sha256 = "15f0fb3f1030f85b0d0f1ee8b27db9cd8a7fdde737c17dc62d1c71665910ed16"
 redirect_hosts = ["release-assets.githubusercontent.com"]
 
 [archive]
@@ -28,5 +28,5 @@ max_compression_ratio = 100
 [provenance]
 homepage = "https://github.com/Chrizhermann/chriz-iwd-encounters"
 license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
-url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/tag/v0.3.5"
-reviewed_on = "2026-11-30"
+url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/tag/v0.3.6"
+reviewed_on = "2026-12-01"
