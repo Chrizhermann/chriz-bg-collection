@@ -17,7 +17,7 @@ use crate::bridge::{
     GameDiscoveryResponse, GameLogStatusResponse, InstallationDefaultsResponse,
     LaunchInstallResponse, ManagedInstallationResponse, ManualArchiveResponse,
     ManualDownloadRequirementResponse, NativeBridge, ReportIssueResponse, RunEventEnvelope,
-    RunSnapshotResponse, StartBuildResponse,
+    RunSnapshotResponse, SaveSelectionInput, SaveSlotResponse, StartBuildResponse,
 };
 use crate::error::CommandError;
 use crate::updates::UpdateCenterResponse;
@@ -646,6 +646,48 @@ pub async fn export_diagnostics(
                 .blocking_save_file(),
         )?;
         bridge.export_diagnostics(&install_id, selected)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn list_installation_saves(
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<Vec<SaveSlotResponse>, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || bridge.list_installation_saves(&install_id)).await
+}
+
+#[tauri::command]
+pub async fn export_save_debug(
+    app: AppHandle,
+    state: State<'_, BridgeState>,
+    install_id: String,
+    selection: SaveSelectionInput,
+) -> Result<Option<DiagnosticsExportResponse>, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || {
+        let selected = local_path(
+            app.dialog()
+                .file()
+                .set_title("Save game + debug ZIP")
+                .set_file_name(crate::report::save_debug_file_name(
+                    crate::flavor::CURRENT.product_name,
+                    time::OffsetDateTime::now_utc(),
+                ))
+                .add_filter("ZIP archive", &["zip"])
+                .blocking_save_file(),
+        )?;
+        bridge.export_save_debug(&install_id, selection, selected)
     })
     .await
 }

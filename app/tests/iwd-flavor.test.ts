@@ -208,9 +208,10 @@ describe("Chriz Easy IWD build flavor", () => {
     fireEvent.click(getByRole(root, "button", { name: "Play Chriz Easy IWD" }));
     await waitFor(() => expect(launch).toHaveBeenCalledWith("iwd-install", true));
     const tips = [...root.querySelectorAll(".first-play-guide li")].map(tip => tip.textContent);
-    expect(tips).toHaveLength(3);
+    expect(tips).toHaveLength(4);
     expect(tips[1]).toBe("In game, press F11 to open BuffBot and choose the buffs you want automated.");
     expect(tips[2]).toContain("BG Radar Overlay 1.2.0 is installed.");
+    expect(tips[3]).toContain("Ctrl+F12");
 
     await app.navigate("updates");
     expect(root.querySelector(".install-patches:not(.installed-update-plan)")).toBeNull();

@@ -79,6 +79,24 @@ pub fn diagnostics_file_name(product_name: &str, now: time::OffsetDateTime) -> S
     )
 }
 
+/// Name suggested for an exported save + gameplay debug ZIP: the product and the UTC time.
+pub fn save_debug_file_name(product_name: &str, now: time::OffsetDateTime) -> String {
+    let product = product_name
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join("-")
+        .to_ascii_lowercase();
+    format!(
+        "{product}-save-debug-{:04}{:02}{:02}-{:02}{:02}{:02}Z.zip",
+        now.year(),
+        u8::from(now.month()),
+        now.day(),
+        now.hour(),
+        now.minute(),
+        now.second()
+    )
+}
+
 fn single_line(text: &str) -> String {
     let line = text
         .split(|character: char| character.is_control())

@@ -11,7 +11,7 @@ use thiserror::Error;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
-const STATE_DIRECTORY: &str = ".chriz";
+pub(crate) const STATE_DIRECTORY: &str = ".chriz";
 const TEMP_SUFFIX: &str = "diagnostics-tmp";
 const STEP_EVIDENCE_FILES: [&str; 13] = [
     "weidu.debug.log",
@@ -47,7 +47,7 @@ const MIN_USER_NAME_CHARS: usize = 2;
 const MIN_COMPUTER_NAME_CHARS: usize = 3;
 /// Shared profile folders under `Users` that name no person.
 const SHARED_PROFILE_FOLDERS: [&str; 4] = ["Public", "Default", "Default User", "All Users"];
-const PRIVACY_SENTENCE: &str = "Diagnostics remain local until you share them. Personal paths, your Windows user name, the computer name and common secrets are redacted, but review the ZIP before sharing.\n";
+pub(crate) const PRIVACY_SENTENCE: &str = "Diagnostics remain local until you share them. Personal paths, your Windows user name, the computer name and common secrets are redacted, but review the ZIP before sharing.\n";
 static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 /// Inputs for one create-once sanitized diagnostics export.
@@ -159,13 +159,13 @@ enum StartHere<'a> {
 
 /// Private values replaced in text before it leaves the installation.
 #[derive(Clone, Debug)]
-struct Redactions {
+pub(crate) struct Redactions {
     /// Private path prefixes in every spelling, longest first; replaced by `<redacted-home>`.
-    roots: Vec<String>,
+    pub(crate) roots: Vec<String>,
     /// User names, replaced by `<redacted-user>` where they form a path segment.
-    user_names: Vec<String>,
+    pub(crate) user_names: Vec<String>,
     /// Computer names, replaced by `<redacted-computer>` where they form a whole word.
-    computer_names: Vec<String>,
+    pub(crate) computer_names: Vec<String>,
 }
 
 /// Export receipt, ledger, frozen recipe, and attempt logs through a fixed allowlist.
@@ -1059,7 +1059,11 @@ A file that could not be read while diagnostics were exported contains a line sa
     summary
 }
 
-fn sanitize_evidence(archive_name: &str, bytes: &[u8], redactions: &Redactions) -> Vec<u8> {
+pub(crate) fn sanitize_evidence(
+    archive_name: &str,
+    bytes: &[u8],
+    redactions: &Redactions,
+) -> Vec<u8> {
     if archive_name.ends_with(".json")
         || ((archive_name.starts_with("patches/cebg-v1/")
             || archive_name.starts_with("mod-upgrades/v1/"))
@@ -1192,7 +1196,7 @@ pub fn redact_for_sharing_with_names(
     )
 }
 
-fn sanitize_text(text: &str, redactions: &Redactions) -> String {
+pub(crate) fn sanitize_text(text: &str, redactions: &Redactions) -> String {
     let redacted = redactions.apply(text);
 
     let mut output = String::new();
@@ -1387,7 +1391,7 @@ fn redact_profile_folders(input: &str) -> String {
 
 /// Replaces every ASCII case-insensitive occurrence of `needle` whose neighbouring characters
 /// (`None` at either end of the text) satisfy `accept`.
-fn replace_bounded(
+pub(crate) fn replace_bounded(
     input: &str,
     needle: &str,
     replacement: &str,
@@ -1426,7 +1430,7 @@ fn replace_bounded(
 
 /// Redaction values from the authored ones and, with `environment`, from `USERPROFILE`, `HOME`,
 /// `USERNAME`, `USER`, `COMPUTERNAME` and `HOSTNAME`.
-fn collect_redactions(
+pub(crate) fn collect_redactions(
     authored_roots: &[PathBuf],
     authored_user_names: &[String],
     authored_computer_names: &[String],
@@ -1516,7 +1520,10 @@ fn portable_relative(path: &Path) -> Result<String, DiagnosticsError> {
     Ok(parts.join("/"))
 }
 
-fn resolve_new_output(requested: &Path, managed_root: &Path) -> Result<PathBuf, DiagnosticsError> {
+pub(crate) fn resolve_new_output(
+    requested: &Path,
+    managed_root: &Path,
+) -> Result<PathBuf, DiagnosticsError> {
     if !requested.is_absolute() {
         return Err(unsafe_path(requested, "output path must be absolute"));
     }
@@ -1553,7 +1560,7 @@ fn resolve_new_output(requested: &Path, managed_root: &Path) -> Result<PathBuf, 
     }
 }
 
-fn temporary_sibling(path: &Path) -> Result<PathBuf, DiagnosticsError> {
+pub(crate) fn temporary_sibling(path: &Path) -> Result<PathBuf, DiagnosticsError> {
     let name = path
         .file_name()
         .and_then(|value| value.to_str())
@@ -1580,7 +1587,7 @@ fn validate_identifier(value: &str, path: &Path) -> Result<(), DiagnosticsError>
     Ok(())
 }
 
-fn canonical_direct_directory(path: &Path) -> Result<PathBuf, DiagnosticsError> {
+pub(crate) fn canonical_direct_directory(path: &Path) -> Result<PathBuf, DiagnosticsError> {
     validate_direct_directory(path)?;
     crate::reparse::canonicalize_flexible(path).map_err(|source| DiagnosticsError::Io {
         path: path.to_path_buf(),
@@ -1588,7 +1595,7 @@ fn canonical_direct_directory(path: &Path) -> Result<PathBuf, DiagnosticsError> 
     })
 }
 
-fn validate_direct_directory(path: &Path) -> Result<(), DiagnosticsError> {
+pub(crate) fn validate_direct_directory(path: &Path) -> Result<(), DiagnosticsError> {
     let metadata = fs::symlink_metadata(path).map_err(|source| DiagnosticsError::Io {
         path: path.to_path_buf(),
         source,
@@ -1599,7 +1606,7 @@ fn validate_direct_directory(path: &Path) -> Result<(), DiagnosticsError> {
     Ok(())
 }
 
-fn validate_direct_file(path: &Path) -> Result<(), DiagnosticsError> {
+pub(crate) fn validate_direct_file(path: &Path) -> Result<(), DiagnosticsError> {
     let metadata = fs::symlink_metadata(path).map_err(|source| DiagnosticsError::Io {
         path: path.to_path_buf(),
         source,

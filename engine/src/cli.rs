@@ -3268,6 +3268,39 @@ pub fn diagnostics_for_managed_install(
     .map_err(|error| CliError::new("diagnostics_failed", error.to_string()))
 }
 
+/// Lists saved games belonging to `managed_root`, newest first.
+pub fn list_saves_for_managed_install(
+    managed_root: &Path,
+) -> Result<Vec<crate::save_debug::SaveSlotSummary>, CliError> {
+    crate::save_debug::list_saves(managed_root)
+        .map_err(|error| CliError::new("save_list_failed", error.to_string()))
+}
+
+/// Exports a sanitized save + gameplay debug bundle for `managed_root`.
+pub fn export_save_debug_for_managed_install(
+    managed_root: &Path,
+    output_path: &Path,
+    selection: crate::save_debug::SaveSelection,
+    trigger_source: &str,
+    live_state_path: Option<&Path>,
+) -> Result<crate::save_debug::SaveDebugBundle, CliError> {
+    let redact_roots = std::env::var_os("USERPROFILE")
+        .map(PathBuf::from)
+        .into_iter()
+        .collect();
+    crate::save_debug::export_save_debug(&crate::save_debug::SaveDebugRequest {
+        managed_root: managed_root.to_path_buf(),
+        output_path: output_path.to_path_buf(),
+        selection,
+        trigger_source: trigger_source.to_owned(),
+        live_state_path: live_state_path.map(Path::to_path_buf),
+        redact_roots,
+        redact_user_names: Vec::new(),
+        redact_computer_names: Vec::new(),
+    })
+    .map_err(|error| CliError::new("save_debug_export_failed", error.to_string()))
+}
+
 /// What the `hotpatch` command does to one registered installation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum HotpatchAction {
@@ -7031,7 +7064,18 @@ impl<S: EventSink> InstallLogVerifier for GuardedCliDependencies<'_, S> {
         let game_files =
             crate::game_files::capture(layout.game_root()).map_err(StepFailure::new)?;
         self.persist_named_evidence("final", "game-files", &game_files)?;
-        self.persist_named_evidence("final", "state", &final_state)
+        self.persist_named_evidence("final", "state", &final_state)?;
+        let short_name = if layout.primary_role() == GameRole::Iwdee {
+            "CEIWD"
+        } else {
+            "CEBG"
+        };
+        let _ = crate::ingame_debug::sync_for_managed_install(
+            &self.created.managed_root,
+            None,
+            short_name,
+        );
+        Ok(())
     }
 }
 

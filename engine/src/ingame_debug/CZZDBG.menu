@@ -1,0 +1,40 @@
+-- Save & Debug ZIP export button templates (M_CZZDBG.lua places them on the Load screen).
+menu
+{
+	name 'CZZDBG_TEMPLATES'
+	ignoreEsc
+
+	-- List layout (BG:EE, SoD, BG2:EE, EET): exports the selected save.
+	template
+	{
+		button
+		{
+			area 0 0 174 44
+			bam GUIBUTWT
+			text lua "CZZDBG.ButtonText()"
+			text style "button"
+			enabled "CZZDBG.Available()"
+			clickable lua "CZZDBG.SelectedClickable()"
+			tooltip lua "CZZDBG.ButtonTooltip()"
+			action "CZZDBG.SelectedAction()"
+		}
+		name "CZZDBG_TEMPLATE_SelectedButton"
+	}
+
+	-- Row layout (IWD:EE): one per visible save row, instanceId = row index.
+	template
+	{
+		button
+		{
+			area 0 0 204 30
+			bam GUIBUTNT
+			enabled "CZZDBG.RowEnabled(instanceId)"
+			text lua "CZZDBG.ButtonText()"
+			text style "button"
+			tooltip lua "CZZDBG.ButtonTooltip()"
+			action "CZZDBG.RowAction(instanceId)"
+			actionScroll "scrollLoadGames()"
+		}
+		name "CZZDBG_TEMPLATE_RowButton"
+	}
+}

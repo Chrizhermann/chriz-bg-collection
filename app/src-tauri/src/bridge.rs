@@ -11,10 +11,11 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use bg_engine::cli::{
-    diagnostics_for_managed_install, discover_games as engine_discover_games, inspect_game,
-    inspect_game_as, install_campaign_reviewed, plan_recipe, resume_campaign_controlled_expected,
-    review_install, validate_recipe, CampaignReport, CliError, InstallCommandRequest,
-    InstallReviewIdentity, SelectionOverrides, ValidationProfile,
+    diagnostics_for_managed_install, discover_games as engine_discover_games,
+    export_save_debug_for_managed_install, inspect_game, inspect_game_as,
+    install_campaign_reviewed, list_saves_for_managed_install, plan_recipe,
+    resume_campaign_controlled_expected, review_install, validate_recipe, CampaignReport, CliError,
+    InstallCommandRequest, InstallReviewIdentity, SelectionOverrides, ValidationProfile,
 };
 use bg_engine::digest::{plan_digest, selection_digest, sha256_bytes};
 use bg_engine::events::{EngineEvent, EventSink};
@@ -212,6 +213,22 @@ pub trait BridgeSystem: Send + Sync {
     fn open_folder(&self, path: &Path) -> Result<(), String>;
     fn open_https(&self, url: &str) -> Result<(), String>;
     fn export_diagnostics(&self, managed_root: &Path, output: &Path) -> Result<PathBuf, String>;
+    fn list_saves(
+        &self,
+        managed_root: &Path,
+    ) -> Result<Vec<bg_engine::save_debug::SaveSlotSummary>, String> {
+        let _ = managed_root;
+        Ok(Vec::new())
+    }
+    fn export_save_debug(
+        &self,
+        managed_root: &Path,
+        output: &Path,
+        selection: bg_engine::save_debug::SaveSelection,
+    ) -> Result<PathBuf, String> {
+        let _ = (managed_root, selection);
+        Ok(output.to_path_buf())
+    }
     fn current_exe(&self) -> Result<PathBuf, String>;
     fn create_desktop_shortcut(&self, request: ShortcutRequest) -> Result<PathBuf, String>;
 }
@@ -249,6 +266,24 @@ impl BridgeSystem for SystemBridgeSystem {
 
     fn export_diagnostics(&self, managed_root: &Path, output: &Path) -> Result<PathBuf, String> {
         diagnostics_for_managed_install(managed_root, output)
+            .map(|bundle| bundle.path)
+            .map_err(|error| error.to_string())
+    }
+
+    fn list_saves(
+        &self,
+        managed_root: &Path,
+    ) -> Result<Vec<bg_engine::save_debug::SaveSlotSummary>, String> {
+        list_saves_for_managed_install(managed_root).map_err(|error| error.to_string())
+    }
+
+    fn export_save_debug(
+        &self,
+        managed_root: &Path,
+        output: &Path,
+        selection: bg_engine::save_debug::SaveSelection,
+    ) -> Result<PathBuf, String> {
+        export_save_debug_for_managed_install(managed_root, output, selection, "launcher", None)
             .map(|bundle| bundle.path)
             .map_err(|error| error.to_string())
     }
@@ -635,6 +670,33 @@ pub struct ManualDownloadRequirementResponse {
 #[serde(deny_unknown_fields)]
 pub struct DiagnosticsExportResponse {
     pub path: String,
+}
+
+/// One discovered saved-game slot belonging to a managed installation.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SaveSlotResponse {
+    pub mode: String,
+    pub mode_label: String,
+    pub folder_name: String,
+    pub display_name: String,
+    pub area: Option<String>,
+    pub modified_at_millis: u64,
+    pub created_at_secs: Option<u64>,
+    pub size_bytes: u64,
+}
+
+/// Player's save selection for a launcher save-debug export.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize)]
+#[serde(tag = "kind", rename_all = "kebab-case", deny_unknown_fields)]
+pub enum SaveSelectionInput {
+    Latest,
+    Specific {
+        mode: String,
+        folder_name: String,
+        expected_created_secs: Option<u64>,
+    },
+    None,
 }
 
 /// The GitHub issue page was opened with a report filled in.
@@ -1765,6 +1827,12 @@ impl NativeBridge {
         let game_log = GameLogLaunchResponse::from_kept(bg_engine::game_log::keep_previous(
             &record.managed_root,
         ));
+        let exe_for_ingame = self.system.current_exe().ok();
+        let _ = bg_engine::ingame_debug::sync_for_managed_install(
+            &record.managed_root,
+            exe_for_ingame.as_deref(),
+            self.flavor.short_name,
+        );
         self.system
             .launch(&record.launch_path, working_directory)
             .map_err(|error| {
@@ -2002,6 +2070,100 @@ impl NativeBridge {
             CommandError::new(
                 "diagnostics_path_invalid",
                 "The diagnostics path cannot be displayed safely.",
+                "Choose a local path with a Windows-compatible name and try again.",
+                error.technical_detail,
+            )
+        })?;
+        Ok(Some(DiagnosticsExportResponse { path }))
+    }
+
+    /// Lists saved games in the isolated profile of one available installation.
+    pub fn list_installation_saves(
+        &self,
+        install_id: &str,
+    ) -> Result<Vec<SaveSlotResponse>, CommandError> {
+        let record = self.available_managed_install(install_id)?.record;
+        let saves = self
+            .system
+            .list_saves(&record.managed_root)
+            .map_err(|error| {
+                CommandError::new(
+                    "save_list_failed",
+                    "The saved games of this installation could not be read.",
+                    "Check that your Documents folder is accessible and try again.",
+                    error,
+                )
+            })?;
+        Ok(saves
+            .into_iter()
+            .map(|slot| SaveSlotResponse {
+                mode: slot.mode.folder_name().to_owned(),
+                mode_label: slot.mode.label().to_owned(),
+                folder_name: slot.folder_name,
+                display_name: slot.display_name,
+                area: slot.area,
+                modified_at_millis: slot.modified_at_millis,
+                created_at_secs: slot.created_at_secs,
+                size_bytes: slot.size_bytes,
+            })
+            .collect())
+    }
+
+    /// Exports a compact save + gameplay debug bundle for one available installation.
+    pub fn export_save_debug(
+        &self,
+        install_id: &str,
+        selection: SaveSelectionInput,
+        selected_output: Option<PathBuf>,
+    ) -> Result<Option<DiagnosticsExportResponse>, CommandError> {
+        let Some(output) = selected_output else {
+            return Ok(None);
+        };
+        let record = self.available_managed_install(install_id)?.record;
+        let engine_selection = match selection {
+            SaveSelectionInput::Latest => bg_engine::save_debug::SaveSelection::Latest,
+            SaveSelectionInput::None => bg_engine::save_debug::SaveSelection::None,
+            SaveSelectionInput::Specific {
+                mode,
+                folder_name,
+                expected_created_secs,
+            } => {
+                let parsed_mode = match mode.as_str() {
+                    "save" => bg_engine::save_debug::SaveMode::SinglePlayer,
+                    "mpsave" => bg_engine::save_debug::SaveMode::Multiplayer,
+                    "bpsave" => bg_engine::save_debug::SaveMode::BlackPits,
+                    other => {
+                        return Err(CommandError::new(
+                            "invalid_save_mode",
+                            "The selected save category is not recognized.",
+                            "Choose a save from the list and try again.",
+                            format!("unknown save mode {other:?}"),
+                        ));
+                    }
+                };
+                bg_engine::save_debug::SaveSelection::Specific {
+                    mode: parsed_mode,
+                    folder_name,
+                    expected_created_secs,
+                }
+            }
+        };
+        let path = self
+            .system
+            .export_save_debug(&record.managed_root, &output, engine_selection)
+            .map_err(|error| {
+                CommandError::new(
+                    "save_debug_export_failed",
+                    "The save & debug ZIP could not be exported.",
+                    "Choose a new ZIP path outside the managed installation and try again.",
+                    error,
+                )
+            })?;
+        self.runtime_lock().last_diagnostics_export = Some(path.clone());
+        let path = display_windows_path(&path).map_err(|error| {
+            CommandError::new(
+                "diagnostics_path_invalid",
+                "The debug bundle path cannot be displayed safely.",
                 "Choose a local path with a Windows-compatible name and try again.",
                 error.technical_detail,
             )
@@ -2460,7 +2622,7 @@ impl NativeBridge {
 }
 
 impl NativeBridge {
-    fn with_configuration(
+    pub fn with_configuration(
         recipe: PathBuf,
         preset: String,
         cache: PathBuf,

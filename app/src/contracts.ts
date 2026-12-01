@@ -663,3 +663,26 @@ export interface FixtureOptions {
     readonly unavailableReason?: string;
   };
 }
+
+export type SaveMode = "save" | "mpsave" | "bpsave";
+
+export interface SaveSlot {
+  readonly mode: SaveMode;
+  readonly modeLabel: string;
+  readonly folderName: string;
+  readonly displayName: string;
+  readonly area: string | null;
+  readonly modifiedAtMillis: number;
+  readonly createdAtSecs: number | null;
+  readonly sizeBytes: number;
+}
+
+export type SaveSelection =
+  | { readonly kind: "latest" }
+  | {
+      readonly kind: "specific";
+      readonly mode: SaveMode;
+      readonly folderName: string;
+      readonly expectedCreatedSecs?: number | null;
+    }
+  | { readonly kind: "none" };

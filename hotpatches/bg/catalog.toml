@@ -49,6 +49,9 @@ runtime_files = [
     "override/rdrfeats.menu",
     "override/m_bg2rdr.lua",
     "override/bg2rdr.menu",
+    # In-game Save & Debug ZIP exporter (synced by the installer/launcher).
+    "override/m_czzdbg.lua",
+    "override/czzdbg.menu",
 ]
 
 # The format asks for the rule hotpatches follow. Chriz Easy BG offers no hotpatches, so nothing

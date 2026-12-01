@@ -16,6 +16,7 @@ export interface HomeActions {
   readonly select: (installId: string) => void | Promise<void>;
   readonly createShortcut: (installId: string) => void | Promise<void>;
   readonly diagnostics: (installId: string) => void | Promise<void>;
+  readonly saveDebug?: (installId: string) => void | Promise<void>;
   readonly remove?: (installId: string) => void | Promise<void>;
   readonly removalDisabled?: boolean;
   readonly rename?: (installId: string, name: string) => Promise<void>;
@@ -161,6 +162,7 @@ export function firstPlayGuide(installation: ManagedInstallation): HTMLDetailsEl
       ? `BG Radar Overlay ${installation.radarVersion} is installed. Select Start Radar with the game before pressing Play if you want to use it. Windows may ask for administrator approval. Its executable is in the BG Radar Overlay folder inside the game folder.`
       : "BG Radar Overlay is optional. You can add it from Updates after setup."));
   }
+  steps.append(element("li", undefined, "Need to share a bug report while playing? Press Ctrl+F12 (or open EEex Options -> Bug Report, or click Bug ZIP on Load Game) to bundle your save, mod list, and logs."));
   guide.append(steps);
   return guide;
 }
@@ -353,8 +355,15 @@ export function homeScreen(
 
   const maintenance = element("div", "launcher-maintenance");
   const diagGroup = element("div", "launcher-diagnostics-group");
+  const diagButtons = element("div", "inline-actions");
+  diagButtons.append(actionButton("Export diagnostics", () => actions.diagnostics(selected.id), "quiet compact"));
+  if (selected.available && actions.saveDebug) {
+    const saveDebugBtn = actionButton("Export save & debug ZIP…", () => actions.saveDebug!(selected.id), "quiet compact");
+    saveDebugBtn.id = "export-save-debug";
+    diagButtons.append(saveDebugBtn);
+  }
   diagGroup.append(
-    actionButton("Export diagnostics", () => actions.diagnostics(selected.id), "quiet compact"),
+    diagButtons,
     element("p", "muted", "Diagnostics stay local; review the ZIP before sharing."),
   );
   maintenance.append(diagGroup);
