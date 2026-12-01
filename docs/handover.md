@@ -2,6 +2,38 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 1 — Chriz Easy IWD 0.1.22 (collection 0.1.29) released
+
+Published from [main at 147fb25](https://github.com/Chrizhermann/chriz-bg-collection/commit/147fb2524d416c58d759f7891b5d63a27940fc17)
+after [PR #183](https://github.com/Chrizhermann/chriz-bg-collection/pull/183) (`cc159a6e` +
+`8fafadb3`). The GitHub release `v0.1.22`, `updates` channel feed, distribution `README.md`
+([d31feea](https://github.com/Chrizhermann/chriz-easy-iwd/commit/d31feea)), and
+[website PR #129](https://github.com/Chrizhermann/twitch-setup-chriz/pull/129) (`34d878c`) went live
+and passed anonymous SHA-256 verification.
+
+- **Chriz Easy IWD 0.1.22** bundles collection **0.1.29** and hotpatch base `iwd-0.1.29`
+  (`4ec61bbaa042bffd66ffcd5ce08215255e2c867a902f5e3187e6b4082dbb1a5e`) with **153 default
+  components across 37 install runs, 36 mods, and 18 companions**.
+  - Pins **Chriz BG Modpack v0.2.0-alpha.25**
+    ([PR #33](https://github.com/Chrizhermann/chriz-bg-modpack/pull/33), `40a9a19d`), adding pure-WeiDU
+    component `702` (*Classic Grouped Weapon Proficiencies* — 9 classic weapon groups: Large Swords,
+    Curved Blades, Small Swords, Blunt Weapons, Spiked Weapons, Axes, Polearms, Bows, Missile Weapons;
+    4 fighting styles unchanged; existing class/kit limits intact; no EEex dependency) default ON in
+    both Chriz Easy IWD and Chriz Easy BG.
+  - `Chriz.Easy.IWD_0.1.22_x64-setup.exe` (7,160,101 bytes), SHA-256
+    `101d25e3ffebd3be1226d5067535da074844784f3550d9bdd96d4e06bf72a793`.
+  - `updates/latest.json` (1,484 bytes), SHA-256
+    `4751eb46eb3bb1c9e1ca30a71ff1bd7ee37ad46bfcbf41d49b2ad422a85a4b2e`.
+  - [Package acceptance](package-acceptance-iwd-0.1.22-2026-12-01.md) and
+    [release notes](release-notes-iwd-0.1.22.md).
+- **Chriz Easy BG 0.1.9** readiness: `Chriz BG Modpack v0.2.0-alpha.25` (`701` & `702` default ON;
+  `385` base / `480` curated default components) and `BG Rebalance v0.8.14` (`303`) are pinned on
+  `main`; packaging and publishing `Chriz Easy BG 0.1.9` waits only on `cebg-updater.key` (not
+  present on disk or in Bitwarden).
+- **Next own-mod pin ready:** `Chriz BG Modpack v0.2.0-alpha.26` (`640` BG-only Dragonspear UI++
+  startup fix, published `2026-12-01T14:40:22Z` while `0.1.22` was being packaged) is available
+  for the next pin.
+
 ## December 1 — Chriz Easy IWD 0.1.21 (collection 0.1.28) released
 
 Published from [main at d76f23c](https://github.com/Chrizhermann/chriz-bg-collection/commit/d76f23c50c3e3e9fa05f40271d31987166b809f0)
