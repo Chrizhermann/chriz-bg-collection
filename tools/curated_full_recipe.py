@@ -777,7 +777,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _MODPACK_ALPHA26_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "f5573a237994a9d1f7c2dbbf08079387940152b3",
     "test_artifact": "tools/tests/test_dec02_modpack_alpha26_dragonspear_ui_fix_recipe.py",
     "date": "2026-12-02",
     "scope": "Static alpha.26 pin (updating BG-only component 640 with two-way getUiString <-> _G.t bridge for Dragonspear UI++ on 2.7.3.0 while preserving all component choices/orders), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
