@@ -777,7 +777,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _MODPACK_ALPHA27_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "fc086ed29bc36192f4fab90d005d4c3c6aadcb4f",
     "test_artifact": "tools/tests/test_dec02_modpack_alpha27_spell_audio_recipe.py",
     "date": "2026-12-02",
     "scope": "Static alpha.27 pin (adding default component 703 Spell & Buff-Expiry Audio Leveling across both Chriz Easy BG chriz-bg-modpack-scrolls-bg2 and Chriz Easy IWD chriz-bg-modpack-main while preserving all earlier choices), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.27-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",

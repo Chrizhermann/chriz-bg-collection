@@ -960,7 +960,7 @@ fn release_0_1_7_supersedes_0_1_6_with_modpack_703_spell_audio_leveling() {
         .find(|snapshot| snapshot["version"] == "0.1.7")
         .expect("the 0.1.7 differences are recorded");
     assert_eq!(snapshot["from_commit"], "ddfbd17");
-    assert_eq!(snapshot["to_commit"], "0000000");
+    assert_eq!(snapshot["to_commit"], "fc086ed");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 3);
     ensure_change_coverage(&differences, &ledger).unwrap();

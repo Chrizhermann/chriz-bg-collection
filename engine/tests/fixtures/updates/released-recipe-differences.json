@@ -561,7 +561,7 @@
   {
     "version": "0.1.7",
     "from_commit": "ddfbd17",
-    "to_commit": "0000000",
+    "to_commit": "fc086ed",
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.27",
       "feature:feature:chriz-bg-modpack:component-703",
