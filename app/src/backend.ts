@@ -41,6 +41,8 @@ import type {
   PhaseSummary,
   RunEventEnvelope,
   RunSnapshot,
+  SaveSelection,
+  SaveSlot,
   SelectionEvaluation,
   StartBuildResponse,
   Storefront,
@@ -88,6 +90,8 @@ export interface Backend {
   advanceBuild(): Promise<BuildSnapshot>;
   retryBuild(): Promise<BuildSnapshot>;
   exportDiagnostics(installId: string): Promise<{ readonly path: string } | null>;
+  listInstallationSaves?(installId: string): Promise<readonly SaveSlot[]>;
+  exportSaveDebug?(installId: string, selection: SaveSelection): Promise<{ readonly path: string } | null>;
   /** Opens the folder of the diagnostics ZIP that this session exported last. */
   showDiagnosticsExport(): Promise<void>;
   /** The text as it may be shared: home folder, user name, computer name and secrets removed. */
@@ -671,6 +675,42 @@ export class NativeBackend implements Backend {
     return this.#command("export_diagnostics", { installId });
   }
 
+  async listInstallationSaves(installId: string): Promise<readonly SaveSlot[]> {
+    interface SaveSlotWire {
+      readonly mode: SaveSlot["mode"];
+      readonly mode_label: string;
+      readonly folder_name: string;
+      readonly display_name: string;
+      readonly area: string | null;
+      readonly modified_at_millis: number;
+      readonly created_at_secs: number | null;
+      readonly size_bytes: number;
+    }
+    const slots = await this.#command<SaveSlotWire[]>("list_installation_saves", { installId });
+    return slots.map((slot) => ({
+      mode: slot.mode,
+      modeLabel: slot.mode_label,
+      folderName: slot.folder_name,
+      displayName: slot.display_name,
+      area: slot.area,
+      modifiedAtMillis: slot.modified_at_millis,
+      createdAtSecs: slot.created_at_secs,
+      sizeBytes: slot.size_bytes,
+    }));
+  }
+
+  exportSaveDebug(installId: string, selection: SaveSelection): Promise<{ readonly path: string } | null> {
+    const wire = selection.kind === "specific"
+      ? {
+          kind: "specific",
+          mode: selection.mode,
+          folder_name: selection.folderName,
+          expected_created_secs: selection.expectedCreatedSecs ?? null,
+        }
+      : { kind: selection.kind };
+    return this.#command("export_save_debug", { installId, selection: wire });
+  }
+
   async showDiagnosticsExport(): Promise<void> {
     await this.#command("show_diagnostics_export");
   }
@@ -1161,6 +1201,35 @@ export class FixtureBackend implements Backend {
 
   exportDiagnostics(_installId: string): Promise<{ readonly path: string } | null> {
     return Promise.resolve({ path: "C:\\Fixture\\diagnostics\\build-report.zip" });
+  }
+
+  listInstallationSaves(_installId: string): Promise<readonly SaveSlot[]> {
+    return Promise.resolve([
+      {
+        mode: "save",
+        modeLabel: "Single Player",
+        folderName: "000000001-Quick-Save-2",
+        displayName: "Quick-Save-2",
+        area: "AR0700",
+        modifiedAtMillis: 1_788_451_200_000,
+        createdAtSecs: 1_788_451_200,
+        sizeBytes: 1_450_000,
+      },
+      {
+        mode: "mpsave",
+        modeLabel: "Multiplayer",
+        folderName: "000000005-Coop-Chapter2",
+        displayName: "Coop-Chapter2",
+        area: "AR0400",
+        modifiedAtMillis: 1_788_400_000_000,
+        createdAtSecs: 1_788_400_000,
+        sizeBytes: 1_900_000,
+      },
+    ]);
+  }
+
+  exportSaveDebug(_installId: string, _selection: SaveSelection): Promise<{ readonly path: string } | null> {
+    return Promise.resolve({ path: "C:\\Fixture\\diagnostics\\save-debug.zip" });
   }
 
   showDiagnosticsExport(): Promise<void> {

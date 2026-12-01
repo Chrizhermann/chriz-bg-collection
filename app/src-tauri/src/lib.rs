@@ -2,6 +2,7 @@ pub mod application_data;
 pub mod bridge;
 mod commands;
 pub mod consistency;
+pub mod debug_export_cli;
 pub mod error;
 pub mod flavor;
 mod installation_lookup_trace;
@@ -86,6 +87,8 @@ pub fn run() -> tauri::Result<()> {
             commands::preview_installation_removal,
             commands::remove_installation,
             commands::export_diagnostics,
+            commands::list_installation_saves,
+            commands::export_save_debug,
             commands::show_diagnostics_export,
             commands::redact_report_text,
             commands::open_report_issue,

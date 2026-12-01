@@ -768,6 +768,8 @@ mod tests {
                 "override/rdrfeats.menu",
                 "override/m_bg2rdr.lua",
                 "override/bg2rdr.menu",
+                "override/m_czzdbg.lua",
+                "override/czzdbg.menu",
             ] {
                 assert!(catalog.runtime_files.matches(name), "{name}");
             }

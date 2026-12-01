@@ -1,7 +1,7 @@
 import { BackendCommandError, type Backend } from "./backend";
 import { createAppShell } from "./components/app-shell";
 import type { TechnicalLogState } from "./components/technical-log";
-import type { BackendStatus, BuildSnapshot, DestinationEvaluation, GameCandidate, GameDiscovery, InstallationRemovalPreview, InstalledUpdatePlan, ManagedInstallation, ManualDownloadRequirement, ModUpgradePreview, Route, RunEventEnvelope, UpdateSummary, PatchPreview, HotpatchPreview, ModUpdatePreview } from "./contracts";
+import type { BackendStatus, BuildSnapshot, DestinationEvaluation, GameCandidate, GameDiscovery, InstallationRemovalPreview, InstalledUpdatePlan, ManagedInstallation, ManualDownloadRequirement, ModUpgradePreview, Route, RunEventEnvelope, SaveSelection, UpdateSummary, PatchPreview, HotpatchPreview, ModUpdatePreview } from "./contracts";
 import { buildScreen } from "./screens/build";
 import { updateBuildPhase } from "./build-progress";
 import { destinationScreen } from "./screens/destination";
@@ -39,6 +39,7 @@ import type { GameLogView } from "./components/game-log";
 import { RadarLaunchPreferences } from "./radar-launch-preference";
 import { collectionMismatch, flavor, sourceFor, sourceSlots, type SourceSlot } from "./flavor";
 import { copyText, createReportDialog, type ReportDialog, type ReportDialogModel, type ReportDiagnostics } from "./components/report-dialog";
+import { createSaveDebugDialog, type SaveDebugDialog } from "./components/save-debug-dialog";
 import { environmentFacts, failedComponentSubject, failedInstallationSubject, gameProblemSubject, generalSubject, leftOutSubject, reportBody, reportTitle, type ReportKind, type ReportSubject } from "./report";
 
 export interface AppHandle {
@@ -61,6 +62,7 @@ interface ReportSession {
   kind: ReportKind;
   details: string | null;
   diagnostics: ReportDiagnostics;
+  readonly canSaveGameDebug: boolean;
   status: ReportDialogModel["status"];
   manualCopy: string | null;
   busy: boolean;
@@ -180,6 +182,7 @@ class AppController implements AppHandle {
   #troubleshootingOpen = false;
   #logRenderTimer: number | null = null;
   #report: ReportSession | null = null;
+  #saveDebug: { readonly installId: string; readonly returnFocusId: string; readonly dialog: SaveDebugDialog; busy: boolean } | null = null;
   // What the finished installation left out or changed; its completion message offers to report it.
   #completionNotes: { readonly installId: string; readonly notes: readonly string[] } | null = null;
   #removalPreview: InstallationRemovalPreview | null = null;
@@ -1572,9 +1575,13 @@ class AppController implements AppHandle {
     if (installId === null) return;
     const result = await this.backend.exportDiagnostics(installId);
     if (result === null) return;
+    this.#announceExportResult(`Diagnostics exported to ${result.path}`);
+  }
+
+  #announceExportResult(message: string): void {
     const announcement = document.createElement("p");
     announcement.className = "diagnostics-result";
-    announcement.textContent = `Diagnostics exported to ${result.path}`;
+    announcement.textContent = message;
     announcement.tabIndex = -1;
     const show = document.createElement("button");
     show.type = "button";
@@ -1584,6 +1591,60 @@ class AppController implements AppHandle {
     show.addEventListener("click", () => this.#safely(() => this.backend.showDiagnosticsExport()));
     this.root.querySelector("main")?.append(announcement, show);
     announcement.focus();
+  }
+
+  async #openSaveDebugDialog(installId: string, returnFocusId: string): Promise<void> {
+    if (this.#saveDebug !== null || !this.backend.exportSaveDebug) return;
+    const installation = this.#installations.find((candidate) => candidate.id === installId);
+    if (!installation?.available) return;
+    const saves = this.backend.listInstallationSaves
+      ? await this.backend.listInstallationSaves(installId)
+      : [];
+    if (this.#saveDebug !== null) return;
+    const dialog = createSaveDebugDialog({
+      installationName: installation.name,
+      saves,
+      onExport: (selection) => void this.#confirmSaveDebugExport(selection),
+      onClose: () => this.#closeSaveDebugDialog(),
+    });
+    this.#saveDebug = { installId, returnFocusId, dialog, busy: false };
+    this.#render();
+    dialog.focus();
+  }
+
+  async #confirmSaveDebugExport(selection: SaveSelection): Promise<void> {
+    const session = this.#saveDebug;
+    if (session === null || session.busy || !this.backend.exportSaveDebug) return;
+    session.busy = true;
+    session.dialog.setBusy(true, null);
+    try {
+      const result = await this.backend.exportSaveDebug(session.installId, selection);
+      if (this.#saveDebug !== session) return;
+      if (result === null) {
+        session.busy = false;
+        session.dialog.setBusy(false, null);
+        return;
+      }
+      this.#saveDebug = null;
+      session.dialog.overlay.remove();
+      this.#render();
+      this.#announceExportResult(`Save & debug ZIP exported to ${result.path}`);
+    } catch (error: unknown) {
+      if (this.#saveDebug !== session) return;
+      session.busy = false;
+      const message = error instanceof BackendCommandError
+        ? `${error.message} ${error.recoveryAction}`.trim()
+        : error instanceof Error ? error.message : String(error);
+      session.dialog.setBusy(false, message);
+    }
+  }
+
+  #closeSaveDebugDialog(): void {
+    const session = this.#saveDebug;
+    if (session === null || session.busy) return;
+    this.#saveDebug = null;
+    session.dialog.overlay.remove();
+    this.#render(session.returnFocusId);
   }
 
   /** Opens the report dialog over the current screen. The installation behind it keeps running. */
@@ -1601,6 +1662,7 @@ class AppController implements AppHandle {
       kind: subject.kind ?? "problem",
       details: null,
       diagnostics: subject.installId === null ? { state: "none" } : { state: "ready" },
+      canSaveGameDebug: Boolean(installation?.available && this.backend.exportSaveDebug),
       status: null,
       manualCopy: null,
       busy: false,
@@ -1611,6 +1673,7 @@ class AppController implements AppHandle {
       copy: (text) => void this.#reportCopy(text),
       openChat: () => void this.#reportOpenChat(),
       saveDiagnostics: () => void this.#reportSaveDiagnostics(),
+      saveGameDebug: () => void this.#reportSaveGameDebug(),
       showDiagnostics: () => void this.#reportShowDiagnostics(),
       close: () => this.#closeReport(),
     });
@@ -1626,6 +1689,7 @@ class AppController implements AppHandle {
       kindSelectable: session.subject.kind === null,
       details: session.details,
       diagnostics: session.diagnostics,
+      canSaveGameDebug: session.canSaveGameDebug,
       status: session.status,
       manualCopy: session.manualCopy,
       busy: session.busy,
@@ -1742,6 +1806,26 @@ class AppController implements AppHandle {
       if (result !== null) {
         diagnostics = { state: "saved", path: result.path };
         status = { tone: "ok", text: "Diagnostics ZIP saved. Attach it to your report yourself." };
+      }
+    } catch (error: unknown) {
+      status = this.#reportFailure(error);
+    }
+    if (this.#report === report) this.#updateReport({ busy: false, status, diagnostics });
+  }
+
+  async #reportSaveGameDebug(): Promise<void> {
+    const report = this.#report;
+    const installId = report?.subject.installId ?? null;
+    if (report === null || installId === null || report.busy || !this.backend.exportSaveDebug) return;
+    const before = report.diagnostics;
+    this.#updateReport({ busy: true, status: null, diagnostics: { state: "saving" } });
+    let diagnostics = before;
+    let status: ReportDialogModel["status"] = null;
+    try {
+      const result = await this.backend.exportSaveDebug(installId, { kind: "latest" });
+      if (result !== null) {
+        diagnostics = { state: "saved", path: result.path };
+        status = { tone: "ok", text: "Game + debug ZIP saved. Attach it to your report yourself." };
       }
     } catch (error: unknown) {
       status = this.#reportFailure(error);
@@ -2343,6 +2427,9 @@ class AppController implements AppHandle {
         select: (installId) => this.#selectManagedInstallation(installId),
         createShortcut: (installId) => this.#createDesktopShortcut(installId),
         diagnostics: (installId) => safely(() => this.#exportDiagnostics(installId)),
+        saveDebug: this.backend.exportSaveDebug
+          ? (installId) => safely(() => this.#openSaveDebugDialog(installId, "export-save-debug"))
+          : undefined,
         remove: (installId) => safely(() => this.#previewInstallationRemoval(installId)),
         rename: this.backend.renameInstallation ? (installId, name) => this.#renameInstallation(installId, name) : undefined,
         removalDisabled: this.#removalBusy || this.#installationActive() || this.#installingUpdate || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy,
@@ -2615,14 +2702,34 @@ class AppController implements AppHandle {
       () => this.#openReport(generalSubject(["home", "updates", "build", "complete"].includes(this.#state.route) ? this.#installId : null)),
     );
     const reportOverlay = this.#report?.dialog.overlay ?? null;
-    if (reportOverlay?.parentElement === this.root) {
-      // The open report dialog keeps its nodes, so the text being written and its focus stay.
-      for (const child of Array.from(this.root.children)) if (child !== reportOverlay) child.remove();
-      this.root.insertBefore(shell, reportOverlay);
+    const saveDebugOverlay = this.#saveDebug?.dialog.overlay ?? null;
+    const keptOverlays = new Set<HTMLElement>(
+      [reportOverlay, saveDebugOverlay].filter((overlay): overlay is HTMLElement => overlay !== null),
+    );
+    if (Array.from(keptOverlays).some((overlay) => overlay.parentElement === this.root)) {
+      // Open modal dialogs keep their DOM nodes across background renders so input and focus stay.
+      for (const child of Array.from(this.root.children)) {
+        if (!keptOverlays.has(child as HTMLElement)) child.remove();
+      }
+      const firstOverlay = Array.from(this.root.children).find((child) => keptOverlays.has(child as HTMLElement)) ?? null;
+      this.root.insertBefore(shell, firstOverlay);
+      if (saveDebugOverlay !== null && saveDebugOverlay.parentElement !== this.root) {
+        this.root.insertBefore(saveDebugOverlay, reportOverlay);
+      }
+      if (reportOverlay !== null && reportOverlay.parentElement !== this.root) {
+        this.root.append(reportOverlay);
+      }
     } else {
       this.root.replaceChildren(shell);
+      if (saveDebugOverlay !== null) this.root.append(saveDebugOverlay);
       if (reportOverlay !== null) this.root.append(reportOverlay);
     }
+    if (saveDebugOverlay !== null && reportOverlay !== null) {
+      saveDebugOverlay.inert = true;
+    } else if (saveDebugOverlay !== null) {
+      saveDebugOverlay.inert = false;
+    }
+    if (reportOverlay !== null || saveDebugOverlay !== null) shell.inert = true;
     // Other dialogs go below an open report dialog, which the player closes first.
     const addOverlay = (overlay: HTMLElement): void => {
       if (reportOverlay === null) this.root.append(overlay);
@@ -2639,7 +2746,7 @@ class AppController implements AppHandle {
     this.#updateBadge();
     const main = this.root.querySelector("main");
     if (main !== null) main.scrollTop = scrollTop;
-    if (reportOverlay === null && (focusTargetId || !sameRoute)) {
+    if (reportOverlay === null && saveDebugOverlay === null && (focusTargetId || !sameRoute)) {
       // Recipe IDs contain CSS punctuation. Match the literal ID inside this
       // app root instead of interpreting it as a selector or searching globally.
       const target = focusTargetId
@@ -2648,7 +2755,7 @@ class AppController implements AppHandle {
       target?.focus({ preventScroll: true });
       // A control opened from another screen (a main choice's Details) may sit below the fold.
       if (focusTargetId && !sameRoute) target?.closest("section")?.scrollIntoView?.({ block: "nearest" });
-    } else if (reportOverlay === null && activeInput !== null) {
+    } else if (reportOverlay === null && saveDebugOverlay === null && activeInput !== null) {
       const target = Array.from(this.root.querySelectorAll<HTMLInputElement>("input[id]"))
         .find(element => element.id === activeInput.id);
       if (target !== undefined && !target.disabled) {

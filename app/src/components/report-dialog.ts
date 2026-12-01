@@ -16,6 +16,8 @@ export interface ReportDialogModel {
   /** The details the app adds, as they will be sent; null while they are prepared. */
   readonly details: string | null;
   readonly diagnostics: ReportDiagnostics;
+  /** Whether this installation can bundle a save + gameplay debug ZIP. */
+  readonly canSaveGameDebug?: boolean;
   /** The result of the last action in the dialog. */
   readonly status: { readonly tone: "ok" | "warning"; readonly text: string } | null;
   /** The whole report, shown for copying by hand when the clipboard cannot be used. */
@@ -31,6 +33,7 @@ export interface ReportDialogActions {
   readonly copy: (text: string) => void;
   readonly openChat: () => void;
   readonly saveDiagnostics: () => void;
+  readonly saveGameDebug?: () => void;
   readonly showDiagnostics: () => void;
   readonly close: () => void;
 }
@@ -155,10 +158,12 @@ export function createReportDialog(initial: ReportDialogModel, actions: ReportDi
   const diagnosticsTitle = element("h3", undefined, "Diagnostics ZIP");
   const save = actionButton("Save diagnostics ZIP", actions.saveDiagnostics, "quiet");
   save.id = "report-save-diagnostics";
+  const saveGameDebug = actionButton("Save game + debug ZIP…", () => actions.saveGameDebug?.(), "quiet");
+  saveGameDebug.id = "report-save-game-debug";
   const show = actionButton("Show in folder", actions.showDiagnostics, "quiet");
   show.id = "report-show-diagnostics";
   const diagnosticsButtons = element("div", "inline-actions");
-  diagnosticsButtons.append(save, show);
+  diagnosticsButtons.append(save, saveGameDebug, show);
   const diagnosticsPath = element("p", "path");
   diagnosticsPath.id = "report-diagnostics-path";
   diagnostics.append(diagnosticsTitle, diagnosticsButtons, diagnosticsPath, element("p", "muted",
@@ -214,6 +219,8 @@ export function createReportDialog(initial: ReportDialogModel, actions: ReportDi
     save.disabled = model.busy || model.diagnostics.state === "saving";
     save.textContent = model.diagnostics.state === "saving" ? "Saving…"
       : model.diagnostics.state === "saved" ? "Save another copy" : "Save diagnostics ZIP";
+    saveGameDebug.hidden = !model.canSaveGameDebug || !actions.saveGameDebug;
+    saveGameDebug.disabled = model.busy || model.diagnostics.state === "saving";
     show.hidden = model.diagnostics.state !== "saved";
     show.disabled = model.busy;
     diagnosticsPath.hidden = model.diagnostics.state !== "saved";

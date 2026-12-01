@@ -53,6 +53,9 @@ runtime_files = [
     "override/rdrfeats.menu",
     "override/m_bg2rdr.lua",
     "override/bg2rdr.menu",
+    # In-game Save & Debug ZIP exporter (synced by the installer/launcher).
+    "override/m_czzdbg.lua",
+    "override/czzdbg.menu",
 ]
 
 # Christopher's rule (2026-10-28): hotpatches only for installations close to the recommended
