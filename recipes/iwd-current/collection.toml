@@ -394,16 +394,17 @@ phase = "main"
 components = [303, 361]
 args = []
 
-# Chriz BG Modpack v0.2.0-alpha.26: mandatory RAW spell-scroll learning fix (470), default Fast
+# Chriz BG Modpack v0.2.0-alpha.27: mandatory RAW spell-scroll learning fix (470), default Fast
 # Traps (690), optional Challenge Mode combat Quick Loot disable (696), optional mutually
 # exclusive unpaused-inventory choices (699 always / 700 combat only), default Merchant
 # Vigilance, Store Stealing & Fence Economy (701) — all requiring EEex (#1) — plus default
-# Classic Grouped Weapon Proficiencies (702, pure WeiDU).
+# Classic Grouped Weapon Proficiencies (702, pure WeiDU) and default Spell & Buff-Expiry
+# Audio Leveling (703, WAV/PRO + optional EEex sound coalescing).
 [[runs]]
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700, 701, 702]
+components = [470, 690, 696, 699, 700, 701, 702, 703]
 args = []
 
 # Needs EEex #1 and #8 at install time.
@@ -4952,7 +4953,7 @@ requires = ["feature:eeex:component-1"]
 [[features]]
 id = "mod:chriz-bg-modpack"
 title = "Chriz BG Modpack"
-description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), restores classic 9-group weapon proficiencies (702), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
+description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), restores classic 9-group weapon proficiencies (702), levels clipping spell audio / Grease & Web loops / Rest buff-expiry chimes (703), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
 category = "rules"
 source_label = "Chriz BG Modpack"
 decision = "default"
@@ -5046,3 +5047,14 @@ decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 702 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-703"
+title = "Spell & buff-expiry audio leveling"
+description = "Silences the continuous full-volume ambient loops on Grease, Web, and Entangle, updates Grease/Web deployment projectiles, replaces 18 overdriven/clipping spell and buff-expiry sounds with peak-leveled assets, and (with EEex) coalesces same-tick duplicate sound effects and simultaneous Rest/Travel buff-expiry chimes into one clean cue."
+category = "convenience"
+source_label = "Chriz BG Modpack"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 703 }]

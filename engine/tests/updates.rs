@@ -862,12 +862,6 @@ fn release_0_1_6_supersedes_0_1_5_with_modpack_701_702_dragonspear_and_rebalance
     assert_eq!(ledger, source);
     assert_eq!(ledger.version, "0.1.6");
     assert_eq!(ledger.published_at, "2026-12-02T00:00:00Z");
-    assert_eq!(
-        bg_engine::cli::recipe_release_version(&curated)
-            .unwrap()
-            .as_deref(),
-        Some("0.1.6")
-    );
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.5"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
 
@@ -893,7 +887,7 @@ fn release_0_1_6_supersedes_0_1_5_with_modpack_701_702_dragonspear_and_rebalance
     );
     assert_eq!(
         skipped.changes,
-        [v015.changes, ledger.changes.clone()].concat()
+        [v015.changes.clone(), ledger.changes.clone()].concat()
     );
 
     let snapshot = released_snapshots()
@@ -904,6 +898,71 @@ fn release_0_1_6_supersedes_0_1_5_with_modpack_701_702_dragonspear_and_rebalance
     assert_eq!(snapshot["to_commit"], "ddfbd17");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 10);
+    ensure_change_coverage(&differences, &ledger).unwrap();
+    assert_eq!(
+        ledger
+            .changes
+            .iter()
+            .flat_map(|change| change.covers.iter().map(String::as_str))
+            .collect::<BTreeSet<_>>(),
+        differences
+            .iter()
+            .map(|difference| difference.subject.as_str())
+            .collect::<BTreeSet<_>>()
+    );
+}
+
+#[test]
+fn release_0_1_7_supersedes_0_1_6_with_modpack_703_spell_audio_leveling() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let curated = root.join("recipes/curated-full-current");
+    let ledger = load_release(&curated.join("releases/v0.1.7/ledger.toml")).unwrap();
+    let source = load_release(&root.join("manifest/releases/v0.1.7/ledger.toml")).unwrap();
+    assert_eq!(ledger, source);
+    assert_eq!(ledger.version, "0.1.7");
+    assert_eq!(ledger.published_at, "2026-12-02T00:00:00Z");
+    assert_eq!(
+        bg_engine::cli::recipe_release_version(&curated)
+            .unwrap()
+            .as_deref(),
+        Some("0.1.7")
+    );
+    assert_eq!(ledger.supersedes.as_deref(), Some("0.1.6"));
+    assert_eq!(ledger.minimum_app_version, "0.1.2");
+
+    let current = classify_updates("0.1.6", "0.1.2", std::slice::from_ref(&ledger)).unwrap();
+    assert_eq!(current.latest_version.as_deref(), Some("0.1.7"));
+    assert_eq!(
+        current.disposition,
+        UpdateDisposition::DeferredForNextPlaythrough
+    );
+    assert_eq!(current.changes, ledger.changes);
+    assert_eq!(ledger.changes.len(), 1);
+    assert!(ledger.changes.iter().all(|change| {
+        change.save_applicability == SaveApplicability::NextPlaythrough
+            && change.urgency == Urgency::Informational
+    }));
+
+    let v016 = load_release(&curated.join("releases/v0.1.6/ledger.toml")).unwrap();
+    let skipped = classify_updates("0.1.5", "0.1.2", &[ledger.clone(), v016.clone()]).unwrap();
+    assert_eq!(skipped.latest_version.as_deref(), Some("0.1.7"));
+    assert_eq!(
+        skipped.disposition,
+        UpdateDisposition::DeferredForNextPlaythrough
+    );
+    assert_eq!(
+        skipped.changes,
+        [v016.changes, ledger.changes.clone()].concat()
+    );
+
+    let snapshot = released_snapshots()
+        .into_iter()
+        .find(|snapshot| snapshot["version"] == "0.1.7")
+        .expect("the 0.1.7 differences are recorded");
+    assert_eq!(snapshot["from_commit"], "ddfbd17");
+    assert_eq!(snapshot["to_commit"], "0000000");
+    let differences = snapshot_differences(&snapshot);
+    assert_eq!(differences.len(), 3);
     ensure_change_coverage(&differences, &ledger).unwrap();
     assert_eq!(
         ledger

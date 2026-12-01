@@ -466,6 +466,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 2 to Modpack v0.2.0-alpha.26 (PR #34): fixes BG-only component 640
     // (Dragonspear UI++ EET 2.7 bridge) with unchanged component lists and selections; restoring
     // alpha.24 without 702 reproduces `rebalance_0814_digests`.
+    // Pinned on December 2 to Modpack v0.2.0-alpha.27 (PR #35): adds default Leveled Spell Audio
+    // & Rest Buff-Expiry Coalescing 703 after BuffBot; undoing 703 and restoring alpha.26
+    // reproduces `alpha26_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
@@ -480,6 +483,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const UNPAUSED_INVENTORY_COMBAT: &str = "feature:chriz-bg-modpack:component-700";
     const STORE_VIGILANCE: &str = "feature:chriz-bg-modpack:component-701";
     const GROUPED_PROFICIENCIES: &str = "feature:chriz-bg-modpack:component-702";
+    const SPELL_AUDIO_LEVELING: &str = "feature:chriz-bg-modpack:component-703";
     const EET_WORLD_PROGRESSION: &str = "feature:chriz-bg-modpack:component-680";
     const EET_WORLD_PROGRESSION_DEFAULT_TITLE: &str =
         "Story-consistent EET campaign boundaries and SoD backtracking";
@@ -497,6 +501,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha26_digests,
         rebalance_0814_digests,
         alpha24_digests,
         alpha23_digests,
@@ -513,6 +518,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "268efff7b3e99aa385e5a5bda1c0966f0780e0e1a7e12b526a696b2ed5cdfb83",
+                "9e6e9769fa56fd8f9ed21a18c332879f4319a58f2a8ac3f97363f2cd231f890a",
+                "a6ec651f5ddea6b66d052aa9be46073cf73e8cd79d7c729a0d235a1035de82bf",
+            ],
             [
                 "c46b49f88a799330274a729d034f98219eb0b878e1c1603bf6b0763d3c3fcf1b",
                 "15e215a508fe7a44306ee71ca02a3b6f8e4b01c7acc672ebb0e14b49a326a4e7",
@@ -582,6 +592,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "96c4b66774a8e5a6d6842b7d4b24898e3aff066c04c5745abd71fbe21314549c",
+                "63496ad508130f7c365f5d87b9278bb97fedf3b35319a55a55c9ec237376fb01",
+                "3a2832e183ccc6f4e8a021b27321662aa42e9c635758ac78b51fdc70dee6876e",
+            ],
             [
                 "57fb858009b07a534774e443063c34cc79dcef4d0ec0a0486ebc37e45c396e03",
                 "5229b94dda6b74692bd677ee8d2f81fdeaf7a8a65769bd8195f2909000e8c682",
@@ -656,6 +671,41 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.27 -> alpha.26 (removing Leveled Spell Audio & Rest Buff-Expiry
+        // Coalescing 703) must reproduce `alpha26_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.27");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.26".to_owned();
+        let components_before = modpack.components.len();
+        modpack.components.retain(|component| component.id != 703);
+        assert_eq!(modpack.components.len() + 1, components_before);
+        let modpack_scrolls_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+            .unwrap();
+        let run_components_before = modpack_scrolls_run.components.len();
+        modpack_scrolls_run.components.retain(|id| *id != 703);
+        assert_eq!(
+            modpack_scrolls_run.components.len() + 1,
+            run_components_before
+        );
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != SPELL_AUDIO_LEVELING);
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended.selections.remove(SPELL_AUDIO_LEVELING).is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha26_digests,
+            "{dir} without Modpack alpha.27"
         );
 
         // Undoing Modpack alpha.26 -> alpha.24 (removing Classic Grouped Weapon Proficiencies 702)

@@ -182,7 +182,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 690, 696, 699, 700, 701, 702],
+        &[470, 690, 696, 699, 700, 701, 702, 703],
     ),
     ("eeexremote-main", "eeexremote", Phase::Main, &[0]),
 ];
@@ -223,7 +223,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-modpack",
-        "chriz-bg-modpack-0.2.0-alpha.26",
+        "chriz-bg-modpack-0.2.0-alpha.27",
         "setup-chriz-bg-modpack.tp2",
     ),
     (
@@ -409,14 +409,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
-        id: "chriz-bg-modpack-0.2.0-alpha.26",
-        version: "0.2.0-alpha.26",
+        id: "chriz-bg-modpack-0.2.0-alpha.27",
+        version: "0.2.0-alpha.27",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.26/chriz-bg-modpack-v0.2.0-alpha.26.zip",
-        reference: "v0.2.0-alpha.26",
-        filename: "chriz-bg-modpack-v0.2.0-alpha.26.zip",
-        length: 9_651_431,
-        sha256: "c18033e5d09522c98179b774c359abebbfae1194ee16a2c7e9b0fc587dfdc684",
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.27/chriz-bg-modpack-v0.2.0-alpha.27.zip",
+        reference: "v0.2.0-alpha.27",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.27.zip",
+        length: 10_216_297,
+        sha256: "5c24b11631c434b941434eefde4635238b68c850b88ef94e8ce0fe81178eaca4",
     },
     Pin {
         id: "chriz-bg-rebalance-0.8.14",
@@ -883,7 +883,7 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("chriz-iwd-party-dialog-main", &[0]),
     ("chriz-iwd-party-ai-main", &[0]),
     ("chriz-bg-rebalance-main", &[303, 361]),
-    ("chriz-bg-modpack-main", &[470, 690, 701, 702]),
+    ("chriz-bg-modpack-main", &[470, 690, 701, 702, 703]),
 ];
 
 #[test]
@@ -903,7 +903,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 344);
+    assert_eq!(manifest.collection.features.len(), 345);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1181,7 +1181,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 153);
+    assert_eq!(components, 154);
 }
 
 #[test]
@@ -1962,9 +1962,16 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     assert_eq!(grouped_proficiencies.decision, Decision::Default);
     assert_eq!(grouped_proficiencies.readiness, Readiness::Ready);
     assert!(grouped_proficiencies.selected);
+    let spell_audio = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-703")
+        .unwrap();
+    assert_eq!(spell_audio.decision, Decision::Default);
+    assert_eq!(spell_audio.readiness, Readiness::Ready);
+    assert!(spell_audio.selected);
     assert_eq!(
         evaluation.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 701, 702][..])
+        Some(&[470, 690, 701, 702, 703][..])
     );
 
     for eeex_feature_id in [
@@ -1985,13 +1992,18 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
             "{eeex_feature_id}"
         );
     }
-    let proficiencies_feature = manifest
-        .collection
-        .features
-        .iter()
-        .find(|feature| feature.id == "feature:chriz-bg-modpack:component-702")
-        .unwrap();
-    assert!(proficiencies_feature.requires.is_empty());
+    for standalone_feature_id in [
+        "feature:chriz-bg-modpack:component-702",
+        "feature:chriz-bg-modpack:component-703",
+    ] {
+        let standalone_feature = manifest
+            .collection
+            .features
+            .iter()
+            .find(|feature| feature.id == standalone_feature_id)
+            .unwrap();
+        assert!(standalone_feature.requires.is_empty(), "{standalone_feature_id}");
+    }
     assert!(!manifest.collection.features.iter().any(|feature| matches!(
         feature.id.as_str(),
         "feature:chriz-bg-modpack:component-695"
@@ -2008,7 +2020,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let quickloot_eval = evaluate(&manifest, &with_quickloot).unwrap();
     assert_eq!(
         quickloot_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 696, 701, 702][..])
+        Some(&[470, 690, 696, 701, 702, 703][..])
     );
 
     let mut mod_off = Selection::defaults("windows");
@@ -2026,7 +2038,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
             .unwrap()
             .plan
             .components_for("chriz-bg-modpack-main"),
-        Some(&[702][..])
+        Some(&[702, 703][..])
     );
 
     for (choice_id, expected_id) in [
@@ -2041,7 +2053,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
         let picked = evaluate(&manifest, &selection).unwrap();
         assert_eq!(
             picked.plan.components_for("chriz-bg-modpack-main"),
-            Some(&[470, 690, expected_id, 701, 702][..])
+            Some(&[470, 690, expected_id, 701, 702, 703][..])
         );
     }
 
@@ -2051,7 +2063,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let conflict_eval = evaluate(&manifest, &both).unwrap();
     assert_eq!(
         conflict_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 701, 702][..])
+        Some(&[470, 690, 701, 702, 703][..])
     );
     assert!(
         !conflict_eval

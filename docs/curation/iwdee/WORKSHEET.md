@@ -41,7 +41,7 @@ Added later:
   button per save on the Load screen, between single player and multiplayer) is on by default
   and can be turned off. Both need EEex and run directly after Chriz Overhead Text. Existing
   installations get both through the hotpatch `chriz-multiplayer-fix-0.1.0`.
-- Chriz BG Modpack v0.2.0-alpha.26 (was alpha.18..alpha.25), 2026-12-02: enables mandatory RAW spell-scroll learning fix (470), default Fast Traps (690), and default Merchant Vigilance, Store Stealing & Fence Economy (701) with EEex, plus default pure-WeiDU Classic Grouped Weapon Proficiencies (702), optional Challenge Mode combat Quick Loot disable (696), and optional mutually exclusive unpaused-inventory choices (699 always / 700 combat only), off by default in Chris's Recommended; components 136, 695, 697, and 698 stay BG-only.
+- Chriz BG Modpack v0.2.0-alpha.27 (was alpha.18..alpha.26), 2026-12-02: enables mandatory RAW spell-scroll learning fix (470), default Fast Traps (690), and default Merchant Vigilance, Store Stealing & Fence Economy (701) with EEex, default pure-WeiDU Classic Grouped Weapon Proficiencies (702), and default Spell & Buff-Expiry Audio Leveling (703, WAV/PRO + optional EEex sound coalescing), plus optional Challenge Mode combat Quick Loot disable (696) and optional mutually exclusive unpaused-inventory choices (699 always / 700 combat only), off by default in Chris's Recommended; components 136, 695, 697, and 698 stay BG-only.
 
 Notes from the selection:
 - The quest mods' compatibility with each other can be tested later; Christopher said

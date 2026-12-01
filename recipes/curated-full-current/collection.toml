@@ -674,7 +674,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430, 702]
+components = [430, 702, 703]
 args = []
 
 [[features]]
@@ -6345,6 +6345,18 @@ decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 702 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-703"
+title = "Spell & buff-expiry audio leveling"
+description = "Silences the continuous full-volume ambient loops on Grease, Web, and Entangle, updates Grease/Web deployment projectiles, replaces 18 overdriven/clipping spell and buff-expiry sounds with peak-leveled assets without touching third-party spell definitions, and (with EEex installed) coalesces same-tick duplicate sound effects and simultaneous Rest/Travel buff-expiry chimes into one clean cue."
+category = "convenience"
+source_label = "Collection fixes and NPC defaults"
+group_label = "chriz-bg-modpack: Gameplay tweaks"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 703 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

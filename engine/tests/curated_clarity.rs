@@ -92,13 +92,14 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // Rasaad/Gamaz guard 136 and default Fast Traps 690; Modpack alpha.24 adds Store Vigilance 701.
         // November 30: Rebalance v0.8.14 adds Fire Shield / Salamander insect-swarm immunity 303.
         // December 1: Modpack alpha.25 adds default pure-WeiDU Classic Grouped Weapon Proficiencies 702.
-        480
+        // December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
+        481
     );
-    // Scroll policy 430 hashes the final scrolls and spells and 702 remaps proficiencies after
-    // all item/kit/companion/randomizer mods, so both run in the final run after BuffBot.
+    // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
+    // all item/kit/companion/randomizer mods, and 703 applies leveled spell audio after BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
     assert_eq!(tail.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(tail.components, vec![430, 702]);
+    assert_eq!(tail.components, vec![430, 702, 703]);
     let buffbot = rest.last().unwrap();
     assert_eq!(buffbot.mod_id, "buffbot");
     assert_eq!(buffbot.components, vec![1, 0]);
