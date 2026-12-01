@@ -106,7 +106,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
     def test_bg_profiles_pin_modpack_rebalance_and_artisan_with_102_136_690_defaults(self) -> None:
         for directory in self.bg_directories:
             with self.subTest(profile=str(directory)):
-                self.assertEqual(_load(directory / "mods/chriz-bg-modpack.toml")["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.25")
+                self.assertEqual(_load(directory / "mods/chriz-bg-modpack.toml")["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.26")
                 self.assertEqual(_load(directory / "mods/chriz-bg-rebalance.toml")["artifact_id"], "chriz-bg-rebalance-0.8.14")
                 for mod_id in ("artisanskitpack", "artisanskitpack-npc", "artisanskitpack-tweak"):
                     self.assertEqual(
@@ -136,7 +136,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
 
     def test_iwd_profile_wires_modpack_690_696_rebalance_0813_party_ai_and_0124_ledger(self) -> None:
         iwd = ROOT / IWD_PROFILE
-        self.assertEqual(_load(iwd / "mods/chriz-bg-modpack.toml")["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.25")
+        self.assertEqual(_load(iwd / "mods/chriz-bg-modpack.toml")["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.26")
         self.assertEqual(_load(iwd / "mods/chriz-bg-rebalance.toml")["artifact_id"], "chriz-bg-rebalance-0.8.14")
         self.assertEqual(_load(iwd / "mods/chriz-iwd-party-ai.toml")["artifact_id"], "chriz-iwd-party-ai-0.1.0")
 

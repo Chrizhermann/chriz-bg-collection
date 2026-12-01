@@ -463,9 +463,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on November 30 to BG Rebalance v0.8.14 (PR #30): adds default Fire Shield,
     // Salamander & Elemental Transformation insect-swarm immunity 303; undoing 303 and restoring
     // v0.8.13 reproduces `alpha24_digests`.
-    // Pinned on December 1 to Modpack v0.2.0-alpha.25 (PR #33): adds default pure-WeiDU Classic
-    // Grouped Weapon Proficiencies 702 after 430 in chriz-bg-modpack-scrolls-bg2; undoing 702 and
-    // restoring alpha.24 reproduces `rebalance_0814_digests`.
+    // Pinned on December 2 to Modpack v0.2.0-alpha.26 (PR #34): fixes BG-only component 640
+    // (Dragonspear UI++ EET 2.7 bridge) with unchanged component lists and selections; restoring
+    // alpha.24 without 702 reproduces `rebalance_0814_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
@@ -516,7 +516,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "c46b49f88a799330274a729d034f98219eb0b878e1c1603bf6b0763d3c3fcf1b",
                 "15e215a508fe7a44306ee71ca02a3b6f8e4b01c7acc672ebb0e14b49a326a4e7",
-                "cff81f6b21f7ed7fd62c31d76c83cc62d33f4a198142974640b0dc921b54b44f",
+                "e6625a4e311743dafd77d75cc0375b6ae75f7ac9710f5969477723d08d774567",
             ],
             [
                 "32dfa212bed80d24347476d023ffe5d713a08591214aa50c5cd50e454ddc70c1",
@@ -585,7 +585,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "57fb858009b07a534774e443063c34cc79dcef4d0ec0a0486ebc37e45c396e03",
                 "5229b94dda6b74692bd677ee8d2f81fdeaf7a8a65769bd8195f2909000e8c682",
-                "546f4f5ade0dd5f2bcef553554e898e8c0684f5c94d89a737ec8ef38d28ad553",
+                "d7f5f8e1c281eaf81c76ed01c12523189f8ae26f9457fab5a0a791736050a7cb",
             ],
             [
                 "759a2e019837c27d157bdb81a20da63e00eb8ac796016e5f25e8dba3ccab94da",
@@ -658,10 +658,10 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             "{dir}"
         );
 
-        // Undoing Modpack alpha.25 -> alpha.24 (removing Classic Grouped Weapon Proficiencies 702)
+        // Undoing Modpack alpha.26 -> alpha.24 (removing Classic Grouped Weapon Proficiencies 702)
         // must reproduce `rebalance_0814_digests`.
         let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
-        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.25");
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.26");
         modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.24".to_owned();
         let components_before = modpack.components.len();
         modpack.components.retain(|component| component.id != 702);

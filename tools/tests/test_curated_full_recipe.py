@@ -320,7 +320,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # November 27: alpha.19 adds BG1 early-party XP boost 695.
             # November 27: alpha.21 adds 696 (Challenge Mode Quick Loot), 697, and 698;
             # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.25")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.26")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}

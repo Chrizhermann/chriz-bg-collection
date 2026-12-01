@@ -126,7 +126,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_bg_and_iwd_expose_699_and_700_as_optional_mutually_exclusive_eeex_choices(self) -> None:
         iwd_root = ROOT / IWD_PROFILE
-        successor = "chriz-bg-modpack-0.2.0-alpha.25"
+        successor = "chriz-bg-modpack-0.2.0-alpha.26"
         for directory in [*self.bg_directories, iwd_root]:
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
@@ -269,12 +269,12 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
             line for line in (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
             if line.startswith("CHRIZ-BG-MODPACK\t")
         )
-        self.assertIn("v0.2.0-alpha.25", source)
+        self.assertIn("v0.2.0-alpha.26", source)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.25"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.25"),
-            ("docs/curation/iwdee/FOLLOW_UPS.md", "v0.2.0-alpha.25"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.26"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.26"),
+            ("docs/curation/iwdee/FOLLOW_UPS.md", "v0.2.0-alpha.26"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)
 
