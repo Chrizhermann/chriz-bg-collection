@@ -7,6 +7,7 @@ two-commit acceptance records.
 """
 
 from pathlib import Path
+import json
 import tempfile
 import tomllib
 import unittest
@@ -151,6 +152,24 @@ class Dec02ModpackAlpha26DragonspearUiFixTests(unittest.TestCase):
             self.assertIn(phrase, catalog)
         for path in ("docs/curation/iwdee/INVENTORY.md", "docs/curation/iwdee/WORKSHEET.md", "docs/curation/iwdee/FOLLOW_UPS.md"):
             self.assertIn("v0.2.0-alpha.26", (ROOT / path).read_text(encoding="utf-8"))
+
+    def test_iwd_0_1_30_release_ledger_and_hotpatch_base(self) -> None:
+        release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
+        self.assertEqual(release["version"], "0.1.30")
+        tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
+        self.assertEqual(tauri_iwd["version"], "0.1.23")
+        ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.30/ledger.toml")
+        self.assertEqual(
+            (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
+            ("chriz-easy-iwd", "0.1.30", "0.1.29"),
+        )
+        bases = {base["id"]: base for base in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
+        self.assertEqual(bases["iwd-0.1.30"]["recipe_version"], "0.1.30")
+        self.assertEqual(bases["iwd-0.1.30"]["label"], "Chriz Easy IWD 0.1.23")
+        self.assertEqual(
+            bases["iwd-0.1.30"]["content_sha256"],
+            "12b99225b79a856dd5e3e5d8e3f495fc78a2c5444545b9a2c228be24768c711b",
+        )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
         if not PIN_COMMIT:

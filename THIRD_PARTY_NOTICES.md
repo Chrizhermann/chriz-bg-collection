@@ -156,8 +156,8 @@ For MPL components, the versioned source/archive links below identify the corres
 Supplemental files fill upstream package omissions and document embedded components; their exact sources
 and checksums are recorded in `LICENSES/supplemental.json`. Original copyright/NOTICE texts follow.
 
-- `Cargo.lock` SHA-256 (LF-normalized): `3bd74f44c32c19931e97289d1b71aa5280beb4ce23a21df5d464ce453faf4081`
-- `app/package-lock.json` SHA-256 (LF-normalized): `d9e6207b1ccd8487b900609350bf7c49dadf0d2744480e3bc33cc8759a874733`
+- `Cargo.lock` SHA-256 (LF-normalized): `3ef7b992e8720f9cf2c8b692ff8c7706183d2fea0c6c1d78b08137b48ca5697f`
+- `app/package-lock.json` SHA-256 (LF-normalized): `0ee98526777060c6cc8b50d567eebc0737c2d55b571d0d838b3b0a32c6ada241`
 
 ### Package inventory
 

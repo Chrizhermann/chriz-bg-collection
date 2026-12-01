@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.30"
+published_at = "2026-12-02T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.29"
+
+[[changes]]
+id = "chriz-bg-modpack-0.2.0-alpha.26"
+title = "Pins Chriz BG Modpack v0.2.0-alpha.26 across Chriz Easy BG and Chriz Easy IWD"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.26 (was v0.2.0-alpha.25), keeping all IWD components and choices unchanged (mandatory 470, defaults 690, 701, and pure-WeiDU 702, optional 696, and optional mutually exclusive 699/700) while keeping Chriz Easy IWD synchronized with the BG-only Dragonspear UI++ startup fix in component 640."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.25",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.26",
+  "feature:mod:chriz-bg-modpack",
+  "run:chriz-bg-modpack-main",
+]

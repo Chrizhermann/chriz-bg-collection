@@ -1,0 +1,35 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.6"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-02T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.5"
+
+[[changes]]
+id = "chriz-bg-modpack-alpha-24-to-26-updates"
+title = "Merchant Vigilance & Fence Economy (701), Classic Grouped Weapon Proficiencies (702), and Dragonspear UI++ 2.7 startup fix (640)"
+summary = "Updates Chriz BG Modpack from v0.2.0-alpha.23 to v0.2.0-alpha.26: adds default EEex Merchant Vigilance, Store Stealing & Fence Economy (701), default pure-WeiDU Classic Grouped Weapon Proficiencies (702, consolidating proficiencies into 9 classic weapon groups while keeping the 4 fighting styles unchanged), and upgrades component 640 (2.7 legacy UI translation shim) to a two-way getUiString <-> _G.t bridge so Dragonspear UI++ 22.01.3 loads UIStrings cleanly on EET 2.7.3.0."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.24",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.25",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.26",
+  "feature:feature:chriz-bg-modpack:component-701",
+  "feature:feature:chriz-bg-modpack:component-702",
+  "run:chriz-bg-modpack-bg2",
+  "run:chriz-bg-modpack-scrolls-bg2",
+]
+
+[[changes]]
+id = "rebalance-fireshield-insect-immunity"
+title = "Fire Shield, Salamander & Elemental Transformation immunity to insect swarms"
+summary = "BG Rebalance v0.8.14 adds component 303 (default ON in both Chriz Easy BG and Chriz Easy IWD) so Fire Shields, Frost Shields, Aura of Flaming Death, and Salamander or Elemental shapeshift flames/frost protect against Summon Insects, Insect Plague, Creeping Doom, and dragon insect swarms and disperse active insect swarms immediately on shield activation."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.14",
+  "feature:feature:chriz-bg-rebalance:component-303",
+  "run:chriz-bg-rebalance-bg2",
+]
