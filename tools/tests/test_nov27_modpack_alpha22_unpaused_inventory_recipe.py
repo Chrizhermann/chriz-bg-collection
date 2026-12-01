@@ -126,7 +126,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_bg_and_iwd_expose_699_and_700_as_optional_mutually_exclusive_eeex_choices(self) -> None:
         iwd_root = ROOT / IWD_PROFILE
-        successor = "chriz-bg-modpack-0.2.0-alpha.25"
+        successor = "chriz-bg-modpack-0.2.0-alpha.26"
         for directory in [*self.bg_directories, iwd_root]:
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
@@ -219,7 +219,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_iwd_0_1_23_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
+        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -269,12 +269,12 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
             line for line in (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
             if line.startswith("CHRIZ-BG-MODPACK\t")
         )
-        self.assertIn("v0.2.0-alpha.25", source)
+        self.assertIn("v0.2.0-alpha.26", source)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.25"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.25"),
-            ("docs/curation/iwdee/FOLLOW_UPS.md", "v0.2.0-alpha.25"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.26"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.26"),
+            ("docs/curation/iwdee/FOLLOW_UPS.md", "v0.2.0-alpha.26"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)
 

@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.5"
+RECIPE_VERSION = "0.1.6"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -776,16 +776,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA25_EVIDENCE = {
-    "commit": "cc159a6edf341b875d82099273754a3ab2fe39df",
-    "test_artifact": "tools/tests/test_dec01_modpack_alpha25_grouped_proficiencies_recipe.py",
-    "date": "2026-12-01",
-    "scope": "Static alpha.25 pin, source, component (adding default pure-WeiDU Classic Grouped Weapon Proficiencies 702 after 430 alongside default Store Vigilance & Fence 701, Rasaad guard 136, default Fast Traps 690, unpaused inventory 699/700, Challenge Mode 696, and defaults 470/695/697/698) and order assertions only; fresh source/package verification is in release-intake-20261201-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+_MODPACK_ALPHA26_EVIDENCE = {
+    "commit": "f5573a237994a9d1f7c2dbbf08079387940152b3",
+    "test_artifact": "tools/tests/test_dec02_modpack_alpha26_dragonspear_ui_fix_recipe.py",
+    "date": "2026-12-02",
+    "scope": "Static alpha.26 pin (updating BG-only component 640 with two-way getUiString <-> _G.t bridge for Dragonspear UI++ on 2.7.3.0 while preserving all component choices/orders), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA25_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA25_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA25_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA26_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA26_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA26_EVIDENCE,
 }
 
 

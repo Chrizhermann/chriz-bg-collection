@@ -540,5 +540,22 @@
       "run:chriz-bg-rebalance-bg2",
       "run:chriz-multiplayer-fix-bg2"
     ]
+  },
+  {
+    "version": "0.1.6",
+    "from_commit": "b83d6af",
+    "to_commit": "ddfbd17",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.24",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.25",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.26",
+      "artifact:chriz-bg-rebalance-0.8.14",
+      "feature:feature:chriz-bg-modpack:component-701",
+      "feature:feature:chriz-bg-modpack:component-702",
+      "feature:feature:chriz-bg-rebalance:component-303",
+      "run:chriz-bg-modpack-bg2",
+      "run:chriz-bg-modpack-scrolls-bg2",
+      "run:chriz-bg-rebalance-bg2"
+    ]
   }
 ]

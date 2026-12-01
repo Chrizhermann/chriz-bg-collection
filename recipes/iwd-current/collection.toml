@@ -394,7 +394,7 @@ phase = "main"
 components = [303, 361]
 args = []
 
-# Chriz BG Modpack v0.2.0-alpha.25: mandatory RAW spell-scroll learning fix (470), default Fast
+# Chriz BG Modpack v0.2.0-alpha.26: mandatory RAW spell-scroll learning fix (470), default Fast
 # Traps (690), optional Challenge Mode combat Quick Loot disable (696), optional mutually
 # exclusive unpaused-inventory choices (699 always / 700 combat only), default Merchant
 # Vigilance, Store Stealing & Fence Economy (701) — all requiring EEex (#1) — plus default

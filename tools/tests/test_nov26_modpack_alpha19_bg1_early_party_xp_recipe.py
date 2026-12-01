@@ -23,7 +23,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261123-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.19"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.18"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.25"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.26"
 TAG = "v0.2.0-alpha.19"
 SOURCE_COMMIT = "6e6b3643682d50a63abcfe99a958afeb0ae3a108"
 PIN_COMMIT = "864102896d76b54c5cdb6e4ca7ce68610dd0a77b"
@@ -177,7 +177,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
 
     def test_iwd_0_1_20_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
+        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.20/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.20", "0.1.19"))
         (change,) = ledger["changes"]
@@ -219,8 +219,8 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
         self.assertNotIn(f"| chriz-bg-modpack | {TAG.removeprefix('v')} |", pin_list)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.25"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.25"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.26"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.26"),
             ("docs/curation/iwdee/FOLLOW_UPS.md", "BG-only 136, 695, 697, and 698 omitted"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)
