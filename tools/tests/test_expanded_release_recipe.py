@@ -103,11 +103,12 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: alpha.19 adds default BG1 early-party XP boost 695.
         # November 27: alpha.21 adds optional Challenge Mode 696 and defaults 697, 698;
         # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700 (both off).
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.26")
-        artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.26.toml").read_text())
-        self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.26")
-        self.assertEqual(artifact["source"]["expected_length"], 9651431)
-        self.assertEqual(artifact["source"]["sha256"], "c18033e5d09522c98179b774c359abebbfae1194ee16a2c7e9b0fc587dfdc684")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.27")
+        artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.27.toml").read_text())
+        self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.27")
+        self.assertEqual(artifact["source"]["expected_length"], 10216297)
+        self.assertEqual(artifact["source"]["sha256"], "5c24b11631c434b941434eefde4635238b68c850b88ef94e8ce0fe81178eaca4")
+        self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.26.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.24.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.23.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.22.toml").exists())
@@ -160,8 +161,9 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: Modpack alpha.19 adds default component 695 with EEex + EET.
         # November 27: Modpack alpha.20/alpha.21 add optional Challenge Mode 696 (off here) and defaults 697, 698.
         # December 1: Modpack alpha.25 adds default pure-WeiDU 702 after 430.
-        self.assertEqual(len(without_controls), 479)
-        self.assertEqual(len(selected), 480)
+        # December 2: Modpack alpha.27 adds default 703 after 702.
+        self.assertEqual(len(without_controls), 480)
+        self.assertEqual(len(selected), 481)
         self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
@@ -277,7 +279,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: Modpack 695 (BG1 early-party XP boost) is selected by default.
         # November 27: Modpack 696 is off (Challenge Mode); defaults 697 and 698 are selected.
         # December 1: Modpack 702 (Classic Grouped Weapon Proficiencies) is selected by default.
-        self.assertEqual(len(baseline), 480)
+        # December 2: Modpack 703 (Leveled Spell Audio & Rest Buff-Expiry Coalescing) is selected by default.
+        self.assertEqual(len(baseline), 481)
         self.assertEqual(self.selected({feature_id: "off"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
         self.assertEqual(self.features[baeloth]["decision"], "optional")

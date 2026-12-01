@@ -264,7 +264,10 @@ fn bridge_lists_saves_exports_bundle_and_syncs_ingame_exporter_on_launch() {
         )
         .unwrap()
         .unwrap();
-    assert_eq!(PathBuf::from(&resp.path), out_zip);
+    assert_eq!(
+        PathBuf::from(&resp.path).canonicalize().unwrap(),
+        out_zip.canonicalize().unwrap()
+    );
     bridge.show_diagnostics_export().unwrap();
     assert_eq!(
         system.opened_folders.lock().unwrap().as_slice(),

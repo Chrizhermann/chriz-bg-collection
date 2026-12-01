@@ -25,7 +25,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261122-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.18"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.17"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.26"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.27"
 TAG = "v0.2.0-alpha.18"
 SOURCE_COMMIT = "533913c1d4874d34aceb800c54305c779e3c0748"
 PIN_COMMIT = "eddb2b9650373e4d9d9cebf140db8c5adbb03414"
@@ -150,13 +150,13 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
                 # Alpha.19 adds 695; alpha.20/alpha.21 add 696/697/698; alpha.22 adds 699/700;
                 # alpha.23 adds 136 and offers 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 695, 696, 697, 698, 699, 700, 701, 702} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 695, 696, 697, 698, 699, 700, 701, 702, 703} <= native, r["run_id"])
 
                 if is_iwd:
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [COMPONENT, UNOFFERED, 696, 699, 700, 701, 702])
+                    self.assertEqual(run["components"], [COMPONENT, UNOFFERED, 696, 699, 700, 701, 702, 703])
                     order = [r["run_id"] for r in collection["runs"]]
                     index = order.index(IWD_RUN)
                     self.assertEqual(order[index - 1:index + 2], ["chriz-bg-rebalance-main", IWD_RUN, "eeexremote-main"])
@@ -187,7 +187,7 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
 
     def test_iwd_0_1_19_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"))
+        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.19/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.19", "0.1.18"))
         (change,) = ledger["changes"]
@@ -215,7 +215,7 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
             "Modpack PRs #24 and #25",
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Spell and compatibility fixes | | | default |",
-            "77 current or historical entries; the collection exposes 60.",
+            "78 current or historical entries; the collection exposes 61.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -228,7 +228,7 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
         self.assertNotIn(f"| chriz-bg-modpack | {TAG.removeprefix('v')} |", pin_list)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "Chriz BG Modpack v0.2.0-alpha.26"),
+            ("docs/curation/iwdee/INVENTORY.md", "Chriz BG Modpack v0.2.0-alpha.27"),
             ("docs/curation/iwdee/WORKSHEET.md", "470"),
             ("docs/curation/iwdee/FOLLOW_UPS.md", "470 mandatory RAW Spell Learning"),
         ):

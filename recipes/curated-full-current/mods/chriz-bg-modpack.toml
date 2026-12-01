@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.26"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.27"
 name = "chriz-bg-modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -233,6 +233,10 @@ name = "Merchant Vigilance, Store Stealing & Fence Economy (BG:EE, SoD, BG2:EE, 
 [[components]]
 id = 702
 name = "Classic Grouped Weapon Proficiencies: 9 weapon groups and 4 fighting styles (BG:EE, SoD, BG2:EE, EET, IWD:EE)"
+
+[[components]]
+id = 703
+name = "Spell & buff-expiry audio leveling: quiet Grease/Web loops, leveled WAVs, and EEex sound deduplication (BG:EE, SoD, BG2:EE, EET, IWD:EE)"
 
 [[components]]
 id = 650

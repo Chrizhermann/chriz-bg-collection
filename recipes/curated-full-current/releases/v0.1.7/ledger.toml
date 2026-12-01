@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.7"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-02T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.6"
+
+[[changes]]
+id = "chriz-bg-modpack-703-spell-audio-leveling"
+title = "Chriz BG Modpack v0.2.0-alpha.27: Leveled Spell Audio & Rest Buff-Expiry Coalescing (703)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.27 (was v0.2.0-alpha.26) and adds component 703 (Leveled Spell Audio & Rest Buff-Expiry Coalescing, default ON) after BuffBot without modifying Spell Revisions: silences Grease, Web, and Entangle area loops, restricts Grease and Web creature hit sounds to initial effect entry, levels 18 clipping spell and expiry sounds, and deduplicates simultaneous burst expiry sounds on rest and travel."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.27",
+  "feature:feature:chriz-bg-modpack:component-703",
+  "run:chriz-bg-modpack-scrolls-bg2",
+]

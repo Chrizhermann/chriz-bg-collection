@@ -154,7 +154,8 @@ class CatalogParserTests(unittest.TestCase):
         # Modpack alpha.24 adds default Store Vigilance & Fence 701.
         # November 30: Rebalance v0.8.14 adds default Fire Shield insect immunity 303.
         # December 1: Modpack alpha.25 adds default Classic Grouped Weapon Proficiencies 702.
-        self.assertEqual(len(rows), 1_370)
+        # December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
+        self.assertEqual(len(rows), 1_371)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -224,7 +225,8 @@ class CatalogParserTests(unittest.TestCase):
                 # November 29: Rebalance 102 and Modpack 136/690/701 are defaults.
                 # November 30: Rebalance 303 is a default.
                 # December 1: Modpack 702 is a default.
-                Decision.DEFAULT: 348,
+                # December 2: Modpack 703 is a default.
+                Decision.DEFAULT: 349,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 Decision.MANDATORY: 154,
             },
@@ -468,9 +470,10 @@ default = "none"
         # November 27: Modpack 695 maps to one feature; 696, 697, 698, 699, and 700 map to one each.
         # November 30: Rebalance 303 maps to one feature.
         # December 1: Modpack 702 maps to one feature.
-        self.assertEqual(result.mapped_rows, 1_370)
+        # December 2: Modpack 703 maps to one feature.
+        self.assertEqual(result.mapped_rows, 1_371)
         self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 843)
+        self.assertEqual(result.feature_rows + result.omission_rows, 844)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -484,7 +487,7 @@ default = "none"
         self.assertEqual(result.choice_groups, 88)
         self.assertEqual(result.optional_none_groups, 33)
         self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1370", coverage_report(rows, result))
+        self.assertIn("rows=1371", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]

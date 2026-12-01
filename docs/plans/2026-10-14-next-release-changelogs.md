@@ -73,6 +73,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Fire Shield, Salamander & Elemental Transformation immunity to insect swarms** (BG Rebalance component 303, Default in BG and IWD). Protects creatures and shapeshifted characters shrouded in any Fire Shield, Frost Shield, Aura of Flaming Death, or Salamander/Elemental flame or frost aura against *Summon Insects*, *Insect Plague*, *Creeping Doom*, and dragon insect swarms, and immediately disperses active insect swarms on shield activation.
 - **Classic Grouped Weapon Proficiencies** (Chriz BG Modpack component 702, Default in BG and IWD, pure WeiDU). Restores classic 9-group weapon proficiencies (*Large Swords*, *Curved Blades*, *Small Swords*, *Blunt Weapons*, *Spiked Weapons*, *Axes*, *Polearms*, *Bows*, and *Missile Weapons*, plus unchanged fighting styles) dynamically across items, creatures, companion join levels, CLAB kits, and UI text after all item and kit mods.
 - **Dragonspear UI++ EET 2.7 startup fix** (Chriz BG Modpack component 640, Mandatory in BG). Upgrades the 2.7 legacy UI translation shim to a two-way `getUiString` <-> `_G.t` bridge so Dragonspear UI++ `22.01.3` lazy-loads `UIStrings` cleanly when opening the main menu.
+- **Spell & Buff-Expiry Audio Leveling** (Chriz BG Modpack component 703, Default in BG and IWD). Silences continuous full-volume ambient loops on *Grease*, *Web*, and *Entangle*, updates `GREASE.PRO` / `WEB.PRO` deployment cues, replaces 18 overdriven/clipping spell and buff-expiry `.wav` sounds with peak-leveled `<= -6.0 dBFS` assets without altering third-party `.SPL` definitions, and (with EEex installed) coalesces same-tick duplicate `opcode 174` sounds and Rest/Travel buff-expiry chimes into a single clean cue.
 
 ### Mod versions
 
@@ -82,7 +83,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - BG Rebalance v0.8.14 (was v0.8.13), both Chriz Easy BG recipes (adds default 303 alongside 102 and 361) and Chriz Easy IWD (adds default 303 before 361).
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
-- Chriz BG Modpack v0.2.0-alpha.26 (was v0.2.0-alpha.25; includes alpha.24 component 701, alpha.25 component 702, and alpha.26 component 640 Dragonspear UI++ 2.7 fix), both Chriz Easy BG recipes (adds default pure-WeiDU 702 after 430 alongside defaults 136, 470, 690, 695, 697, 698, and 701, optional Challenge Mode 680 and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (adds default pure-WeiDU 702 after 701 alongside mandatory 470, defaults 690 and 701, optional 696, and optional mutually exclusive 699/700; keeps 136, 695, 697, 698 BG-only).
+- Chriz BG Modpack v0.2.0-alpha.27 (was v0.2.0-alpha.26; adds component 703 alongside alpha.24 component 701, alpha.25 component 702, and alpha.26 component 640 Dragonspear UI++ 2.7 fix), both Chriz Easy BG recipes (adds default 703 after 702 alongside defaults 136, 470, 690, 695, 697, 698, 701, and 702, optional Challenge Mode 680 and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (adds default 703 after 702 alongside mandatory 470, defaults 690, 701, and 702, optional 696, and optional mutually exclusive 699/700; keeps 136, 695, 697, 698 BG-only).
 
 ### Notes for the release integrator
 
