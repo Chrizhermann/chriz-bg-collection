@@ -700,7 +700,10 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             .retain(|feature| feature.id != SPELL_AUDIO_LEVELING);
         assert_eq!(manifest.collection.features.len() + 1, features_before);
         let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
-        assert!(recommended.selections.remove(SPELL_AUDIO_LEVELING).is_some());
+        assert!(recommended
+            .selections
+            .remove(SPELL_AUDIO_LEVELING)
+            .is_some());
         let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
         assert_eq!(
             recommended_digests(&manifest, &evaluation),

@@ -2002,7 +2002,10 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
             .iter()
             .find(|feature| feature.id == standalone_feature_id)
             .unwrap();
-        assert!(standalone_feature.requires.is_empty(), "{standalone_feature_id}");
+        assert!(
+            standalone_feature.requires.is_empty(),
+            "{standalone_feature_id}"
+        );
     }
     assert!(!manifest.collection.features.iter().any(|feature| matches!(
         feature.id.as_str(),
