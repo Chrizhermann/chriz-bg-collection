@@ -2,7 +2,8 @@
 
 App **0.1.24** bundles collection **0.1.31** (hotpatch base `iwd-0.1.31`). Chris's Recommended
 includes **154 default components across 37 install runs and 36 mods**, with **18 recruitable
-companions**.
+companions**. See the [package acceptance record](package-acceptance-iwd-0.1.24-2026-12-02.md) for
+release verification.
 
 ## Highlights
 

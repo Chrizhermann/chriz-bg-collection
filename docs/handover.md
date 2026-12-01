@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 2 — Chriz Easy BG 0.1.10 (0.1.7), Chriz Easy IWD 0.1.24 (0.1.31), Chriz BG Modpack v0.2.0-alpha.27 & Chriz BG Magic v0.2.5 released
+
+Published from [main at e80f8cec](https://github.com/Chrizhermann/chriz-bg-collection/commit/e80f8cec2767b24bbe3338a50a43202a18c06c91)
+after [PR #188](https://github.com/Chrizhermann/chriz-bg-collection/pull/188). Both GitHub
+releases (`v0.1.10` and `v0.1.24`), updater feeds (`alpha/latest.json` and `updates/latest.json`),
+distribution `README.md` updates
+([`9d3f701`](https://github.com/Chrizhermann/chriz-easy-bg/commit/9d3f7018960720800a4a4e75b4052c1ba17a77ca)
+and [`f1f3836`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/f1f3836eb216c2630a6f1c0eea7232102bc0ba8e)),
+and [website PR #131](https://github.com/Chrizhermann/twitch-setup-chriz/pull/131) went live and
+passed anonymous SHA-256 verification.
+
+- **Leveled Spell Audio & Rest Buff-Expiry Coalescing:** Shipped in **Chriz BG Modpack
+  `v0.2.0-alpha.27`** (`2ae8c615`, component `703`, default ON in both installers) and standalone
+  **Chriz BG Magic `v0.2.5`** (`28a15fe0`): silences *Grease*, *Web*, and *Entangle* ground loops,
+  restricts *Grease*/*Web* creature sounds to entry, levels 18 clipping WAVs (`-18 dB` / `-12 dB`),
+  and adds EEex `M_CBMSND.lua` + `CBMSND.db` same-resref and rest/travel buff-expiry coalescing.
+- **Chriz Easy BG 0.1.10** bundles collection **0.1.7** (**481 default components across 71 install
+  runs and 57 mods**) and includes the in-game Save & Debug ZIP exporter (from PR #187). See
+  [package-acceptance-0.1.10-2026-12-02.md](package-acceptance-0.1.10-2026-12-02.md).
+- **Chriz Easy IWD 0.1.24** bundles collection **0.1.31** (`iwd-0.1.31` hotpatch base, **154
+  default components across 37 install runs and 36 mods**, **18 recruitable companions**) and
+  includes the Save & Debug ZIP exporter. See
+  [package-acceptance-iwd-0.1.24-2026-12-02.md](package-acceptance-iwd-0.1.24-2026-12-02.md).
+
 ## December 2 — Chriz Easy BG 0.1.9 (0.1.6) and Chriz Easy IWD 0.1.23 (0.1.30) released
 
 Published from [main at 23f7ca79](https://github.com/Chrizhermann/chriz-bg-collection/commit/23f7ca797cc19a980312970fad2141d29fef9364)
