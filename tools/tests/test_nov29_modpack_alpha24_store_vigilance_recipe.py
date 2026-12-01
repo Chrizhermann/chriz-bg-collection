@@ -23,6 +23,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261129-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.24"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.23"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.25"
 TAG = "v0.2.0-alpha.24"
 SOURCE_COMMIT = "71f945ff3f79d930d89f4dbb7e76ef86628361c5"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.24.zip"
@@ -117,11 +118,13 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                artifact = _load(directory / f"artifacts/{PIN}.toml")
+                self.assertEqual(mod["artifact_id"], SUCCESSOR)
                 if is_iwd:
+                    self.assertFalse((directory / f"artifacts/{PIN}.toml").exists())
                     self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
+                    artifact = _load(ROOT / f"manifest/artifacts/{PIN}.toml")
                 else:
+                    artifact = _load(directory / f"artifacts/{PIN}.toml")
                     previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
                     self.assertEqual(artifact["archive"], previous["archive"])
                     self.assertEqual(
@@ -143,7 +146,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {702} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -157,7 +160,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
                 if is_iwd:
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, COMPONENT])
+                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, COMPONENT, 702])
                     self.assertEqual(feat["requires"], ["feature:eeex:component-1"])
                     base_sel = {
                         fid: "on" for fid, row in features.items() if row["decision"] == "default"
@@ -187,7 +190,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
     def test_iwd_0_1_25_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28"))
+        self.assertIn(release["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.25/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -223,16 +226,17 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
         catalog = (ROOT / "docs/curation/components/CHRIZ-BG-MODPACK.md").read_text(encoding="utf-8")
         for phrase in (
-            "**v0.2.0-alpha.24**",
+            "v0.2.0-alpha.24",
             "71f945f",
             "Modpack PR #32",
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "76 current or historical entries; the collection exposes 59.",
+            "77 current or historical entries; the collection exposes 60.",
         ):
             self.assertIn(phrase, catalog)
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
+        mod = _load(ROOT / f"manifest/mods/{MOD}.toml")
+        if not PIN_COMMIT or mod["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_nov29_modpack_alpha24_store_vigilance_recipe.py"
         for rel_path in (

@@ -92,6 +92,7 @@ NATIVE_RUN_ORDERS = {
     "chriz-bg-rebalance-bg2": [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361],
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
+    "chriz-bg-modpack-scrolls-bg2": [430, 702],
     "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
 }
 
@@ -775,16 +776,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA24_EVIDENCE = {
-    "commit": "18bbf8b68d4a306b23bc416ddce6f19104bbd82e",
-    "test_artifact": "tools/tests/test_nov29_modpack_alpha24_store_vigilance_recipe.py",
-    "date": "2026-11-29",
-    "scope": "Static alpha.24 pin, source, component (adding default EEex Merchant Vigilance, Store Stealing & Fence Economy 701 alongside Rasaad guard 136, default Fast Traps 690, unpaused inventory 699/700, Challenge Mode 696, and defaults 470/695/697/698) and order assertions only; fresh source/package verification is in release-intake-20261129-chriz-bg-modpack-v0.2.0-alpha.24-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+_MODPACK_ALPHA25_EVIDENCE = {
+    "commit": "cc159a6edf341b875d82099273754a3ab2fe39df",
+    "test_artifact": "tools/tests/test_dec01_modpack_alpha25_grouped_proficiencies_recipe.py",
+    "date": "2026-12-01",
+    "scope": "Static alpha.25 pin, source, component (adding default pure-WeiDU Classic Grouped Weapon Proficiencies 702 after 430 alongside default Store Vigilance & Fence 701, Rasaad guard 136, default Fast Traps 690, unpaused inventory 699/700, Challenge Mode 696, and defaults 470/695/697/698) and order assertions only; fresh source/package verification is in release-intake-20261201-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA24_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA24_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA24_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA25_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA25_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA25_EVIDENCE,
 }
 
 

@@ -596,7 +596,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430]
+components = [430, 702]
 args = []
 
 [[features]]
@@ -5361,6 +5361,16 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
 components = [{ run_id = "chriz-bg-modpack-bg2", component = 701 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-702"
+title = "Classic grouped weapon proficiencies"
+description = "Restores classic 9-group weapon proficiencies (Large Swords, Curved Blades, Small Swords, Blunt Weapons, Spiked Weapons, Axes, Polearms, Bows, Missile Weapons) across BG:EE, SoD, BG2:EE, and EET while keeping the 4 fighting styles unchanged. Dynamically remaps items, creatures, companion join levels, CLAB kits, and random-loot proficiency checks via pure WeiDU. Runs very last after every item, kit, companion, and randomizer mod."
+category = "rules"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 702 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

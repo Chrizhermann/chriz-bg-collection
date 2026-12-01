@@ -182,7 +182,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 690, 696, 699, 700, 701],
+        &[470, 690, 696, 699, 700, 701, 702],
     ),
     ("eeexremote-main", "eeexremote", Phase::Main, &[0]),
 ];
@@ -223,7 +223,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-modpack",
-        "chriz-bg-modpack-0.2.0-alpha.24",
+        "chriz-bg-modpack-0.2.0-alpha.25",
         "setup-chriz-bg-modpack.tp2",
     ),
     (
@@ -409,14 +409,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
-        id: "chriz-bg-modpack-0.2.0-alpha.24",
-        version: "0.2.0-alpha.24",
+        id: "chriz-bg-modpack-0.2.0-alpha.25",
+        version: "0.2.0-alpha.25",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.24/chriz-bg-modpack-v0.2.0-alpha.24.zip",
-        reference: "v0.2.0-alpha.24",
-        filename: "chriz-bg-modpack-v0.2.0-alpha.24.zip",
-        length: 9_638_379,
-        sha256: "d3e49f697ff2ea944829b73786c4170b4dd4f11afbbe8fe39bd6e50e97782368",
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.25/chriz-bg-modpack-v0.2.0-alpha.25.zip",
+        reference: "v0.2.0-alpha.25",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.25.zip",
+        length: 9_651_134,
+        sha256: "dab7c9afa04950143568a68067fce760eedebd0bd6b1743d1882d4827d0be213",
     },
     Pin {
         id: "chriz-bg-rebalance-0.8.14",
@@ -883,7 +883,7 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("chriz-iwd-party-dialog-main", &[0]),
     ("chriz-iwd-party-ai-main", &[0]),
     ("chriz-bg-rebalance-main", &[303, 361]),
-    ("chriz-bg-modpack-main", &[470, 690, 701]),
+    ("chriz-bg-modpack-main", &[470, 690, 701, 702]),
 ];
 
 #[test]
@@ -903,7 +903,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 343);
+    assert_eq!(manifest.collection.features.len(), 344);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1181,7 +1181,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 152);
+    assert_eq!(components, 153);
 }
 
 #[test]
@@ -1955,9 +1955,16 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     assert_eq!(store_vigilance.decision, Decision::Default);
     assert_eq!(store_vigilance.readiness, Readiness::Ready);
     assert!(store_vigilance.selected);
+    let grouped_proficiencies = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-702")
+        .unwrap();
+    assert_eq!(grouped_proficiencies.decision, Decision::Default);
+    assert_eq!(grouped_proficiencies.readiness, Readiness::Ready);
+    assert!(grouped_proficiencies.selected);
     assert_eq!(
         evaluation.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 701][..])
+        Some(&[470, 690, 701, 702][..])
     );
 
     for eeex_feature_id in [
@@ -1978,6 +1985,13 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
             "{eeex_feature_id}"
         );
     }
+    let proficiencies_feature = manifest
+        .collection
+        .features
+        .iter()
+        .find(|feature| feature.id == "feature:chriz-bg-modpack:component-702")
+        .unwrap();
+    assert!(proficiencies_feature.requires.is_empty());
     assert!(!manifest.collection.features.iter().any(|feature| matches!(
         feature.id.as_str(),
         "feature:chriz-bg-modpack:component-695"
@@ -1994,21 +2008,26 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let quickloot_eval = evaluate(&manifest, &with_quickloot).unwrap();
     assert_eq!(
         quickloot_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 696, 701][..])
+        Some(&[470, 690, 696, 701, 702][..])
     );
 
-    for disabled in ["mod:chriz-bg-modpack", "mod:eeex"] {
-        let mut selection = Selection::defaults("windows");
-        selection.set_feature(disabled, false);
-        let changed = evaluate(&manifest, &selection).unwrap();
-        assert!(
-            changed
-                .plan
-                .components_for("chriz-bg-modpack-main")
-                .is_none(),
-            "{disabled}"
-        );
-    }
+    let mut mod_off = Selection::defaults("windows");
+    mod_off.set_feature("mod:chriz-bg-modpack", false);
+    assert!(evaluate(&manifest, &mod_off)
+        .unwrap()
+        .plan
+        .components_for("chriz-bg-modpack-main")
+        .is_none());
+
+    let mut eeex_off = Selection::defaults("windows");
+    eeex_off.set_feature("mod:eeex", false);
+    assert_eq!(
+        evaluate(&manifest, &eeex_off)
+            .unwrap()
+            .plan
+            .components_for("chriz-bg-modpack-main"),
+        Some(&[702][..])
+    );
 
     for (choice_id, expected_id) in [
         ("feature:chriz-bg-modpack:component-699", 699u32),
@@ -2022,7 +2041,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
         let picked = evaluate(&manifest, &selection).unwrap();
         assert_eq!(
             picked.plan.components_for("chriz-bg-modpack-main"),
-            Some(&[470, 690, expected_id, 701][..])
+            Some(&[470, 690, expected_id, 701, 702][..])
         );
     }
 
@@ -2032,7 +2051,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let conflict_eval = evaluate(&manifest, &both).unwrap();
     assert_eq!(
         conflict_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 701][..])
+        Some(&[470, 690, 701, 702][..])
     );
     assert!(
         !conflict_eval

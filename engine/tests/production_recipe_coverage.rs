@@ -333,11 +333,12 @@ fn eet_end_is_the_core_tail_anchor_and_only_the_scroll_policy_follows_buffbot() 
         .expect("one run before post-EET tail");
     assert_eq!(last_before_post_eet.run_id, "eet-end-bg2");
     assert_eq!(last_before_post_eet.mod_id, "eet-end");
-    // Modpack scroll policy 430 hashes the final scrolls and the spells they cast,
-    // so its own run follows BuffBot and every other spell/item writer (October 13).
+    // Modpack scroll policy 430 hashes the final scrolls and the spells they cast, and
+    // classic grouped weapon proficiencies 702 remaps proficiencies after every item/kit mod,
+    // so both follow BuffBot and every other spell/item/kit writer.
     let (last, rest) = manifest.collection.runs.split_last().expect("one run");
     assert_eq!(last.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(last.components, [430]);
+    assert_eq!(last.components, [430, 702]);
     let buffbot = rest.last().expect("BuffBot before the scroll policy");
     assert_eq!(buffbot.run_id, "buffbot-bg2");
     assert_eq!(buffbot.mod_id, "buffbot");

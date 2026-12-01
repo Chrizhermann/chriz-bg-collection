@@ -89,10 +89,11 @@ LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 303, 361})
 # alpha.14 with alpha.15, which declares Marek's Boomerang Dagger 670 between 660 and 650;
 # alpha.16 keeps that declaration; alpha.17 adds 680 after 670; alpha.18 adds 470 after 460;
 # alpha.19 adds 695 after 680; alpha.20/alpha.21 add 696, 697, 698 after 695; alpha.22 adds 699, 700;
-# alpha.23 adds 136 after 135 and offers Fast Traps 690 after 680; alpha.24 adds 701 after 700.
-SUCCESSORS["chriz-bg-modpack"] = "chriz-bg-modpack-0.2.0-alpha.24"
-LATER_COMPONENTS["chriz-bg-modpack"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701}
-LATER_ROWS["CHRIZ-BG-MODPACK"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701}
+# alpha.23 adds 136 after 135 and offers Fast Traps 690 after 680; alpha.24 adds 701 after 700;
+# alpha.25 adds 702 after 430.
+SUCCESSORS["chriz-bg-modpack"] = "chriz-bg-modpack-0.2.0-alpha.25"
+LATER_COMPONENTS["chriz-bg-modpack"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702}
+LATER_ROWS["CHRIZ-BG-MODPACK"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702}
 # Per mod: the new pin, the superseded pin (kept as history), its tag, the archive name and
 # the catalog that lists the mod's components.
 PINS = {
