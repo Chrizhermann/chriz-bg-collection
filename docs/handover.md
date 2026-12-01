@@ -2,6 +2,44 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 2 — Chriz Easy BG 0.1.9 (0.1.6) and Chriz Easy IWD 0.1.23 (0.1.30) released
+
+Published from [main at 23f7ca79](https://github.com/Chrizhermann/chriz-bg-collection/commit/23f7ca797cc19a980312970fad2141d29fef9364)
+after [PR #185](https://github.com/Chrizhermann/chriz-bg-collection/pull/185) (`f5573a23` +
+`ddfbd174` + `daae4e72`). Both GitHub releases (`v0.1.9` and `v0.1.23`), both updater feeds
+(`alpha/latest.json` and `updates/latest.json`), distribution `README.md` updates
+([`b020b6c`](https://github.com/Chrizhermann/chriz-easy-bg/commit/b020b6c4d18ad23a86dc2e4d27f46ac5e9ff2900)
+and [`2dabf18`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/2dabf182df90f596b69656020c14530e0218b706)),
+and [website PR #130](https://github.com/Chrizhermann/twitch-setup-chriz/pull/130) went live and
+passed anonymous SHA-256 verification.
+
+- **Signing key recovery & Vaultwarden backup:** Located `cebg-updater.key` (+ `.pub`, key ID
+  `ED83D2CF9EBBBCD9`) intact in the Codex MSIX `LocalCache` virtualization folder and
+  `chriz-easy-iwd-updater.key` (+ `.pub`) in the Claude MSIX `LocalCache`, restored both to their
+  canonical `%LOCALAPPDATA%\Chriz Easy <BG|IWD> Developer\signing\` directories, and backed up the
+  BG key pair into personal Vaultwarden.
+- **Chriz Easy BG 0.1.9** bundles collection **0.1.6** (**480 default components across 71 install
+  runs and 57 mods**):
+  - Pins **Chriz BG Modpack `v0.2.0-alpha.26`** (upgrades the mandatory 2.7 legacy UI translation
+    shim in component `640` to a two-way `getUiString` <-> `_G.t` bridge fixing **Dragonspear UI++
+    `22.01.3`** EET startup), alongside **Classic Grouped Weapon Proficiencies** (`702`, default ON),
+    **Merchant Vigilance, Store Stealing & Fence Economy** (`701`, default ON), and **BG Rebalance
+    `v0.8.14`** insect-swarm aura immunity (`303`, default ON).
+  - `Chriz.Easy.BG_0.1.9_x64-setup.exe` (7,244,040 bytes), SHA-256
+    `fa4625ef883b77540132bff8d0d9ee35a2ad6b8bc8e37c3f9204ea1a371371b3`; `alpha/latest.json` (978
+    bytes), SHA-256 `79f669e3ae78a2709fdc774933549596f77503d0b88bb4492d2c580d835f11ae`.
+  - [Package acceptance](package-acceptance-0.1.9-2026-12-02.md) and
+    [release notes](release-notes-0.1.9.md).
+- **Chriz Easy IWD 0.1.23** bundles collection **0.1.30** (hotpatch base `iwd-0.1.30`
+  `12b99225b79a856dd5e3e5d8e3f495fc78a2c5444545b9a2c228be24768c711b`, **153 default components
+  across 37 install runs and 36 mods**, **18 companions**), synchronizing on **Chriz BG Modpack
+  `v0.2.0-alpha.26`**.
+  - `Chriz.Easy.IWD_0.1.23_x64-setup.exe` (7,155,618 bytes), SHA-256
+    `8efd677446d8dbef6f6f2d974ef0f78029f91ee4f8073cf62a67bb5d287c18e3`; `updates/latest.json` (991
+    bytes), SHA-256 `f5b4042fe2a7880a8eaf6b891549931c7fce363fe99ea6bf2c42147731756a29`.
+  - [Package acceptance](package-acceptance-iwd-0.1.23-2026-12-02.md) and
+    [release notes](release-notes-iwd-0.1.23.md).
+
 ## December 1 — Chriz Easy IWD 0.1.22 (collection 0.1.29) released
 
 Published from [main at 147fb25](https://github.com/Chrizhermann/chriz-bg-collection/commit/147fb2524d416c58d759f7891b5d63a27940fc17)
@@ -26,13 +64,9 @@ and passed anonymous SHA-256 verification.
     `4751eb46eb3bb1c9e1ca30a71ff1bd7ee37ad46bfcbf41d49b2ad422a85a4b2e`.
   - [Package acceptance](package-acceptance-iwd-0.1.22-2026-12-01.md) and
     [release notes](release-notes-iwd-0.1.22.md).
-- **Chriz Easy BG 0.1.9** readiness: `Chriz BG Modpack v0.2.0-alpha.25` (`701` & `702` default ON;
-  `385` base / `480` curated default components) and `BG Rebalance v0.8.14` (`303`) are pinned on
-  `main`; packaging and publishing `Chriz Easy BG 0.1.9` waits only on `cebg-updater.key` (not
-  present on disk or in Bitwarden).
-- **Next own-mod pin ready:** `Chriz BG Modpack v0.2.0-alpha.26` (`640` BG-only Dragonspear UI++
-  startup fix, published `2026-12-01T14:40:22Z` while `0.1.22` was being packaged) is available
-  for the next pin.
+- **Chriz Easy BG 0.1.9** readiness: resolved in the December 2 release above after restoring
+  `cebg-updater.key` from the Codex MSIX `LocalCache` and backing it up to Vaultwarden.
+- **Next own-mod pin:** synced to `Chriz BG Modpack v0.2.0-alpha.26` across both installers.
 
 ## December 1 — Chriz Easy IWD 0.1.21 (collection 0.1.28) released
 
