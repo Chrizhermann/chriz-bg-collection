@@ -54,7 +54,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertNotIn(100, actual["eet-initialize-bg2"])
         # The October 13 intake adds Modpack 237/238/660 and SoD 177/198/285 and
         # moves scroll policy 430 into its own final run.
-        self.assertEqual(actual["chriz-bg-modpack-scrolls-bg2"], [430])
+        # December 1 intake (Modpack alpha.25) adds Classic Grouped Weapon Proficiencies 702 after 430.
+        self.assertEqual(actual["chriz-bg-modpack-scrolls-bg2"], [430, 702])
         # The October 14 intake adds default Modpack 230-234, Rebalance 331/332,
         # SCS 3021 and Tweaks 3220/3500/3510; October 16 makes all UB rows optional.
         # The October 20 intake (Modpack alpha.13) adds default EET join XP 239.
@@ -112,7 +113,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(697, actual["chriz-bg-modpack-bg2"])
         self.assertIn(698, actual["chriz-bg-modpack-bg2"])
         self.assertIn(701, actual["chriz-bg-modpack-bg2"])
-        self.assertEqual(self.result["componentCount"], 479)
+        self.assertIn(702, actual["chriz-bg-modpack-scrolls-bg2"])
+        self.assertEqual(self.result["componentCount"], 480)
         self.assertEqual(len(actual), 71)
 
     def test_contains_only_public_credit_fields_and_distinct_versions(self) -> None:

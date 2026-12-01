@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.29"
+published_at = "2026-12-01T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.28"
+
+[[changes]]
+id = "chriz-bg-modpack-0.2.0-alpha.25"
+title = "Chriz BG Modpack v0.2.0-alpha.25 enables Classic Grouped Weapon Proficiencies (702)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.25 (was v0.2.0-alpha.24), adding pure-WeiDU default component 702 (Classic Grouped Weapon Proficiencies: 9 classic weapon groups while keeping all 4 fighting styles unchanged, dynamically remapping installed items, creatures, companions, CLAB kits, and UI text) after 701 in chriz-bg-modpack-main alongside mandatory 470, defaults 690 and 701, optional 696, and optional mutually exclusive 699/700."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.24",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.25",
+  "feature:mod:chriz-bg-modpack",
+  "feature:feature:chriz-bg-modpack:component-702",
+  "run:chriz-bg-modpack-main",
+]

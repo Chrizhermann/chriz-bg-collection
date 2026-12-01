@@ -320,7 +320,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # November 27: alpha.19 adds BG1 early-party XP boost 695.
             # November 27: alpha.21 adds 696 (Challenge Mode Quick Loot), 697, and 698;
             # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.24")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.25")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -497,8 +497,9 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # requiring EEex) after 695; alpha.22 adds optional mutually exclusive 699 and 700;
                 # Nov 29 intake (Rebalance v0.8.13 + Modpack alpha.23) adds Rebalance 102 and
                 # Modpack 136/690 as defaults; Modpack alpha.24 adds default 701;
-                # Nov 30 Rebalance v0.8.14 adds default 303 after 421.
-                "d8d14a33a747f51f1884e5f5e326f93d26d757f51ad47b9af45fa6eaad6f4ff7",
+                # Nov 30 Rebalance v0.8.14 adds default 303 after 421;
+                # Dec 1 Modpack alpha.25 adds default pure-WeiDU 702 after 430.
+                "3c687fab1417d990f313b0ad896675cb1225ab4f61264423a1c49d8aeafde582",
             )
 
             legacy_bg1npc_groups = {

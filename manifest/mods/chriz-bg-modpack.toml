@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.24"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.25"
 name = "chriz-bg-modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -229,6 +229,10 @@ name = "Inventory: keep game unpaused in Inventory during combat only (BG:EE, So
 [[components]]
 id = 701
 name = "Merchant Vigilance, Store Stealing & Fence Economy (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
+
+[[components]]
+id = 702
+name = "Classic Grouped Weapon Proficiencies: 9 weapon groups and 4 fighting styles (BG:EE, SoD, BG2:EE, EET, IWD:EE)"
 
 [[components]]
 id = 650

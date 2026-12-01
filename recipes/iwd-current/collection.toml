@@ -394,15 +394,16 @@ phase = "main"
 components = [303, 361]
 args = []
 
-# Chriz BG Modpack v0.2.0-alpha.24: mandatory RAW spell-scroll learning fix (470), default Fast
+# Chriz BG Modpack v0.2.0-alpha.25: mandatory RAW spell-scroll learning fix (470), default Fast
 # Traps (690), optional Challenge Mode combat Quick Loot disable (696), optional mutually
-# exclusive unpaused-inventory choices (699 always / 700 combat only), and default Merchant
-# Vigilance, Store Stealing & Fence Economy (701). All require EEex (#1).
+# exclusive unpaused-inventory choices (699 always / 700 combat only), default Merchant
+# Vigilance, Store Stealing & Fence Economy (701) — all requiring EEex (#1) — plus default
+# Classic Grouped Weapon Proficiencies (702, pure WeiDU).
 [[runs]]
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700, 701]
+components = [470, 690, 696, 699, 700, 701, 702]
 args = []
 
 # Needs EEex #1 and #8 at install time.
@@ -4951,7 +4952,7 @@ requires = ["feature:eeex:component-1"]
 [[features]]
 id = "mod:chriz-bg-modpack"
 title = "Chriz BG Modpack"
-description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
+description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), restores classic 9-group weapon proficiencies (702), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
 category = "rules"
 source_label = "Chriz BG Modpack"
 decision = "default"
@@ -5034,3 +5035,14 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 701 }]
 requires = ["feature:eeex:component-1"]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-702"
+title = "Classic grouped weapon proficiencies"
+description = "Restores classic 9-group weapon proficiencies (Large Swords, Curved Blades, Small Swords, Blunt Weapons, Spiked Weapons, Axes, Polearms, Bows, Missile Weapons) across Icewind Dale while keeping the 4 fighting styles unchanged. Dynamically remaps items, creatures, companions, CLAB kits, and UI text via pure WeiDU."
+category = "rules"
+source_label = "Chriz BG Modpack"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 702 }]

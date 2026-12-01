@@ -10,8 +10,8 @@ use bg_engine::Manifest;
 const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620,
-    630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 650,
-    651, 652,
+    630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702,
+    650, 651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -76,8 +76,12 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-modpack"].artifact_id;
     // November 29: alpha.24 adds Store Vigilance & Fence 701; alpha.23 and earlier stay as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.24");
+    // December 1: alpha.25 adds default pure-WeiDU Classic Grouped Weapon Proficiencies 702.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.25");
     let artifact = &manifest.artifacts[artifact_id];
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.24"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.23"));
@@ -108,22 +112,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.24");
+    assert_eq!(artifact.version, "0.2.0-alpha.25");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.24");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.25");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.24/chriz-bg-modpack-v0.2.0-alpha.24.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.25/chriz-bg-modpack-v0.2.0-alpha.25.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.24.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.25.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(9_638_379));
+    assert_eq!(artifact.source.expected_length, Some(9_651_134));
     assert_eq!(
         artifact.source.sha256,
-        "d3e49f697ff2ea944829b73786c4170b4dd4f11afbbe8fe39bd6e50e97782368"
+        "dab7c9afa04950143568a68067fce760eedebd0bd6b1743d1882d4827d0be213"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -193,14 +197,14 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     // October 26: alpha.13's chapter caps 652 follow 651, the alternative they exclude.
     assert_eq!(runs[campaign_xp].components, [650, 651, 652]);
     assert_eq!(runs[scrolls].phase, Phase::PostEetEnd);
-    assert_eq!(runs[scrolls].components, [430]);
+    assert_eq!(runs[scrolls].components, [430, 702]);
     assert_eq!(runs[edwin].phase, Phase::Main);
     assert_eq!(runs[edwin].components, [236]);
     assert_eq!(runs[baeloth].phase, Phase::PostEetEnd);
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.24");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.25");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");
@@ -264,7 +268,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 23: RAW specialist spell-scroll learning fix 470 (alpha.18 pin).
     for component in [
         110, 135, 136, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234,
-        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701,
+        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701, 702,
     ] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
@@ -381,7 +385,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
         evaluation
             .plan
             .components_for("chriz-bg-modpack-scrolls-bg2"),
-        Some(&[430][..])
+        Some(&[430, 702][..])
     );
     assert_eq!(
         evaluation
@@ -478,6 +482,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 29 adds Rebalance Ducal Palace Coronation 102 and Modpack 136/690, bringing base
     // to 379 (with Modpack 697/698 already counted above -> +3 = 382? Wait, test asserts plan count):
     // November 30 adds BG Rebalance Fire Shield insect-swarm immunity 303 (+1 -> 384).
+    // December 1 adds Modpack Classic Grouped Weapon Proficiencies 702 (+1 -> 385).
     assert_eq!(
         evaluation
             .plan
@@ -485,7 +490,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        384
+        385
     );
 }
 

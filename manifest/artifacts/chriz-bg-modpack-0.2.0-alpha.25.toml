@@ -1,15 +1,15 @@
-id = "chriz-bg-modpack-0.2.0-alpha.24"
+id = "chriz-bg-modpack-0.2.0-alpha.25"
 name = "chriz-bg-modpack"
-version = "0.2.0-alpha.24"
+version = "0.2.0-alpha.25"
 acquisition = "fetch-only"
 
 [source]
 kind = "github-release"
-url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.24/chriz-bg-modpack-v0.2.0-alpha.24.zip"
-reference = "v0.2.0-alpha.24"
-expected_filename = "chriz-bg-modpack-v0.2.0-alpha.24.zip"
-expected_length = 9638379
-sha256 = "d3e49f697ff2ea944829b73786c4170b4dd4f11afbbe8fe39bd6e50e97782368"
+url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.25/chriz-bg-modpack-v0.2.0-alpha.25.zip"
+reference = "v0.2.0-alpha.25"
+expected_filename = "chriz-bg-modpack-v0.2.0-alpha.25.zip"
+expected_length = 9651134
+sha256 = "dab7c9afa04950143568a68067fce760eedebd0bd6b1743d1882d4827d0be213"
 redirect_hosts = ["release-assets.githubusercontent.com"]
 
 [archive]
@@ -28,5 +28,5 @@ max_compression_ratio = 100
 [provenance]
 homepage = "https://github.com/Chrizhermann/chriz-bg-modpack"
 license = "MIT"
-url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.24"
-reviewed_on = "2026-11-29"
+url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.25"
+reviewed_on = "2026-12-01"

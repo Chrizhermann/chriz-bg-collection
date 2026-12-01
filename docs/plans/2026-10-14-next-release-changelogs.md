@@ -71,6 +71,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Chriz IWD Party AI** (Chriz IWD Party AI v0.1.0 component 0, Default in Chriz Easy IWD). Restores BG-style Advanced AI controls (`BDDEFAI.BCS` and `UI.MENU` Smart Script options) and repairs player scripts so idle AI actions never interrupt manual player commands or Shamanic Dance.
 - **Merchant Vigilance, Store Stealing & Fence Economy** (Chriz BG Modpack component 701, Default in BG and IWD, requires EEex). Replaces exploitable shop stealing with four store security tiers (`Tier I`–`IV`), S-curve `Pick Pockets` checks against value and bulk (relieved by `Bags of Holding`), four visible vigilance stages (`Unnoticed`, `Watched`, `On Alert`, `Locked Down`) with persistent ledgers and anti-rest XP/purchase decay, no-reload-safe fines and shop bans instead of town-wide hostility, stack-laundering protection, and underworld fences (`-20%` commission in BG; `-65%` frontier commission in IWD across The Root Cellar in Kuldahar, Dirty Llew, Nym, and Hobart, plus a relocated non-overlapping `Steal` button). Toggleable in `EEex Options -> Store & Fence`.
 - **Fire Shield, Salamander & Elemental Transformation immunity to insect swarms** (BG Rebalance component 303, Default in BG and IWD). Protects creatures and shapeshifted characters shrouded in any Fire Shield, Frost Shield, Aura of Flaming Death, or Salamander/Elemental flame or frost aura against *Summon Insects*, *Insect Plague*, *Creeping Doom*, and dragon insect swarms, and immediately disperses active insect swarms on shield activation.
+- **Classic Grouped Weapon Proficiencies** (Chriz BG Modpack component 702, Default in BG and IWD, pure WeiDU). Restores classic 9-group weapon proficiencies (*Large Swords*, *Curved Blades*, *Small Swords*, *Blunt Weapons*, *Spiked Weapons*, *Axes*, *Polearms*, *Bows*, and *Missile Weapons*, plus unchanged fighting styles) dynamically across items, creatures, companion join levels, CLAB kits, and UI text after all item and kit mods.
 
 ### Mod versions
 
@@ -80,7 +81,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - BG Rebalance v0.8.14 (was v0.8.13), both Chriz Easy BG recipes (adds default 303 alongside 102 and 361) and Chriz Easy IWD (adds default 303 before 361).
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
-- Chriz BG Modpack v0.2.0-alpha.24 (was v0.2.0-alpha.23), both Chriz Easy BG recipes (adds default 701 alongside defaults 136, 470, 690, 695, 697, and 698, optional Challenge Mode 680 and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (adds default 701 alongside mandatory 470, default 690, optional 696, and optional mutually exclusive 699/700; keeps 136, 695, 697, 698 BG-only).
+- Chriz BG Modpack v0.2.0-alpha.25 (was v0.2.0-alpha.24), both Chriz Easy BG recipes (adds default pure-WeiDU 702 after 430 alongside defaults 136, 470, 690, 695, 697, 698, and 701, optional Challenge Mode 680 and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (adds default pure-WeiDU 702 after 701 alongside mandatory 470, defaults 690 and 701, optional 696, and optional mutually exclusive 699/700; keeps 136, 695, 697, 698 BG-only).
 
 ### Notes for the release integrator
 

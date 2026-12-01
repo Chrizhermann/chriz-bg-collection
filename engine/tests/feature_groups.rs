@@ -463,6 +463,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on November 30 to BG Rebalance v0.8.14 (PR #30): adds default Fire Shield,
     // Salamander & Elemental Transformation insect-swarm immunity 303; undoing 303 and restoring
     // v0.8.13 reproduces `alpha24_digests`.
+    // Pinned on December 1 to Modpack v0.2.0-alpha.25 (PR #33): adds default pure-WeiDU Classic
+    // Grouped Weapon Proficiencies 702 after 430 in chriz-bg-modpack-scrolls-bg2; undoing 702 and
+    // restoring alpha.24 reproduces `rebalance_0814_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
@@ -476,6 +479,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const UNPAUSED_INVENTORY_ALWAYS: &str = "feature:chriz-bg-modpack:component-699";
     const UNPAUSED_INVENTORY_COMBAT: &str = "feature:chriz-bg-modpack:component-700";
     const STORE_VIGILANCE: &str = "feature:chriz-bg-modpack:component-701";
+    const GROUPED_PROFICIENCIES: &str = "feature:chriz-bg-modpack:component-702";
     const EET_WORLD_PROGRESSION: &str = "feature:chriz-bg-modpack:component-680";
     const EET_WORLD_PROGRESSION_DEFAULT_TITLE: &str =
         "Story-consistent EET campaign boundaries and SoD backtracking";
@@ -493,6 +497,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        rebalance_0814_digests,
         alpha24_digests,
         alpha23_digests,
         alpha22_digests,
@@ -508,6 +513,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "c46b49f88a799330274a729d034f98219eb0b878e1c1603bf6b0763d3c3fcf1b",
+                "15e215a508fe7a44306ee71ca02a3b6f8e4b01c7acc672ebb0e14b49a326a4e7",
+                "cff81f6b21f7ed7fd62c31d76c83cc62d33f4a198142974640b0dc921b54b44f",
+            ],
             [
                 "32dfa212bed80d24347476d023ffe5d713a08591214aa50c5cd50e454ddc70c1",
                 "d47880fcf0c2258547a037118625738d56e25e005b6c03c38fe22423aa1207fe",
@@ -572,6 +582,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "57fb858009b07a534774e443063c34cc79dcef4d0ec0a0486ebc37e45c396e03",
+                "5229b94dda6b74692bd677ee8d2f81fdeaf7a8a65769bd8195f2909000e8c682",
+                "546f4f5ade0dd5f2bcef553554e898e8c0684f5c94d89a737ec8ef38d28ad553",
+            ],
             [
                 "759a2e019837c27d157bdb81a20da63e00eb8ac796016e5f25e8dba3ccab94da",
                 "708278c53bcb845a200cc9230b5be2d10d911fde5b3c6ac264c0a72088e7e94a",
@@ -641,6 +656,44 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.25 -> alpha.24 (removing Classic Grouped Weapon Proficiencies 702)
+        // must reproduce `rebalance_0814_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.25");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.24".to_owned();
+        let components_before = modpack.components.len();
+        modpack.components.retain(|component| component.id != 702);
+        assert_eq!(modpack.components.len() + 1, components_before);
+        let modpack_scrolls_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+            .unwrap();
+        let run_components_before = modpack_scrolls_run.components.len();
+        modpack_scrolls_run.components.retain(|id| *id != 702);
+        assert_eq!(
+            modpack_scrolls_run.components.len() + 1,
+            run_components_before
+        );
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != GROUPED_PROFICIENCIES);
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended
+            .selections
+            .remove(GROUPED_PROFICIENCIES)
+            .is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            rebalance_0814_digests,
+            "{dir} without Modpack alpha.25"
         );
 
         // Undoing BG Rebalance v0.8.14 -> v0.8.13 (removing 303) must reproduce `alpha24_digests`.
