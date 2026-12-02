@@ -1019,7 +1019,7 @@ fn release_0_1_8_supersedes_0_1_7_with_modpack_704_combat_targeting_qol() {
         .find(|snapshot| snapshot["version"] == "0.1.8")
         .expect("the 0.1.8 differences are recorded");
     assert_eq!(snapshot["from_commit"], "fc086ed");
-    assert_eq!(snapshot["to_commit"], "0000000");
+    assert_eq!(snapshot["to_commit"], "e96e6ec");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 3);
     ensure_change_coverage(&differences, &ledger).unwrap();

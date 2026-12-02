@@ -777,7 +777,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _MODPACK_ALPHA28_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "e96e6ececd58975d343a4d6676b79d50c7aa007f",
     "test_artifact": "tools/tests/test_dec02_modpack_alpha28_combat_qol_recipe.py",
     "date": "2026-12-02",
     "scope": "Static alpha.28 pin (adding default EEex component 704 Combat & Targeting Quality of Life across both Chriz Easy BG chriz-bg-modpack-scrolls-bg2 and Chriz Easy IWD chriz-bg-modpack-main while preserving all earlier choices), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.28-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
