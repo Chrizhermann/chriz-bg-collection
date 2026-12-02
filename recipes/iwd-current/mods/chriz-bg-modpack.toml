@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.27"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.28"
 name = "Chriz BG Modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -37,3 +37,7 @@ name = "Classic Grouped Weapon Proficiencies: 9 weapon groups and 4 fighting sty
 [[components]]
 id = 703
 name = "Spell & buff-expiry audio leveling: quiet Grease/Web loops, leveled WAVs, and EEex sound deduplication (BG:EE, SoD, BG2:EE, EET, IWD:EE)"
+
+[[components]]
+id = 704
+name = "Combat & Targeting Quality of Life: ranged weapon depletion safety, quick-weapon target retention, item round refund, and 4:3 isometric cones (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"

@@ -35,7 +35,8 @@ WORLD_PROGRESSION_RUN = "chriz-bg-modpack-bg2"
 # November 30 adds Rebalance 303.
 # December 1 adds Modpack 702.
 # December 2 adds Modpack 703.
-PROFILES = {"manifest": 386, "recipes/curated-full-current": 481}
+# December 2 adds Modpack 704.
+PROFILES = {"manifest": 387, "recipes/curated-full-current": 482}
 
 
 def _load(path: Path) -> dict:

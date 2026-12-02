@@ -321,7 +321,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # November 27: alpha.21 adds 696 (Challenge Mode Quick Loot), 697, and 698;
             # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
             # December 2: alpha.27 adds default 703 (Leveled Spell Audio & Rest Buff-Expiry Coalescing).
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.27")
+            # December 2: alpha.28 adds default EEex 704 (Combat & Targeting Quality of Life).
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.28")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -501,7 +502,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # Nov 30 Rebalance v0.8.14 adds default 303 after 421;
                 # Dec 1 Modpack alpha.25 adds default pure-WeiDU 702 after 430.
                 # Dec 2 Modpack alpha.27 adds default 703 after 702.
-                "0352f763f62227f8ef8a5e53553c4ce264833b2df936575e3081d80c6ead363c",
+                # Dec 2 Modpack alpha.28 adds default EEex 704 after 703.
+                "eefc330614409356519d58510468e560177580a0db22a513229ce8bfe89e6ca2",
             )
 
             legacy_bg1npc_groups = {
@@ -837,8 +839,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "7c9f17ea12e9d6ca50226213f0ede622d3713b8ccf0489345d3e337b9c40b6a4",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.7")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.8")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

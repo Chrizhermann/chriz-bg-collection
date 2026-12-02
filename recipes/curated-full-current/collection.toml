@@ -674,7 +674,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430, 702, 703]
+components = [430, 702, 703, 704]
 args = []
 
 [[features]]
@@ -6357,6 +6357,19 @@ decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 703 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-704"
+title = "Combat & targeting quality of life"
+description = "Prevents bare-fist melee charges when ranged ammo or summoned weapons run out by switching to backup ammo or weapons and halting active Attack orders, preserves your current attack target across manual Quick Weapon switches, refunds the 6-second personal round when an item, wand, scroll, or potion windup is cancelled before delivery, and aligns cone spells and AoE targeting overlays in true 4:3 isometric ground space. Requires EEex."
+category = "convenience"
+source_label = "Collection fixes and NPC defaults"
+group_label = "chriz-bg-modpack: Gameplay tweaks"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 704 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

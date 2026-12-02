@@ -93,13 +93,15 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // November 30: Rebalance v0.8.14 adds Fire Shield / Salamander insect-swarm immunity 303.
         // December 1: Modpack alpha.25 adds default pure-WeiDU Classic Grouped Weapon Proficiencies 702.
         // December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
-        481
+        // December 2: Modpack alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex).
+        482
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
-    // all item/kit/companion/randomizer mods, and 703 applies leveled spell audio after BuffBot.
+    // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, and 704 installs
+    // Combat & Targeting Quality of Life hooks after BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
     assert_eq!(tail.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(tail.components, vec![430, 702, 703]);
+    assert_eq!(tail.components, vec![430, 702, 703, 704]);
     let buffbot = rest.last().unwrap();
     assert_eq!(buffbot.mod_id, "buffbot");
     assert_eq!(buffbot.components, vec![1, 0]);

@@ -921,12 +921,6 @@ fn release_0_1_7_supersedes_0_1_6_with_modpack_703_spell_audio_leveling() {
     assert_eq!(ledger, source);
     assert_eq!(ledger.version, "0.1.7");
     assert_eq!(ledger.published_at, "2026-12-02T00:00:00Z");
-    assert_eq!(
-        bg_engine::cli::recipe_release_version(&curated)
-            .unwrap()
-            .as_deref(),
-        Some("0.1.7")
-    );
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.6"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
 
@@ -961,6 +955,71 @@ fn release_0_1_7_supersedes_0_1_6_with_modpack_703_spell_audio_leveling() {
         .expect("the 0.1.7 differences are recorded");
     assert_eq!(snapshot["from_commit"], "ddfbd17");
     assert_eq!(snapshot["to_commit"], "fc086ed");
+    let differences = snapshot_differences(&snapshot);
+    assert_eq!(differences.len(), 3);
+    ensure_change_coverage(&differences, &ledger).unwrap();
+    assert_eq!(
+        ledger
+            .changes
+            .iter()
+            .flat_map(|change| change.covers.iter().map(String::as_str))
+            .collect::<BTreeSet<_>>(),
+        differences
+            .iter()
+            .map(|difference| difference.subject.as_str())
+            .collect::<BTreeSet<_>>()
+    );
+}
+
+#[test]
+fn release_0_1_8_supersedes_0_1_7_with_modpack_704_combat_targeting_qol() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let curated = root.join("recipes/curated-full-current");
+    let ledger = load_release(&curated.join("releases/v0.1.8/ledger.toml")).unwrap();
+    let source = load_release(&root.join("manifest/releases/v0.1.8/ledger.toml")).unwrap();
+    assert_eq!(ledger, source);
+    assert_eq!(ledger.version, "0.1.8");
+    assert_eq!(ledger.published_at, "2026-12-02T09:00:00Z");
+    assert_eq!(
+        bg_engine::cli::recipe_release_version(&curated)
+            .unwrap()
+            .as_deref(),
+        Some("0.1.8")
+    );
+    assert_eq!(ledger.supersedes.as_deref(), Some("0.1.7"));
+    assert_eq!(ledger.minimum_app_version, "0.1.2");
+
+    let current = classify_updates("0.1.7", "0.1.2", std::slice::from_ref(&ledger)).unwrap();
+    assert_eq!(current.latest_version.as_deref(), Some("0.1.8"));
+    assert_eq!(
+        current.disposition,
+        UpdateDisposition::DeferredForNextPlaythrough
+    );
+    assert_eq!(current.changes, ledger.changes);
+    assert_eq!(ledger.changes.len(), 1);
+    assert!(ledger.changes.iter().all(|change| {
+        change.save_applicability == SaveApplicability::NextPlaythrough
+            && change.urgency == Urgency::Informational
+    }));
+
+    let v017 = load_release(&curated.join("releases/v0.1.7/ledger.toml")).unwrap();
+    let skipped = classify_updates("0.1.6", "0.1.2", &[ledger.clone(), v017.clone()]).unwrap();
+    assert_eq!(skipped.latest_version.as_deref(), Some("0.1.8"));
+    assert_eq!(
+        skipped.disposition,
+        UpdateDisposition::DeferredForNextPlaythrough
+    );
+    assert_eq!(
+        skipped.changes,
+        [v017.changes, ledger.changes.clone()].concat()
+    );
+
+    let snapshot = released_snapshots()
+        .into_iter()
+        .find(|snapshot| snapshot["version"] == "0.1.8")
+        .expect("the 0.1.8 differences are recorded");
+    assert_eq!(snapshot["from_commit"], "fc086ed");
+    assert_eq!(snapshot["to_commit"], "e96e6ec");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 3);
     ensure_change_coverage(&differences, &ledger).unwrap();

@@ -56,7 +56,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         # moves scroll policy 430 into its own final run.
         # December 1 intake (Modpack alpha.25) adds Classic Grouped Weapon Proficiencies 702 after 430.
         # December 2 intake (Modpack alpha.27) adds Leveled Spell Audio & Rest Buff-Expiry Coalescing 703 after 702.
-        self.assertEqual(actual["chriz-bg-modpack-scrolls-bg2"], [430, 702, 703])
+        # December 2 intake (Modpack alpha.28) adds Combat & Targeting Quality of Life 704 after 703.
+        self.assertEqual(actual["chriz-bg-modpack-scrolls-bg2"], [430, 702, 703, 704])
         # The October 14 intake adds default Modpack 230-234, Rebalance 331/332,
         # SCS 3021 and Tweaks 3220/3500/3510; October 16 makes all UB rows optional.
         # The October 20 intake (Modpack alpha.13) adds default EET join XP 239.
@@ -116,7 +117,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(701, actual["chriz-bg-modpack-bg2"])
         self.assertIn(702, actual["chriz-bg-modpack-scrolls-bg2"])
         self.assertIn(703, actual["chriz-bg-modpack-scrolls-bg2"])
-        self.assertEqual(self.result["componentCount"], 481)
+        self.assertIn(704, actual["chriz-bg-modpack-scrolls-bg2"])
+        self.assertEqual(self.result["componentCount"], 482)
         self.assertEqual(len(actual), 71)
 
     def test_contains_only_public_credit_fields_and_distinct_versions(self) -> None:
@@ -125,7 +127,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         recipe_version = json.loads((self.recipe / "release.json").read_text(encoding="utf-8"))["version"]
         self.assertEqual(self.result["applicationVersion"], app_version)
         self.assertEqual(self.result["recipeVersion"], recipe_version)
-        self.assertEqual(recipe_version, "0.1.7")
+        self.assertEqual(recipe_version, "0.1.8")
         encoded = json.dumps(self.result).lower()
         for forbidden in ("artifact_id", "source_reference", "expected_filename", ".zip", ".iemod", "c:\\\\", "creator-full"):
             self.assertNotIn(forbidden, encoded)

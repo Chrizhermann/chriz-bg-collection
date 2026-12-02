@@ -636,6 +636,7 @@ mod tests {
                             | "iwd-0.1.29"
                             | "iwd-0.1.30"
                             | "iwd-0.1.31"
+                            | "iwd-0.1.32"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -654,6 +655,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.29").is_some());
         assert!(catalog.base("iwd-0.1.30").is_some());
         assert!(catalog.base("iwd-0.1.31").is_some());
+        assert!(catalog.base("iwd-0.1.32").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")

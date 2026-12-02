@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.7"
+RECIPE_VERSION = "0.1.8"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -92,7 +92,7 @@ NATIVE_RUN_ORDERS = {
     "chriz-bg-rebalance-bg2": [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361],
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
-    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703],
+    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704],
     "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
 }
 
@@ -776,16 +776,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA27_EVIDENCE = {
-    "commit": "fc086ed29bc36192f4fab90d005d4c3c6aadcb4f",
-    "test_artifact": "tools/tests/test_dec02_modpack_alpha27_spell_audio_recipe.py",
+_MODPACK_ALPHA28_EVIDENCE = {
+    "commit": "e96e6ececd58975d343a4d6676b79d50c7aa007f",
+    "test_artifact": "tools/tests/test_dec02_modpack_alpha28_combat_qol_recipe.py",
     "date": "2026-12-02",
-    "scope": "Static alpha.27 pin (adding default component 703 Spell & Buff-Expiry Audio Leveling across both Chriz Easy BG chriz-bg-modpack-scrolls-bg2 and Chriz Easy IWD chriz-bg-modpack-main while preserving all earlier choices), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.27-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+    "scope": "Static alpha.28 pin (adding default EEex component 704 Combat & Targeting Quality of Life across both Chriz Easy BG chriz-bg-modpack-scrolls-bg2 and Chriz Easy IWD chriz-bg-modpack-main while preserving all earlier choices), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.28-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA27_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA27_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA27_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA28_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA28_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA28_EVIDENCE,
 }
 
 

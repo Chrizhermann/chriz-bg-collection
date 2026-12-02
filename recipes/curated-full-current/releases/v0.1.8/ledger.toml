@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.8"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-02T09:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.7"
+
+[[changes]]
+id = "chriz-bg-modpack-704-combat-targeting-qol"
+title = "Chriz BG Modpack v0.2.0-alpha.28: Combat & Targeting Quality of Life (704)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.28 (was v0.2.0-alpha.27) and adds component 704 (Combat & Targeting Quality of Life, default ON, EEex) after 703: switches depleted quivers/thrown stacks or expired summoned weapons safely and halts active Attack orders instead of charging bare-fisted, keeps the current attack target across manual Quick Weapon switches, refunds the 6-second personal round on cancelled item/wand/scroll/potion windups without touching existing cooldowns, and aligns cone hit detection and AoE templates in true 4:3 isometric ground space."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.28",
+  "feature:feature:chriz-bg-modpack:component-704",
+  "run:chriz-bg-modpack-scrolls-bg2",
+]

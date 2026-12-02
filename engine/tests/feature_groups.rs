@@ -469,6 +469,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 2 to Modpack v0.2.0-alpha.27 (PR #35): adds default Leveled Spell Audio
     // & Rest Buff-Expiry Coalescing 703 after BuffBot; undoing 703 and restoring alpha.26
     // reproduces `alpha26_digests`.
+    // Pinned on December 2 to Modpack v0.2.0-alpha.28 (PR #36): adds default EEex Combat &
+    // Targeting Quality of Life 704 after 703; undoing 704 and restoring alpha.27 reproduces
+    // `alpha27_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
@@ -484,6 +487,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const STORE_VIGILANCE: &str = "feature:chriz-bg-modpack:component-701";
     const GROUPED_PROFICIENCIES: &str = "feature:chriz-bg-modpack:component-702";
     const SPELL_AUDIO_LEVELING: &str = "feature:chriz-bg-modpack:component-703";
+    const COMBAT_TARGETING_QOL: &str = "feature:chriz-bg-modpack:component-704";
     const EET_WORLD_PROGRESSION: &str = "feature:chriz-bg-modpack:component-680";
     const EET_WORLD_PROGRESSION_DEFAULT_TITLE: &str =
         "Story-consistent EET campaign boundaries and SoD backtracking";
@@ -501,6 +505,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha27_digests,
         alpha26_digests,
         rebalance_0814_digests,
         alpha24_digests,
@@ -518,6 +523,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "bc9e5d5ca6b6cde73d93b89bae4743c418935b81a21937992a7baad3046c2632",
+                "7c70bd8c034c3e469aa752ec7f66325498646f36fe27066cf2418871407cedb4",
+                "a41a71216a0ca69e117b23ea7ccbc77e56145f4a738ec3b635ce4608a84448e9",
+            ],
             [
                 "268efff7b3e99aa385e5a5bda1c0966f0780e0e1a7e12b526a696b2ed5cdfb83",
                 "9e6e9769fa56fd8f9ed21a18c332879f4319a58f2a8ac3f97363f2cd231f890a",
@@ -592,6 +602,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "1a3b2469baf03ae43d1eba910ba070e8116eb8b19ef5a0f24bd5f41d0a6c01b9",
+                "f729539b6d2ce6c486b8e9c81819ed35723980a40d2bc9925d225d8c0632f51e",
+                "0e6e8f78e8aa2852e9ee891fcab46a4d9ed054516fd13367effa23da75b736c5",
+            ],
             [
                 "96c4b66774a8e5a6d6842b7d4b24898e3aff066c04c5745abd71fbe21314549c",
                 "63496ad508130f7c365f5d87b9278bb97fedf3b35319a55a55c9ec237376fb01",
@@ -671,6 +686,44 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.28 -> alpha.27 (removing Combat & Targeting Quality of Life 704)
+        // must reproduce `alpha27_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.28");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.27".to_owned();
+        let components_before = modpack.components.len();
+        modpack.components.retain(|component| component.id != 704);
+        assert_eq!(modpack.components.len() + 1, components_before);
+        let modpack_scrolls_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+            .unwrap();
+        let run_components_before = modpack_scrolls_run.components.len();
+        modpack_scrolls_run.components.retain(|id| *id != 704);
+        assert_eq!(
+            modpack_scrolls_run.components.len() + 1,
+            run_components_before
+        );
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != COMBAT_TARGETING_QOL);
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended
+            .selections
+            .remove(COMBAT_TARGETING_QOL)
+            .is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha27_digests,
+            "{dir} without Modpack alpha.28"
         );
 
         // Undoing Modpack alpha.27 -> alpha.26 (removing Leveled Spell Audio & Rest Buff-Expiry
