@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261108-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.17"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.16"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.27"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.28"
 TAG = "v0.2.0-alpha.17"
 SOURCE_COMMIT = "5d93338aff1b85a2bc1ebc602084e255a8c11cea"
 PIN_COMMIT = "41e1ac82d45e93402707aaafc25337784fd11477"
@@ -137,7 +137,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
                 # Alpha.18 adds 470; alpha.19 adds 695; alpha.20/alpha.21 add 696, 697, 698;
                 # alpha.22 adds 699, 700; alpha.23 adds 136, 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 470, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 470, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704} <= native, r["run_id"])
 
                 feature = features[FEATURE]
                 # Christopher, 2026-11-22: on only with Challenge Mode, off by default.
@@ -196,7 +196,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             "Christopher's decision, 2026-11-22: on only with Challenge Mode, off by default.",
-            "78 current or historical entries; the collection exposes 61.",
+            "79 current or historical entries; the collection exposes 62.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -211,7 +211,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             "  Modpack component 680)",
             behavior,
         )
-        self.assertIn("v0.2.0-alpha.27", versions)
+        self.assertIn("v0.2.0-alpha.28", versions)
         self.assertIn(EVIDENCE, notes)
         self.assertIn(f"feature:{FEATURE}", notes)
         old_draft = historical.split("\n## Installer changelog\n", 1)[0]

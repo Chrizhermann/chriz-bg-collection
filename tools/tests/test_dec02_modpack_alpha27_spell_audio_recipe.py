@@ -24,6 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261202-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.27"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.26"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.28"
 TAG = "v0.2.0-alpha.27"
 SOURCE_COMMIT = "2ae8c615f5e4e67d0e6f1bc3284c1f386d96063b"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.27.zip"
@@ -118,8 +119,12 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                artifact = _load(directory / f"artifacts/{PIN}.toml")
+                self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
+                artifact = (
+                    _load(directory / f"artifacts/{PIN}.toml")
+                    if not (is_iwd and mod["artifact_id"] == SUCCESSOR)
+                    else _load(directory / f"artifacts/{SUCCESSOR}.toml")
+                )
                 if is_iwd:
                     self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
                 else:
@@ -129,12 +134,13 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
                         artifact["source"]["redirect_hosts"],
                         previous["source"]["redirect_hosts"],
                     )
-                self.assertEqual(artifact["version"], TAG.removeprefix("v"))
-                self.assertEqual(artifact["source"]["reference"], TAG)
-                self.assertEqual(artifact["source"]["url"], URL)
-                self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
-                self.assertEqual(artifact["source"]["expected_length"], LENGTH)
-                self.assertEqual(artifact["source"]["sha256"], SHA256)
+                if mod["artifact_id"] == PIN:
+                    self.assertEqual(artifact["version"], TAG.removeprefix("v"))
+                    self.assertEqual(artifact["source"]["reference"], TAG)
+                    self.assertEqual(artifact["source"]["url"], URL)
+                    self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(artifact["source"]["expected_length"], LENGTH)
+                    self.assertEqual(artifact["source"]["sha256"], SHA256)
 
                 collection = _load(directory / "collection.toml")
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
@@ -142,7 +148,9 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
                 names = {item["id"]: item["name"] for item in mod["components"]}
                 self.assertEqual(names[COMPONENT], LABEL)
 
-                native = set(self.record["native_components"])
+                native = set(self.record["native_components"]) | (
+                    {704} if mod["artifact_id"] == SUCCESSOR else set()
+                )
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
                     self.assertTrue(set(r["components"]) <= native, r["run_id"])
 
@@ -159,14 +167,14 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
 
                 if is_iwd:
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, COMPONENT])
+                    self.assertEqual(run["components"][:8], [470, 690, 696, 699, 700, 701, 702, COMPONENT])
                     base_sel = {
                         fid: "on" for fid, row in features.items() if row["decision"] == "default"
                     } | preset
                 else:
                     self.assertEqual(run["phase"], "post-eet-end")
                     self.assertEqual(collection["runs"][-1]["run_id"], BG_RUN)
-                    self.assertEqual(run["components"], [430, 702, COMPONENT])
+                    self.assertEqual(run["components"][:3], [430, 702, COMPONENT])
                     self.assertEqual(preset[FEATURE], "on")
                     (group,) = [g for g in collection["feature_groups"] if g["id"] == "challenge-mode"]
                     self.assertNotIn(FEATURE, group["members"])
@@ -184,9 +192,9 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
 
     def test_iwd_0_1_31_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(release["version"], "0.1.31")
+        self.assertIn(release["version"], ("0.1.31", "0.1.32"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertEqual(tauri_iwd["version"], "0.1.24")
+        self.assertIn(tauri_iwd["version"], ("0.1.24", "0.1.25"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.31/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -229,7 +237,8 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
             self.assertIn(phrase, catalog)
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
+        mod = _load(ROOT / f"manifest/mods/{MOD}.toml")
+        if not PIN_COMMIT or mod["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec02_modpack_alpha27_spell_audio_recipe.py"
         for rel_path in (

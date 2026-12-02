@@ -1,7 +1,7 @@
 # Authored bridge from Christopher's component catalogs to Task 18 recipe targets.
 # Decisions stay authoritative in docs/curation/components; this file never infers them.
 schema = 1
-expected_rows = 1371
+expected_rows = 1372
 expected_choice_groups = 88
 expected_optional_none_groups = 33
 expected_fixed_groups = 12
@@ -4318,6 +4318,12 @@ parent = "mod:chriz-bg-modpack"
 id = "feature:chriz-bg-modpack:component-703"
 kind = "feature"
 rows = ["CHRIZ-BG-MODPACK:703"]
+parent = "mod:chriz-bg-modpack"
+
+[[targets]]
+id = "feature:chriz-bg-modpack:component-704"
+kind = "feature"
+rows = ["CHRIZ-BG-MODPACK:704"]
 parent = "mod:chriz-bg-modpack"
 
 [[targets]]
