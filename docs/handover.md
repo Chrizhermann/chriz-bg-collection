@@ -2,6 +2,26 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 2 — Chriz Easy BG 0.1.11 (0.1.8), Chriz Easy IWD 0.1.25 (0.1.32) & Chriz BG Modpack v0.2.0-alpha.28 released
+
+Published from [main at c4ee6140](https://github.com/Chrizhermann/chriz-bg-collection/commit/c4ee6140a2143472c97aa77eb5c473085b335b38)
+after [PR #191](https://github.com/Chrizhermann/chriz-bg-collection/pull/191) (closing Issue #190).
+Both GitHub releases (`v0.1.11` and `v0.1.25`), updater feeds (`alpha/latest.json` and
+`updates/latest.json`), distribution `README.md` updates
+([`aee8585`](https://github.com/Chrizhermann/chriz-easy-bg/commit/aee8585ed5bf707a3cc0d882ad096d30726d7d52)
+and [`997ce4c`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/997ce4c75e553b8030f71d43bc10fc188ad24200)),
+and [website PR #132](https://github.com/Chrizhermann/twitch-setup-chriz/pull/132) went live and
+passed anonymous SHA-256 verification.
+
+- **Combat & Targeting Quality of Life (`Chriz BG Modpack v0.2.0-alpha.28`, `174f0719`, component `704`, default ON, EEex):**
+  Prevents bare-fisted charges on empty ranged/summoned weapons (switching to a backup ranged stack/weapon or melee and halting *Attack* orders while keeping the current target across manual Quick Weapon swaps), refunds the 6-second personal round when an item/wand/scroll/potion windup cancels before delivery without resetting cooldowns, and aligns cone hit detection and AoE overlays in true `4:3` isometric ground space with 2-degree arc steps and a 24 px close-range grace window (verified live in quiet `IWD:EE 2.7.3.0 + EEex v1.3.1` + `BG2:EE 2.7.3.0` labs).
+- **Chriz Easy BG 0.1.11** bundles collection **0.1.8** (**482 default components across 71 install
+  runs and 57 mods**). See
+  [package-acceptance-0.1.11-2026-12-02.md](package-acceptance-0.1.11-2026-12-02.md).
+- **Chriz Easy IWD 0.1.25** bundles collection **0.1.32** (`iwd-0.1.32` hotpatch base, **155
+  default components across 37 install runs and 36 mods**, **18 recruitable companions**). See
+  [package-acceptance-iwd-0.1.25-2026-12-02.md](package-acceptance-iwd-0.1.25-2026-12-02.md).
+
 ## December 2 — Chriz Easy BG 0.1.10 (0.1.7), Chriz Easy IWD 0.1.24 (0.1.31), Chriz BG Modpack v0.2.0-alpha.27 & Chriz BG Magic v0.2.5 released
 
 Published from [main at e80f8cec](https://github.com/Chrizhermann/chriz-bg-collection/commit/e80f8cec2767b24bbe3338a50a43202a18c06c91)
