@@ -1,7 +1,8 @@
 # Chriz Easy BG 0.1.10
 
 App **0.1.10** bundles collection **0.1.7**. Chris's Recommended includes **481 default
-components across 71 install runs and 57 mods**.
+components across 71 install runs and 57 mods**. See the
+[package acceptance record](package-acceptance-0.1.10-2026-12-02.md) for release verification.
 
 ## Highlights
 
