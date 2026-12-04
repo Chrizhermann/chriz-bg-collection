@@ -634,6 +634,7 @@ mod tests {
                             | "iwd-0.1.31"
                             | "iwd-0.1.32"
                             | "iwd-0.1.33"
+                            | "iwd-0.1.34"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -654,6 +655,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.31").is_some());
         assert!(catalog.base("iwd-0.1.32").is_some());
         assert!(catalog.base("iwd-0.1.33").is_some());
+        assert!(catalog.base("iwd-0.1.34").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -750,7 +752,7 @@ mod tests {
                 .bases
                 .iter()
                 .map(|base| base.id.clone())
-                .filter(|id| id != "iwd-0.1.33")
+                .filter(|id| id != "iwd-0.1.33" && id != "iwd-0.1.34")
                 .collect::<Vec<_>>()
         );
         assert!(hotpatch.requires.is_empty());

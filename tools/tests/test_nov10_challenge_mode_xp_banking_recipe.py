@@ -36,8 +36,8 @@ WORLD_PROGRESSION_RUN = "chriz-bg-modpack-bg2"
 # December 1 adds Modpack 702.
 # December 2 adds Modpack 703.
 # December 2 adds Modpack 704.
-# December 4 adds Chriz Object Pool 0.
-PROFILES = {"manifest": 388, "recipes/curated-full-current": 483}
+# December 4 adds Chriz Object Pool 0 and BG Rebalance v0.8.15 defaults 221, 225-229, 371 (370 is Challenge Mode and off here).
+PROFILES = {"manifest": 395, "recipes/curated-full-current": 490}
 
 
 def _load(path: Path) -> dict:

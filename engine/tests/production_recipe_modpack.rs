@@ -495,6 +495,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // December 2 adds Modpack Leveled Spell Audio & Rest Buff-Expiry Coalescing 703 (+1 -> 386).
     // December 2 adds Modpack Combat & Targeting Quality of Life 704 (+1 -> 387).
     // December 4 adds Chriz Object Pool 0 (+1 -> 388).
+    // December 4 adds BG Rebalance v0.8.15 Wave 1 defaults 221, 225-229, 371 (+7 -> 395).
     assert_eq!(
         evaluation
             .plan
@@ -502,7 +503,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        388
+        395
     );
     let combat_qol = manifest
         .collection

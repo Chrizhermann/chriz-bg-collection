@@ -158,9 +158,9 @@ class Dec02ModpackAlpha26DragonspearUiFixTests(unittest.TestCase):
 
     def test_iwd_0_1_30_release_ledger_and_hotpatch_base(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33"))
+        self.assertIn(release["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26"))
+        self.assertIn(tauri_iwd["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.30/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),

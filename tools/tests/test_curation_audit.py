@@ -157,7 +157,8 @@ class CatalogParserTests(unittest.TestCase):
         # December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
         # December 2: Modpack alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex).
         # December 4: Chriz Object Pool v0.1.0 adds default CGameObjectArray slot/ID recycling 0 (EEex).
-        self.assertEqual(len(rows), 1_373)
+        # December 4: BG Rebalance v0.8.15 adds Challenge Mode Wave 1 (7 defaults, 1 optional Challenge Mode).
+        self.assertEqual(len(rows), 1_381)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -190,7 +191,8 @@ class CatalogParserTests(unittest.TestCase):
                 # November 27: Modpack 696 (disable Quick Loot during combat) is optional,
                 # on only with Challenge Mode (Christopher, 2026-11-27), and 699/700 (unpaused
                 # inventory always / combat only) are optional mutually exclusive (off by default).
-                Decision.OPTIONAL: 341,
+                # December 4: Rebalance 370 (Challenge Mode runtime rules) is optional.
+                Decision.OPTIONAL: 342,
                 # Approved Rebalance 111/302 defaults; Artisan 51010 is optional.
                 # October 13: bard ceilings Rebalance 420/421 and Bardic 3010 are defaults;
                 # EET 100 (desktop shortcut) leaves the defaults.
@@ -230,7 +232,8 @@ class CatalogParserTests(unittest.TestCase):
                 # December 2: Modpack 703 is a default.
                 # December 2: Modpack 704 is a default.
                 # December 4: Chriz Object Pool 0 is a default.
-                Decision.DEFAULT: 351,
+                # December 4: Rebalance 221, 225-229, 371 are defaults.
+                Decision.DEFAULT: 358,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 Decision.MANDATORY: 154,
             },
@@ -477,9 +480,10 @@ default = "none"
         # December 2: Modpack 703 maps to one feature.
         # December 2: Modpack 704 maps to one feature.
         # December 4: Chriz Object Pool 0 maps to one feature.
-        self.assertEqual(result.mapped_rows, 1_373)
+        # December 4: BG Rebalance 221, 225-229, 370, 371 map to one feature each.
+        self.assertEqual(result.mapped_rows, 1_381)
         self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 846)
+        self.assertEqual(result.feature_rows + result.omission_rows, 854)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -493,7 +497,7 @@ default = "none"
         self.assertEqual(result.choice_groups, 88)
         self.assertEqual(result.optional_none_groups, 33)
         self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1373", coverage_report(rows, result))
+        self.assertIn("rows=1381", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]

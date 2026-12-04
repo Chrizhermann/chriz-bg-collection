@@ -1,0 +1,18 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.34"
+published_at = "2026-12-04T16:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.33"
+
+[[changes]]
+id = "chriz-bg-rebalance-0-8-15"
+title = "BG Rebalance v0.8.15 archive sync (keeps 303 & 361 in Chriz Easy IWD)"
+summary = "Pins BG Rebalance v0.8.15 (was v0.8.14) across both installers in sync; Chriz Easy IWD continues to install default components 303 (Fire Shield & elemental insect immunity) and 361 (Round Clock) with no IWD component or default changes."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.14",
+  "artifact:chriz-bg-rebalance-0.8.15",
+  "run:chriz-bg-rebalance-main",
+]

@@ -95,7 +95,8 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
         // December 2: Modpack alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex).
         // December 4: Chriz Object Pool v0.1.0 adds default CGameObjectArray slot/ID recycling 0 (EEex).
-        483
+        // December 4: BG Rebalance v0.8.15 adds default Wave 1 balance 221, 225-229, 371 (optional Challenge Mode 370).
+        490
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
     // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, and 704 installs
@@ -142,14 +143,15 @@ fn emotion_exclusivity_is_a_ready_optional_choice_with_an_independent_opt_in() {
     assert_eq!(feature.parent.as_deref(), Some("mod:chriz-bg-rebalance"));
     assert_eq!(
         manifest.mods["chriz-bg-rebalance"].artifact_id,
-        "chriz-bg-rebalance-0.8.14"
+        "chriz-bg-rebalance-0.8.15"
     );
     assert_eq!(
         baseline.plan.components_for("chriz-bg-rebalance-bg2"),
         Some(
             &[
                 100, 101, 102, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302,
-                410, 411, 420, 421, 303, 310, 130, 220, 320, 331, 332, 340, 360, 361,
+                410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331,
+                332, 340, 360, 361, 371,
             ][..]
         )
     );

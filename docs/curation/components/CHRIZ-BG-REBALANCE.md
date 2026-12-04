@@ -14,7 +14,7 @@ The release retains component `120`
 weapon-protection repair, component `121` EEex/SCS ambient-readiness bridge, and the
 component `401` correction for Artisan CLAB cells packed into `ABILITY1`.
 
-Both installers pin **v0.8.14** (2026-11-30, Rebalance PR #30, commit `32f32af`), updating from **v0.8.13** (2026-11-29, Rebalance PR #29, commit `1b2d752`). Release `v0.8.14` adds default component `303` (*Fire Shield, Salamander & Elemental Transformation immunity to insect swarms*, `GAME_IS ~bgee bg2ee eet iwdee~`) after `421` in Chriz Easy BG and before `361` in Chriz Easy IWD, granting any Fire Shield / Frost Shield aura (arcane Fire Shields, Aura of Flaming Death, Blackguard Fire Shield, Fire/Frost Salamander forms & creatures, Elemental transformations, and kit Flame/Watery shields) retroactive immunity and mid-swarm dispersal against *Summon Insects*, *Insect Plague*, *Creeping Doom*, and dragon insect swarms. Chriz Easy BG also keeps default component `102` (*Ducal Palace Coronation: hostility & Confusion fix*, `GAME_IS ~bgee eet~`) after `101`, granting Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken `op148` protection patch and protecting the Coronation scripts against one accidental or confused ally hit; Round Clock (`361`) follows True Time Stop `360` in BG and enables by default with EEex in both installers. Elapsed world
+Both installers pin **v0.8.15** (2026-12-04, commit `4d3ff11`), updating from **v0.8.14** (2026-11-30, Rebalance PR #30, commit `32f32af`). Release `v0.8.15` introduces Challenge Mode Wave 1 in Chriz Easy BG: default components `221` (*Improved Haste gaps closed*), `225` (*Wand Rebalance*), `226` (*Magic Protection scrolls & potions rebalance*), `227` (*Protection from Undead 3-stage HD rebalance & scarcity*), `228` (*Slayer & Ascension Ravager rebalance*), `229` (*Grenade potions & instant blast rings/necklaces rebalance*) after `220`, plus optional Challenge Mode member `370` (*Challenge Mode runtime rules*, `GAME_IS ~bgee bg2ee eet~`, requires EEex) and default `371` (*Challenge Mode arrow scarcity*, `GAME_IS ~bgee bg2ee eet~`) after `361`. Chriz Easy IWD keeps `303` and `361` from `v0.8.15`. Release `v0.8.14` added default component `303` (*Fire Shield, Salamander & Elemental Transformation immunity to insect swarms*, `GAME_IS ~bgee bg2ee eet iwdee~`) after `421` in Chriz Easy BG and before `361` in Chriz Easy IWD, granting any Fire Shield / Frost Shield aura (arcane Fire Shields, Aura of Flaming Death, Blackguard Fire Shield, Fire/Frost Salamander forms & creatures, Elemental transformations, and kit Flame/Watery shields) retroactive immunity and mid-swarm dispersal against *Summon Insects*, *Insect Plague*, *Creeping Doom*, and dragon insect swarms. Chriz Easy BG also keeps default component `102` (*Ducal Palace Coronation: hostility & Confusion fix*, `GAME_IS ~bgee eet~`) after `101`, granting Belt and Liia permanent immunity to Confusion, Fear, and Charm against SCS's broken `op148` protection patch and protecting the Coronation scripts against one accidental or confused ally hit; Round Clock (`361`) follows True Time Stop `360` in BG and enables by default with EEex in both installers. Elapsed world
 time after travel, rest, `DayNight` or `AdvanceTime` counts toward the spell or item aura,
 the remainder of a completed attack swing's round, the Hide in Shadows lockout and the
 next contingency check. A thief can use Stealth on the first paused frame after the lockout
@@ -71,7 +71,7 @@ Chris Revisions `340`; v0.8.3 added potion uniqueness `330`/`331` and the Herois
 `332`; v0.8.4 (2026-10-23) released the October 8 compatibility follow-ups for existing
 components (see below).
 
-38 curated entries, 29 recommended selections for the next release. Bard spell-level
+46 curated entries, 36 recommended selections for the next release. Bard spell-level
 ceilings `420`/`421` are one checked choice: **default (Christopher's decision,
 2026-10-13)** (see below).
 ✓ = selected and receipt-verified in the isolated
@@ -106,6 +106,12 @@ release-candidate provenance.
 | 210 | Spell Revisions Pierce Magic: bounded resistance reduction | Spell balance |  | | default |
 | 211 | Spell Revisions Spellstrike: short spell failure | Spell balance |  | | default |
 | 220 | Bracers of Blinding Strike: SR Improved Haste | Item balance |  | | default |
+| 221 | Improved Haste gaps closed: Wish options, Ring of Gaxx, and all Improved Haste items use non-doubling haste (+1 APR) without party AoE leaks | Item balance |  | | default |
+| 225 | Wand Rebalance: scroll-like casting times, tiered Summoning/Paralyzation wands, 5d6 Fireball without flat bonus, finite 1-5 charges, no recharging, and scarcity | Item balance |  | | default |
+| 226 | Magic Protection scrolls & potions rebalance: Minor Globe POTN33, 50% MR floor POTN34, +5 saves POTN35, and Phase-1 SCRL07 removal | Item balance |  | | default |
+| 227 | Protection from Undead (SCRL09) 3-stage HD rebalance & scarcity (<=6 HD ignored, 7-10 HD weakened, 11+ HD minor ward; 1 BG1 / 3 BG2-ToB) | Item balance |  | | default |
+| 228 | Slayer & Ascension Ravager rebalance: 60% MR (50% physical DR kept), lethal raw-HP burn curve, op321/FINB* bug fixes, and Essence Burnout | Spell balance |  | | default |
+| 229 | Grenade potions & instant blast rings/necklaces rebalance: speed 2-3, nerfed damage/charges, save-for-half, and shop/drop scarcity | Item balance |  | | default |
 | 310 | Party physical resistance: diminishing returns above 80%, maximum 90% | Combat balance |  | | default |
 | 320 | Combat cloud forms: replace damage immunity with 75% resistance | Combat balance |  | | default |
 | 100 | SCS: Telekinetic Storm — restore save vs. spell for half damage (+ bypass Mirror Image) | SCS adjustments |  | ✓ | mandatory |
@@ -138,6 +144,8 @@ release-candidate provenance.
 | 340 | Chris Revisions: Christopher's spell balance changes (Aid, Luck, Bless, Chaotic Commands, Prayer and Recitation) | Spell balance |  |  | default |
 | 360 | True Time Stop – fair Haste & Slow | Spell balance |  |  | default |
 | 361 | Round Clock for personal rounds and stealth cooldowns | Spell balance |  |  | default |
+| 370 | Challenge Mode runtime rules: live-toggleable EEex Challenge Mode tab, trap/Skull Trap/Wish/Time Stop/combat-reform/Balthazar persuasion enforcement, and run-purity tracking (EEex, BG:EE / SoD / BG2:EE / EET 2.7.3.0) | Challenge Mode |  |  | optional |
+| 371 | Challenge Mode arrow scarcity: remove Arrows of Detonation and make Arrows of Dispelling scarce, earned, and limited in shops | Item balance |  |  | default |
 
 ## Atomic Tempus UI behavior
 

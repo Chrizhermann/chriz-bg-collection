@@ -180,9 +180,9 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((iwd_dir / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.33")
+        self.assertIn(iwd_release["version"], ("0.1.33", "0.1.34"))
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.9")
+        self.assertIn(bg_release["version"], ("0.1.9", "0.1.10"))
 
         iwd_ledger = load(iwd_dir / "releases/v0.1.33/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.33", "0.1.32"))
@@ -194,7 +194,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         self.assertIn("chriz_object_pool.log", catalog["runtime_files"])
         self.assertIn("chriz_object_pool.log", load(ROOT / "hotpatches/bg/catalog.toml")["runtime_files"])
         (hotpatch,) = [row for row in catalog["hotpatches"] if row["id"] == HOTPATCH]
-        earlier = [row["id"] for row in catalog["bases"] if row["id"] != "iwd-0.1.33"]
+        earlier = [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.33", "iwd-0.1.34")]
         self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(catalog["hotpatches"][-1]["id"], HOTPATCH)
 
