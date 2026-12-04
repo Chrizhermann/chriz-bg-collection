@@ -16,7 +16,7 @@ from tools.curated_full_recipe import _effective_features, build_recipe
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PIN_COMMIT = ""
+PIN_COMMIT = "915862400214ae931eaa4fb2c4db6fe7287ad8d0"
 EVIDENCE = (
     "manifest/evidence/"
     "release-intake-20261204-chriz-object-pool-chriz-easy-bg-chriz-easy-iwd.toml"

@@ -1078,7 +1078,7 @@ fn release_0_1_9_supersedes_0_1_8_with_chriz_object_pool() {
         .find(|snapshot| snapshot["version"] == "0.1.9")
         .expect("the 0.1.9 differences are recorded");
     assert_eq!(snapshot["from_commit"], "e96e6ec");
-    assert_eq!(snapshot["to_commit"], "0000000");
+    assert_eq!(snapshot["to_commit"], "9158624");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 3);
     ensure_change_coverage(&differences, &ledger).unwrap();
