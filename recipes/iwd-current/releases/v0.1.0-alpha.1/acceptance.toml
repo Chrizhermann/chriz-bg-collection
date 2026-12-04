@@ -412,6 +412,17 @@ status = "accepted"
 scope = "Static Chriz IWD Party AI v0.1.0 pin, source, component 0 (default ON without EEex), and order assertions (last run after chriz-bg-modpack-main); fresh source/package verification is in release-intake-20261129-chriz-iwd-party-ai-v0.1.0-chriz-easy-iwd.toml; not a combined collection WeiDU installation or campaign gameplay acceptance."
 
 [[evidence]]
+subject_kind = "run"
+subject_id = "chriz-object-pool-main"
+kind = "static-test"
+repository = "Chrizhermann/chriz-bg-collection"
+commit = "915862400214ae931eaa4fb2c4db6fe7287ad8d0"
+test_artifact = "tools/tests/test_dec04_object_pool_recipe.py"
+date = "2026-12-04"
+status = "accepted"
+scope = "Static v0.1.0 pin, chriz_object_pool folder, default EEex component 0, and order assertions in Chriz Easy IWD; fresh-download artifact verification of the published release and native order are in release-intake-20261204-chriz-object-pool-chriz-easy-bg-chriz-easy-iwd.toml; not a combined collection WeiDU installation or full campaign gameplay acceptance."
+
+[[evidence]]
 subject_kind = "release"
 subject_id = "v0.1.0-alpha.1"
 kind = "runtime-test"

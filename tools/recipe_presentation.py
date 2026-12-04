@@ -214,6 +214,7 @@ SOURCE_LABELS = {
     "BUBB_SPELL_MENU_EXTENDED": "Bubb's Spell Menu Extended",
     "CDTWEAKS": "The Tweaks Anthology",
     "CHRIZ_MULTIPLAYER_FIX": "Chriz Multiplayer Fix",
+    "CHRIZ_OBJECT_POOL": "Chriz Object Pool",
     "CHRIZ_OVERHEAD_TEXT": "Chriz Overhead Text",
     "CROSSMODBG2": "Crossmod Banter Pack",
     "EEEXREMOTE": "EEex Remote Console",

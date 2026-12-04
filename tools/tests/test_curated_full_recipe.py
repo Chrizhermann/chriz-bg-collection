@@ -503,7 +503,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # Dec 1 Modpack alpha.25 adds default pure-WeiDU 702 after 430.
                 # Dec 2 Modpack alpha.27 adds default 703 after 702.
                 # Dec 2 Modpack alpha.28 adds default EEex 704 after 703.
-                "eefc330614409356519d58510468e560177580a0db22a513229ce8bfe89e6ca2",
+                # Dec 4 Chriz Object Pool v0.1.0 adds default EEex component 0 after Chriz Multiplayer Fix.
+                "62afa4d1520a63c3c84a7c893a59fe6a72392b4379b8618b1b79d500bb827985",
             )
 
             legacy_bg1npc_groups = {
@@ -839,8 +840,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "7c9f17ea12e9d6ca50226213f0ede622d3713b8ccf0489345d3e337b9c40b6a4",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.8")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.9")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

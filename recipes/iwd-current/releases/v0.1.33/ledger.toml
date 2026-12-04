@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.33"
+published_at = "2026-12-04T12:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.32"
+
+[[changes]]
+id = "chriz-object-pool-0-1-0"
+title = "Chriz Object Pool v0.1.0 fixes the 32,768th-game-object long-session bug"
+summary = "Adds Chriz Object Pool v0.1.0 (component 0, default ON, EEex) in Chriz Easy IWD: recycles freed CGameObjectArray slots through a quarantined FIFO queue and generation-safe live-unique ID tag ring while keeping Beamdog's 0..1,999 temporal recycling intact, preventing instant game-overs, lost selection circles, and crashes in long uninterrupted sessions without reloading. Running installations get it through a one-click hotpatch."
+save_applicability = "current-save"
+urgency = "recommended"
+covers = [
+  "artifact:chriz-object-pool-0.1.0",
+  "feature:mod:chriz-object-pool",
+  "feature:feature:chriz-object-pool:component-0",
+  "run:chriz-object-pool-main",
+]

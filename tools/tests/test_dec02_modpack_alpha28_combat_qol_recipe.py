@@ -184,9 +184,9 @@ class Dec02ModpackAlpha28CombatQolTests(unittest.TestCase):
 
     def test_iwd_0_1_32_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(release["version"], "0.1.32")
+        self.assertIn(release["version"], ("0.1.32", "0.1.33"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertEqual(tauri_iwd["version"], "0.1.25")
+        self.assertIn(tauri_iwd["version"], ("0.1.25", "0.1.26"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.32/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),

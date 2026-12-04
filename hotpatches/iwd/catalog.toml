@@ -30,6 +30,7 @@ runtime_files = [
     # BuffBot 1.12: logs, the generated panel backgrounds, its innate helpers, exported presets.
     "buffbot_*.log",
     "chriz_iwd_party_dialog.log",
+    "chriz_object_pool.log",
     "override/bfbotbg*.mos",
     "override/bfbtch.spl",
     "override/bfbtcr.spl",
@@ -242,6 +243,12 @@ label = "Chriz Easy IWD 0.1.25"
 recipe_version = "0.1.32"
 content_sha256 = "e57421479dfb8b2ac6f1175e3a4def77fc5b2345ddbd7f526b0c0619af927f42"
 
+[[bases]]
+id = "iwd-0.1.33"
+label = "Chriz Easy IWD 0.1.26"
+recipe_version = "0.1.33"
+content_sha256 = "6c659a8322f5638c5d010349756b9c5bfbf33e13a14f4e80a89fc69799e37b69"
+
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party
 # has not been yet; the orog raid's changes also while the raid has not happened.
@@ -453,4 +460,23 @@ save_applicability = "current-save"
 [[hotpatches.changes]]
 title = "Copy saves between single player and multiplayer"
 summary = "A small Copy button on each save of the Load screen copies the save into the other mode's save list, so a party created in multiplayer can continue in single player and back. The original save stays."
+save_applicability = "current-save"
+
+# Eliminates the 32,768th-game-object long-session exhaustion bug (Chriz Object Pool 0.1.0,
+# Christopher, 2026-12-04) for installations of all releases before collection 0.1.33, which
+# installs it itself. Adds only runtime Lua (override/M_CZOP.lua) and requires EEex's core at
+# install time; saves are never modified.
+[[hotpatches]]
+id = "chriz-object-pool-0.1.0"
+title = "Long-session crash & instant-death fix (32,768-object cap)"
+summary = "Fixes the 32,768th-game-object bug so long uninterrupted sessions without reloading no longer trigger sudden game-overs, missing selection circles, or crashes."
+bases = ["iwd-0.1.1", "iwd-0.1.2", "iwd-0.1.3", "iwd-0.1.4", "iwd-0.1.5", "iwd-0.1.6", "iwd-0.1.8", "iwd-0.1.9", "iwd-0.1.10", "iwd-0.1.13", "iwd-0.1.14", "iwd-0.1.15", "iwd-0.1.16", "iwd-0.1.17", "iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27", "iwd-0.1.28", "iwd-0.1.29", "iwd-0.1.30", "iwd-0.1.31", "iwd-0.1.32"]
+artifact = "chriz-object-pool-0.1.0"
+mod = "chriz-object-pool"
+components = [0]
+requires_components = [{ mod = "eeex", any_of = [1] }]
+
+[[hotpatches.changes]]
+title = "Long-session object ID and slot recycling"
+summary = "Recycles freed CGameObjectArray slots and ID tags via EEex so uninterrupted play sessions well past 32,768 allocations never overflow into negative IDs or corrupt active characters."
 save_applicability = "current-save"

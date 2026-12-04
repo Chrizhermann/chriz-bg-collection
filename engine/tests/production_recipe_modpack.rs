@@ -494,6 +494,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // December 1 adds Modpack Classic Grouped Weapon Proficiencies 702 (+1 -> 385).
     // December 2 adds Modpack Leveled Spell Audio & Rest Buff-Expiry Coalescing 703 (+1 -> 386).
     // December 2 adds Modpack Combat & Targeting Quality of Life 704 (+1 -> 387).
+    // December 4 adds Chriz Object Pool 0 (+1 -> 388).
     assert_eq!(
         evaluation
             .plan
@@ -501,7 +502,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        387
+        388
     );
     let combat_qol = manifest
         .collection

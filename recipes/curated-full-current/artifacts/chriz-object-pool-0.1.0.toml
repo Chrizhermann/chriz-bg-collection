@@ -1,0 +1,32 @@
+id = "chriz-object-pool-0.1.0"
+name = "Chriz Object Pool"
+version = "0.1.0"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip"
+reference = "v0.1.0"
+expected_filename = "chriz-object-pool-v0.1.0.zip"
+expected_length = 1277510
+sha256 = "3a4cfc269c22ea194cc75962fa42091daec969e1944befdf7d825622380dba8c"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz_object_pool"]
+tp2_paths = ["chriz_object_pool/setup-chriz_object_pool.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 64
+max_entry_uncompressed_bytes = 4194304
+max_total_uncompressed_bytes = 8388608
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-object-pool"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/chriz-object-pool/releases/tag/v0.1.0"
+reviewed_on = "2026-12-04"

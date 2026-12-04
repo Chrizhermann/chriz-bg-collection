@@ -156,7 +156,8 @@ class CatalogParserTests(unittest.TestCase):
         # December 1: Modpack alpha.25 adds default Classic Grouped Weapon Proficiencies 702.
         # December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
         # December 2: Modpack alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex).
-        self.assertEqual(len(rows), 1_372)
+        # December 4: Chriz Object Pool v0.1.0 adds default CGameObjectArray slot/ID recycling 0 (EEex).
+        self.assertEqual(len(rows), 1_373)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -228,7 +229,8 @@ class CatalogParserTests(unittest.TestCase):
                 # December 1: Modpack 702 is a default.
                 # December 2: Modpack 703 is a default.
                 # December 2: Modpack 704 is a default.
-                Decision.DEFAULT: 350,
+                # December 4: Chriz Object Pool 0 is a default.
+                Decision.DEFAULT: 351,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 Decision.MANDATORY: 154,
             },
@@ -474,9 +476,10 @@ default = "none"
         # December 1: Modpack 702 maps to one feature.
         # December 2: Modpack 703 maps to one feature.
         # December 2: Modpack 704 maps to one feature.
-        self.assertEqual(result.mapped_rows, 1_372)
+        # December 4: Chriz Object Pool 0 maps to one feature.
+        self.assertEqual(result.mapped_rows, 1_373)
         self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 845)
+        self.assertEqual(result.feature_rows + result.omission_rows, 846)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -490,7 +493,7 @@ default = "none"
         self.assertEqual(result.choice_groups, 88)
         self.assertEqual(result.optional_none_groups, 33)
         self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1372", coverage_report(rows, result))
+        self.assertIn("rows=1373", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]

@@ -122,6 +122,18 @@ candidate on 2026-11-01. The player-facing notes are in
   and multiplayer sessions remain untested. The next BG recipe update ledger must cover
   `artifact:chriz-multiplayer-fix-0.1.0`, `feature:feature:chriz-multiplayer-fix:component-0`
   and `feature:feature:chriz-multiplayer-fix:component-1`.
+- **Chriz Object Pool v0.1.0** (taken in 2026-12-04, Christopher's decision of that day) adds
+  component `0` as a default in both Chriz Easy BG recipes (`chriz-object-pool-bg2`, in
+  `post-eet-end` directly after `chriz-multiplayer-fix-bg2` and before `eeexremote-bg2`) and in
+  Chriz Easy IWD (`chriz-object-pool-main`, directly after `chriz-bg-modpack-main` and before
+  `eeexremote-main`; mandatory child of the default `mod:chriz-object-pool` requiring EEex). Both
+  Recommended plans grow by one component in one new run. IWD collection `0.1.33` adds its
+  ledger entry and existing IWD installations get component `0` via the hotpatch
+  `chriz-object-pool-0.1.0`. The BG recipe `0.1.9` ledger covers `artifact:chriz-object-pool-0.1.0`,
+  `feature:feature:chriz-object-pool:component-0`, and `run:chriz-object-pool-bg2`. Its record
+  (`manifest/evidence/release-intake-20261204-chriz-object-pool-chriz-easy-bg-chriz-easy-iwd.toml`)
+  verifies the published release anonymously via `chriz-bg-author` and
+  `check_native_component_order.py`.
 - The Chriz BG Modpack v0.2.0-alpha.17 intake verified the fresh download, archive, TP2
   declaration order (`680` between `670` and `650`), and the wiring in both Chriz Easy BG
   recipes. Christopher decided on 2026-11-22 that `680` is on only with Challenge Mode: it

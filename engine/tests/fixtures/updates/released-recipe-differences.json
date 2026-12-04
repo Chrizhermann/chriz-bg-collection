@@ -577,5 +577,15 @@
       "feature:feature:chriz-bg-modpack:component-704",
       "run:chriz-bg-modpack-scrolls-bg2"
     ]
+  },
+  {
+    "version": "0.1.9",
+    "from_commit": "e96e6ec",
+    "to_commit": "9158624",
+    "subjects": [
+      "artifact:chriz-object-pool-0.1.0",
+      "feature:feature:chriz-object-pool:component-0",
+      "run:chriz-object-pool-bg2"
+    ]
   }
 ]

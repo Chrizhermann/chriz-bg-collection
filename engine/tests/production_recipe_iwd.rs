@@ -184,6 +184,12 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         Phase::Main,
         &[470, 690, 696, 699, 700, 701, 702, 703, 704],
     ),
+    (
+        "chriz-object-pool-main",
+        "chriz-object-pool",
+        Phase::Main,
+        &[0],
+    ),
     ("eeexremote-main", "eeexremote", Phase::Main, &[0]),
 ];
 
@@ -250,6 +256,11 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
         "chriz-multiplayer-fix",
         "chriz-multiplayer-fix-0.1.0",
         "chriz_multiplayer_fix/setup-chriz_multiplayer_fix.tp2",
+    ),
+    (
+        "chriz-object-pool",
+        "chriz-object-pool-0.1.0",
+        "chriz_object_pool/setup-chriz_object_pool.tp2",
     ),
     (
         "chriz-overhead-text",
@@ -467,6 +478,16 @@ const ARTIFACTS: &[Pin] = &[
         filename: "chriz-multiplayer-fix-v0.1.0.zip",
         length: 1_824_127,
         sha256: "5b85b267d33a7bc596bef54c38b3e6b7b57aa5b2239f6d5a337f744e4a42906a",
+    },
+    Pin {
+        id: "chriz-object-pool-0.1.0",
+        version: "0.1.0",
+        kind: SourceKind::GithubRelease,
+        url: "https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip",
+        reference: "v0.1.0",
+        filename: "chriz-object-pool-v0.1.0.zip",
+        length: 1_277_510,
+        sha256: "3a4cfc269c22ea194cc75962fa42091daec969e1944befdf7d825622380dba8c",
     },
     Pin {
         id: "chriz-overhead-text-0.1.0",
@@ -884,6 +905,7 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("chriz-iwd-party-ai-main", &[0]),
     ("chriz-bg-rebalance-main", &[303, 361]),
     ("chriz-bg-modpack-main", &[470, 690, 701, 702, 703, 704]),
+    ("chriz-object-pool-main", &[0]),
 ];
 
 #[test]
@@ -903,7 +925,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 346);
+    assert_eq!(manifest.collection.features.len(), 348);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1044,6 +1066,10 @@ fn pins_the_exact_ordered_runs_and_component_lists() {
     );
     assert_eq!(
         position(&manifest, "chriz-bg-modpack-main") + 1,
+        position(&manifest, "chriz-object-pool-main")
+    );
+    assert_eq!(
+        position(&manifest, "chriz-object-pool-main") + 1,
         position(&manifest, "eeexremote-main")
     );
 }
@@ -1181,7 +1207,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 155);
+    assert_eq!(components, 156);
 }
 
 #[test]
@@ -1915,6 +1941,42 @@ fn chriz_multiplayer_fix_installs_the_crash_fix_always_and_the_copy_button_by_de
     assert!(without_eeex
         .plan
         .components_for("chriz-multiplayer-fix-main")
+        .is_none());
+}
+
+#[test]
+fn chriz_object_pool_installs_by_default_and_needs_eeex() {
+    let manifest = recipe();
+    let evaluation = recommended(&manifest);
+    let mod_control = evaluation.view.control("mod:chriz-object-pool").unwrap();
+    assert_eq!(mod_control.decision, Decision::Default);
+    assert_eq!(mod_control.readiness, Readiness::Ready);
+    assert!(mod_control.selected);
+    let component = evaluation
+        .view
+        .control("feature:chriz-object-pool:component-0")
+        .unwrap();
+    assert_eq!(component.decision, Decision::Mandatory);
+    assert!(component.selected);
+    assert_eq!(
+        evaluation.plan.components_for("chriz-object-pool-main"),
+        Some(&[0][..])
+    );
+
+    let mut without_mod = Selection::defaults("windows");
+    without_mod.set_feature("mod:chriz-object-pool", false);
+    let without_mod = evaluate(&manifest, &without_mod).unwrap();
+    assert!(without_mod
+        .plan
+        .components_for("chriz-object-pool-main")
+        .is_none());
+
+    let mut without_eeex = Selection::defaults("windows");
+    without_eeex.set_feature("mod:eeex", false);
+    let without_eeex = evaluate(&manifest, &without_eeex).unwrap();
+    assert!(without_eeex
+        .plan
+        .components_for("chriz-object-pool-main")
         .is_none());
 }
 

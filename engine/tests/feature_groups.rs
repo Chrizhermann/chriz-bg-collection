@@ -488,6 +488,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const GROUPED_PROFICIENCIES: &str = "feature:chriz-bg-modpack:component-702";
     const SPELL_AUDIO_LEVELING: &str = "feature:chriz-bg-modpack:component-703";
     const COMBAT_TARGETING_QOL: &str = "feature:chriz-bg-modpack:component-704";
+    const OBJECT_POOL: &str = "feature:chriz-object-pool:component-0";
     const EET_WORLD_PROGRESSION: &str = "feature:chriz-bg-modpack:component-680";
     const EET_WORLD_PROGRESSION_DEFAULT_TITLE: &str =
         "Story-consistent EET campaign boundaries and SoD backtracking";
@@ -505,6 +506,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha28_digests,
         alpha27_digests,
         alpha26_digests,
         rebalance_0814_digests,
@@ -523,6 +525,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "3839dd5e1787f4a956db95f93dca8e61f466dc9dbf586d59f3f5b615bed917e9",
+                "74ae162b2e7934e81fe58be448f951d5d78f5607f8bf5ad552dd20a3e4a1887b",
+                "2ca2dc75a04261f57d4f67ebf14f02b47f8d000c8390149c5811b7412df421cc",
+            ],
             [
                 "bc9e5d5ca6b6cde73d93b89bae4743c418935b81a21937992a7baad3046c2632",
                 "7c70bd8c034c3e469aa752ec7f66325498646f36fe27066cf2418871407cedb4",
@@ -602,6 +609,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "2f3097c09b8408702e848e4de0ff6e45de3f8d4f14497f358223b8c989870374",
+                "0f2c8a1ca829c6632daeb21603408efcf7a835766773690855f6706d3d7cc9fa",
+                "bbb935e7dbcb6c1d7677106faf9cbc5dca5bb7ff5fd89e2a0a2331880f669907",
+            ],
             [
                 "1a3b2469baf03ae43d1eba910ba070e8116eb8b19ef5a0f24bd5f41d0a6c01b9",
                 "f729539b6d2ce6c486b8e9c81819ed35723980a40d2bc9925d225d8c0632f51e",
@@ -686,6 +698,25 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Chriz Object Pool v0.1.0 must reproduce `alpha28_digests`.
+        assert!(manifest.mods.remove("chriz-object-pool").is_some());
+        manifest
+            .collection
+            .runs
+            .retain(|run| run.run_id != "chriz-object-pool-bg2");
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != OBJECT_POOL);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended.selections.remove(OBJECT_POOL).is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha28_digests,
+            "{dir} without Chriz Object Pool"
         );
 
         // Undoing Modpack alpha.28 -> alpha.27 (removing Combat & Targeting Quality of Life 704)

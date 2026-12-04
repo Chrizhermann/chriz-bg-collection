@@ -1,0 +1,38 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-12-04"
+generator = "Invoke-WebRequest + Get-FileHash + chriz-bg-author + check_native_component_order.py"
+command = "chriz-bg-author artifact inspect https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip --cache-root <fresh cache> --expected-tp2 chriz_object_pool/setup-chriz_object_pool.tp2; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache> for manifest, recipes/curated-full-current, recipes/iwd-current and hotpatches/iwd; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id chriz-object-pool --archive <fresh downloaded ZIP>"
+scope = "Chriz Object Pool v0.1.0 (published GitHub release, annotated tag v0.1.0 on commit 6daa555b642016aee19d319bc26bde4765880fba) is added as chriz-object-pool-0.1.0 in manifest, recipes/curated-full-current, recipes/iwd-current and the Chriz Easy IWD hotpatch catalog. On 2026-12-04 the published asset chriz-object-pool-v0.1.0.zip was downloaded anonymously into an empty folder (1,277,510 bytes, SHA-256 as recorded below) and verified through fresh cache runs against all four artifact TOMLs, passing production acquisition and extraction contracts (direct-root layout with chriz_object_pool/setup-chriz_object_pool.tp2, 7 entries, 1,394,792 bytes uncompressed, largest entry 1,364,992 bytes, depth 3, compression ratio at most 3.78) and native WeiDU component order across all three recipes. The TP2 SHA-256 matches the tagged commit. Combined full-collection EET and IWD:EE installs and campaign playthrough remain tracked under collection acceptance."
+
+[[artifacts]]
+mod_id = "chriz-object-pool"
+artifact_id = "chriz-object-pool-0.1.0"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v0.1.0"
+source_commit = "6daa555b642016aee19d319bc26bde4765880fba"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip"
+actual_length = 1277510
+actual_sha256 = "3a4cfc269c22ea194cc75962fa42091daec969e1944befdf7d825622380dba8c"
+tp2_sha256 = "4ba8f9f82b5b2e1fa02b7e802be3c92d3b89dc3d7125a09dbdeb9a3d1ca282af"
+native_components = [0]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
+
+[[artifacts]]
+mod_id = "chriz-object-pool"
+artifact_id = "chriz-object-pool-0.1.0"
+recipe_profiles = ["recipes/iwd-current"]
+source_reference = "v0.1.0"
+source_commit = "6daa555b642016aee19d319bc26bde4765880fba"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip"
+actual_length = 1277510
+actual_sha256 = "3a4cfc269c22ea194cc75962fa42091daec969e1944befdf7d825622380dba8c"
+tp2_sha256 = "4ba8f9f82b5b2e1fa02b7e802be3c92d3b89dc3d7125a09dbdeb9a3d1ca282af"
+native_components = [0]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true

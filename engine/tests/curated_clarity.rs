@@ -45,7 +45,7 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
     // run no longer runs by default.
     // The November 16 intake adds the default Chriz Overhead Text run.
     // The November 22 intake adds the default Chriz Multiplayer Fix run.
-    assert_eq!(result.plan.runs.len(), 71);
+    assert_eq!(result.plan.runs.len(), 72);
     assert_eq!(
         result
             .plan
@@ -94,7 +94,8 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 1: Modpack alpha.25 adds default pure-WeiDU Classic Grouped Weapon Proficiencies 702.
         // December 2: Modpack alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703.
         // December 2: Modpack alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex).
-        482
+        // December 4: Chriz Object Pool v0.1.0 adds default CGameObjectArray slot/ID recycling 0 (EEex).
+        483
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
     // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, and 704 installs
