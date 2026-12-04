@@ -2,6 +2,34 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 4 — Chriz Object Pool v0.1.0, Chriz Easy BG 0.1.12 (0.1.9) & Chriz Easy IWD 0.1.26 (0.1.33) released
+
+Published from [main at 8d5dc10b](https://github.com/Chrizhermann/chriz-bg-collection/commit/8d5dc10b45a10fb02fd3665bcbc276f507f2a396)
+after [PR #193](https://github.com/Chrizhermann/chriz-bg-collection/pull/193). Both installer
+releases (`v0.1.12` and `v0.1.26`), updater feeds (`alpha/latest.json` and `updates/latest.json`),
+standalone mod [`Chrizhermann/chriz-object-pool` `v0.1.0`](https://github.com/Chrizhermann/chriz-object-pool/releases/tag/v0.1.0),
+distribution `README.md` updates
+([`1260d1c`](https://github.com/Chrizhermann/chriz-easy-bg/commit/1260d1cee10426e5d5f5f79b35acedb760b47f34)
+and [`e60ab42`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/e60ab4201d651619f72534a8d3a6ec7671bf149a)),
+and [website PR #134](https://github.com/Chrizhermann/twitch-setup-chriz/pull/134) went live and
+passed anonymous SHA-256 verification.
+
+- **Chriz Object Pool (`v0.1.0`, `6daa555b`, component `0`, default ON, EEex):**
+  Eliminates the Infinity Engine 32,768th-game-object session exhaustion bug (sudden instant
+  Game Overs, lost selection circles, and crashes in long uninterrupted campaigns without
+  restarting) via pure EEex Lua runtime hooks (`override/M_CZOP.lua`, zero `.db` files) while
+  keeping Beamdog's `0..1,999` temporal recycling intact and recycling freed slots through a
+  32,768-entry FIFO ring with a 2,048-slot quarantine and live-checked `2,000..32,766`
+  generation tags (`142/142` offline tests + live `BG2:EE 2.7.3.0` quiet-lab `107,826`-alloc
+  stress run). Also available as one-click IWD hotpatch `chriz-object-pool-0.1.0` for existing
+  `0.1.1`–`0.1.25` installations.
+- **Chriz Easy BG 0.1.12** bundles collection **0.1.9** (**483 default components across 72 install
+  runs and 58 mods**; `item-randomiser` hold updated to `v1.0.9`). See
+  [package-acceptance-0.1.12-2026-12-04.md](package-acceptance-0.1.12-2026-12-04.md).
+- **Chriz Easy IWD 0.1.26** bundles collection **0.1.33** (`iwd-0.1.33` hotpatch base, **156
+  default components across 38 install runs and 37 mods**, **18 recruitable companions**). See
+  [package-acceptance-iwd-0.1.26-2026-12-04.md](package-acceptance-iwd-0.1.26-2026-12-04.md).
+
 ## December 2 — Chriz Easy BG 0.1.11 (0.1.8), Chriz Easy IWD 0.1.25 (0.1.32) & Chriz BG Modpack v0.2.0-alpha.28 released
 
 Published from [main at c4ee6140](https://github.com/Chrizhermann/chriz-bg-collection/commit/c4ee6140a2143472c97aa77eb5c473085b335b38)
