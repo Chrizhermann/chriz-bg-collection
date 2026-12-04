@@ -119,9 +119,9 @@ class Oct14IntakeTests(unittest.TestCase):
             # Druid weapons 410 and Alaghor of Clangeddin weapons 411 after 302, each checked
             # against its own evidence; the v0.8.3 rows keep their order.
             # v0.8.12 appends Round Clock after these earlier changes; v0.8.13 adds 102 after 101;
-            # v0.8.14 adds 303 after 421.
-            self.assertEqual(components[-6:], [330, 331, 332, 340, 360, 361])
-            v083_rows = [component for component in components if component not in (102, 303, 340, 360, 361, 410, 411)]
+            # v0.8.14 adds 303 after 421; v0.8.15 adds 221, 225-229 after 220 and 370, 371 after 361.
+            self.assertEqual(components[-8:], [330, 331, 332, 340, 360, 361, 370, 371])
+            v083_rows = [component for component in components if component not in (102, 221, 225, 226, 227, 228, 229, 303, 340, 360, 361, 370, 371, 410, 411)]
             self.assertEqual(v083_rows, self._native("chriz-bg-rebalance", v083_rows))
             self.assertEqual((features[strict]["decision"], features[genius]["decision"], features[heroism]["decision"]),
                              ("optional", "default", "default"))

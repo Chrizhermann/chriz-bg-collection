@@ -489,6 +489,26 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const SPELL_AUDIO_LEVELING: &str = "feature:chriz-bg-modpack:component-703";
     const COMBAT_TARGETING_QOL: &str = "feature:chriz-bg-modpack:component-704";
     const OBJECT_POOL: &str = "feature:chriz-object-pool:component-0";
+    const REBALANCE_0815_FEATURES: [&str; 8] = [
+        "feature:chriz-bg-rebalance:component-221",
+        "feature:chriz-bg-rebalance:component-225",
+        "feature:chriz-bg-rebalance:component-226",
+        "feature:chriz-bg-rebalance:component-227",
+        "feature:chriz-bg-rebalance:component-228",
+        "feature:chriz-bg-rebalance:component-229",
+        "feature:chriz-bg-rebalance:component-370",
+        "feature:chriz-bg-rebalance:component-371",
+    ];
+    const REBALANCE_0815_DEFAULTS: [&str; 7] = [
+        "feature:chriz-bg-rebalance:component-221",
+        "feature:chriz-bg-rebalance:component-225",
+        "feature:chriz-bg-rebalance:component-226",
+        "feature:chriz-bg-rebalance:component-227",
+        "feature:chriz-bg-rebalance:component-228",
+        "feature:chriz-bg-rebalance:component-229",
+        "feature:chriz-bg-rebalance:component-371",
+    ];
+    const REBALANCE_0815_CHALLENGE: &str = "feature:chriz-bg-rebalance:component-370";
     const EET_WORLD_PROGRESSION: &str = "feature:chriz-bg-modpack:component-680";
     const EET_WORLD_PROGRESSION_DEFAULT_TITLE: &str =
         "Story-consistent EET campaign boundaries and SoD backtracking";
@@ -506,6 +526,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        object_pool_digests,
         alpha28_digests,
         alpha27_digests,
         alpha26_digests,
@@ -525,6 +546,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "87df7c1db256fd01bae75248b9ba719fc4bb802e587c2cc1239e47795ab67fbb",
+                "66c725e7dea38ba33e650dd7c7cc93a9e2e2ee7183554a5a3823b5deb8283f4c",
+                "a400ac7221f03da8640cb52b36b8a38ea393d890418727ba3bf7873d8d12fb91",
+            ],
             [
                 "3839dd5e1787f4a956db95f93dca8e61f466dc9dbf586d59f3f5b615bed917e9",
                 "74ae162b2e7934e81fe58be448f951d5d78f5607f8bf5ad552dd20a3e4a1887b",
@@ -609,6 +635,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "24a13c80d6fb910b8d4e723a92bef2bd2e32f8215cbdf601347b8ee6a10c04fd",
+                "b1fab1e09c311a8a3d265735fc964acbef5bdd4353998f5b6f3c5580cd5ac671",
+                "a92e49f503aa8da7d5cb337a8683780255dd408c763711d8644e7417c57f82d2",
+            ],
             [
                 "2f3097c09b8408702e848e4de0ff6e45de3f8d4f14497f358223b8c989870374",
                 "0f2c8a1ca829c6632daeb21603408efcf7a835766773690855f6706d3d7cc9fa",
@@ -698,6 +729,55 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BG Rebalance v0.8.15 -> v0.8.14 (removing Wave 1 components 221, 225-229, 370, 371)
+        // must reproduce `object_pool_digests`.
+        let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+        assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.15");
+        rebalance.artifact_id = "chriz-bg-rebalance-0.8.14".to_owned();
+        let components_before = rebalance.components.len();
+        rebalance
+            .components
+            .retain(|component| !matches!(component.id, 221 | 225..=229 | 370..=371));
+        assert_eq!(rebalance.components.len() + 8, components_before);
+        let rebalance_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
+            .unwrap();
+        let run_components_before = rebalance_run.components.len();
+        rebalance_run
+            .components
+            .retain(|id| !matches!(id, 221 | 225..=229 | 370..=371));
+        assert_eq!(rebalance_run.components.len() + 8, run_components_before);
+        let challenge_mode = manifest
+            .collection
+            .feature_groups
+            .iter_mut()
+            .find(|group| group.id == "challenge-mode")
+            .unwrap();
+        let members_before = challenge_mode.members.len();
+        challenge_mode
+            .members
+            .retain(|member| member != REBALANCE_0815_CHALLENGE);
+        assert_eq!(challenge_mode.members.len() + 1, members_before);
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| !REBALANCE_0815_FEATURES.contains(&feature.id.as_str()));
+        assert_eq!(manifest.collection.features.len() + 8, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        for feature_id in REBALANCE_0815_DEFAULTS {
+            assert!(recommended.selections.remove(feature_id).is_some());
+        }
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            object_pool_digests,
+            "{dir} without BG Rebalance v0.8.15"
         );
 
         // Undoing Chriz Object Pool v0.1.0 must reproduce `alpha28_digests`.

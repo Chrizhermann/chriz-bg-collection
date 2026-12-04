@@ -17,6 +17,8 @@ members = [
   "feature:chriz-bg-modpack:component-680",
   # Christopher, 2026-11-27: Challenge Mode disables Quick Loot during combat so loot must be picked up on the ground (Modpack 696).
   "feature:chriz-bg-modpack:component-696",
+  # Christopher, 2026-12-04: Challenge Mode Wave 1 adds live-toggleable EEex Challenge Mode runtime enforcement (Rebalance 370).
+  "feature:chriz-bg-rebalance:component-370",
 ]
 # Christopher, 2026-10-14: Challenge Mode picks strict potion uniqueness (Rebalance 330);
 # switching the group off restores the recommended 331.
@@ -385,7 +387,7 @@ args = []
 run_id = "chriz-bg-rebalance-bg2"
 mod_id = "chriz-bg-rebalance"
 phase = "post-eet-end"
-components = [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361]
+components = [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371]
 args = []
 
 [[runs]]
@@ -4756,6 +4758,66 @@ requires = ["feature:spell-rev:mandatory-components"]
 components = [{ run_id = "chriz-bg-rebalance-bg2", component = 220 }]
 
 [[features]]
+id = "feature:chriz-bg-rebalance:component-221"
+title = "Improved Haste gaps closed: Wish, Ring of Gaxx, and Improved Haste items"
+description = "Routes Ring of Gaxx, Amulet of Cheetah Speed, Improved Cloak of Protection, Darkfire/Tansheron's Bow, Wish Improved Haste, and Bracers of Blinding Strike (if 220 was skipped) to self-only non-doubling +1 APR haste helpers with mutual non-stacking guards across all Haste and Improved Haste aliases."
+category = "items"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 221 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-225"
+title = "Wand Rebalance: cast times, tiered wands, finite 1–5 charges, and scarcity"
+description = "Gives wands real spell casting speed and aura cooldown, finite 1–5 charges that vanish when empty, tiered Monster Summoning I–IV and Lesser/Greater Paralyzation, 5d6 Wand of Fire Fireball without flat bonus, shop recharging removal, and tiered shop/chest/enemy scarcity while preserving quest items, rods, kits, and bard flutes."
+category = "items"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 225 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-226"
+title = "Magic Protection scrolls & potions rebalance"
+description = "Updates Potion of Magic Blocking to cast Minor Globe of Invulnerability, Potion of Magic Protection to a non-additive 50% Magic Resistance floor, and Potion of Magic Shielding to +5 all Saving Throws (keeping 50% resist), while removing Protection from Magic scrolls from stores, chests, gifts, and random loot in Phase 1."
+category = "items"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 226 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-227"
+title = "Protection from Undead 3-stage HD rebalance & scarcity"
+description = "Replaces blanket undead invisibility on Protection from Undead scrolls with 3-stage Hit Dice scaling (<=6 HD ignored, 7–10 HD weakened ward, 11+ HD minor ward without concealment or Level Drain immunity) and limits availability to 1 in BG1 and 3 in BG2/ToB."
+category = "items"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 227 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-228"
+title = "Slayer & Ascension Ravager rebalance"
+description = "Sets Ascension Ravager Magic Resistance to 60% (keeping 50% physical DR, +250 Max HP, and 5 HP/s regen), smooths earlier Ravager/Slayer tiers, replaces fire-resistable burn with a raw-HP burn curve, fixes Ascension op321 and FINB* bugs, and applies 30s Essence Burnout after ending Slayer form."
+category = "spells"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 228 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-229"
+title = "Grenade potions & instant blast rings/necklaces rebalance"
+description = "Applies Speed Factor 2–3, reduced damage and charges, Save vs. Breath/Spell for half, and shop/drop scarcity across Oil of Fiery Burning, Potion of Explosions, Potion of Firebreath, Ring of Energy, Necklace of Missiles, and Ring of the Ram, with EEex anti-recharge protection when EEex is installed."
+category = "items"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 229 }]
+
+[[features]]
 id = "feature:chriz-bg-rebalance:component-303"
 title = "Fire Shield, Salamander & Elemental Transformation insect immunity"
 description = "Ensures all Fire/Frost Shields, Salamander auras, Greater Sun, Balor shields, and Druid Elemental or Fire Salamander transformations block Summon Insects, Insect Plague, Creeping Doom, and Black Dragon Insect Plague, and disperse active swarms."
@@ -4853,6 +4915,27 @@ readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:eeex:mandatory-components"]
 components = [{ run_id = "chriz-bg-rebalance-bg2", component = 361 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-370"
+title = "Challenge Mode runtime rules"
+description = "Installs the live-toggleable EEex Options -> Challenge Mode tab with run-purity tracking, enforcing rogue trap limits, Skull Trap caps, Wish and Time Stop chain limits, an optional 2e RAW Time Stop toggle, in-combat party reform locks, and Ascension Balthazar persuasion gating. Requires EEex."
+category = "rules"
+decision = "optional"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 370 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-371"
+title = "Challenge Mode arrow scarcity"
+description = "Removes Arrows of Detonation from shops, converts dungeon chest stacks and RNDMAGIC jackpots, marks enemy archer copies undroppable/unstealable, removes Arrows of Dispelling from general shops, and caps curated merchant stocks, archer drops, and dungeon containers."
+category = "items"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 371 }]
 
 [[features]]
 id = "feature:chriz-bg-rebalance:component-410"

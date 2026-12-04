@@ -164,8 +164,9 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 1: Modpack alpha.25 adds default pure-WeiDU 702 after 430.
         # December 2: Modpack alpha.27 adds default 703 after 702.
         # December 2: Modpack alpha.28 adds default EEex 704 after 703.
-        self.assertEqual(len(without_controls), 482)
-        self.assertEqual(len(selected), 483)
+        # December 4: BG Rebalance v0.8.15 adds 7 default Wave 1 components (221, 225-229, 371).
+        self.assertEqual(len(without_controls), 489)
+        self.assertEqual(len(selected), 490)
         self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
@@ -284,7 +285,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 2: Modpack 703 (Leveled Spell Audio & Rest Buff-Expiry Coalescing) is selected by default.
         # December 2: Modpack 704 (Combat & Targeting Quality of Life) is selected by default.
         # December 4: Chriz Object Pool 0 is selected by default.
-        self.assertEqual(len(baseline), 483)
+        # December 4: BG Rebalance v0.8.15 defaults 221, 225-229, 371 are selected by default.
+        self.assertEqual(len(baseline), 490)
         self.assertEqual(self.selected({feature_id: "off"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
         self.assertEqual(self.features[baeloth]["decision"], "optional")
@@ -304,7 +306,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
     def test_emotion_run_keeps_source_order_including_default_bard_ceilings(self):
         run_id = "chriz-bg-rebalance-bg2"
         self.assertEqual(self.runs[run_id]["components"],
-                         [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361])
+                         [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371])
         for component in (420, 421):
             self.assertNotIn(f"feature:chriz-bg-rebalance:component-{component}", self.features)
             self.assertIn((run_id, component), self.selected())

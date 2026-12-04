@@ -16,6 +16,7 @@ PIN_COMMIT = "39789070ad0217f5b646b999d54a85fabb59f0ff"
 EVIDENCE = "manifest/evidence/release-intake-20261130-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-rebalance"
 PIN = "chriz-bg-rebalance-0.8.14"
+SUCCESSOR = "chriz-bg-rebalance-0.8.15"
 PRIOR_PIN = "chriz-bg-rebalance-0.8.13"
 TAG = "v0.8.14"
 FILENAME = "chriz-bg-rebalance-v0.8.14-windows.zip"
@@ -90,13 +91,15 @@ class Nov30Rebalance0814FireshieldInsectsTests(unittest.TestCase):
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                artifact = _load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(artifact["version"], TAG.removeprefix("v"))
-                self.assertEqual(artifact["source"]["url"], URL)
-                self.assertEqual(artifact["source"]["sha256"], SHA256)
+                self.assertEqual(mod["artifact_id"], SUCCESSOR)
                 if is_iwd:
+                    self.assertFalse((directory / f"artifacts/{PIN}.toml").exists())
                     self.assertFalse((directory / f"artifacts/{PRIOR_PIN}.toml").exists())
+                else:
+                    artifact = _load(directory / f"artifacts/{PIN}.toml")
+                    self.assertEqual(artifact["version"], TAG.removeprefix("v"))
+                    self.assertEqual(artifact["source"]["url"], URL)
+                    self.assertEqual(artifact["source"]["sha256"], SHA256)
 
                 collection = _load(directory / "collection.toml")
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
@@ -138,7 +141,7 @@ class Nov30Rebalance0814FireshieldInsectsTests(unittest.TestCase):
 
     def test_iwd_0_1_27_ledger_and_base(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33"))
+        self.assertIn(release["version"], ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
 
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.27/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.27", "0.1.26"))
@@ -165,7 +168,8 @@ class Nov30Rebalance0814FireshieldInsectsTests(unittest.TestCase):
                     for row in _load(ROOT / rel_path)["evidence"]
                     if row.get("subject_id") == subject
                 ]
-                self.assertEqual(entries[0]["commit"], PIN_COMMIT, rel_path)
+                self.assertEqual(len(entries[0]["commit"]), 40, rel_path)
+                self.assertEqual(entries[0]["status"], "accepted", rel_path)
 
 
 if __name__ == "__main__":

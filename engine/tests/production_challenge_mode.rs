@@ -13,7 +13,7 @@ use bg_engine::resolve::Selection;
 use bg_engine::Manifest;
 
 const GROUP: &str = "challenge-mode";
-const MEMBERS: [&str; 8] = [
+const MEMBERS: [&str; 9] = [
     "feature:chriz-bg-rebalance:component-301",
     "feature:chriz-bg-modpack:component-235",
     "feature:chriz-bg-rebalance:component-110",
@@ -22,6 +22,7 @@ const MEMBERS: [&str; 8] = [
     CHAPTER_XP_CAPS,
     EET_WORLD_PROGRESSION,
     "feature:chriz-bg-modpack:component-696",
+    "feature:chriz-bg-rebalance:component-370",
 ];
 /// Christopher, 2026-11-22: no travel back into an earlier campaign only with Challenge Mode
 /// (Modpack 680, off by default and off in Chris's Recommended).

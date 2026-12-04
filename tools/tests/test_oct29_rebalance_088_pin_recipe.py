@@ -41,9 +41,10 @@ TAG_COMMIT = "92479d1baa83e8b0780b7dfc3009dc8820478cc6"
 # The November 2 intake moved both profiles to v0.8.9, which collection 0.1.0 ships, and the
 # November 8 intake moves them to v0.8.11 for 0.1.2.
 # November 18 appends Round Clock 361; November 29 (v0.8.13) appends Ducal Palace Coronation 102;
-# November 30 (v0.8.14) appends Fire Shield / Salamander insect-swarm immunity 303.
-SUCCESSOR = "chriz-bg-rebalance-0.8.14"
-SUCCESSOR_TAG = "v0.8.14"
+# November 30 (v0.8.14) appends Fire Shield / Salamander insect-swarm immunity 303;
+# December 4 (v0.8.15) appends Challenge Mode Wave 1 (221, 225-229, 370, 371).
+SUCCESSOR = "chriz-bg-rebalance-0.8.15"
+SUCCESSOR_TAG = "v0.8.15"
 RELEASED_010_TAG = "v0.8.9"
 RUN = "chriz-bg-rebalance-bg2"
 EEEX_RUN = "eeex-bg2"
@@ -206,7 +207,7 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
             self.assertEqual(features[ALAGHOR]["requires_any"], [ELDRITCH_KNIGHT, TRICKSTER_EQUIPMENT])
 
             baseline = self._selected(collection, preset)
-            self.assertEqual({component for run_id, component in baseline if run_id == RUN}, RECOMMENDED | {102, 303, 361})
+            self.assertEqual({component for run_id, component in baseline if run_id == RUN}, RECOMMENDED | {102, 221, 225, 226, 227, 228, 229, 303, 361, 371})
             for component, feature_id in NEW.items():
                 self.assertEqual(baseline - self._selected(collection, preset, **{feature_id: "off"}),
                                  {(RUN, component)})
@@ -225,9 +226,11 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
             self.assertFalse(set(NEW.values()) & set(group["members"]))
 
     def test_the_rebalance_run_follows_the_tp2_after_the_kitpack_yeslick_and_eeex(self):
-        native = [*self.record["native_components"], 361]
+        native = [*self.record["native_components"], 361, 370, 371]
         native.insert(native.index(101) + 1, 102)
         native.insert(native.index(421) + 1, 303)
+        idx_220 = native.index(220)
+        native[idx_220 + 1:idx_220 + 1] = [221, 225, 226, 227, 228, 229]
         self.assertEqual(NATIVE_RUN_ORDERS[RUN], [c for c in native if c in NATIVE_RUN_ORDERS[RUN]])
         self.assertIn([302, 410, 411, 420], [NATIVE_RUN_ORDERS[RUN][i:i + 4] for i in range(len(NATIVE_RUN_ORDERS[RUN]))])
         for _, directory in self.directories:
@@ -258,14 +261,14 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
     def test_catalog_and_changelog_name_the_pin_the_decision_and_the_order(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 303, 361})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 361, 370, 371})
         for component in NEW:
             self.assertEqual(rows[component].decision, Decision.DEFAULT)
         text = (ROOT / "docs/curation/components/CHRIZ-BG-REBALANCE.md").read_text(encoding="utf-8")
         # The catalog names the current pin and keeps v0.8.8 as its predecessor.
         self.assertIn(f"**{SUCCESSOR_TAG}**", text)
         self.assertIn(f"{TAG} (2026-10-29 10:00 UTC, tag commit `{TAG_COMMIT[:7]}`)", text)
-        for phrase in ("38 curated entries, 29 recommended selections",
+        for phrase in ("46 curated entries, 36 recommended selections",
                        "Christopher's decision, 2026-10-29", "`LK_ALAGHOR`", "`C0PR#CL.SPL`",
                        "`..., 408, 302, 410, 411, 420, 421, ...`", "`1010000` rebuilds", EVIDENCE):
             self.assertIn(phrase, text)

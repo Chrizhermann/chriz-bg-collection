@@ -587,5 +587,22 @@
       "feature:feature:chriz-object-pool:component-0",
       "run:chriz-object-pool-bg2"
     ]
+  },
+  {
+    "version": "0.1.10",
+    "from_commit": "9158624",
+    "to_commit": "ce8e21a",
+    "subjects": [
+      "artifact:chriz-bg-rebalance-0.8.15",
+      "feature:feature:chriz-bg-rebalance:component-221",
+      "feature:feature:chriz-bg-rebalance:component-225",
+      "feature:feature:chriz-bg-rebalance:component-226",
+      "feature:feature:chriz-bg-rebalance:component-227",
+      "feature:feature:chriz-bg-rebalance:component-228",
+      "feature:feature:chriz-bg-rebalance:component-229",
+      "feature:feature:chriz-bg-rebalance:component-370",
+      "feature:feature:chriz-bg-rebalance:component-371",
+      "run:chriz-bg-rebalance-bg2"
+    ]
   }
 ]

@@ -1202,6 +1202,8 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
         "feature:chriz-bg-modpack:component-680",
         // Christopher, 2026-11-27: disable Quick Loot during combat (Modpack 696).
         "feature:chriz-bg-modpack:component-696",
+        // Christopher, 2026-12-04: Challenge Mode Wave 1 EEex runtime rules (Rebalance 370).
+        "feature:chriz-bg-rebalance:component-370",
     ];
     let evaluate = |features: &[(&str, bool)]| {
         bridge

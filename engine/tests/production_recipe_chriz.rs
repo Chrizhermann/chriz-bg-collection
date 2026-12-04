@@ -40,13 +40,15 @@ const IMOEN_SOD_LEVEL_DUAL: &str = "feature:chriz-sod-remix:component-294";
 // v0.8.12 adds Round Clock 361 as the final component and a default with EEex.
 // v0.8.13 adds Ducal Palace Coronation hostility & Confusion fix 102 after 101 as a default.
 // v0.8.14 adds Fire Shield / Salamander & Elemental Transformation insect-swarm immunity 303 after 421 as a default.
+// v0.8.15 adds Challenge Mode Wave 1 defaults 221, 225-229 after 220 and 371 after 361, plus optional Challenge Mode EEex member 370.
 const BG_REBALANCE_COMPONENTS: &[u32] = &[
     100, 101, 102, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420,
-    421, 303, 310, 130, 220, 320, 331, 332, 340, 360, 361,
+    421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360, 361, 371,
 ];
 const BG_REBALANCE_RUN_COMPONENTS: &[u32] = &[
     100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408,
-    302, 410, 411, 420, 421, 303, 310, 130, 220, 320, 330, 331, 332, 340, 360, 361,
+    302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332,
+    340, 360, 361, 370, 371,
 ];
 const TEMPUS_COMPONENTS: &[u32] = &[400, 401, 404, 405, 407, 408];
 
@@ -245,24 +247,24 @@ fn offers_imoen_in_shadows_of_amn_as_one_choice_with_the_vanilla_dual_by_default
 fn freezes_the_reviewed_bg_rebalance_release() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-rebalance"].artifact_id;
-    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.14");
+    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.15");
     let artifact = &manifest.artifacts[artifact_id];
-    assert_eq!(artifact.version, "0.8.14");
+    assert_eq!(artifact.version, "0.8.15");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.14/chriz-bg-rebalance-v0.8.14-windows.zip"
+        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.15/chriz-bg-rebalance-v0.8.15-windows.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.8.14");
+    assert_eq!(artifact.source.reference, "v0.8.15");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-rebalance-v0.8.14-windows.zip")
+        Some("chriz-bg-rebalance-v0.8.15-windows.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(1_816_761));
+    assert_eq!(artifact.source.expected_length, Some(1_870_815));
     assert_eq!(
         artifact.source.sha256,
-        "7c9f17ea12e9d6ca50226213f0ede622d3713b8ccf0489345d3e337b9c40b6a4"
+        "b4fa56036b56fd1ebabfdf7e44ee47e77296c26cba2c58861988bbf0bb1d6bb9"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -399,6 +401,36 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
                 1
             ),
             (
+                "feature:chriz-bg-rebalance:component-221",
+                Decision::Default,
+                1
+            ),
+            (
+                "feature:chriz-bg-rebalance:component-225",
+                Decision::Default,
+                1
+            ),
+            (
+                "feature:chriz-bg-rebalance:component-226",
+                Decision::Default,
+                1
+            ),
+            (
+                "feature:chriz-bg-rebalance:component-227",
+                Decision::Default,
+                1
+            ),
+            (
+                "feature:chriz-bg-rebalance:component-228",
+                Decision::Default,
+                1
+            ),
+            (
+                "feature:chriz-bg-rebalance:component-229",
+                Decision::Default,
+                1
+            ),
+            (
                 "feature:chriz-bg-rebalance:component-303",
                 Decision::Default,
                 1
@@ -447,6 +479,17 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
                 Decision::Default,
                 1
             ),
+            // v0.8.15: Challenge Mode runtime 370 (optional, Challenge Mode member, EEex) and arrow scarcity 371 (default).
+            (
+                "feature:chriz-bg-rebalance:component-370",
+                Decision::Optional,
+                1
+            ),
+            (
+                "feature:chriz-bg-rebalance:component-371",
+                Decision::Default,
+                1
+            ),
             // v0.8.8: Druid weapons 410 and Alaghor of Clangeddin weapons 411 (Christopher,
             // 2026-10-29).
             (
@@ -490,7 +533,7 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
         Some(
             &[
                 100, 101, 102, 111, 120, 121, 200, 210, 211, 302, 410, 411, 420, 421, 303, 310,
-                130, 220, 320, 331, 332, 340, 360, 361
+                130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360, 361, 371,
             ][..]
         )
     );
@@ -551,7 +594,8 @@ fn defaults_wing_buffet_spacing_with_scs_and_an_independent_optout() {
         Some(
             &[
                 100, 101, 102, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302, 410,
-                411, 420, 421, 303, 310, 130, 220, 320, 331, 332, 340, 360, 361
+                411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332,
+                340, 360, 361, 371
             ][..]
         )
     );

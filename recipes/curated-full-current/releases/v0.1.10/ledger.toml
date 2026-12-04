@@ -1,0 +1,26 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.10"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-04T16:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.9"
+
+[[changes]]
+id = "chriz-bg-rebalance-0-8-15-wave1"
+title = "BG Rebalance v0.8.15: Challenge Mode Wave 1 (221, 225–229, 370, 371)"
+summary = "Pins BG Rebalance v0.8.15 (was v0.8.14) and adds Challenge Mode Wave 1 to Chriz Easy BG: default components 221 (Improved Haste gaps closed on Wish/Ring of Gaxx/items), 225 (Wand Rebalance with cast times, finite 1–5 charges, no shop recharging, and scarcity), 226 (Magic Protection potions & Phase-1 Protection from Magic scroll removal), 227 (Protection from Undead 3-stage HD scaling & scarcity), 228 (Slayer & Ascension Ravager rebalance with 60% max MR, raw-HP burn, and Essence Burnout), 229 (grenade potions & instant blast items rebalance), and 371 (Arrows of Detonation removal & Arrows of Dispelling scarcity), plus optional Challenge Mode member 370 (EEex Challenge Mode runtime rules tab, requires EEex)."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.15",
+  "feature:feature:chriz-bg-rebalance:component-221",
+  "feature:feature:chriz-bg-rebalance:component-225",
+  "feature:feature:chriz-bg-rebalance:component-226",
+  "feature:feature:chriz-bg-rebalance:component-227",
+  "feature:feature:chriz-bg-rebalance:component-228",
+  "feature:feature:chriz-bg-rebalance:component-229",
+  "feature:feature:chriz-bg-rebalance:component-370",
+  "feature:feature:chriz-bg-rebalance:component-371",
+  "run:chriz-bg-rebalance-bg2",
+]

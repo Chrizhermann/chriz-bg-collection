@@ -1,7 +1,7 @@
 # Authored bridge from Christopher's component catalogs to Task 18 recipe targets.
 # Decisions stay authoritative in docs/curation/components; this file never infers them.
 schema = 1
-expected_rows = 1373
+expected_rows = 1381
 expected_choice_groups = 88
 expected_optional_none_groups = 33
 expected_fixed_groups = 12
@@ -4085,6 +4085,42 @@ rows = ["CHRIZ-BG-REBALANCE:220"]
 parent = "mod:chriz-bg-rebalance"
 
 [[targets]]
+id = "feature:chriz-bg-rebalance:component-221"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:221"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-225"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:225"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-226"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:226"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-227"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:227"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-228"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:228"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-229"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:229"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
 id = "feature:chriz-bg-rebalance:component-303"
 kind = "feature"
 rows = ["CHRIZ-BG-REBALANCE:303"]
@@ -4136,6 +4172,18 @@ parent = "mod:chriz-bg-rebalance"
 id = "feature:chriz-bg-rebalance:component-361"
 kind = "feature"
 rows = ["CHRIZ-BG-REBALANCE:361"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-370"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:370"]
+parent = "mod:chriz-bg-rebalance"
+
+[[targets]]
+id = "feature:chriz-bg-rebalance:component-371"
+kind = "feature"
+rows = ["CHRIZ-BG-REBALANCE:371"]
 parent = "mod:chriz-bg-rebalance"
 
 [[targets]]
