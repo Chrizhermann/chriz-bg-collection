@@ -164,13 +164,13 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 1: Modpack alpha.25 adds default pure-WeiDU 702 after 430.
         # December 2: Modpack alpha.27 adds default 703 after 702.
         # December 2: Modpack alpha.28 adds default EEex 704 after 703.
-        self.assertEqual(len(without_controls), 481)
-        self.assertEqual(len(selected), 482)
+        self.assertEqual(len(without_controls), 482)
+        self.assertEqual(len(selected), 483)
         self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 700), selected)
-        self.assertEqual(len({run for run, _ in selected}), 71)
+        self.assertEqual(len({run for run, _ in selected}), 72)
         self.assertIn(("cdtweaks-bg2", 3354), selected)
         controls_ledger = tomllib.loads((self.output / "releases/v0.1.0-alpha.17/ledger.toml").read_text())
         controls_change = next(change for change in controls_ledger["changes"]
@@ -283,7 +283,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 1: Modpack 702 (Classic Grouped Weapon Proficiencies) is selected by default.
         # December 2: Modpack 703 (Leveled Spell Audio & Rest Buff-Expiry Coalescing) is selected by default.
         # December 2: Modpack 704 (Combat & Targeting Quality of Life) is selected by default.
-        self.assertEqual(len(baseline), 482)
+        # December 4: Chriz Object Pool 0 is selected by default.
+        self.assertEqual(len(baseline), 483)
         self.assertEqual(self.selected({feature_id: "off"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
         self.assertEqual(self.features[baeloth]["decision"], "optional")

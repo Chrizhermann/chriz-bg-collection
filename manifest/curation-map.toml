@@ -1,7 +1,7 @@
 # Authored bridge from Christopher's component catalogs to Task 18 recipe targets.
 # Decisions stay authoritative in docs/curation/components; this file never infers them.
 schema = 1
-expected_rows = 1372
+expected_rows = 1373
 expected_choice_groups = 88
 expected_optional_none_groups = 33
 expected_fixed_groups = 12
@@ -207,6 +207,10 @@ excluded = [291, 901]
 
 [[catalogs]]
 id = "CHRIZ_MULTIPLAYER_FIX"
+excluded = []
+
+[[catalogs]]
+id = "CHRIZ_OBJECT_POOL"
 excluded = []
 
 [[catalogs]]
@@ -4644,6 +4648,11 @@ rows = ["CHRIZ_MULTIPLAYER_FIX:0"]
 id = "feature:chriz-multiplayer-fix:component-1"
 kind = "feature"
 rows = ["CHRIZ_MULTIPLAYER_FIX:1"]
+
+[[targets]]
+id = "feature:chriz-object-pool:component-0"
+kind = "feature"
+rows = ["CHRIZ_OBJECT_POOL:0"]
 
 [[choice_groups]]
 id = "choice:ntotsc:reduce-number-of-shaman-cloaks"

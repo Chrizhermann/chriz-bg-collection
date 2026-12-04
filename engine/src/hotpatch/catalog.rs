@@ -610,10 +610,6 @@ mod tests {
         let recipe = crate::Manifest::load(&repository().join("recipes/iwd-current")).unwrap();
         let hotpatch = catalog.hotpatch("chriz-multiplayer-fix-0.1.0").unwrap();
         assert_eq!(
-            catalog.hotpatches.last().map(|last| last.id.as_str()),
-            Some("chriz-multiplayer-fix-0.1.0")
-        );
-        assert_eq!(
             hotpatch.bases,
             catalog
                 .bases
@@ -637,6 +633,7 @@ mod tests {
                             | "iwd-0.1.30"
                             | "iwd-0.1.31"
                             | "iwd-0.1.32"
+                            | "iwd-0.1.33"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -656,6 +653,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.30").is_some());
         assert!(catalog.base("iwd-0.1.31").is_some());
         assert!(catalog.base("iwd-0.1.32").is_some());
+        assert!(catalog.base("iwd-0.1.33").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -737,6 +735,56 @@ mod tests {
         }
     }
 
+    #[test]
+    fn the_object_pool_hotpatch_brings_the_recipe_release_to_every_earlier_base() {
+        let catalog = load(&repository().join("hotpatches/iwd")).unwrap();
+        let recipe = crate::Manifest::load(&repository().join("recipes/iwd-current")).unwrap();
+        let hotpatch = catalog.hotpatch("chriz-object-pool-0.1.0").unwrap();
+        assert_eq!(
+            catalog.hotpatches.last().map(|last| last.id.as_str()),
+            Some("chriz-object-pool-0.1.0")
+        );
+        assert_eq!(
+            hotpatch.bases,
+            catalog
+                .bases
+                .iter()
+                .map(|base| base.id.clone())
+                .filter(|id| id != "iwd-0.1.33")
+                .collect::<Vec<_>>()
+        );
+        assert!(hotpatch.requires.is_empty());
+        assert_eq!(hotpatch.components, [0]);
+        assert_eq!(
+            hotpatch.requires_components,
+            [ComponentRequirement {
+                mod_id: "eeex".into(),
+                any_of: vec![1],
+            }]
+        );
+        assert_eq!(hotpatch.mod_folder(), "chriz_object_pool");
+        assert_eq!(
+            &hotpatch.artifact,
+            recipe.artifacts.get("chriz-object-pool-0.1.0").unwrap()
+        );
+        assert_eq!(
+            &hotpatch.installer,
+            recipe.mods.get("chriz-object-pool").unwrap()
+        );
+        assert_eq!(hotpatch.changes.len(), 1);
+        assert_eq!(
+            hotpatch.changes[0].save_applicability,
+            SaveApplicability::CurrentSave
+        );
+        assert!(hotpatch.changes[0].condition_note.is_none());
+        for name in [
+            "override/m_czop.lua",
+            "chriz_object_pool/setup-chriz_object_pool.tp2",
+        ] {
+            assert!(!catalog.runtime_files.matches(name), "{name}");
+        }
+    }
+
     /// What played IWD installations wrote into the game folder (Christopher's own one, and the
     /// 0.1.1 release lab, 2026-10-29) must not count as the player's changes or block Undo; the
     /// files mods and hotpatches install must stay checked.
@@ -752,6 +800,7 @@ mod tests {
                 "eeex_scripts/extra_pattern_dbs/v2.6.6.0.db",
                 "eeex_scripts/override",
                 "buffbot_exec.log",
+                "chriz_object_pool.log",
                 "override/bfbtch.spl",
                 "override/bfbotbg2.mos",
                 "override/eeex_remote_ready.json",

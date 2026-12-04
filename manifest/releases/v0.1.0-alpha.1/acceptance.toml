@@ -719,6 +719,17 @@ date = "2026-11-22"
 status = "accepted"
 scope = "Static v0.1.0 pin, chriz_multiplayer_fix folder, components 0 and 1 on by default, EEex core dependency, and post-EET_end order directly after chriz-overhead-text-bg2 in both profiles; fresh-download artifact verification of the published release and native order are in release-intake-20261122-chriz-multiplayer-fix-chriz-easy-bg-chriz-easy-iwd.toml; not a combined collection install, multiplayer session or gameplay acceptance."
 
+[[evidence]]
+subject_kind = "run"
+subject_id = "chriz-object-pool-bg2"
+kind = "static-test"
+repository = "Chrizhermann/chriz-bg-collection"
+commit = "0000000000000000000000000000000000000000"
+test_artifact = "tools/tests/test_dec04_object_pool_recipe.py"
+date = "2026-12-04"
+status = "accepted"
+scope = "Static v0.1.0 pin, chriz_object_pool folder, component 0 on by default, EEex core dependency, and post-EET_end order directly after chriz-multiplayer-fix-bg2 in both profiles; fresh-download artifact verification of the published release and native order are in release-intake-20261204-chriz-object-pool-chriz-easy-bg-chriz-easy-iwd.toml; not a combined collection install or full campaign gameplay acceptance."
+
 # This remains intentionally pending. Static checks do not turn it into live acceptance.
 [[evidence]]
 subject_kind = "release"

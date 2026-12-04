@@ -162,7 +162,8 @@ class Nov22ChrizMultiplayerFixIntakeTests(unittest.TestCase):
                 self.assertEqual(run["components"], COMPONENTS)
                 self.assertLess(run_ids.index("eeex-bg2"), run_ids.index(BG_RUN))
                 self.assertEqual(run_ids.index("chriz-overhead-text-bg2") + 1, run_ids.index(BG_RUN))
-                self.assertEqual(run_ids.index(BG_RUN) + 1, run_ids.index("eeexremote-bg2"))
+                self.assertEqual(run_ids.index(BG_RUN) + 1, run_ids.index("chriz-object-pool-bg2"))
+                self.assertLess(run_ids.index(BG_RUN), run_ids.index("eeexremote-bg2"))
 
                 by_id = features(collection)
                 self.assertNotIn(MOD_FEATURE, by_id)
@@ -350,13 +351,16 @@ class Nov22ChrizMultiplayerFixIntakeTests(unittest.TestCase):
         self.assertEqual(hotpatch["mod"], MOD)
         self.assertEqual(hotpatch["components"], COMPONENTS)
         self.assertEqual(hotpatch["requires_components"], [{"mod": "eeex", "any_of": [1]}])
-        earlier = [base["id"] for base in catalog["bases"] if base["id"] not in ("iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27", "iwd-0.1.28", "iwd-0.1.29", "iwd-0.1.30", "iwd-0.1.31", "iwd-0.1.32")]
+        earlier = [base["id"] for base in catalog["bases"] if base["id"] not in ("iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27", "iwd-0.1.28", "iwd-0.1.29", "iwd-0.1.30", "iwd-0.1.31", "iwd-0.1.32", "iwd-0.1.33")]
         self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(len(hotpatch["changes"]), 2)
         for change in hotpatch["changes"]:
             self.assertEqual(change["save_applicability"], "current-save")
-        # It is the last hotpatch, so every earlier one for the same bases comes first.
-        self.assertEqual(catalog["hotpatches"][-1]["id"], HOTPATCH)
+        # It sits immediately before the newer Chriz Object Pool hotpatch.
+        self.assertLess(
+            [row["id"] for row in catalog["hotpatches"]].index(HOTPATCH),
+            [row["id"] for row in catalog["hotpatches"]].index("chriz-object-pool-0.1.0"),
+        )
         # BG offers no hotpatch.
         self.assertEqual(load(ROOT / "hotpatches/bg/catalog.toml").get("hotpatches", []), [])
 

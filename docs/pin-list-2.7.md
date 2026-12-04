@@ -14,7 +14,7 @@ no installer references, such as older versions, are not listed.
 <!-- BEGIN GENERATED PINS -->
 ### Shipped recipe: `recipes/curated-full-current/`
 
-71 archives for 74 installers.
+72 archives for 75 installers.
 
 | Archive | Version | Used by | SHA-256 | Source |
 |---|---|---|---|---|
@@ -33,6 +33,7 @@ no installer references, such as older versions, are not listed.
 | chriz-bg-modpack | 0.2.0-alpha.28 | `chriz-bg-modpack` | `0cc913384397…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.28/chriz-bg-modpack-v0.2.0-alpha.28.zip) |
 | CHRIZ-BG-REBALANCE | 0.8.14 | `chriz-bg-rebalance` | `7c9f17ea12e9…` | [release asset](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.14/chriz-bg-rebalance-v0.8.14-windows.zip) |
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
+| Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.17 | `chriz-sod-remix` | `d8ce264f4288…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.17/chriz-sod-remix-v0.6.17.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
@@ -92,7 +93,7 @@ no installer references, such as older versions, are not listed.
 
 ### Base recipe: `manifest/`
 
-65 archives for 68 installers.
+66 archives for 69 installers.
 
 | Archive | Version | Used by | SHA-256 | Source |
 |---|---|---|---|---|
@@ -108,6 +109,7 @@ no installer references, such as older versions, are not listed.
 | chriz-bg-modpack | 0.2.0-alpha.28 | `chriz-bg-modpack` | `0cc913384397…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.28/chriz-bg-modpack-v0.2.0-alpha.28.zip) |
 | CHRIZ-BG-REBALANCE | 0.8.14 | `chriz-bg-rebalance` | `7c9f17ea12e9…` | [release asset](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.14/chriz-bg-rebalance-v0.8.14-windows.zip) |
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
+| Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.17 | `chriz-sod-remix` | `d8ce264f4288…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.17/chriz-sod-remix-v0.6.17.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |

@@ -26,6 +26,7 @@ runtime_files = [
     "eeex_scripts/override",
     # BuffBot: logs, the generated panel backgrounds, its innate helpers, exported presets.
     "buffbot_*.log",
+    "chriz_object_pool.log",
     "override/bfbotbg*.mos",
     "override/bfbtch.spl",
     "override/bfbtcr.spl",

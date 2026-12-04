@@ -159,7 +159,7 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
                     self.assertEqual(run["components"], [COMPONENT, UNOFFERED, 696, 699, 700, 701, 702, 703, 704])
                     order = [r["run_id"] for r in collection["runs"]]
                     index = order.index(IWD_RUN)
-                    self.assertEqual(order[index - 1:index + 2], ["chriz-bg-rebalance-main", IWD_RUN, "eeexremote-main"])
+                    self.assertEqual(order[index - 1:index + 2], ["chriz-bg-rebalance-main", IWD_RUN, "chriz-object-pool-main"])
                     self.assertEqual(features[f"mod:{MOD}"]["decision"], "default")
                     self.assertEqual(feature["decision"], "mandatory")
                     self.assertEqual(feature["requires"], ["feature:eeex:component-1"])
@@ -187,7 +187,7 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
 
     def test_iwd_0_1_19_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32"))
+        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.19/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.19", "0.1.18"))
         (change,) = ledger["changes"]

@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.9"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-04T12:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.8"
+
+[[changes]]
+id = "chriz-object-pool-0-1-0"
+title = "Chriz Object Pool v0.1.0 fixes the 32,768th-game-object long-session bug"
+summary = "Adds Chriz Object Pool v0.1.0 (component 0, default ON, EEex) after Chriz Multiplayer Fix: preserves Beamdog's 0..1,999 temporal effect recycling while recycling freed CGameObjectArray slots through a quarantined FIFO queue and generation-safe live-unique ID tag ring, eliminating instant game-overs, lost selection circles, and crashes in long uninterrupted sessions without reloading."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-object-pool-0.1.0",
+  "feature:feature:chriz-object-pool:component-0",
+  "run:chriz-object-pool-bg2",
+]

@@ -73,6 +73,11 @@ name = "Chriz Multiplayer Fix"
 repository = "Chrizhermann/chriz-multiplayer-fix"
 
 [[mods]]
+id = "chriz-object-pool"
+name = "Chriz Object Pool"
+repository = "Chrizhermann/chriz-object-pool"
+
+[[mods]]
 id = "chriz-iwd-party-dialog"
 name = "Chriz IWD Party Dialog"
 repository = "Chrizhermann/chriz-iwd-party-dialog"
@@ -107,6 +112,6 @@ repository = "Chrizhermann/chriz-item-randomiser"
 # Remove a hold in the pull request that ends it. Only Christopher decides a hold.
 [[holds]]
 mod = "item-randomiser"
-release = "v1.0.3"
+release = "v1.0.9"
 reason = "v1.0.x is the Campaign Item Randomiser, which replaces Randomiser v8.1.1 only after its integration into the collection and a lab test."
-decided = "2026-10-25"
+decided = "2026-12-04"
