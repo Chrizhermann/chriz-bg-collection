@@ -17,7 +17,7 @@ from tools.curated_full_recipe import _effective_features, build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = ""
+PIN_COMMIT = "ce8e21a41bd550458fdfcf28670f5eb6f7876427"
 
 EVIDENCE = "manifest/evidence/release-intake-20261205-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-rebalance"

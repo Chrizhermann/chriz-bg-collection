@@ -1137,7 +1137,7 @@ fn release_0_1_10_supersedes_0_1_9_with_rebalance_0_8_15_wave1() {
         .find(|snapshot| snapshot["version"] == "0.1.10")
         .expect("the 0.1.10 differences are recorded");
     assert_eq!(snapshot["from_commit"], "9158624");
-    assert_eq!(snapshot["to_commit"], "0000000");
+    assert_eq!(snapshot["to_commit"], "ce8e21a");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 10);
     ensure_change_coverage(&differences, &ledger).unwrap();

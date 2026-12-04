@@ -591,7 +591,7 @@
   {
     "version": "0.1.10",
     "from_commit": "9158624",
-    "to_commit": "0000000",
+    "to_commit": "ce8e21a",
     "subjects": [
       "artifact:chriz-bg-rebalance-0.8.15",
       "feature:feature:chriz-bg-rebalance:component-221",
