@@ -351,7 +351,7 @@ class Nov22ChrizMultiplayerFixIntakeTests(unittest.TestCase):
         self.assertEqual(hotpatch["mod"], MOD)
         self.assertEqual(hotpatch["components"], COMPONENTS)
         self.assertEqual(hotpatch["requires_components"], [{"mod": "eeex", "any_of": [1]}])
-        earlier = [base["id"] for base in catalog["bases"] if base["id"] not in ("iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27", "iwd-0.1.28", "iwd-0.1.29", "iwd-0.1.30", "iwd-0.1.31", "iwd-0.1.32", "iwd-0.1.33", "iwd-0.1.34")]
+        earlier = [base["id"] for base in catalog["bases"] if base["id"] not in ("iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27", "iwd-0.1.28", "iwd-0.1.29", "iwd-0.1.30", "iwd-0.1.31", "iwd-0.1.32", "iwd-0.1.33", "iwd-0.1.34", "iwd-0.1.35")]
         self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(len(hotpatch["changes"]), 2)
         for change in hotpatch["changes"]:

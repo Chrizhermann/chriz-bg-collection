@@ -161,7 +161,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
         self.assertNotIn(("chriz-bg-modpack-main", 690), _selected(collection, {**choices, "mod:eeex": "off"}))
         self.assertIn(("chriz-bg-modpack-main", 696), _selected(collection, {**choices, "feature:chriz-bg-modpack:component-696": "on"}))
 
-        self.assertIn(json.loads((iwd / "release.json").read_text(encoding="utf-8"))["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
+        self.assertIn(json.loads((iwd / "release.json").read_text(encoding="utf-8"))["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
         ledger = _load(iwd / "releases/v0.1.24/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.24", "0.1.23"))
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}

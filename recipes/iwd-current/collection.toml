@@ -980,7 +980,7 @@ components = [{ run_id = "chriz-iwd-encounters-main", component = 110 }]
 [[features]]
 id = "feature:chriz-iwd-encounters:component-120"
 title = "Baldur's Gate spell rules and fixes"
-description = "Applies Baldur's Gate caster-level Dispel/Remove Magic, limits Minor Spell Deflection to levels 1-4 so Breach and Pierce Magic bypass it, prevents Spirit Armor / Mirror Image / Reflected Image stacking, lets AoE damage bypass Mirror Image, adds logical Web/Grease/Stinking Cloud/Spook/Horror immunities, and moves utility spells to the Universal school."
+description = "Applies Baldur's Gate caster-level Dispel/Remove Magic, limits Minor Spell Deflection to levels 1-4 so Breach and Pierce Magic bypass it, prevents Spirit Armor / Mirror Image / Reflected Image stacking, lets AoE damage bypass Mirror Image, adds logical Web/Grease/Stinking Cloud/Spook/Horror immunities, moves utility spells to the Universal school, and repairs Hold Person / Hold Animal broken by EE Fixpack."
 category = "combat"
 source_label = "Chriz IWD Encounters"
 decision = "default"

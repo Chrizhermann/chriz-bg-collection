@@ -1,0 +1,32 @@
+id = "chriz-iwd-encounters-0.3.7"
+name = "Chriz IWD Encounters"
+version = "0.3.7"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.7/chriz-iwd-encounters-v0.3.7.zip"
+reference = "v0.3.7"
+expected_filename = "chriz-iwd-encounters-v0.3.7.zip"
+expected_length = 809470
+sha256 = "2e39afbb7248bfbb28a2714f2cee0f160c365b5fa19cb6782c556ad608f0c521"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz-iwd-encounters"]
+tp2_paths = ["chriz-iwd-encounters/setup-chriz-iwd-encounters.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 512
+max_entry_uncompressed_bytes = 1048576
+max_total_uncompressed_bytes = 4194304
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-iwd-encounters"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/tag/v0.3.7"
+reviewed_on = "2026-12-05"

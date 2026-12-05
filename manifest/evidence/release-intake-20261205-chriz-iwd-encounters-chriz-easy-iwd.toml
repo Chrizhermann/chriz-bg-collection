@@ -1,0 +1,23 @@
+schema = 1
+evidence_kind = "release-candidate-local-verification"
+verified_on = "2026-12-05"
+generator = "tools/make_release.py + tools/check_native_component_order.py"
+command = "python -I tools/make_release.py HEAD <zip>; python -I tools/check_native_component_order.py --recipe-root recipes/iwd-current --mod-id chriz-iwd-encounters --archive <zip>"
+scope = "Chriz IWD Encounters v0.3.7 (deterministic archive built from branch fix/hold-spells-v0.3.7 commit 7231d80, pending GitHub release tag publication by Christopher) replaces chriz-iwd-encounters-0.3.6 in recipes/iwd-current and adds hotpatch component 125 for existing 0.1.1-0.1.27 installations. Verified deterministic ZIP bytes, TP2 SHA-256, and native component order, alongside 4-scenario We Overwrite tests (base, edited, embedded, stack), 30 banter-guard tests, 5 template checks, and check_install.py against the live Stream 2 IWD game."
+
+# 270 entries, 764,676 bytes uncompressed, largest entry 83,008 bytes, depth 4, compression ratio at most 1.0.
+[[artifacts]]
+mod_id = "chriz-iwd-encounters"
+artifact_id = "chriz-iwd-encounters-0.3.7"
+recipe_profiles = ["recipes/iwd-current"]
+source_reference = "v0.3.7"
+source_commit = "7231d8098a0810f2b7f2d58009012367ee5fa111"
+planned_source_url = "https://github.com/Chrizhermann/chriz-iwd-encounters/releases/download/v0.3.7/chriz-iwd-encounters-v0.3.7.zip"
+actual_length = 809470
+actual_sha256 = "2e39afbb7248bfbb28a2714f2cee0f160c365b5fa19cb6782c556ad608f0c521"
+tp2_sha256 = "735074dd13dc8d0573ed3d8b2d656ae28162d0e4dd8e22cb3e74bde040905998"
+native_components = [100, 110, 120, 125, 200, 300, 310, 315, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 425, 426, 500]
+fresh_download = false
+fresh_extraction = false
+published_release_verified = false
+native_component_order_verified = true

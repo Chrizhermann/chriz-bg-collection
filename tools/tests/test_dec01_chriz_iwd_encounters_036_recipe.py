@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261201-chriz-iwd-encounters-chriz-easy-iwd.toml"
 MOD = "chriz-iwd-encounters"
 PIN = "chriz-iwd-encounters-0.3.6"
+SUCCESSOR = "chriz-iwd-encounters-0.3.7"
 PRIOR_PIN = "chriz-iwd-encounters-0.3.5"
 TAG = "v0.3.6"
 FILENAME = "chriz-iwd-encounters-v0.3.6.zip"
@@ -49,12 +50,12 @@ class Dec01ChrizIwdEncounters036RecipeTests(unittest.TestCase):
 
     def test_iwd_recipe_pins_v0_3_6_and_hotpatch_426(self) -> None:
         mod = load(f"{RECIPE}/mods/{MOD}.toml")
-        self.assertEqual(mod["artifact_id"], PIN)
+        self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
         self.assertEqual([item["id"] for item in mod["components"]], COMPONENTS)
         self.assertFalse((ROOT / f"{RECIPE}/artifacts/{PRIOR_PIN}.toml").exists())
 
         release = json.loads((ROOT / f"{RECIPE}/release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
+        self.assertIn(release["version"], ("0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
 
         ledger = load(f"{RECIPE}/releases/v0.1.28/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.28", "0.1.27"))
@@ -92,7 +93,7 @@ class Dec01ChrizIwdEncounters036RecipeTests(unittest.TestCase):
         for item in hotpatch["changes"]:
             self.assertEqual(item["save_applicability"], "before-area-visit")
 
-        if PIN_COMMIT:
+        if PIN_COMMIT and mod["artifact_id"] == PIN:
             acceptance = load(f"{RECIPE}/releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
             (record,) = [row for row in acceptance if row["subject_id"] == "chriz-iwd-encounters-main"]
             self.assertEqual(record["commit"], PIN_COMMIT)
