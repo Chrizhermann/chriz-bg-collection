@@ -472,6 +472,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 2 to Modpack v0.2.0-alpha.28 (PR #36): adds default EEex Combat &
     // Targeting Quality of Life 704 after 703; undoing 704 and restoring alpha.27 reproduces
     // `alpha27_digests`.
+    // Pinned on December 6 to Modpack v0.2.0-alpha.29 (PR #37): fixes Candlekeep Prologue
+    // (.CHR) reconciliation & save healing for 650/652 with unchanged component lists and selections;
+    // restoring alpha.28 reproduces `rebalance_0815_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
@@ -526,6 +529,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        rebalance_0815_digests,
         object_pool_digests,
         alpha28_digests,
         alpha27_digests,
@@ -546,6 +550,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "87df7c1db256fd01bae75248b9ba719fc4bb802e587c2cc1239e47795ab67fbb",
+                "66c725e7dea38ba33e650dd7c7cc93a9e2e2ee7183554a5a3823b5deb8283f4c",
+                "881c40a80ebd1b65b47a77f1e25cc7a92caa1d0937cb083e4b1ee8ceab19692f",
+            ],
             [
                 "87df7c1db256fd01bae75248b9ba719fc4bb802e587c2cc1239e47795ab67fbb",
                 "66c725e7dea38ba33e650dd7c7cc93a9e2e2ee7183554a5a3823b5deb8283f4c",
@@ -635,6 +644,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "24a13c80d6fb910b8d4e723a92bef2bd2e32f8215cbdf601347b8ee6a10c04fd",
+                "b1fab1e09c311a8a3d265735fc964acbef5bdd4353998f5b6f3c5580cd5ac671",
+                "d63d4e5a76f093b868ea71f59e91f7e31763b7880c193332166bf29e448b1260",
+            ],
             [
                 "24a13c80d6fb910b8d4e723a92bef2bd2e32f8215cbdf601347b8ee6a10c04fd",
                 "b1fab1e09c311a8a3d265735fc964acbef5bdd4353998f5b6f3c5580cd5ac671",
@@ -729,6 +743,18 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.29 -> alpha.28 (Candlekeep Prologue .CHR fix) must reproduce
+        // `rebalance_0815_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.29");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.28".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            rebalance_0815_digests,
+            "{dir} without Modpack alpha.29"
         );
 
         // Undoing BG Rebalance v0.8.15 -> v0.8.14 (removing Wave 1 components 221, 225-229, 370, 371)

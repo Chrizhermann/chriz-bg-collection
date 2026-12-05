@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261129-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.25"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.24"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.28"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.29"
 TAG = "v0.2.0-alpha.25"
 SOURCE_COMMIT = "40a9a19d2866e4f94aeaa8529eddc4edaf6cc3d8"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.25.zip"
@@ -186,9 +186,9 @@ class Dec01ModpackAlpha25GroupedProficienciesTests(unittest.TestCase):
 
     def test_iwd_0_1_29_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
+        self.assertIn(release["version"], ("0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"))
+        self.assertIn(tauri_iwd["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.29/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),

@@ -24,6 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261202-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.28"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.27"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.29"
 TAG = "v0.2.0-alpha.28"
 SOURCE_COMMIT = "174f0719b247536d3fff72bded049671bed22925"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.28.zip"
@@ -118,8 +119,12 @@ class Dec02ModpackAlpha28CombatQolTests(unittest.TestCase):
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                artifact = _load(directory / f"artifacts/{PIN}.toml")
+                self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
+                artifact = (
+                    _load(directory / f"artifacts/{PIN}.toml")
+                    if not (is_iwd and mod["artifact_id"] == SUCCESSOR)
+                    else _load(directory / f"artifacts/{SUCCESSOR}.toml")
+                )
                 if is_iwd:
                     self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
                 else:
@@ -129,12 +134,13 @@ class Dec02ModpackAlpha28CombatQolTests(unittest.TestCase):
                         artifact["source"]["redirect_hosts"],
                         previous["source"]["redirect_hosts"],
                     )
-                self.assertEqual(artifact["version"], TAG.removeprefix("v"))
-                self.assertEqual(artifact["source"]["reference"], TAG)
-                self.assertEqual(artifact["source"]["url"], URL)
-                self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
-                self.assertEqual(artifact["source"]["expected_length"], LENGTH)
-                self.assertEqual(artifact["source"]["sha256"], SHA256)
+                if mod["artifact_id"] == PIN:
+                    self.assertEqual(artifact["version"], TAG.removeprefix("v"))
+                    self.assertEqual(artifact["source"]["reference"], TAG)
+                    self.assertEqual(artifact["source"]["url"], URL)
+                    self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(artifact["source"]["expected_length"], LENGTH)
+                    self.assertEqual(artifact["source"]["sha256"], SHA256)
 
                 collection = _load(directory / "collection.toml")
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
@@ -184,9 +190,9 @@ class Dec02ModpackAlpha28CombatQolTests(unittest.TestCase):
 
     def test_iwd_0_1_32_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.32", "0.1.33", "0.1.34", "0.1.35"))
+        self.assertIn(release["version"], ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28"))
+        self.assertIn(tauri_iwd["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.32/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -229,7 +235,8 @@ class Dec02ModpackAlpha28CombatQolTests(unittest.TestCase):
             self.assertIn(phrase, catalog)
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
+        mod = _load(ROOT / f"manifest/mods/{MOD}.toml")
+        if not PIN_COMMIT or mod["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec02_modpack_alpha28_combat_qol_recipe.py"
         for rel_path in (

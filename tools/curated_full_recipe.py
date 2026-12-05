@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.10"
+RECIPE_VERSION = "0.1.11"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -777,16 +777,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA28_EVIDENCE = {
-    "commit": "e96e6ececd58975d343a4d6676b79d50c7aa007f",
-    "test_artifact": "tools/tests/test_dec02_modpack_alpha28_combat_qol_recipe.py",
-    "date": "2026-12-02",
-    "scope": "Static alpha.28 pin (adding default EEex component 704 Combat & Targeting Quality of Life across both Chriz Easy BG chriz-bg-modpack-scrolls-bg2 and Chriz Easy IWD chriz-bg-modpack-main while preserving all earlier choices), source, and order assertions only; fresh source/package verification is in release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.28-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+_MODPACK_ALPHA29_EVIDENCE = {
+    "commit": "42d3f19e9b5fc06da215e41fcd71d1792504f242",
+    "test_artifact": "tools/tests/test_dec06_modpack_alpha29_chr_prologue_recipe.py",
+    "date": "2026-12-06",
+    "scope": "Static alpha.29 pin (fixing Candlekeep Prologue CHAPTER == 0 .CHR export/import reconciliation and legacy save healing in BG-only 650/652 while keeping all component lists, order, and choices unchanged across Chriz Easy BG and Chriz Easy IWD), source, and order assertions only; fresh source/package verification is in release-intake-20261206-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA28_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA28_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA28_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA29_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA29_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA29_EVIDENCE,
 }
 
 
