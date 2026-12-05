@@ -2,6 +2,17 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 5 — Chriz Easy BG 0.1.13 (0.1.10) & BG Rebalance v0.8.15 released
+
+Published from [main at 05aa5133](https://github.com/Chrizhermann/chriz-bg-collection/commit/05aa513303408910a61159d74a22d40fb77c5627)
+after [PR #195](https://github.com/Chrizhermann/chriz-bg-collection/pull/195) (Commit 1 `ce8e21a4` + Commit 2 `e1ad7b32`). [`Chrizhermann/chriz-easy-bg` `v0.1.13`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.13), updater feed [`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json), and distribution `README.md` ([`c12f1aea`](https://github.com/Chrizhermann/chriz-easy-bg/commit/c12f1aea8cec3d1919616c063908d8870c6a3548)) went live and passed anonymous SHA-256 verification. (`Chriz Easy IWD` already ships `BG Rebalance v0.8.15` since `0.1.27`/`0.1.28`.)
+
+- **Challenge Mode Wave 1 (`BG Rebalance v0.8.15`, `4d3ff11`, components `221`, `225`–`229`, `371` default ON; `370` optional Challenge Mode member with EEex):**
+  Adds self-only non-doubling *Improved Haste* item/Wish parity (`221`), finite 1–5 charge non-recharging wands with real casting times (`225`), magic protection potion reworks & Phase-1 `SCRL07` removal (`226`), 3-stage HD *Protection from Undead* scaling (`227`), Slayer/Ravager raw-HP burn & *Essence Burnout* (`228`), Phase-1 grenade potions & finite blast rings/amulets (`229`), *Arrows of Detonation* removal & *Arrows of Dispelling* scarcity (`371`), and the live-toggleable `EEex Options -> Challenge Mode` tab with run-purity tracking (`370`).
+- **Chriz Easy BG 0.1.13** bundles collection **0.1.10** (**490 default components across 72 install runs and 58 mods**).
+- `Chriz.Easy.BG_0.1.13_x64-setup.exe` (`7,325,050` bytes, SHA-256 `7027c71bf0ad2dd68e07bd559a101e1db801c0813033ae896cf1e3ec6c2d1beb`), `latest.json` (`1,145` bytes, SHA-256 `4518c8c204e0fec6f2375b97a5c4d5fd83b9b3e9da065608c398ab44b40d403d`).
+- See [package acceptance](package-acceptance-0.1.13-2026-12-04.md) and [release notes](release-notes-0.1.13.md).
+
 ## December 5 — Chriz IWD Encounters v0.3.7 & Chriz Easy IWD 0.1.28 (0.1.35) released
 
 Published from [main at 50f8bb98](https://github.com/Chrizhermann/chriz-bg-collection/commit/50f8bb985a3c565a4205bcbaae7e983299b2aa83)
