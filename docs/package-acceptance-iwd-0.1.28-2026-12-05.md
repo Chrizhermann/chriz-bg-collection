@@ -36,7 +36,7 @@ All 6 release assets and `updates/latest.json` were downloaded anonymously (`cur
 | --- | ---: | --- |
 | `Chriz.Easy.IWD_0.1.28_x64-setup.exe` | 7,245,518 | `af895aaa60c90020ded454b4eb467316a4afd9ddfa63e3ab343747aadeeed628` |
 | `Chriz.Easy.IWD_0.1.28_x64-setup.exe.sig` | 428 | `2d08bacb835a9d9731fb5048335a35414753930ef546f05b4a7433228b74f8de` |
-| `latest.json` (`v0.1.28` & `updates`) | 1,020 | `39672c0735632480251772184b5860a036713b82a5f43cd372d454b4a0e304a6` |
+| `latest.json` (`v0.1.28` & `updates`) | 1,020 | `39672c0735632480251772184b5860a036713b82a5f43cd372d454b3a0e304a6` |
 | `SHA256SUMS` | 449 | `baccdc254e17dd9cd115a9daea1eb89cd91f82f1bc5642b0802b46fc047824c4` |
 | `LICENSE` | 1,097 | `554232c3c694355ec4d60fd6fd9d4a3cc30b9f03e280bfc5979d96b6d656db19` |
 | `THIRD_PARTY_NOTICES.md` | 909,907 | `6b27183eee52de6715f49f43630a20552306a0f59e4eab798beee99df4461fdf` |
