@@ -2,6 +2,17 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 5 — Chriz IWD Encounters v0.3.7 & Chriz Easy IWD 0.1.28 (0.1.35) released
+
+Published from [main at 50f8bb98](https://github.com/Chrizhermann/chriz-bg-collection/commit/50f8bb985a3c565a4205bcbaae7e983299b2aa83)
+after [PR #196](https://github.com/Chrizhermann/chriz-bg-collection/pull/196) (Commit 1 `987f5773` + Commit 2 `04539eff`). Standalone mod [`Chrizhermann/chriz-iwd-encounters` `v0.3.7`](https://github.com/Chrizhermann/chriz-iwd-encounters/releases/tag/v0.3.7) (`7231d809`, `809,470` bytes, SHA-256 `2e39afbb7248bfbb28a2714f2cee0f160c365b5fa19cb6782c556ad608f0c521`), [`Chrizhermann/chriz-easy-iwd` `v0.1.28`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.28), updater feed [`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json), distribution `README.md` ([`14eecf6`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/14eecf607c2159d1d83940292a5787c0da9c3b32)), and [website PR #136](https://github.com/Chrizhermann/twitch-setup-chriz/pull/136) went live and passed anonymous SHA-256 verification.
+
+- **Hold Person & Hold Animal fix (`Chriz IWD Encounters v0.3.7`, components `120` & `125`):**
+  EE Fixpack Beta 2 cloned `opcode 175` (`parameter1 = 0, parameter2 = 2` on IWD:EE) into a save-gated `opcode 324` (`parameter2 = 113`, `GENERAL != 0`) immunity guard on *Hold Person* (`SPPR208`, `SPWI306`, `SPPR989`), *Hold Animal* (`SPPR305`), and `SPWM122`, giving *Hold Person* and *Hold Animal* a `0%` success rate whenever a target failed its saving throw. Component `120` (and one-click hotpatch `chriz-iwd-encounters-0.3.7-hold-spells` / component `125` for existing `0.1.1`–`0.1.27` saves) replaces the broken guard with an unconditional `GENERAL != HUMANOID` / `ANIMALS` `op324` filter and normalizes `op175` to `(0, 2)` while preserving Tweaks saving throw penalties.
+- **Chriz Easy IWD 0.1.28** bundles collection **0.1.35** (`iwd-0.1.35` hotpatch base `a1525e4151a1da2dc9cdddae331c6693000897fecf052856ebb65e8c239eec20`, **156 default components across 38 install runs and 37 mods**, **18 recruitable companions**, carrying `BG Rebalance v0.8.15` from collection `0.1.34`).
+- `Chriz.Easy.IWD_0.1.28_x64-setup.exe` (`7,245,518` bytes, SHA-256 `af895aaa60c90020ded454b4eb467316a4afd9ddfa63e3ab343747aadeeed628`), `updates/latest.json` (`1,020` bytes, SHA-256 `39672c0735632480251772184b5860a036713b82a5f43cd372d454b4a0e304a6`).
+- See [package acceptance](package-acceptance-iwd-0.1.28-2026-12-05.md) and [release notes](release-notes-iwd-0.1.28.md).
+
 ## December 4 — Chriz Object Pool v0.1.0, Chriz Easy BG 0.1.12 (0.1.9) & Chriz Easy IWD 0.1.26 (0.1.33) released
 
 Published from [main at 8d5dc10b](https://github.com/Chrizhermann/chriz-bg-collection/commit/8d5dc10b45a10fb02fd3665bcbc276f507f2a396)
