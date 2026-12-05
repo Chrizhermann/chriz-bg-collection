@@ -1196,7 +1196,7 @@ fn release_0_1_11_supersedes_0_1_10_with_modpack_alpha29_chr_prologue_fix() {
         .find(|snapshot| snapshot["version"] == "0.1.11")
         .expect("the 0.1.11 differences are recorded");
     assert_eq!(snapshot["from_commit"], "ce8e21a");
-    assert_eq!(snapshot["to_commit"], "0000000");
+    assert_eq!(snapshot["to_commit"], "42d3f19");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 1);
     ensure_change_coverage(&differences, &ledger).unwrap();

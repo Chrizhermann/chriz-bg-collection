@@ -778,7 +778,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _MODPACK_ALPHA29_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "42d3f19e9b5fc06da215e41fcd71d1792504f242",
     "test_artifact": "tools/tests/test_dec06_modpack_alpha29_chr_prologue_recipe.py",
     "date": "2026-12-06",
     "scope": "Static alpha.29 pin (fixing Candlekeep Prologue CHAPTER == 0 .CHR export/import reconciliation and legacy save healing in BG-only 650/652 while keeping all component lists, order, and choices unchanged across Chriz Easy BG and Chriz Easy IWD), source, and order assertions only; fresh source/package verification is in release-intake-20261206-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
