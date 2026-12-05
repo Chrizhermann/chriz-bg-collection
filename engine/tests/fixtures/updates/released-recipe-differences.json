@@ -604,5 +604,13 @@
       "feature:feature:chriz-bg-rebalance:component-371",
       "run:chriz-bg-rebalance-bg2"
     ]
+  },
+  {
+    "version": "0.1.11",
+    "from_commit": "ce8e21a",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.29"
+    ]
   }
 ]

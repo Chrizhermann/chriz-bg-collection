@@ -322,7 +322,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700.
             # December 2: alpha.27 adds default 703 (Leveled Spell Audio & Rest Buff-Expiry Coalescing).
             # December 2: alpha.28 adds default EEex 704 (Combat & Targeting Quality of Life).
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.28")
+            # December 6: alpha.29 fixes Candlekeep Prologue (.CHR) reconciliation & save healing (650/652).
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.29")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -841,8 +842,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "b4fa56036b56fd1ebabfdf7e44ee47e77296c26cba2c58861988bbf0bb1d6bb9",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.10")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.11")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

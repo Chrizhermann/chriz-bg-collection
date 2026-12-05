@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.11"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-06T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.10"
+
+[[changes]]
+id = "chriz-bg-modpack-650-chr-prologue-fix"
+title = "Chriz BG Modpack v0.2.0-alpha.29: Candlekeep Prologue .CHR banking fix & save healing (650/652)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.29 (was v0.2.0-alpha.28): fixes .CHR character export and import reconciliation in EET's Candlekeep Prologue (CHAPTER == 0) for Campaign XP Banking (650/652) so characters no longer remain stuck in initializing + chrPending with a locked Level-Up button across all chapters, completes paused load-time promotion in R.ManualOwnership, and heals already affected saves automatically on load."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.29",
+]

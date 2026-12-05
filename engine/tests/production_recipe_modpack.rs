@@ -80,8 +80,12 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     // December 2: alpha.26 fixes BG-only component 640 (Dragonspear UI++ EET 2.7 bridge); alpha.25 stays as history.
     // December 2: alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703; alpha.26 stays as history.
     // December 2: alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex); alpha.27 stays as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.28");
+    // December 6: alpha.29 fixes Candlekeep Prologue (.CHR) reconciliation & legacy save healing for 650/652; alpha.28 stays as history.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.29");
     let artifact = &manifest.artifacts[artifact_id];
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.28"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.26"));
@@ -121,22 +125,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.28");
+    assert_eq!(artifact.version, "0.2.0-alpha.29");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.28");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.29");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.28/chriz-bg-modpack-v0.2.0-alpha.28.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.29/chriz-bg-modpack-v0.2.0-alpha.29.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.28.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.29.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(10_234_808));
+    assert_eq!(artifact.source.expected_length, Some(10_236_096));
     assert_eq!(
         artifact.source.sha256,
-        "0cc91338439773328d649846309f1332104d857ecb9e4291f6a1de78bb28cdc8"
+        "b69a0c64bd462d1ad13d4749b9588ac9d97544b9569f99dacc0fcc2a736e1622"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -213,7 +217,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.28");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.29");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");

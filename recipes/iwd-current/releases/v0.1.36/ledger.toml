@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.36"
+published_at = "2026-12-06T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.35"
+
+[[changes]]
+id = "chriz-bg-modpack-0.2.0-alpha.29"
+title = "Pins Chriz BG Modpack v0.2.0-alpha.29 across Chriz Easy BG and Chriz Easy IWD"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.29 (was v0.2.0-alpha.28), keeping all IWD components and choices unchanged (mandatory 470, defaults 690, 701, pure-WeiDU 702, 703, and EEex 704, optional 696, and optional mutually exclusive 699/700) while keeping Chriz Easy IWD synchronized with the BG-only Candlekeep Prologue .CHR Campaign XP Banking fix."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.28",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.29",
+  "feature:mod:chriz-bg-modpack",
+  "run:chriz-bg-modpack-main",
+]

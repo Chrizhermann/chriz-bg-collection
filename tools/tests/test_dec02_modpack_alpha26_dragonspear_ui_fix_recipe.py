@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261201-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.26"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.25"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.28"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.29"
 TAG = "v0.2.0-alpha.26"
 SOURCE_COMMIT = "b667a5278f7788c7119646bd221a09bc6c510027"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.26.zip"
@@ -154,13 +154,13 @@ class Dec02ModpackAlpha26DragonspearUiFixTests(unittest.TestCase):
             self.assertIn(phrase, catalog)
         for path in ("docs/curation/iwdee/INVENTORY.md", "docs/curation/iwdee/WORKSHEET.md", "docs/curation/iwdee/FOLLOW_UPS.md"):
             content = (ROOT / path).read_text(encoding="utf-8")
-            self.assertTrue("v0.2.0-alpha.26" in content or "v0.2.0-alpha.27" in content or "v0.2.0-alpha.28" in content, path)
+            self.assertTrue(any(v in content for v in ("v0.2.0-alpha.26", "v0.2.0-alpha.27", "v0.2.0-alpha.28", "v0.2.0-alpha.29")), path)
 
     def test_iwd_0_1_30_release_ledger_and_hotpatch_base(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
+        self.assertIn(release["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"))
+        self.assertIn(tauri_iwd["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.30/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
