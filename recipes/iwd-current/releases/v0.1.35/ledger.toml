@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.35"
+published_at = "2026-12-05T04:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.34"
+
+[[changes]]
+id = "chriz-iwd-encounters-0.3.7"
+title = "Hold Person & Hold Animal repair (Chriz IWD Encounters v0.3.7 & hotpatch 125)"
+summary = "Repairs Priest and Wizard Hold Person (SPPR208, SPWI306, SPPR989, SPWM122) and Hold Animal (SPPR305) broken by EE Fixpack's creature-type filter (which blocked paralysis whenever a target failed its saving throw). New installs receive the fix in component 120; existing 0.1.1-0.1.27 installations receive standalone hotpatch component 125 for current saves."
+save_applicability = "new-game-only"
+urgency = "recommended"
+covers = [
+  "artifact:chriz-iwd-encounters-0.3.6",
+  "artifact:chriz-iwd-encounters-0.3.7",
+  "feature:feature:chriz-iwd-encounters:component-120",
+  "run:chriz-iwd-encounters-main",
+]

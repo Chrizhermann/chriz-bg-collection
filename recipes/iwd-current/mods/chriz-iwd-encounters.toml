@@ -1,5 +1,5 @@
 id = "chriz-iwd-encounters"
-artifact_id = "chriz-iwd-encounters-0.3.6"
+artifact_id = "chriz-iwd-encounters-0.3.7"
 name = "Chriz IWD Encounters"
 tp2 = "chriz-iwd-encounters/setup-chriz-iwd-encounters.tp2"
 language = 0
@@ -16,7 +16,7 @@ name = "Party banter starts only between living party members in one area (stops
 
 [[components]]
 id = 120
-name = "Baldur's Gate spell rules and fixes (caster-level Dispel/Remove Magic, Minor Spell Deflection L1-4, non-stacking Mirror/Reflected/Spirit Armor, AoE Mirror Image bypass, logical Web/Grease/Stinking Cloud/Spook/Horror immunities, Universal utility schools)"
+name = "Baldur's Gate spell rules and fixes (caster-level Dispel/Remove Magic, Minor Spell Deflection L1-4, non-stacking Mirror/Reflected/Spirit Armor, AoE Mirror Image bypass, logical Web/Grease/Stinking Cloud/Spook/Horror immunities, Universal utility schools, Hold Person/Animal fix)"
 
 [[components]]
 id = 200

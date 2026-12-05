@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261127-chriz-iwd-encounters-chriz-easy-iwd.toml"
 MOD = "chriz-iwd-encounters"
 PIN = "chriz-iwd-encounters-0.3.4"
-SUCCESSOR = "chriz-iwd-encounters-0.3.6"
+SUCCESSOR = "chriz-iwd-encounters-0.3.7"
 PRIOR_PIN = "chriz-iwd-encounters-0.3.2"
 TAG = "v0.3.4"
 FILENAME = "chriz-iwd-encounters-v0.3.4.zip"
@@ -87,9 +87,9 @@ class Nov27ChrizIwdEncounters034RecipeTests(unittest.TestCase):
 
     def test_release_0_1_22_ledger_hotpatch_425_and_docs(self) -> None:
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27"))
+        self.assertIn(tauri_iwd["version"], ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"))
         release = json.loads((ROOT / f"{RECIPE}/release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
+        self.assertIn(release["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
         ledger = load(f"{RECIPE}/releases/v0.1.22/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.22", "0.1.21"))
         change = next(change for change in ledger["changes"] if change["id"] == PIN)
@@ -143,13 +143,14 @@ class Nov27ChrizIwdEncounters034RecipeTests(unittest.TestCase):
         inventory = (ROOT / "docs/curation/iwdee/INVENTORY.md").read_text(encoding="utf-8")
         self.assertTrue(
             f"{PIN} (100, 110, 120, 200, 300–420; optional 500; hotpatch-only 425)" in inventory
-            or f"{SUCCESSOR} (100, 110, 120, 200, 300–420; optional 500; hotpatch-only 315, 425, 426)" in inventory
+            or f"{SUCCESSOR} (100, 110, 120, 200, 300–420; optional 500; hotpatch-only 125, 315, 425, 426)" in inventory
         )
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertTrue(
             "Chriz IWD Encounters v0.3.4 (was v0.3.2" in changelog
             or "Chriz IWD Encounters v0.3.5 (was v0.3.4" in changelog
             or "Chriz IWD Encounters v0.3.6 (was v0.3.5" in changelog
+            or "Chriz IWD Encounters v0.3.7 (was v0.3.6" in changelog
         )
         self.assertTrue((ROOT / "docs/release-notes-iwd-0.1.17.md").is_file())
 

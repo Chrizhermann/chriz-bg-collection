@@ -255,6 +255,12 @@ label = "Chriz Easy IWD 0.1.27"
 recipe_version = "0.1.34"
 content_sha256 = "89730029aea722554a459f52b84472c553fd1c2a794fd1b62e89f835b0f93252"
 
+[[bases]]
+id = "iwd-0.1.35"
+label = "Chriz Easy IWD 0.1.28"
+recipe_version = "0.1.35"
+content_sha256 = "a1525e4151a1da2dc9cdddae331c6693000897fecf052856ebb65e8c239eec20"
+
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party
 # has not been yet; the orog raid's changes also while the raid has not happened.
@@ -443,6 +449,24 @@ title = "Caster-cluster balance & full Chapter 1-6 XP parity"
 summary = "Trims redundant placed and scripted caster pileups in Dragon's Eye (AR4002/4004/4005, updating Talonite quest thresholds to >4/<5), Severed Hand Labelas Tower (8 -> 4 Bladesinger Circle), Marketh's Kraken Quarters (4 -> 1 scripted mage), and Heart of Winter (Skaldar 6 -> 3, Gloomfrost 5 -> 3), while restoring full 102-115% XP parity in every chapter."
 save_applicability = "before-area-visit"
 condition_note = "Area placements take effect in unvisited areas; upgraded creature XP and Dragon's Eye Level 2 Talonite quest thresholds (>4/<5) apply immediately."
+
+# Repairs Priest/Wizard Hold Person (SPPR208, SPWI306, SPPR989, SPWM122) and Hold Animal (SPPR305)
+# broken by EE Fixpack's op324 p2=113 creature-type clone (Chriz IWD Encounters 0.3.7,
+# Christopher, 2026-12-05) for all 0.1.1-0.1.27 installations (recipes 0.1.1-0.1.34) before
+# collection 0.1.35. Works on current saves immediately after saving and restarting the game.
+[[hotpatches]]
+id = "chriz-iwd-encounters-0.3.7-hold-spells"
+title = "Hold Person & Hold Animal fix (0% success bug from EE Fixpack)"
+summary = "Repairs Priest and Wizard Hold Person (SPPR208, SPWI306, SPPR989, SPWM122) and Hold Animal (SPPR305), where an EE Fixpack creature-type filter blocked the paralysis effect whenever a target failed its saving throw."
+bases = ["iwd-0.1.1", "iwd-0.1.2", "iwd-0.1.3", "iwd-0.1.4", "iwd-0.1.5", "iwd-0.1.6", "iwd-0.1.8", "iwd-0.1.9", "iwd-0.1.10", "iwd-0.1.13", "iwd-0.1.14", "iwd-0.1.15", "iwd-0.1.16", "iwd-0.1.17", "iwd-0.1.18", "iwd-0.1.19", "iwd-0.1.20", "iwd-0.1.21", "iwd-0.1.22", "iwd-0.1.23", "iwd-0.1.24", "iwd-0.1.25", "iwd-0.1.26", "iwd-0.1.27", "iwd-0.1.28", "iwd-0.1.29", "iwd-0.1.30", "iwd-0.1.31", "iwd-0.1.32", "iwd-0.1.33", "iwd-0.1.34"]
+artifact = "chriz-iwd-encounters-0.3.7"
+mod = "chriz-iwd-encounters-0.3.7"
+components = [125]
+
+[[hotpatches.changes]]
+title = "Hold Person & Hold Animal paralysis repair"
+summary = "Removes EE Fixpack's broken GENERAL != 0 guard and restores the unconditional humanoid/animal filter so Hold Person and Hold Animal apply normally on failed saving throws (takes effect on current saves after restarting the game)."
+save_applicability = "current-save"
 
 # Stops the crash after leaving the multiplayer lobby and adds the Load screen button that copies
 # saves between single player and multiplayer (Chriz Multiplayer Fix 0.1.0, Christopher,

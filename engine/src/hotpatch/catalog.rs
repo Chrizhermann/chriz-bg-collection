@@ -635,6 +635,7 @@ mod tests {
                             | "iwd-0.1.32"
                             | "iwd-0.1.33"
                             | "iwd-0.1.34"
+                            | "iwd-0.1.35"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -656,6 +657,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.32").is_some());
         assert!(catalog.base("iwd-0.1.33").is_some());
         assert!(catalog.base("iwd-0.1.34").is_some());
+        assert!(catalog.base("iwd-0.1.35").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -697,6 +699,26 @@ mod tests {
             .changes
             .iter()
             .all(|change| change.save_applicability == SaveApplicability::BeforeAreaVisit));
+
+        let hold_fix = catalog
+            .hotpatch("chriz-iwd-encounters-0.3.7-hold-spells")
+            .unwrap();
+        assert_eq!(hold_fix.components, [125]);
+        assert!(hold_fix.requires_components.is_empty());
+        assert_eq!(
+            hold_fix.bases,
+            catalog
+                .bases
+                .iter()
+                .map(|base| base.id.clone())
+                .filter(|id| id != "iwd-0.1.35")
+                .collect::<Vec<_>>()
+        );
+        assert_eq!(hold_fix.changes.len(), 1);
+        assert_eq!(
+            hold_fix.changes[0].save_applicability,
+            SaveApplicability::CurrentSave
+        );
         assert!(hotpatch.requires.is_empty());
         assert_eq!(hotpatch.components, [0, 1]);
         assert_eq!(
@@ -752,7 +774,7 @@ mod tests {
                 .bases
                 .iter()
                 .map(|base| base.id.clone())
-                .filter(|id| id != "iwd-0.1.33" && id != "iwd-0.1.34")
+                .filter(|id| !matches!(id.as_str(), "iwd-0.1.33" | "iwd-0.1.34" | "iwd-0.1.35"))
                 .collect::<Vec<_>>()
         );
         assert!(hotpatch.requires.is_empty());
