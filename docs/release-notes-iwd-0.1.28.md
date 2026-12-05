@@ -2,7 +2,8 @@
 
 App **0.1.28** bundles collection **0.1.35** (hotpatch base `iwd-0.1.35`). Chris's Recommended
 includes **156 default components across 38 install runs and 37 mods**, with **18 recruitable
-companions**.
+companions**. See the [package acceptance record](package-acceptance-iwd-0.1.28-2026-12-05.md) for
+release verification.
 
 ## Highlights
 
@@ -14,6 +15,7 @@ companions**.
   - **Existing `0.1.1`–`0.1.27` installations:** Apply the one-click hotpatch
     `chriz-iwd-encounters-0.3.7-hold-spells` in the app's **Updates** tab; it fixes current saves
     immediately (just save and restart the game).
+- **BG Rebalance v0.8.15 archive sync:** Carries the `chriz-bg-rebalance v0.8.15` sync from collection `0.1.34`.
 - Carries everything from `0.1.20`–`0.1.27` (`Chriz Object Pool v0.1.0` 32,768-object fix +
   hotpatch, `BG Rebalance v0.8.15` `303`/`361`, `Combat & Targeting Quality of Life` `704`,
   `Leveled Spell Audio & Rest Buff-Expiry Coalescing` `703`, in-game Save & Debug ZIP exporter,
