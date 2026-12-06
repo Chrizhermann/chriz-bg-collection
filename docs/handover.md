@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 6 — Chriz BG Modpack v0.2.0-alpha.29, Chriz Easy BG 0.1.14 (0.1.11) & Chriz Easy IWD 0.1.29 (0.1.36) released
+
+Published from [main at bc1e4e5c](https://github.com/Chrizhermann/chriz-bg-collection/commit/bc1e4e5c483c927b78180b84e708e9affdb5cb99)
+after [PR #199](https://github.com/Chrizhermann/chriz-bg-collection/pull/199) (Commit 1 `42d3f19e` + Commit 2 `cde3e4c`).
+Standalone mod [`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.29`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.29)
+([PR #37](https://github.com/Chrizhermann/chriz-bg-modpack/pull/37), `363eafced`, `10,236,096` bytes, SHA-256 `b69a0c64bd462d1ad13d4749b9588ac9d97544b9569f99dacc0fcc2a736e1622`; standalone `bank_runtime.lua` hotfix drop-in `61,027` bytes, SHA-256 `48d7fd6f803fedec67e3d5ead1d0379fcd74f13bb1b8776750f77ee75629d8fb`),
+[`Chrizhermann/chriz-easy-bg` `v0.1.14`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.14),
+updater feed [`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json),
+[`Chrizhermann/chriz-easy-iwd` `v0.1.29`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.29),
+updater feed [`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json),
+distribution `README.md` updates
+([`0125023b`](https://github.com/Chrizhermann/chriz-easy-bg/commit/0125023b62571a8868bb95a529dd46d6d6282ba5) and
+[`d9aee3b2`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/d9aee3b23f106fd6e9af90d9ee57eb92ff02a313)),
+and [website PR #138](https://github.com/Chrizhermann/twitch-setup-chriz/pull/138) went live and passed anonymous SHA-256 verification.
+
+- **Campaign XP Banking Candlekeep Prologue `.CHR` fix (`Chriz BG Modpack v0.2.0-alpha.29`, components `650`/`652`):**
+  Fixes permanent Level-Up button lockouts after `.CHR` export/import during Candlekeep Prologue (`CHAPTER == 0`) by writing `exported.chrTransfer` from the validated `seedAccount(exported, sprite)` baseline on provisional exports, cleanly reconciling `state.initializing == true` both with `chrTransfer` receipts and as backward healing for legacy broken saves (`chrPending` without `chrTransfer`) on load.
+- **Chriz Easy BG 0.1.14** bundles collection **0.1.11** (`490 default components across 72 install runs and 58 mods`; `item-randomiser` hold refreshed to `v1.1.0`):
+  `Chriz.Easy.BG_0.1.14_x64-setup.exe` (`7,332,105` bytes, SHA-256 `8bdd1c6b5d35d6cf0ba318f7416ab3e95f6c7b6ba865558f9e7281e377efd05b`), `alpha/latest.json` (`1,004` bytes, SHA-256 `5f1f42f5178926a71bfe912d1c326e8cc7ea7f6b007b3302be8c858317e2b51b`).
+  See [package acceptance](package-acceptance-0.1.14-2026-12-06.md) and [release notes](release-notes-0.1.14.md).
+- **Chriz Easy IWD 0.1.29** bundles collection **0.1.36** (`iwd-0.1.36` hotpatch base `a0b030327a5d40658d8a3207d4fe5fc3fdad319fa7689914a068e7b45777fa8f`, `156 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.29_x64-setup.exe` (`7,237,144` bytes, SHA-256 `b24a0ea4c173e6d7a93b091d1f7e3dc739133317bf70ee7b72c3b67437f6e4fd`), `updates/latest.json` (`918` bytes, SHA-256 `eaa26733455df1fb57fdce20c97f71b61edf619d5e8a4b9dfab278c929a10baa`).
+  See [package acceptance](package-acceptance-iwd-0.1.29-2026-12-06.md) and [release notes](release-notes-iwd-0.1.29.md).
+
 ## December 5 — Chriz Easy BG 0.1.13 (0.1.10) & BG Rebalance v0.8.15 released
 
 Published from [main at 05aa5133](https://github.com/Chrizhermann/chriz-bg-collection/commit/05aa513303408910a61159d74a22d40fb77c5627)
