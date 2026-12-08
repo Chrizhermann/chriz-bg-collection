@@ -171,7 +171,7 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.36")
+        self.assertIn(iwd_release["version"], ("0.1.36", "0.1.37"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
         self.assertEqual(tauri_iwd["version"], "0.1.29")
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.36/ledger.toml")

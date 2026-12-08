@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.37"
+published_at = "2026-12-09T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.36"
+
+[[changes]]
+id = "buffbot-1.16.3"
+title = "BuffBot 1.16.3"
+summary = "BuffBot installs version 1.16.3 (was 1.16.2), persisting multiplayer guest presets, custom preset tabs, Quick Cast settings, and clone/summon setups locally across host save reloads and restarts. A game in progress already receives it through the BuffBot update."
+save_applicability = "current-save"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.16.2",
+  "artifact:buffbot-1.16.3",
+]

@@ -3,8 +3,9 @@
 The release keeps the two component declarations, their order, the selected plan and save
 schema. It keeps 5E rows visible when a wrapper cannot name a usable target. These are static
 source/package assertions only, not a WeiDU installation or gameplay acceptance.
-The November 16 intake (test_nov16_buffbot_pin_recipe) supersedes this pin with v1.16.2; the
-v1.16.1 evidence record and BG historical artifacts stay as verified here.
+# The November 16 intake (test_nov16_buffbot_pin_recipe) superseded this pin with v1.16.2,
+# and the December 9 intake (test_dec09_buffbot_pin_recipe) superseded it with v1.16.3; the
+# v1.16.1 evidence record and BG historical artifacts stay as verified here.
 """
 
 from pathlib import Path
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261108-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.16.1"
-SUCCESSOR = "buffbot-1.16.2"
+SUCCESSOR = "buffbot-1.16.3"
 TAG = "v1.16.1"
 FILENAME = "buffbot-v1.16.1.zip"
 SHA256 = "e116ab16e98f055e398e23b3f1f417f61e37c9d2bf04aefced6c9a3f629ed31d"

@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.16.2**, tag on commit `268af12` (pinned 2026-11-16 in both Chriz Easy
+Target release: **v1.16.3**, tag on commit `8393e7e` (pinned 2026-12-09 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -220,4 +220,19 @@ candidate.
   Its owner records 2,124 offline tests (including WeiDU 249 Italian archive install) and a
   BG2:EE 2.7.3.0 / EEex 1.3.1 headless suite with 909 passing checks plus a live Italian
   catalog smoke check; alternate resolutions and engines were not visually checked in game.
+- v1.16.3 (released 2026-12-09, tag on commit `8393e7e`) fixes the multiplayer guest persistence
+  bug where reloading a host's save overwrote every guest character's BuffBot presets with the
+  host's template. Connected multiplayer guests (`BfBot.Mp.IsMpGuest()`) now store their
+  controlled characters' presets, custom preset headers aligned onto Slot 0 for the Quick
+  Menu, classifier overrides, and guest summon/clone presets locally on their client
+  (`buffbot_mp_guest.lua` in the game root, with a hex-encoded `[BuffBot] MpGuestStore`
+  fallback in `baldur.ini` when file I/O is unavailable) and automatically re-apply them after
+  each save reload or mid-session Character Arbitration handover without modifying the host's
+  save data. Against v1.16.2 the TP2 changes only `VERSION` (`v1.16.2` -> `v1.16.3`); runtime
+  Lua adds `IsMpHost`/`IsMpGuest` and client-side guest persistence while keeping component
+  declarations (`1`, `0`), order, defaults, and save schema (`v10`) unchanged. Fresh-download
+  evidence: `manifest/evidence/release-intake-20261209-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`.
+  Its owner records 2,137 offline tests (including 12 simulated multiplayer guest tests) and a
+  BG2:EE 2.7.3.0 / EEex 1.3.1 headless suite with 917 passing checks; two live game
+  instances networked over TCP/DirectPlay were not run.
 

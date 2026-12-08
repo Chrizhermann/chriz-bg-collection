@@ -475,6 +475,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 6 to Modpack v0.2.0-alpha.29 (PR #37): fixes Candlekeep Prologue
     // (.CHR) reconciliation & save healing for 650/652 with unchanged component lists and selections;
     // restoring alpha.28 reproduces `rebalance_0815_digests`.
+    // Pinned on December 9 to BuffBot v1.16.3 (multiplayer guest client-side preset
+    // persistence): in both recipes only the BuffBot run's artifact id changes; components, order,
+    // defaults, and selections stay. Restoring `buffbot-1.16.2` reproduces `buffbot_1162_digests`.
     const ROUND_CLOCK: &str = "feature:chriz-bg-rebalance:component-361";
     const DUCAL_PALACE: &str = "feature:chriz-bg-rebalance:component-102";
     const FIRESHIELD_INSECTS: &str = "feature:chriz-bg-rebalance:component-303";
@@ -529,6 +532,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        buffbot_1162_digests,
         rebalance_0815_digests,
         object_pool_digests,
         alpha28_digests,
@@ -550,6 +554,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "87df7c1db256fd01bae75248b9ba719fc4bb802e587c2cc1239e47795ab67fbb",
+                "66c725e7dea38ba33e650dd7c7cc93a9e2e2ee7183554a5a3823b5deb8283f4c",
+                "5df5a0d755967df0b70127748e9ab3746c9e0bd5fdb36768b77c6c6a981d9298",
+            ],
             [
                 "87df7c1db256fd01bae75248b9ba719fc4bb802e587c2cc1239e47795ab67fbb",
                 "66c725e7dea38ba33e650dd7c7cc93a9e2e2ee7183554a5a3823b5deb8283f4c",
@@ -644,6 +653,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "24a13c80d6fb910b8d4e723a92bef2bd2e32f8215cbdf601347b8ee6a10c04fd",
+                "b1fab1e09c311a8a3d265735fc964acbef5bdd4353998f5b6f3c5580cd5ac671",
+                "3e701e143a0a658cfe17a22f937c191c3764c2a37fea3a2dc792b0e11321d5b0",
+            ],
             [
                 "24a13c80d6fb910b8d4e723a92bef2bd2e32f8215cbdf601347b8ee6a10c04fd",
                 "b1fab1e09c311a8a3d265735fc964acbef5bdd4353998f5b6f3c5580cd5ac671",
@@ -743,6 +757,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BuffBot v1.16.3 -> v1.16.2 must reproduce `buffbot_1162_digests`.
+        let buffbot = manifest.mods.get_mut("buffbot").unwrap();
+        assert_eq!(buffbot.artifact_id, "buffbot-1.16.3");
+        buffbot.artifact_id = "buffbot-1.16.2".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            buffbot_1162_digests,
+            "{dir} without BuffBot v1.16.3"
         );
 
         // Undoing Modpack alpha.29 -> alpha.28 (Candlekeep Prologue .CHR fix) must reproduce
