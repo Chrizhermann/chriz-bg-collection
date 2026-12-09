@@ -532,9 +532,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // restoring v0.6.17 reproduces `dec9_fps_ui_digests`.
     // Pinned on December 10 to Modpack v0.2.0-alpha.31 (keeping every component, order and selection);
     // restoring alpha.30 reproduces `alpha30_digests`.
+    // Pinned on December 10 to BuffBot v1.17.0 (keeping every component, order and selection);
+    // restoring v1.16.4 reproduces `alpha31_digests`.
     for (
         dir,
         current_digests,
+        alpha31_digests,
         alpha30_digests,
         dec9_fps_ui_digests,
         alpha29_digests,
@@ -559,6 +562,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
+                "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
+                "3f3f96998075c8ec71fe36ab6be63cb2a0108e3fd751ecda6354c3d94598a0ce",
+            ],
             [
                 "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
                 "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
@@ -668,6 +676,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
+                "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
+                "f9ba3018a0d2601e31ee8567e10cecec8e14f55fff1f71bd1772f6092408d4b2",
+            ],
             [
                 "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
                 "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
@@ -782,6 +795,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BuffBot v1.17.0 -> v1.16.4 must reproduce `alpha31_digests`.
+        let buffbot = manifest.mods.get_mut("buffbot").unwrap();
+        assert_eq!(buffbot.artifact_id, "buffbot-1.17.0");
+        buffbot.artifact_id = "buffbot-1.16.4".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha31_digests,
+            "{dir} without BuffBot v1.17.0"
         );
 
         // Undoing Modpack alpha.31 -> alpha.30 must reproduce `alpha30_digests`.
