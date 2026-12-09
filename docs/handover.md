@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 10 — Store & Fence Native UI Overhaul (`Chriz BG Modpack v0.2.0-alpha.31`), `Chriz Easy BG 0.1.16` (`0.1.13`) & `Chriz Easy IWD 0.1.31` (`0.1.38`) released
+
+Published from [main at eb0a8791](https://github.com/Chrizhermann/chriz-bg-collection/commit/eb0a87913917d82ea334fe6eedb48c28b3fac162)
+after [PR #206](https://github.com/Chrizhermann/chriz-bg-collection/pull/206) (Commit 1 `3bc382a8` + Commit 2 `1d49702` + `409343d`), also shipping [PR #205](https://github.com/Chrizhermann/chriz-bg-collection/pull/205) (`SoD Remix v0.6.18`) inside `0.1.16`.
+Standalone mod release [`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.31`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.31) (`daea527f`, Modpack [PR #39](https://github.com/Chrizhermann/chriz-bg-modpack/pull/39), `8dee3f43`),
+installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.16`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.16)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.31`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.31)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`ff49529d`](https://github.com/Chrizhermann/chriz-easy-bg/commit/ff49529deccc8ddc568a7cb83104c7dcc5eebc74) and
+[`8375b8cb`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/8375b8cb90844400c7cfd9d55a87ce4642e8757c)),
+and [website PR #143](https://github.com/Chrizhermann/twitch-setup-chriz/pull/143) went live and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **Native Store & Fence HUD & Wide Caught Dialog (`701`):**
+  - Default `STORE_CHOOSER` renders engraved `CZSTL_TierBadge` above `DONE` and a 2-line `CZSTL_StatusWell` positioned right of the four store/temple/inn mode buttons (`Lefreut UI`, `Infinity UI++`, and `Dragonspear UI++` skip the extra HUD cleanly while keeping stealing mechanics active).
+  - Wide native `GUIERR6` `CZSTL_CAUGHT` modal with full `Gold`/`Reputation` copy, single `Step Back` fallback on minor slips, stack counts stripped, and `UpdateBuySellPanel()` run immediately before opening the modal (`6/6` live quiet-lab passes in `BuffBot-Dev`).
+- **Chriz Easy BG 0.1.16** bundles collection **0.1.13** (`490 default components across 72 install runs and 58 mods`, incl. `SoD Remix v0.6.18`):
+  `Chriz.Easy.BG_0.1.16_x64-setup.exe` (`7,325,197` bytes, SHA-256 `70ba9c105645e18b358990af0d404af02b5b1f2e2d0924f1d858d0cea27426d2`), `latest.json` (`1,154` bytes, SHA-256 `26192a651884dd8de2c4573a0e2bc20f5995f7c7f6e1e9f94aacc7615705c1a8`).
+  See [package acceptance](package-acceptance-0.1.16-2026-12-10.md) and [release notes](release-notes-0.1.16.md).
+- **Chriz Easy IWD 0.1.31** bundles collection **0.1.38** (`iwd-0.1.38` hotpatch base `ba4bda8e5e345b08ca92585a1edf6db26c60399e45b23b7e01a91f58e00193fa`, `156 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.31_x64-setup.exe` (`7,243,222` bytes, SHA-256 `9c0e2bcc6bf3c986fab1ab2cad5ef426bb1e69206436876f6a18b76374661f9d`), `latest.json` (`1,081` bytes, SHA-256 `d052ccce03151b768a58553980c2eccd4b7561f377351ed5eebf5a5711ed7912`).
+  See [package acceptance](package-acceptance-iwd-0.1.31-2026-12-10.md) and [release notes](release-notes-iwd-0.1.31.md).
+
 ## December 9 — High-FPS audit & crash fixes (`BuffBot v1.16.4`, `BG Rebalance v0.8.16`, `Chriz BG Modpack v0.2.0-alpha.30`), `Chriz Easy BG 0.1.15` (`0.1.12`) & `Chriz Easy IWD 0.1.30` (`0.1.37`) released
 
 Published from [main at 17e43db5](https://github.com/Chrizhermann/chriz-bg-collection/commit/17e43db5376f0c8186fd2c0f2e4427d3c00bacbe)
