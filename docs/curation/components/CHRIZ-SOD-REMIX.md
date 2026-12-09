@@ -1,7 +1,7 @@
 # CHRIZ-SOD-REMIX — components
 
-Pinned public release **v0.6.17** from `Chrizhermann/chriz-sod-rebalance` (published
-2026-11-08). This catalog has 46 current or historical entries; the recommended EET
+Pinned public release **v0.6.18** from `Chrizhermann/chriz-sod-rebalance` (published
+2026-12-09). This catalog has 46 current or historical entries; the recommended EET
 setup installs 41 components: the 40-row mandatory bundle plus Imoen choice `292`.
 Rows `177`, `198` and `285` arrived with v0.6.13 (October 13 intake, see
 [next batch intake](../../plans/2026-10-13-next-batch-intake.md)) and are mandatory
@@ -14,6 +14,11 @@ game's own `GTIMES.IDS`.
 v0.6.17 writes every component's decided result over changed game data: edited values,
 missing owned dialogue states, placements and occupied script slots no longer stop, warn or
 skip a component. No component, order, default or curation decision changed.
+v0.6.18 preserves carried BG1/SoD companion continuity across SoD areas, camps,
+Bridgefort Wardstone/Spellstone dialogue (`BDPFAUG`/`BDTROLL2`/`KHALIJ`), and locks
+`BD2000` exits and resting during the Boareskyr Bridge demolition assault with an active
+quest journal entry and guaranteed timer-expiry Game Over; components, order and defaults
+stay the same.
 Existing-save repairs `176` and `291` and alternative `901` stay out of the recipe. The [September 16 candidate](../../alpha16-candidate-2026-09-16.md)
 approved normal components `115`, `135`, `256`, `265`, and `266` in the mandatory bundle,
 with `257` optional and unchecked. Component `901` remains the unselected alternative
@@ -56,6 +61,16 @@ The Dev marks below retain their historical scope and do not certify the new add
 
 ## Source/version and follow-up checks
 
+- The pinned `v0.6.18` release (2026-12-09, tag commit `b74828e`; evidence in
+  `manifest/evidence/release-intake-20261209-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
+  49 native declarations, component order, and Chris's Recommended selections unchanged from
+  `v0.6.17`. Components `110`, `115`, `198`, and `210` carry BG1/SoD companions cleanly
+  across SoD camps and spawns, restore Bridgefort Wardstone re-entry (`BDCUT24.BCS`) and
+  Spellstone in-party Khalid routing (`KHALIJ`/`BDKHALIJ`), and add in-party guards in
+  `BDPFAUG`/`BDTROLL2`; `256`/`258` lock `BD2000` exits (`NOTRAVEL`, `TranBD2100`,
+  `Teleport_outside`, `Tranbd2010`) and resting (`NOREST`) with an active *The Siege of
+  Dragonspear* assault journal entry until victory, plus unbreakable cutscene `GameOver`
+  handling and a 6-second area-script fallback on expiry.
 - The pinned `v0.6.17` release (2026-11-08, tag commit `42f1929`; evidence in
   `manifest/evidence/release-intake-20261108-chriz-sod-remix-chriz-easy-bg.toml`) has the same
   49 native declarations and the same recipe selection as v0.6.16. It removes game-data

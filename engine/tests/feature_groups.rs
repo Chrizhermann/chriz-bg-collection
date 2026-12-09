@@ -526,9 +526,14 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         "feature:chriz-multiplayer-fix:component-0",
         "feature:chriz-multiplayer-fix:component-1",
     ];
+    // Pinned on December 9 to Modpack v0.2.0-alpha.30 (component 705), BG Rebalance v0.8.16,
+    // and BuffBot v1.16.4; undoing those reproduces `alpha29_digests`.
+    // Pinned on December 9 to SoD Remix v0.6.18 (keeping every component, order and selection);
+    // restoring v0.6.17 reproduces `dec9_fps_ui_digests`.
     for (
         dir,
         current_digests,
+        dec9_fps_ui_digests,
         alpha29_digests,
         rebalance_0815_digests,
         object_pool_digests,
@@ -551,6 +556,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
+                "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
+                "bec9b8dfcf4b205133f18d087b86ef00a94471a5fb18480b38ed379a60b13c62",
+            ],
             [
                 "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
                 "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
@@ -650,6 +660,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
+                "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
+                "3e53cf1659cef0f28bf44505ef52d7a295a49f0189f98884ab94bbff5ee9de3c",
+            ],
             [
                 "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
                 "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
@@ -754,6 +769,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing SoD Remix v0.6.18 -> v0.6.17 must reproduce `dec9_fps_ui_digests`.
+        let sod_remix = manifest.mods.get_mut("chriz-sod-remix").unwrap();
+        assert_eq!(sod_remix.artifact_id, "chriz-sod-remix-0.6.18");
+        sod_remix.artifact_id = "chriz-sod-remix-0.6.17".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            dec9_fps_ui_digests,
+            "{dir} without SoD Remix v0.6.18"
         );
 
         // Undoing December 9 FPS audit + Infinity UI++ throttle (Modpack alpha.30 -> alpha.29
