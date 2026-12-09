@@ -78,6 +78,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Challenge Mode Wave 1 — Item, Wand, Potion, Slayer & Arrow Balance** (BG Rebalance v0.8.15 components 221, 225–229, and 371 Default in BG; component 370 Optional Challenge Mode member in BG, requires EEex). Closes Improved Haste doubling gaps on Ring of Gaxx, Amulet of Cheetah Speed, Improved Cloak of Protection, Darkfire/Tansheron's Bow, and Wish (`221`); rebalances wands with real casting speed, aura cooldown, finite 1–5 charges without shop recharging, and tiered scarcity (`225`); updates Magic Blocking/Protection/Shielding potions and removes Phase-1 Protection from Magic scrolls (`226`); replaces blanket undead invisibility on Protection from Undead with 3-stage HD scaling and scarcity (`227`); smooths Slayer/Ascension Ravager MR (`60%` max), raw-HP burn curve, Ascension fixes, and 30s Essence Burnout (`228`); nerfs grenade potions and instant blast rings/necklaces (`229`); removes Arrows of Detonation and makes Arrows of Dispelling scarce (`371`); and adds the live-toggleable `Options -> EEex Options -> Challenge Mode` tab (`370`) for trap/Skull Trap/Wish/Time Stop/combat-reform/Balthazar persuasion enforcement and run-purity tracking.
 - **Candlekeep Prologue `.CHR` import fix & save healing for Campaign XP Banking** (Chriz BG Modpack v0.2.0-alpha.29, Challenge Mode components 650/652 in BG). Exporting a character as a `.CHR` file during EET's Candlekeep Prologue (`CHAPTER == 0`) now writes a valid `chrTransfer` receipt, `.CHR` imports reconcile cleanly across `CHAPTER == 0` -> `CHAPTER >= 1` (preserving dual-class threshold accounting), `R.ManualOwnership` completes paused save-load promotion, and already affected saves missing `chrTransfer` heal automatically when loaded so Level-Up unlocks across the party.
 - **FPS audit fixes, EEex_Options crash fix, and Infinity UI++ frame throttle** (Chriz BG Modpack v0.2.0-alpha.30, BG Rebalance v0.8.16, BuffBot v1.16.4; Chriz Easy BG and Chriz Easy IWD). Fixes the desktop crash when clicking `EEex_Options` -> `Challenge Mode` after viewing `Store & Fence` and preserves translated tab labels across `L_en_US` reloads; eliminates continuous idle `15 Hz` sight/LOS enemy scans in Challenge Mode and Quick Loot (`0` idle scans/sec) plus unthrottled room/XP checks; gates BuffBot's per-item list render hook to only when BuffBot's window is open; and adds mandatory Modpack component `705` (installed whenever both `EEex` and `Infinity UI++` are chosen) to throttle Infinity UI++'s per-frame HUD effect/NPC scans and stop its script-ID leak.
+- **SoD Remix: carried companion continuity & Boareskyr Bridge lockdown** (SoD Remix v0.6.18, Chriz Easy BG). Keeps carried BG1/SoD companions intact across SoD areas and camps (blocking duplicate spawns and guarding `BDPFAUG`/`BDTROLL2`), restores Bridgefort Wardstone re-entry (`BDCUT24`) and Spellstone Khalid routing (`KHALIJ`/`BDKHALIJ`), locks `BD2000` exits and resting during the post-Siege-Break bridge demolition assault with an active quest journal entry until victory, and guarantees unbreakable `GameOver` handling when the bridge collapse timer expires.
 
 ### Mod versions
 
@@ -89,6 +90,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz BG Modpack v0.2.0-alpha.30 (was v0.2.0-alpha.29; fixes `CZSTL_Tab` -> `CBRCHM_Tab` crash, eliminates `696` idle scans, throttles `698` and `610`/`611`, and adds mandatory `EEex + Infinity UI++` component `705` frame throttle), both Chriz Easy BG recipes (defaults 136, 470, 690, 695, 697, 698, 701, 702, 703, and 704, mandatory when UI++ selected 705, optional Challenge Mode 650/652, 680, and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (mandatory 470 and UI++-gated 705, defaults 690, 701, 702, 703, and 704, optional 696, and optional mutually exclusive 699/700; keeps 136, 650–652, 695, 697, 698 BG-only).
+- SoD Remix v0.6.18 (was v0.6.17; carried companion continuity fixes, Bridgefort Wardstone/Spellstone fixes, Boareskyr Bridge exit/rest lockdown and assault journal entry, and guaranteed collapse timer `GameOver`), both Chriz Easy BG recipes (unchanged components, order and defaults).
 
 ### Notes for the release integrator
 
@@ -363,6 +365,12 @@ These changes apply to new installations; existing games and saves are unchanged
   audio is unchanged. Fourteen generated packs are 1.0.2, Ajantis is 2.0.1, Viconia BG1/BG2
   are 1.0.1 and Garithos is 1.1.1. Their intake record separates fresh-download/artifact-verify
   and owner fixture evidence from a combined collection install or gameplay acceptance.
+- **SoD Remix v0.6.18** (pinned 2026-12-09 in both Chriz Easy BG recipes, tag commit `b74828e`;
+  `manifest/evidence/release-intake-20261209-chriz-sod-remix-chriz-easy-bg.toml`) keeps all 49
+  native declarations, component order and Recommended selections unchanged from `v0.6.17`.
+  Updates `110`/`115`/`198`/`210` for carried BG1/SoD companion tracking and Bridgefort
+  Wardstone/Spellstone continuity plus `256`/`258` Boareskyr Bridge exit/rest lockdown, active
+  assault journal entry, and unbreakable timer-expiry `GameOver`.
 - **Rolled HP in Recommended** (Christopher, 2026-11-04): Tweaks Anthology `3000` and `3010`
   are unchecked options. The Recommended plan loses both components (468 to 466), and its 69
   runs and their order stay. The 0.1.2 update ledger needs an entry that covers

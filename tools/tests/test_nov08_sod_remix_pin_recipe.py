@@ -18,6 +18,7 @@ EVIDENCE = "manifest/evidence/release-intake-20261108-chriz-sod-remix-chriz-easy
 MOD = "chriz-sod-remix"
 PIN = "chriz-sod-remix-0.6.17"
 PREVIOUS = "chriz-sod-remix-0.6.16"
+SUCCESSOR = "chriz-sod-remix-0.6.18"
 TAG = "v0.6.17"
 FILENAME = "chriz-sod-remix-v0.6.17.zip"
 SHA256 = "d8ce264f4288979bc23b84d501b05eeaf8b2a0462f4a780b9380d062e48c09e3"
@@ -67,7 +68,7 @@ class Nov08SodRemixV0617PinTests(unittest.TestCase):
             with self.subTest(profile=directory):
                 mod = load(directory / f"mods/{MOD}.toml")
                 artifact = load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
+                self.assertEqual(mod["artifact_id"], SUCCESSOR)
                 self.assertTrue((directory / f"artifacts/{PREVIOUS}.toml").is_file())
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["source"]["reference"], TAG)
@@ -82,17 +83,14 @@ class Nov08SodRemixV0617PinTests(unittest.TestCase):
 
     def test_catalog_draft_source_ledger_and_pin_list_name_the_pin(self):
         catalog = (ROOT / "docs/curation/components/CHRIZ-SOD-REMIX.md").read_text(encoding="utf-8")
-        self.assertIn(f"Pinned public release **{TAG}**", catalog)
+        self.assertIn("The pinned `v0.6.17` release", catalog)
         self.assertIn(f"`{TAG_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertIn("SoD Remix v0.6.17 (was v0.6.16)", changelog)
         self.assertIn("**SoD Remix v0.6.17**", changelog)
-        sources = (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8")
-        self.assertIn(f"\t{TAG}\t2026-11-08\t", sources)
-        self.assertIn(self.record["immutable_source_url"], sources)
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(pin_list.count(f"| CHRIZ-SOD-REMIX | 0.6.17 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
+        self.assertNotIn("| CHRIZ-SOD-REMIX | 0.6.17 |", pin_list)
 
 
 if __name__ == "__main__":
