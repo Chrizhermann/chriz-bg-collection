@@ -107,7 +107,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
                 mod = _load(directory / f"mods/{MOD}.toml")
                 artifact = _load(directory / f"artifacts/{PIN}.toml")
                 previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
-                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.15")
+                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.16")
                 self.assertEqual(artifact["id"], PIN)
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["acquisition"], "fetch-only")

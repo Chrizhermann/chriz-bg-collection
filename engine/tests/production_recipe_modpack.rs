@@ -11,7 +11,7 @@ const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620,
     630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702,
-    703, 704, 650, 651, 652,
+    703, 704, 705, 650, 651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -81,7 +81,11 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     // December 2: alpha.27 adds default Leveled Spell Audio & Rest Buff-Expiry Coalescing 703; alpha.26 stays as history.
     // December 2: alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex); alpha.27 stays as history.
     // December 6: alpha.29 fixes Candlekeep Prologue (.CHR) reconciliation & legacy save healing for 650/652; alpha.28 stays as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.29");
+    // December 9: alpha.30 adds mandatory EEex + Infinity UI++ component 705, fixes CZSTL_Tab crash in 701, and eliminates idle 696/698/610/611 overhead; alpha.29 stays as history.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.30");
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.29"));
     let artifact = &manifest.artifacts[artifact_id];
     assert!(manifest
         .artifacts
@@ -125,22 +129,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.29");
+    assert_eq!(artifact.version, "0.2.0-alpha.30");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.29");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.30");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.29/chriz-bg-modpack-v0.2.0-alpha.29.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.30/chriz-bg-modpack-v0.2.0-alpha.30.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.29.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.30.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(10_236_096));
+    assert_eq!(artifact.source.expected_length, Some(10_244_775));
     assert_eq!(
         artifact.source.sha256,
-        "b69a0c64bd462d1ad13d4749b9588ac9d97544b9569f99dacc0fcc2a736e1622"
+        "253cb5e064177443bb49cc3a64c2a6c1b0c9de9c3e74161120afbe6349e6a2bb"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -210,14 +214,14 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     // October 26: alpha.13's chapter caps 652 follow 651, the alternative they exclude.
     assert_eq!(runs[campaign_xp].components, [650, 651, 652]);
     assert_eq!(runs[scrolls].phase, Phase::PostEetEnd);
-    assert_eq!(runs[scrolls].components, [430, 702, 703, 704]);
+    assert_eq!(runs[scrolls].components, [430, 702, 703, 704, 705]);
     assert_eq!(runs[edwin].phase, Phase::Main);
     assert_eq!(runs[edwin].components, [236]);
     assert_eq!(runs[baeloth].phase, Phase::PostEetEnd);
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.29");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.30");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");

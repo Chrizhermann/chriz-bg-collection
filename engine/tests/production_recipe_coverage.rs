@@ -337,10 +337,10 @@ fn eet_end_is_the_core_tail_anchor_and_only_the_scroll_policy_follows_buffbot() 
     assert_eq!(last_before_post_eet.mod_id, "eet-end");
     // Modpack scroll policy 430 hashes the final scrolls and the spells they cast,
     // classic grouped weapon proficiencies 702 remaps proficiencies after every item/kit mod,
-    // leveled spell audio 703 and combat QoL 704 follow BuffBot in the final run.
+    // leveled spell audio 703, combat QoL 704, and Infinity UI++ frame throttle 705 follow BuffBot in the final run.
     let (last, rest) = manifest.collection.runs.split_last().expect("one run");
     assert_eq!(last.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(last.components, [430, 702, 703, 704]);
+    assert_eq!(last.components, [430, 702, 703, 704, 705]);
     let buffbot = rest.last().expect("BuffBot before the scroll policy");
     assert_eq!(buffbot.run_id, "buffbot-bg2");
     assert_eq!(buffbot.mod_id, "buffbot");

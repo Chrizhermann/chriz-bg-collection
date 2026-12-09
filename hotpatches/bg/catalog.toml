@@ -24,8 +24,9 @@ runtime_files = [
     "infinityloader.db",
     "eeex_scripts/extra_pattern_dbs/v2.*.db",
     "eeex_scripts/override",
-    # BuffBot: logs, the generated panel backgrounds, its innate helpers, exported presets.
+    # BuffBot: logs, multiplayer guest local store, generated panel backgrounds, innate helpers, exported presets.
     "buffbot_*.log",
+    "buffbot_mp_guest.lua",
     "chriz_object_pool.log",
     "override/bfbotbg*.mos",
     "override/bfbtch.spl",

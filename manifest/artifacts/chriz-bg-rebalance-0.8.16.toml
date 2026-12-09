@@ -1,15 +1,15 @@
-id = "chriz-bg-rebalance-0.8.15"
+id = "chriz-bg-rebalance-0.8.16"
 name = "CHRIZ-BG-REBALANCE"
-version = "0.8.15"
+version = "0.8.16"
 acquisition = "fetch-only"
 
 [source]
 kind = "github-release"
-url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.15/chriz-bg-rebalance-v0.8.15-windows.zip"
-reference = "v0.8.15"
-expected_filename = "chriz-bg-rebalance-v0.8.15-windows.zip"
-expected_length = 1870815
-sha256 = "b4fa56036b56fd1ebabfdf7e44ee47e77296c26cba2c58861988bbf0bb1d6bb9"
+url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.16/chriz-bg-rebalance-v0.8.16-windows.zip"
+reference = "v0.8.16"
+expected_filename = "chriz-bg-rebalance-v0.8.16-windows.zip"
+expected_length = 1872489
+sha256 = "62b7b7aeed973dd2159a5cc01b950e5308f7ff99dee99ac25d6bd7b1dba8343a"
 redirect_hosts = ["release-assets.githubusercontent.com"]
 
 [archive]
@@ -28,5 +28,5 @@ max_compression_ratio = 100
 [provenance]
 homepage = "https://github.com/Chrizhermann/chriz-bg-rebalance"
 license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
-url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.15"
-reviewed_on = "2026-12-05"
+url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.16"
+reviewed_on = "2026-12-09"

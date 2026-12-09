@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.11"
+RECIPE_VERSION = "0.1.12"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -93,7 +93,7 @@ NATIVE_RUN_ORDERS = {
     "chriz-bg-rebalance-bg2": [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371],
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
-    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704],
+    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704, 705],
     "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
 }
 

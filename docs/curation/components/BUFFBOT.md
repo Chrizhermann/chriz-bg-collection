@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.16.2**, tag on commit `268af12` (pinned 2026-11-16 in both Chriz Easy
+Target release: **v1.16.4**, tag on commit `e0afe56` (pinned 2026-12-09 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -220,4 +220,21 @@ candidate.
   Its owner records 2,124 offline tests (including WeiDU 249 Italian archive install) and a
   BG2:EE 2.7.3.0 / EEex 1.3.1 headless suite with 909 passing checks plus a live Italian
   catalog smoke check; alternate resolutions and engines were not visually checked in game.
+- v1.16.3 (released 2026-12-09, tag on commit `8393e7e`) fixes the multiplayer guest persistence
+  bug where reloading a host's save overwrote every guest character's BuffBot presets with the
+  host's template. Connected multiplayer guests (`BfBot.Mp.IsMpGuest()`) now store their
+  controlled characters' presets locally on their client (`buffbot_mp_guest.lua` with hex
+  `baldur.ini` fallback) and re-apply them on load and mid-session handovers without altering host
+  save data. Against v1.16.2, TP2 changes only `VERSION` (`v1.16.2` -> `v1.16.3`), leaving
+  component declarations (`1`, `0`), order, defaults, and save schema (`v10`) unchanged.
+- v1.16.4 (released 2026-12-09, tag on commit `e0afe56`) gates EEex's global
+  `Menu_LuaHook_BeforeListRenderingItem_Enabled` hook so `BfBotThm` list-cell font resizing only
+  runs while `BUFFBOT_MAIN` is open (preserving third-party list listeners), eliminating per-frame
+  list stutter on unrelated game menus at high uncapped FPS, and re-populates `uiStrings.BuffBot_*`
+  across `L_en_US` translation reloads via `EEex_Menu_AddTranslationLoadedListener`. Component
+  declarations (`1`, `0`), order, defaults, and save schema (`v10`) stay unchanged. Fresh-download
+  evidence: `manifest/evidence/release-intake-20261209-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`.
+  Owner verification covers 2,139 offline tests and a live BG2:EE 2.7.3.0 / EEex 1.3.1 quiet-lab
+  run (`BeforeListRenderingItem_Enabled == false` closed / `true` open, `BuffBot_Tab` reload survival);
+  alternate engine builds and full multiplayer TCP gameplay were not run.
 

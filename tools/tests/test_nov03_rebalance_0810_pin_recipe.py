@@ -32,7 +32,7 @@ PIN = "chriz-bg-rebalance-0.8.10"
 PREVIOUS = "chriz-bg-rebalance-0.8.9"
 # November 18 appends Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102.
 # November 30 moves to v0.8.14 (303); December 4 moves to v0.8.15 (Wave 1).
-SUCCESSOR = "chriz-bg-rebalance-0.8.15"
+SUCCESSOR = "chriz-bg-rebalance-0.8.16"
 TAG = "v0.8.10"
 COMMIT = "cd0ffa2dfa9b42e432e1ef9f59751eaa19cf75e1"
 URL = ("https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.10/"

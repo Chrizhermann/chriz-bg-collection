@@ -103,11 +103,11 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: alpha.19 adds default BG1 early-party XP boost 695.
         # November 27: alpha.21 adds optional Challenge Mode 696 and defaults 697, 698;
         # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700 (both off).
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.29")
-        artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.29.toml").read_text())
-        self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.29")
-        self.assertEqual(artifact["source"]["expected_length"], 10236096)
-        self.assertEqual(artifact["source"]["sha256"], "b69a0c64bd462d1ad13d4749b9588ac9d97544b9569f99dacc0fcc2a736e1622")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.30")
+        artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.30.toml").read_text())
+        self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.30")
+        self.assertEqual(artifact["source"]["expected_length"], 10244775)
+        self.assertEqual(artifact["source"]["sha256"], "253cb5e064177443bb49cc3a64c2a6c1b0c9de9c3e74161120afbe6349e6a2bb")
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.28.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.27.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.26.toml").exists())

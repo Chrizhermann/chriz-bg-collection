@@ -405,7 +405,7 @@ args = []
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700, 701, 702, 703, 704]
+components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705]
 args = []
 
 # Christopher's own EEex long-session stability mod (added 2026-12-04, on by default as in the BG
@@ -5082,6 +5082,18 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 704 }]
 requires = ["feature:eeex:component-1"]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-705"
+title = "Infinity UI++ frame throttle"
+description = "Throttles Infinity UI++'s per-frame EEex effect-bar and NPC-bar area/inventory scans to a lightweight cadence and prevents repeated HUD scan overhead across loads. Requires EEex and Infinity UI++."
+category = "interface"
+source_label = "Chriz BG Modpack"
+decision = "mandatory"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 705 }]
+requires = ["feature:eeex:component-1", "feature:infinity-ui:component-0"]
 
 [[features]]
 id = "mod:chriz-object-pool"
