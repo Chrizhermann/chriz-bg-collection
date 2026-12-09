@@ -717,7 +717,10 @@ mod tests {
                 .bases
                 .iter()
                 .map(|base| base.id.clone())
-                .filter(|id| !matches!(id.as_str(), "iwd-0.1.35" | "iwd-0.1.36" | "iwd-0.1.37" | "iwd-0.1.38"))
+                .filter(|id| !matches!(
+                    id.as_str(),
+                    "iwd-0.1.35" | "iwd-0.1.36" | "iwd-0.1.37" | "iwd-0.1.38"
+                ))
                 .collect::<Vec<_>>()
         );
         assert_eq!(hold_fix.changes.len(), 1);
@@ -783,7 +786,12 @@ mod tests {
                 .filter(|id| {
                     !matches!(
                         id.as_str(),
-                        "iwd-0.1.33" | "iwd-0.1.34" | "iwd-0.1.35" | "iwd-0.1.36" | "iwd-0.1.37" | "iwd-0.1.38"
+                        "iwd-0.1.33"
+                            | "iwd-0.1.34"
+                            | "iwd-0.1.35"
+                            | "iwd-0.1.36"
+                            | "iwd-0.1.37"
+                            | "iwd-0.1.38"
                     )
                 })
                 .collect::<Vec<_>>()
