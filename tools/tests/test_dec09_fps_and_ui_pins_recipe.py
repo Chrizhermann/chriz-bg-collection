@@ -130,6 +130,8 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
                     mod = _load(directory / f"mods/{mod_id}.toml")
                     if mod_id == "chriz-bg-modpack":
                         self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-modpack-0.2.0-alpha.31"))
+                    elif mod_id == "buffbot":
+                        self.assertIn(mod["artifact_id"], (spec["pin"], "buffbot-1.17.0"))
                     else:
                         self.assertEqual(mod["artifact_id"], spec["pin"])
                     if mod["artifact_id"] == spec["pin"] or not is_iwd:
@@ -179,7 +181,7 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.37", "0.1.38"))
+        self.assertIn(iwd_release["version"], ("0.1.37", "0.1.38", "0.1.39"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
         self.assertIn(tauri_iwd["version"], ("0.1.30", "0.1.31"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.37/ledger.toml")
@@ -204,8 +206,11 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
                 if entry.get("subject_kind") == "run"
             }
             modpack_active = _load(ROOT / "manifest/mods/chriz-bg-modpack.toml")["artifact_id"] == PINS["chriz-bg-modpack"]["pin"]
+            buffbot_active = _load(ROOT / "manifest/mods/buffbot.toml")["artifact_id"] == PINS["buffbot"]["pin"]
             for mod_id, spec in PINS.items():
                 if mod_id == "chriz-bg-modpack" and not modpack_active:
+                    continue
+                if mod_id == "buffbot" and not buffbot_active:
                     continue
                 targets = (spec["iwd_run"],) if rel_path.startswith(IWD_PROFILE) else spec["bg_runs"]
                 for run_id in targets:

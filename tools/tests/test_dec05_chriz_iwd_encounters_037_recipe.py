@@ -55,7 +55,7 @@ class Dec05ChrizIwdEncounters037RecipeTests(unittest.TestCase):
         self.assertFalse((ROOT / f"{RECIPE}/artifacts/{PRIOR_PIN}.toml").exists())
 
         release = json.loads((ROOT / f"{RECIPE}/release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.35", "0.1.36", "0.1.37", "0.1.38"))
+        self.assertIn(release["version"], ("0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"))
 
         ledger = load(f"{RECIPE}/releases/v0.1.35/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.35", "0.1.34"))
@@ -74,7 +74,7 @@ class Dec05ChrizIwdEncounters037RecipeTests(unittest.TestCase):
         self.assertEqual(hotpatch.get("requires_components", []), [])
         self.assertEqual(
             hotpatch["bases"],
-            [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38")],
+            [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39")],
         )
         self.assertEqual(len(hotpatch["changes"]), 1)
         self.assertEqual(hotpatch["changes"][0]["save_applicability"], "current-save")

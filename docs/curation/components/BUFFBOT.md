@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.16.4**, tag on commit `e0afe56` (pinned 2026-12-09 in both Chriz Easy
+Target release: **v1.17.0**, tag on commit `0897bff` (pinned 2026-12-10 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -237,4 +237,18 @@ candidate.
   Owner verification covers 2,139 offline tests and a live BG2:EE 2.7.3.0 / EEex 1.3.1 quiet-lab
   run (`BeforeListRenderingItem_Enabled == false` closed / `true` open, `BuffBot_Tab` reload survival);
   alternate engine builds and full multiplayer TCP gameplay were not run.
+- v1.17.0 (released 2026-12-10, tag on commit `0897bff`) adds three **Classic Enhanced Edition**
+  UI themes (`vbg2`, `vbg1`, `vsod` in light and dark modes — BG2 sandstone/ruby & tooled leather,
+  BG1 Sword Coast granite/sapphire & walnut leather, SoD dark dragon-iron/ember & charcoal
+  leather) using original MIT-licensed textures (`BFBOTFV1.PVRZ`, `BFBOTFV2.PVRZ`, `BFBOTFVS.PVRZ`,
+  `BFBCHK4–6.BAM`, `MOS88994–88996.PVRZ`), matches fresh installs automatically to the running game
+  while keeping saved `[BuffBot] Theme` preferences, exposes all 6 color schemes across all 9 UI
+  languages under `EEex Options -> BuffBot -> Color Scheme`, upgrades `BFBOTAB.BAM` to a 3-cycle
+  game-matched `54×54` actionbar gear button, and splits `BFBSEAR.BAM` into an unstretched 3-slice
+  search bar with readable query contrast in light themes. Component declarations (`1`, `0`), order,
+  defaults (`v10` save schema), and UI++ compatibility stay unchanged. Fresh-download evidence:
+  `manifest/evidence/release-intake-20261210-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`. Owner
+  verification covers 2,188 offline tests, `BfBot.Test.RunAll()` (all 30 phases) and 6 live OpenGL
+  theme captures in BG2:EE 2.7.3.0 / EEex 1.3.1; live BG:EE/SoD and IWD:EE engine switching was
+  verified offline.
 
