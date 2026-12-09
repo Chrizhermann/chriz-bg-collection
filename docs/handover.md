@@ -2,6 +2,35 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 9 — High-FPS audit & crash fixes (`BuffBot v1.16.4`, `BG Rebalance v0.8.16`, `Chriz BG Modpack v0.2.0-alpha.30`), `Chriz Easy BG 0.1.15` (`0.1.12`) & `Chriz Easy IWD 0.1.30` (`0.1.37`) released
+
+Published from [main at 17e43db5](https://github.com/Chrizhermann/chriz-bg-collection/commit/17e43db5376f0c8186fd2c0f2e4427d3c00bacbe)
+after [PR #203](https://github.com/Chrizhermann/chriz-bg-collection/pull/203) (Commit 1 `264b4002` + Commit 2 `bbbc3eb`).
+Standalone mod releases
+[`Chrizhermann/bg-eeex-buffbot` `v1.16.4`](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.16.4) (`1ba81374`),
+[`Chrizhermann/chriz-bg-rebalance` `v0.8.16`](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.16) (`62b7b7ae`),
+[`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.30`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.30) (`253cb5e0`),
+plus standalone [`Chrizhermann/chriz-bg-kits` `v0.3.3`](https://github.com/Chrizhermann/chriz-bg-kits/releases/tag/v0.3.3),
+installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.15`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.15)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.30`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.30)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`94eaab7a`](https://github.com/Chrizhermann/chriz-easy-bg/commit/94eaab7a3f43f519aafab6bb4f70b3eadc875ff7) and
+[`e11bb3cf`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/e11bb3cff6192882dc049a95aca4bd3501959a11)),
+and [website PR #140](https://github.com/Chrizhermann/twitch-setup-chriz/pull/140) went live and passed anonymous SHA-256 verification.
+
+- **High-FPS frame pacing & zero idle background scans:**
+  - **Component `705` (`cbm_infinity_ui_frame_throttle`):** Automatically installed whenever both `eeex` and `infinity-ui` Core Component `0` are selected; throttles Infinity UI++'s per-frame `RG_RADAR_PC` party effect/NPC scans and caches IDS lookups.
+  - **`EEex Options` crash & translation fixes:** `701` (`CZSTL.lua`) guards `_G.storeScreen` behind `_IsStoreScreenActive()` so switching tabs (`CZSTL_Tab` -> `CBRCHM_Tab`) with no open store no longer crashes, skips redundant INI writes on close, and preserves `Challenge Mode`, `Store & Fence`, and `BuffBot` labels across `L_en_US` reloads.
+  - **Zero idle scans + gated BuffBot hook:** Removes `15 Hz` idle enemy sight/BAF-parsing scans in Challenge Mode (`370`) and Quick Loot (`696`), pre-parses `'See([PC])'` (`121`), throttles `698`/`610`/`611`, and gates BuffBot's global `BeforeListRenderingItem_Enabled` hook cleanly to `BUFFBOT_MAIN`. Verified end-to-end on `BG2:EE 2.7.3.0` + `EEex v1.3.1` (`BuffBot-Dev`: `0` crashes across all 7 `EEex_Options` tabs + Title/In-Game `L_en_US` reloads, `0` idle scans in 5.092s / 153 frames).
+- **Chriz Easy BG 0.1.15** bundles collection **0.1.12** (`490 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.15_x64-setup.exe` (`7,333,341` bytes, SHA-256 `2aeaa41bf87f8a242c3da843435150f31f2c1b251b0cd6e668662d3acf941a57`), `alpha/latest.json` (`1,007` bytes, SHA-256 `1583702f854d50b908b6c370e5d584d5e9fd4e2742dc1f736836742b01c88ffd`).
+  See [package acceptance](package-acceptance-0.1.15-2026-12-09.md) and [release notes](release-notes-0.1.15.md).
+- **Chriz Easy IWD 0.1.30** bundles collection **0.1.37** (`iwd-0.1.37` hotpatch base `c293c0b6d2f35d5b3fd48ae043f3959f7a148bec47008420aad606f9ff27ee9f`, `156 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.30_x64-setup.exe` (`7,243,663` bytes, SHA-256 `d31a33ad95b4ed67575fb7b9352b3e8c4ea21d4ad75a7ae96f93cb451f04d861`), `updates/latest.json` (`1,017` bytes, SHA-256 `b41775ef7f33bea36bd7fa92950e6ca6d7081b58abe374e396ff75b03ac43dc3`).
+  See [package acceptance](package-acceptance-iwd-0.1.30-2026-12-09.md) and [release notes](release-notes-iwd-0.1.30.md).
+
 ## December 6 — Chriz BG Modpack v0.2.0-alpha.29, Chriz Easy BG 0.1.14 (0.1.11) & Chriz Easy IWD 0.1.29 (0.1.36) released
 
 Published from [main at bc1e4e5c](https://github.com/Chrizhermann/chriz-bg-collection/commit/bc1e4e5c483c927b78180b84e708e9affdb5cb99)
