@@ -624,5 +624,14 @@
       "feature:feature:chriz-bg-modpack:component-705",
       "run:chriz-bg-modpack-scrolls-bg2"
     ]
+  },
+  {
+    "version": "0.1.13",
+    "from_commit": "264b400",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.31",
+      "artifact:chriz-sod-remix-0.6.18"
+    ]
   }
 ]

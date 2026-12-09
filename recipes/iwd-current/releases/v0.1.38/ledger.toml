@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.38"
+published_at = "2026-12-10T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.37"
+
+[[changes]]
+id = "dec10-store-ui-redesign"
+title = "Store & Fence carved stone-well UI and wide Caught RPG dialog"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.31 (replaces the grey Store & Fence overlay box and Caught modal with native carved stone-well readouts in STORE_CHOOSER, the wide GUIERR6 Caught Red-Handed RPG dialog with full Gold and Reputation text, and safe custom-UI layout gating)."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.30",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.31",
+]

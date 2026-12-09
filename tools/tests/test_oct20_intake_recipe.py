@@ -23,7 +23,7 @@ PREVIOUS_ARTIFACT_ID = "chriz-bg-modpack-0.2.0-alpha.12"
 # The October 26 alpha.22 pin batch replaced this pin with alpha.14, and the November 3
 # intake (test_nov03_modpack_alpha15_marek_dagger_recipe) with alpha.15, then the November 8
 # alpha.16 pin (test_nov08_modpack_alpha16_pin_recipe), alpha.17 (680), alpha.18 (470), and alpha.19 (695).
-SUCCESSOR_ARTIFACT_ID = "chriz-bg-modpack-0.2.0-alpha.30"
+SUCCESSOR_ARTIFACT_ID = "chriz-bg-modpack-0.2.0-alpha.31"
 LATE_RUN = "chriz-bg-modpack-late-companions-bg2"
 CAMPAIGN_RUN = "chriz-bg-modpack-campaign-xp-bg2"
 MODPACK = "feature:chriz-bg-modpack:component-{}"
