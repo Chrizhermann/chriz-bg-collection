@@ -51,7 +51,7 @@ SUCCESSORS["buffbot"] = "buffbot-1.12.1"
 SUCCESSORS["buffbot"] = "buffbot-1.12.6"
 # The November 16 intake (test_nov16_buffbot_pin_recipe) replaces v1.16.1 with v1.16.2, which
 # also keeps both components and their order.
-SUCCESSORS["buffbot"] = "buffbot-1.16.2"
+SUCCESSORS["buffbot"] = "buffbot-1.16.4"
 # Components declared by a successor pin, checked against its own record; none is in a
 # record of this intake.
 LATER_COMPONENTS = {"chriz-bg-rebalance": {360}}
@@ -83,7 +83,7 @@ SUCCESSORS.update({mod_id: "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
 # November 18 adds Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102;
 # November 30 (v0.8.14) adds Fire Shield, Salamander & Elemental Transformation insect immunity 303;
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371).
-SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.15"
+SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.16"
 LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 221, 225, 226, 227, 228, 229, 303, 361, 370, 371})
 LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303, 361, 370, 371})
 # The November 3 intake (test_nov03_modpack_alpha15_marek_dagger_recipe) replaces Modpack
@@ -92,9 +92,9 @@ LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303,
 # alpha.19 adds 695 after 680; alpha.20/alpha.21 add 696, 697, 698 after 695; alpha.22 adds 699, 700;
 # alpha.23 adds 136 after 135 and offers Fast Traps 690 after 680; alpha.24 adds 701 after 700;
 # alpha.25 adds 702 after 430.
-SUCCESSORS["chriz-bg-modpack"] = "chriz-bg-modpack-0.2.0-alpha.29"
-LATER_COMPONENTS["chriz-bg-modpack"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704}
-LATER_ROWS["CHRIZ-BG-MODPACK"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704}
+SUCCESSORS["chriz-bg-modpack"] = "chriz-bg-modpack-0.2.0-alpha.30"
+LATER_COMPONENTS["chriz-bg-modpack"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705}
+LATER_ROWS["CHRIZ-BG-MODPACK"] = {136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705}
 # Per mod: the new pin, the superseded pin (kept as history), its tag, the archive name and
 # the catalog that lists the mod's components.
 PINS = {

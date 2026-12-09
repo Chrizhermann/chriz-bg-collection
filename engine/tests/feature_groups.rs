@@ -529,6 +529,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     for (
         dir,
         current_digests,
+        alpha29_digests,
         rebalance_0815_digests,
         object_pool_digests,
         alpha28_digests,
@@ -550,6 +551,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
+                "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
+                "6bd78e3d202cdbd30804bb6e892e92ef579787aae6112e4777bbe1344a9f4156",
+            ],
             [
                 "87df7c1db256fd01bae75248b9ba719fc4bb802e587c2cc1239e47795ab67fbb",
                 "66c725e7dea38ba33e650dd7c7cc93a9e2e2ee7183554a5a3823b5deb8283f4c",
@@ -644,6 +650,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
+                "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
+                "4f9f49960e58facb46460a396ce9a1f9fc075f660e0387f2ea131bcfa7f28165",
+            ],
             [
                 "24a13c80d6fb910b8d4e723a92bef2bd2e32f8215cbdf601347b8ee6a10c04fd",
                 "b1fab1e09c311a8a3d265735fc964acbef5bdd4353998f5b6f3c5580cd5ac671",
@@ -743,6 +754,46 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing December 9 FPS audit + Infinity UI++ throttle (Modpack alpha.30 -> alpha.29
+        // without 705, BG Rebalance v0.8.16 -> v0.8.15, BuffBot v1.16.4 -> v1.16.2) must
+        // reproduce `alpha29_digests`.
+        let buffbot = manifest.mods.get_mut("buffbot").unwrap();
+        assert_eq!(buffbot.artifact_id, "buffbot-1.16.4");
+        buffbot.artifact_id = "buffbot-1.16.2".to_owned();
+        let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+        assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.16");
+        rebalance.artifact_id = "chriz-bg-rebalance-0.8.15".to_owned();
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.30");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.29".to_owned();
+        let components_before = modpack.components.len();
+        modpack.components.retain(|component| component.id != 705);
+        assert_eq!(modpack.components.len() + 1, components_before);
+        let modpack_scrolls_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+            .unwrap();
+        let run_components_before = modpack_scrolls_run.components.len();
+        modpack_scrolls_run.components.retain(|id| *id != 705);
+        assert_eq!(
+            modpack_scrolls_run.components.len() + 1,
+            run_components_before
+        );
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != "feature:chriz-bg-modpack:component-705");
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha29_digests,
+            "{dir} without Dec 9 pins"
         );
 
         // Undoing Modpack alpha.29 -> alpha.28 (Candlekeep Prologue .CHR fix) must reproduce

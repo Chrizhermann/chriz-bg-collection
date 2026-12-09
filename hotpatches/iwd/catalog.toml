@@ -27,8 +27,9 @@ runtime_files = [
     "infinityloader.db",
     "eeex_scripts/extra_pattern_dbs/v2.*.db",
     "eeex_scripts/override",
-    # BuffBot 1.12: logs, the generated panel backgrounds, its innate helpers, exported presets.
+    # BuffBot 1.12+: logs, multiplayer guest local store, generated panel backgrounds, innate helpers, exported presets.
     "buffbot_*.log",
+    "buffbot_mp_guest.lua",
     "chriz_iwd_party_dialog.log",
     "chriz_object_pool.log",
     "override/bfbotbg*.mos",
@@ -266,6 +267,12 @@ id = "iwd-0.1.36"
 label = "Chriz Easy IWD 0.1.29"
 recipe_version = "0.1.36"
 content_sha256 = "a0b030327a5d40658d8a3207d4fe5fc3fdad319fa7689914a068e7b45777fa8f"
+
+[[bases]]
+id = "iwd-0.1.37"
+label = "Chriz Easy IWD 0.1.30"
+recipe_version = "0.1.37"
+content_sha256 = "c293c0b6d2f35d5b3fd48ae043f3959f7a148bec47008420aad606f9ff27ee9f"
 
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party

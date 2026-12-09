@@ -182,7 +182,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 690, 696, 699, 700, 701, 702, 703, 704],
+        &[470, 690, 696, 699, 700, 701, 702, 703, 704, 705],
     ),
     (
         "chriz-object-pool-main",
@@ -216,7 +216,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
         "bubb-spell-menu-5.2",
         "bubb_spell_menu_extended/bubb_spell_menu_extended.tp2",
     ),
-    ("buffbot", "buffbot-1.16.2", "buffbot/setup-buffbot.tp2"),
+    ("buffbot", "buffbot-1.16.4", "buffbot/setup-buffbot.tp2"),
     (
         "cassianpc",
         "cassianpc-8f9af4ca4e76ec72240f961b18a1d83739acd994",
@@ -229,12 +229,12 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-modpack",
-        "chriz-bg-modpack-0.2.0-alpha.29",
+        "chriz-bg-modpack-0.2.0-alpha.30",
         "setup-chriz-bg-modpack.tp2",
     ),
     (
         "chriz-bg-rebalance",
-        "chriz-bg-rebalance-0.8.15",
+        "chriz-bg-rebalance-0.8.16",
         "setup-chriz-bg-rebalance.tp2",
     ),
     (
@@ -390,14 +390,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "ac5380e99a534dd96200e97fa4358ca22ff2738266570d95195eac85d8f82e12",
     },
     Pin {
-        id: "buffbot-1.16.2",
-        version: "1.16.2",
+        id: "buffbot-1.16.4",
+        version: "1.16.4",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.16.2/buffbot-v1.16.2.zip",
-        reference: "v1.16.2",
-        filename: "buffbot-v1.16.2.zip",
-        length: 5_798_498,
-        sha256: "ab2d95f589111d49f0b1e62cce47c2203e1cede91e7cd2316ffe76ce6ba6924a",
+        url: "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.16.4/buffbot-v1.16.4.zip",
+        reference: "v1.16.4",
+        filename: "buffbot-v1.16.4.zip",
+        length: 5_800_357,
+        sha256: "1ba81374e3f7f33d2e209a32fea0d8a5489cb9f61180d8ee5feb267c4cf455a8",
     },
     Pin {
         id: "cassianpc-8f9af4ca4e76ec72240f961b18a1d83739acd994",
@@ -420,24 +420,24 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
-        id: "chriz-bg-modpack-0.2.0-alpha.29",
-        version: "0.2.0-alpha.29",
+        id: "chriz-bg-modpack-0.2.0-alpha.30",
+        version: "0.2.0-alpha.30",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.29/chriz-bg-modpack-v0.2.0-alpha.29.zip",
-        reference: "v0.2.0-alpha.29",
-        filename: "chriz-bg-modpack-v0.2.0-alpha.29.zip",
-        length: 10_236_096,
-        sha256: "b69a0c64bd462d1ad13d4749b9588ac9d97544b9569f99dacc0fcc2a736e1622",
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.30/chriz-bg-modpack-v0.2.0-alpha.30.zip",
+        reference: "v0.2.0-alpha.30",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.30.zip",
+        length: 10_244_775,
+        sha256: "253cb5e064177443bb49cc3a64c2a6c1b0c9de9c3e74161120afbe6349e6a2bb",
     },
     Pin {
-        id: "chriz-bg-rebalance-0.8.15",
-        version: "0.8.15",
+        id: "chriz-bg-rebalance-0.8.16",
+        version: "0.8.16",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.15/chriz-bg-rebalance-v0.8.15-windows.zip",
-        reference: "v0.8.15",
-        filename: "chriz-bg-rebalance-v0.8.15-windows.zip",
-        length: 1_870_815,
-        sha256: "b4fa56036b56fd1ebabfdf7e44ee47e77296c26cba2c58861988bbf0bb1d6bb9",
+        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.16/chriz-bg-rebalance-v0.8.16-windows.zip",
+        reference: "v0.8.16",
+        filename: "chriz-bg-rebalance-v0.8.16-windows.zip",
+        length: 1_872_489,
+        sha256: "62b7b7aeed973dd2159a5cc01b950e5308f7ff99dee99ac25d6bd7b1dba8343a",
     },
     Pin {
         id: "chriz-iwd-encounters-0.3.7",
@@ -925,7 +925,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 348);
+    assert_eq!(manifest.collection.features.len(), 349);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",

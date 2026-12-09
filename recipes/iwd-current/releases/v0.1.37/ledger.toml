@@ -1,0 +1,23 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.37"
+published_at = "2026-12-09T01:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.36"
+
+[[changes]]
+id = "dec09-fps-audit-and-ui-throttle"
+title = "FPS audit fixes, EEex_Options crash fix, and Infinity UI++ frame throttle"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.30 (fixes EEex_Options CZSTL_Tab crash and translation loss in 701, eliminates 15 Hz idle Quick Loot scans in 696, speeds up 610/611 utility XP exits, and adds mandatory component 705 to throttle Infinity UI++ per-frame EEex HUD scans), BG Rebalance v0.8.16, and BuffBot v1.16.4 (gates list-render hook to when BuffBot UI is open)."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.16.2",
+  "artifact:buffbot-1.16.4",
+  "artifact:chriz-bg-rebalance-0.8.15",
+  "artifact:chriz-bg-rebalance-0.8.16",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.29",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.30",
+  "feature:feature:chriz-bg-modpack:component-705",
+  "run:chriz-bg-modpack-main",
+]

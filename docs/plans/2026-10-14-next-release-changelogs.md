@@ -77,16 +77,18 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Combat & Targeting Quality of Life** (Chriz BG Modpack component 704, Default in BG and IWD, requires EEex). Prevents bare-fist melee charges when ranged ammo or summoned weapons run out by switching to backup ammo/weapons and halting active `Attack` orders, preserves the current target across manual Quick Weapon switches, refunds the 6-second personal round when an item, wand, scroll, or potion windup is cancelled before delivery without resetting existing cooldowns, and aligns cone hit detection and cursor-aimed AoE overlays in true `4:3` isometric ground space.
 - **Challenge Mode Wave 1 — Item, Wand, Potion, Slayer & Arrow Balance** (BG Rebalance v0.8.15 components 221, 225–229, and 371 Default in BG; component 370 Optional Challenge Mode member in BG, requires EEex). Closes Improved Haste doubling gaps on Ring of Gaxx, Amulet of Cheetah Speed, Improved Cloak of Protection, Darkfire/Tansheron's Bow, and Wish (`221`); rebalances wands with real casting speed, aura cooldown, finite 1–5 charges without shop recharging, and tiered scarcity (`225`); updates Magic Blocking/Protection/Shielding potions and removes Phase-1 Protection from Magic scrolls (`226`); replaces blanket undead invisibility on Protection from Undead with 3-stage HD scaling and scarcity (`227`); smooths Slayer/Ascension Ravager MR (`60%` max), raw-HP burn curve, Ascension fixes, and 30s Essence Burnout (`228`); nerfs grenade potions and instant blast rings/necklaces (`229`); removes Arrows of Detonation and makes Arrows of Dispelling scarce (`371`); and adds the live-toggleable `Options -> EEex Options -> Challenge Mode` tab (`370`) for trap/Skull Trap/Wish/Time Stop/combat-reform/Balthazar persuasion enforcement and run-purity tracking.
 - **Candlekeep Prologue `.CHR` import fix & save healing for Campaign XP Banking** (Chriz BG Modpack v0.2.0-alpha.29, Challenge Mode components 650/652 in BG). Exporting a character as a `.CHR` file during EET's Candlekeep Prologue (`CHAPTER == 0`) now writes a valid `chrTransfer` receipt, `.CHR` imports reconcile cleanly across `CHAPTER == 0` -> `CHAPTER >= 1` (preserving dual-class threshold accounting), `R.ManualOwnership` completes paused save-load promotion, and already affected saves missing `chrTransfer` heal automatically when loaded so Level-Up unlocks across the party.
+- **FPS audit fixes, EEex_Options crash fix, and Infinity UI++ frame throttle** (Chriz BG Modpack v0.2.0-alpha.30, BG Rebalance v0.8.16, BuffBot v1.16.4; Chriz Easy BG and Chriz Easy IWD). Fixes the desktop crash when clicking `EEex_Options` -> `Challenge Mode` after viewing `Store & Fence` and preserves translated tab labels across `L_en_US` reloads; eliminates continuous idle `15 Hz` sight/LOS enemy scans in Challenge Mode and Quick Loot (`0` idle scans/sec) plus unthrottled room/XP checks; gates BuffBot's per-item list render hook to only when BuffBot's window is open; and adds mandatory Modpack component `705` (installed whenever both `EEex` and `Infinity UI++` are chosen) to throttle Infinity UI++'s per-frame HUD effect/NPC scans and stop its script-ID leak.
 
 ### Mod versions
 
 - The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.8 (was chriz.7), main, NPC and tweak
   installers in both Chriz Easy BG recipes.
 - Bardic Wonders v2.9c-balance.9 (was balance.8), curated Chriz Easy BG.
-- BG Rebalance v0.8.15 (was v0.8.14), both Chriz Easy BG recipes (adds defaults 221, 225, 226, 227, 228, 229, 371 and Challenge Mode member 370 alongside 102, 303, and 361) and Chriz Easy IWD (keeps 303 and 361).
+- BG Rebalance v0.8.16 (was v0.8.15; eliminates idle 15 Hz Challenge Mode scans and preserves `L_en_US` tab labels), both Chriz Easy BG recipes (adds defaults 221, 225, 226, 227, 228, 229, 371 and Challenge Mode member 370 alongside 102, 303, and 361) and Chriz Easy IWD (keeps 303 and 361).
+- BuffBot v1.16.4 (was v1.16.2; gates `BeforeListRenderingItem_Enabled` to open `BUFFBOT_MAIN` and refreshes tab translation across `L_en_US` reloads), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
-- Chriz BG Modpack v0.2.0-alpha.29 (was v0.2.0-alpha.28; fixes Candlekeep Prologue `.CHR` export/import reconciliation and save healing for BG-only `650`/`652`, while carrying alpha.28 component 704, alpha.27 component 703, alpha.26 component 640 Dragonspear UI++ 2.7 fix, alpha.25 component 702, and alpha.24 component 701), both Chriz Easy BG recipes (defaults 136, 470, 690, 695, 697, 698, 701, 702, 703, and 704, optional Challenge Mode 650/652, 680, and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (mandatory 470, defaults 690, 701, 702, 703, and 704, optional 696, and optional mutually exclusive 699/700; keeps 136, 650–652, 695, 697, 698 BG-only).
+- Chriz BG Modpack v0.2.0-alpha.30 (was v0.2.0-alpha.29; fixes `CZSTL_Tab` -> `CBRCHM_Tab` crash, eliminates `696` idle scans, throttles `698` and `610`/`611`, and adds mandatory `EEex + Infinity UI++` component `705` frame throttle), both Chriz Easy BG recipes (defaults 136, 470, 690, 695, 697, 698, 701, 702, 703, and 704, mandatory when UI++ selected 705, optional Challenge Mode 650/652, 680, and 696, and optional mutually exclusive 699/700) and Chriz Easy IWD (mandatory 470 and UI++-gated 705, defaults 690, 701, 702, 703, and 704, optional 696, and optional mutually exclusive 699/700; keeps 136, 650–652, 695, 697, 698 BG-only).
 
 ### Notes for the release integrator
 
@@ -422,6 +424,16 @@ These changes apply to new installations; existing games and saves are unchanged
   `manifest/evidence/release-intake-20261116-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`. The
   next recipe update ledger needs an entry covering `artifact:buffbot-1.16.2` (existing games
   already receive it via **Updates -> BuffBot**).
+- **BuffBot v1.16.4, BG Rebalance v0.8.16, and Chriz BG Modpack v0.2.0-alpha.30** (pinned
+  2026-12-09 in Chriz Easy BG 0.1.15 / recipe 0.1.12 and Chriz Easy IWD 0.1.30 / recipe
+  0.1.37): eliminates continuous idle `15 Hz` Challenge Mode & Quick Loot scans, gates
+  BuffBot's list-render hook (`BeforeListRenderingItem_Enabled`), fixes the `CZSTL_Tab` ->
+  `CBRCHM_Tab` `EEex_Options` desktop crash and `L_en_US` translation loss, throttles `698`
+  and `610`/`611`, and adds mandatory `EEex + Infinity UI++` component `705` (Infinity UI++
+  HUD scan throttle). Evidence: `manifest/evidence/release-intake-20261209-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`,
+  `manifest/evidence/release-intake-20261209-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml`,
+  `manifest/evidence/release-intake-20261209-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml`,
+  plus live quiet-lab E2E and menu verification (`BuffBot-Dev`).
 
 ## Installer changelog
 

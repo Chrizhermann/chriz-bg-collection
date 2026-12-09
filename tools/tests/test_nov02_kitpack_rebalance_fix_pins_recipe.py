@@ -60,7 +60,7 @@ PINS = {
         "sha256": "da03fe9e2a36f5af155311197e68d6f82ead270426015363fa161ad56e8ea6f2",
         # November 18 moves to v0.8.12 (Round Clock); November 29 moves to v0.8.13 (102);
         # November 30 moves to v0.8.14 (303); December 4 moves to v0.8.15 (Wave 1).
-        "successor": "chriz-bg-rebalance-0.8.15",
+        "successor": "chriz-bg-rebalance-0.8.16",
     },
 }
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"

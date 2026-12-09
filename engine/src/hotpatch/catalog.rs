@@ -637,6 +637,7 @@ mod tests {
                             | "iwd-0.1.34"
                             | "iwd-0.1.35"
                             | "iwd-0.1.36"
+                            | "iwd-0.1.37"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -660,6 +661,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.34").is_some());
         assert!(catalog.base("iwd-0.1.35").is_some());
         assert!(catalog.base("iwd-0.1.36").is_some());
+        assert!(catalog.base("iwd-0.1.37").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -713,7 +715,7 @@ mod tests {
                 .bases
                 .iter()
                 .map(|base| base.id.clone())
-                .filter(|id| !matches!(id.as_str(), "iwd-0.1.35" | "iwd-0.1.36"))
+                .filter(|id| !matches!(id.as_str(), "iwd-0.1.35" | "iwd-0.1.36" | "iwd-0.1.37"))
                 .collect::<Vec<_>>()
         );
         assert_eq!(hold_fix.changes.len(), 1);
@@ -779,7 +781,7 @@ mod tests {
                 .filter(|id| {
                     !matches!(
                         id.as_str(),
-                        "iwd-0.1.33" | "iwd-0.1.34" | "iwd-0.1.35" | "iwd-0.1.36"
+                        "iwd-0.1.33" | "iwd-0.1.34" | "iwd-0.1.35" | "iwd-0.1.36" | "iwd-0.1.37"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -831,6 +833,7 @@ mod tests {
                 "eeex_scripts/extra_pattern_dbs/v2.6.6.0.db",
                 "eeex_scripts/override",
                 "buffbot_exec.log",
+                "buffbot_mp_guest.lua",
                 "chriz_object_pool.log",
                 "override/bfbtch.spl",
                 "override/bfbotbg2.mos",

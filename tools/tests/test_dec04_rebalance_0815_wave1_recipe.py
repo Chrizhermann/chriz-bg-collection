@@ -22,6 +22,7 @@ PIN_COMMIT = "ce8e21a41bd550458fdfcf28670f5eb6f7876427"
 EVIDENCE = "manifest/evidence/release-intake-20261205-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-rebalance"
 PIN = "chriz-bg-rebalance-0.8.15"
+SUCCESSOR = "chriz-bg-rebalance-0.8.16"
 PRIOR_PIN = "chriz-bg-rebalance-0.8.14"
 TAG = "v0.8.15"
 FILENAME = "chriz-bg-rebalance-v0.8.15-windows.zip"
@@ -104,12 +105,13 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                artifact = _load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(artifact["version"], TAG.removeprefix("v"))
-                self.assertEqual(artifact["source"]["url"], URL)
-                self.assertEqual(artifact["source"]["expected_length"], LENGTH)
-                self.assertEqual(artifact["source"]["sha256"], SHA256)
+                self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
+                if mod["artifact_id"] == PIN or not is_iwd:
+                    artifact = _load(directory / f"artifacts/{PIN}.toml")
+                    self.assertEqual(artifact["version"], TAG.removeprefix("v"))
+                    self.assertEqual(artifact["source"]["url"], URL)
+                    self.assertEqual(artifact["source"]["expected_length"], LENGTH)
+                    self.assertEqual(artifact["source"]["sha256"], SHA256)
 
                 collection = _load(directory / "collection.toml")
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
@@ -175,9 +177,9 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
 
     def test_release_ledgers_iwd_base_curation_and_acceptance_records(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.10", "0.1.11"))
+        self.assertIn(bg_release["version"], ("0.1.10", "0.1.11", "0.1.12"))
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.34", "0.1.35", "0.1.36"))
+        self.assertIn(iwd_release["version"], ("0.1.34", "0.1.35", "0.1.36", "0.1.37"))
 
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.10/ledger.toml")
         self.assertEqual((bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]), ("chriz-bg-collection", "0.1.10", "0.1.9"))
@@ -196,7 +198,7 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
             fid = f"feature:{MOD}:component-{cid}"
             self.assertEqual(targets[fid]["rows"], [f"CHRIZ-BG-REBALANCE:{cid}"])
 
-        if PIN_COMMIT:
+        if PIN_COMMIT and _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:
             for rel_path, subject in (
                 ("manifest/releases/v0.1.0-alpha.1/acceptance.toml", BG_RUN),
                 ("recipes/curated-full-current/releases/v0.1.0-alpha.1/acceptance.toml", BG_RUN),

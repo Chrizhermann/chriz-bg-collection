@@ -23,6 +23,7 @@ EVIDENCE = "manifest/evidence/release-intake-20261206-chriz-bg-modpack-chriz-eas
 PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.28-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.29"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.30"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.28"
 TAG = "v0.2.0-alpha.29"
 SOURCE_COMMIT = "363eafced28f4b5c13331b909fcbee17805e251e"
@@ -110,33 +111,34 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                artifact = _load(directory / f"artifacts/{PIN}.toml")
-                if is_iwd:
-                    self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
-                else:
-                    previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
-                    self.assertEqual(artifact["archive"]["kind"], previous["archive"]["kind"])
-                    self.assertEqual(
-                        artifact["source"]["redirect_hosts"],
-                        previous["source"]["redirect_hosts"],
-                    )
-                self.assertEqual(artifact["version"], TAG.removeprefix("v"))
-                self.assertEqual(artifact["source"]["reference"], TAG)
-                self.assertEqual(artifact["source"]["url"], URL)
-                self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
-                self.assertEqual(artifact["source"]["expected_length"], LENGTH)
-                self.assertEqual(artifact["source"]["sha256"], SHA256)
+                self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
+                if mod["artifact_id"] == PIN or not is_iwd:
+                    artifact = _load(directory / f"artifacts/{PIN}.toml")
+                    if is_iwd:
+                        self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
+                    else:
+                        previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
+                        self.assertEqual(artifact["archive"]["kind"], previous["archive"]["kind"])
+                        self.assertEqual(
+                            artifact["source"]["redirect_hosts"],
+                            previous["source"]["redirect_hosts"],
+                        )
+                    self.assertEqual(artifact["version"], TAG.removeprefix("v"))
+                    self.assertEqual(artifact["source"]["reference"], TAG)
+                    self.assertEqual(artifact["source"]["url"], URL)
+                    self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(artifact["source"]["expected_length"], LENGTH)
+                    self.assertEqual(artifact["source"]["sha256"], SHA256)
 
                 collection = _load(directory / "collection.toml")
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {705} <= native, r["run_id"])
 
                 if is_iwd:
                     (run,) = [run for run in collection["runs"] if run["run_id"] == IWD_RUN]
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704])
+                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705])
                     for bg_only in (136, 650, 651, 652, 695, 697, 698):
                         self.assertNotIn(bg_only, run["components"])
                 else:
@@ -159,7 +161,7 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
 
     def test_bg_0_1_11_and_iwd_0_1_36_ledgers_hotpatch_base_and_docs(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.11")
+        self.assertIn(bg_release["version"], ("0.1.11", "0.1.12"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.11/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -171,9 +173,9 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.36")
+        self.assertIn(iwd_release["version"], ("0.1.36", "0.1.37"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertEqual(tauri_iwd["version"], "0.1.29")
+        self.assertIn(tauri_iwd["version"], ("0.1.29", "0.1.30"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.36/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -190,7 +192,7 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
             self.assertIn(phrase, catalog)
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
+        if not PIN_COMMIT or _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec06_modpack_alpha29_chr_prologue_recipe.py"
         for rel_path in (

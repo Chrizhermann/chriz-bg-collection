@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.29"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.30"
 name = "Chriz BG Modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -41,3 +41,7 @@ name = "Spell & buff-expiry audio leveling: quiet Grease/Web loops, leveled WAVs
 [[components]]
 id = 704
 name = "Combat & Targeting Quality of Life: ranged weapon depletion safety, quick-weapon target retention, item round refund, and 4:3 isometric cones (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
+
+[[components]]
+id = 705
+name = "Infinity UI++: throttle per-frame EEex HUD effect-bar and NPC-bar scans (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"

@@ -683,7 +683,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430, 702, 703, 704]
+components = [430, 702, 703, 704, 705]
 args = []
 
 [[features]]
@@ -6488,6 +6488,19 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
 components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 704 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-705"
+title = "Infinity UI++ frame throttle"
+description = "Throttles Infinity UI++'s per-frame EEex effect-bar and NPC-bar area/inventory scans to a lightweight cadence and prevents repeated HUD scan overhead across loads. Requires EEex and Infinity UI++."
+category = "interface"
+source_label = "Collection fixes and NPC defaults"
+group_label = "chriz-bg-modpack: Compatibility"
+decision = "mandatory"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components", "feature:game-interface:infinity"]
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 705 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

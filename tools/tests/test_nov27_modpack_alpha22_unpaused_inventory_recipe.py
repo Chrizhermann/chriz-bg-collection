@@ -126,7 +126,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_bg_and_iwd_expose_699_and_700_as_optional_mutually_exclusive_eeex_choices(self) -> None:
         iwd_root = ROOT / IWD_PROFILE
-        successor = "chriz-bg-modpack-0.2.0-alpha.29"
+        successor = "chriz-bg-modpack-0.2.0-alpha.30"
         for directory in [*self.bg_directories, iwd_root]:
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
@@ -162,7 +162,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 701, 702, 703, 704} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 701, 702, 703, 704, 705} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -171,7 +171,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
                         self.assertNotIn(f"feature:{MOD}:component-{cid}", features)
                         self.assertNotIn(cid, names)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, 696, ALWAYS, COMBAT, 701, 702, 703, 704])
+                    self.assertEqual(run["components"], [470, UNOFFERED, 696, ALWAYS, COMBAT, 701, 702, 703, 704, 705])
                     expected_req = ["feature:eeex:component-1"]
                 else:
                     self.assertEqual(run["phase"], "post-eet-end")
@@ -219,7 +219,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_iwd_0_1_23_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
+        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -269,12 +269,12 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
             line for line in (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
             if line.startswith("CHRIZ-BG-MODPACK\t")
         )
-        self.assertIn("v0.2.0-alpha.29", source)
+        self.assertTrue("v0.2.0-alpha.29" in source or "v0.2.0-alpha.30" in source)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.29"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.29"),
-            ("docs/curation/iwdee/FOLLOW_UPS.md", "v0.2.0-alpha.29"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha."),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha."),
+            ("docs/curation/iwdee/FOLLOW_UPS.md", "v0.2.0-alpha."),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)
 

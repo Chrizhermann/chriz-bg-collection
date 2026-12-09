@@ -43,7 +43,7 @@ TAG_COMMIT = "92479d1baa83e8b0780b7dfc3009dc8820478cc6"
 # November 18 appends Round Clock 361; November 29 (v0.8.13) appends Ducal Palace Coronation 102;
 # November 30 (v0.8.14) appends Fire Shield / Salamander insect-swarm immunity 303;
 # December 4 (v0.8.15) appends Challenge Mode Wave 1 (221, 225-229, 370, 371).
-SUCCESSOR = "chriz-bg-rebalance-0.8.15"
+SUCCESSOR = "chriz-bg-rebalance-0.8.16"
 SUCCESSOR_TAG = "v0.8.15"
 RELEASED_010_TAG = "v0.8.9"
 RUN = "chriz-bg-rebalance-bg2"

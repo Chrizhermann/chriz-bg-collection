@@ -29,7 +29,7 @@ MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.21"
 ALPHA20 = "chriz-bg-modpack-0.2.0-alpha.20"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.19"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.29"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.30"
 TAG = "v0.2.0-alpha.21"
 SOURCE_COMMIT = "4e143894a8db7aef0ff4827dae096ba56aab2299"
 PIN_COMMIT = "5b178fb6ea390d52799bac5e6d00af7eeb6a8d4a"
@@ -176,7 +176,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                 native = set(self.record["native_components"])
                 # Alpha.22 adds 699/700; alpha.23 adds 136 and offers 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 699, 700, 701, 702, 703, 704} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 699, 700, 701, 702, 703, 704, 705} <= native, r["run_id"])
 
                 if is_iwd:
                     self.assertEqual(names[QUICKLOOT], LABELS[QUICKLOOT])
@@ -186,7 +186,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, QUICKLOOT, 699, 700, 701, 702, 703, 704])
+                    self.assertEqual(run["components"], [470, UNOFFERED, QUICKLOOT, 699, 700, 701, 702, 703, 704, 705])
                 else:
                     for cid, label in LABELS.items():
                         self.assertEqual(names[cid], label)
@@ -266,7 +266,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
 
     def test_iwd_0_1_21_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
+        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.21/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -308,7 +308,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
             f"| {QUICKLOOT} | {LABELS[QUICKLOOT]} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             f"| {TELEPORTERS} | {LABELS[TELEPORTERS]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             f"| {AREA_CLEANUP} | {LABELS[AREA_CLEANUP]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "79 current or historical entries; the collection exposes 62.",
+            "80 current or historical entries; the collection exposes 63.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -321,8 +321,8 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
         self.assertNotIn(f"| chriz-bg-modpack | {TAG.removeprefix('v')} |", pin_list)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.29"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.29"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.30"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.30"),
             ("docs/curation/iwdee/FOLLOW_UPS.md", "optional 696 combat Quick Loot disable"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)

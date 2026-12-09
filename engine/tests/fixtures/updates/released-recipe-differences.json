@@ -612,5 +612,17 @@
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.29"
     ]
+  },
+  {
+    "version": "0.1.12",
+    "from_commit": "42d3f19",
+    "to_commit": "264b400",
+    "subjects": [
+      "artifact:buffbot-1.16.4",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.30",
+      "artifact:chriz-bg-rebalance-0.8.16",
+      "feature:feature:chriz-bg-modpack:component-705",
+      "run:chriz-bg-modpack-scrolls-bg2"
+    ]
   }
 ]

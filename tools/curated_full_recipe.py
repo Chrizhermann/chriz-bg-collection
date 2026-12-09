@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.11"
+RECIPE_VERSION = "0.1.12"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -93,7 +93,7 @@ NATIVE_RUN_ORDERS = {
     "chriz-bg-rebalance-bg2": [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371],
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
-    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704],
+    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704, 705],
     "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
 }
 
@@ -777,16 +777,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_MODPACK_ALPHA29_EVIDENCE = {
-    "commit": "42d3f19e9b5fc06da215e41fcd71d1792504f242",
-    "test_artifact": "tools/tests/test_dec06_modpack_alpha29_chr_prologue_recipe.py",
-    "date": "2026-12-06",
-    "scope": "Static alpha.29 pin (fixing Candlekeep Prologue CHAPTER == 0 .CHR export/import reconciliation and legacy save healing in BG-only 650/652 while keeping all component lists, order, and choices unchanged across Chriz Easy BG and Chriz Easy IWD), source, and order assertions only; fresh source/package verification is in release-intake-20261206-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a WeiDU installation or gameplay acceptance.",
+_DEC09_FPS_UI_EVIDENCE = {
+    "commit": "264b40029dbfabda2799fec573f1ab2e234c08ed",
+    "test_artifact": "tools/tests/test_dec09_fps_and_ui_pins_recipe.py",
+    "date": "2026-12-09",
+    "scope": "Static Dec 9 pins (BuffBot v1.16.4, BG Rebalance v0.8.16, Chriz BG Modpack v0.2.0-alpha.30 with mandatory EEex + Infinity UI++ component 705 and idle-scan/crash fixes across Chriz Easy BG 0.1.15 and Chriz Easy IWD 0.1.30), source, and order assertions only; fresh source/package verification is in the 2026-12-09 release-intake TOMLs; not a full collection WeiDU install.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _MODPACK_ALPHA29_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _MODPACK_ALPHA29_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _MODPACK_ALPHA29_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _DEC09_FPS_UI_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _DEC09_FPS_UI_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _DEC09_FPS_UI_EVIDENCE,
 }
 
 

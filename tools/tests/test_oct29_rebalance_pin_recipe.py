@@ -55,7 +55,7 @@ RECOMMENDED = {100, 101, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 
 # November 18 adds Round Clock (361); November 29 (v0.8.13) adds Ducal Palace Coronation (102);
 # November 30 (v0.8.14) adds Fire Shield, Salamander & Elemental insect immunity (303);
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371).
-SUCCESSOR = "chriz-bg-rebalance-0.8.15"
+SUCCESSOR = "chriz-bg-rebalance-0.8.16"
 LATER = {102, 221, 225, 226, 227, 228, 229, 303, 410, 411, 361, 370, 371}
 
 
