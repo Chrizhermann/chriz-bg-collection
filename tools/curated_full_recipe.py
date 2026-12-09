@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.12"
+RECIPE_VERSION = "0.1.13"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -777,16 +777,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_DEC09_FPS_UI_EVIDENCE = {
-    "commit": "264b40029dbfabda2799fec573f1ab2e234c08ed",
-    "test_artifact": "tools/tests/test_dec09_fps_and_ui_pins_recipe.py",
-    "date": "2026-12-09",
-    "scope": "Static Dec 9 pins (BuffBot v1.16.4, BG Rebalance v0.8.16, Chriz BG Modpack v0.2.0-alpha.30 with mandatory EEex + Infinity UI++ component 705 and idle-scan/crash fixes across Chriz Easy BG 0.1.15 and Chriz Easy IWD 0.1.30), source, and order assertions only; fresh source/package verification is in the 2026-12-09 release-intake TOMLs; not a full collection WeiDU install.",
+_DEC10_STORE_UI_EVIDENCE = {
+    "commit": "3bc382a85cf0a609839e87a13f665f52a5e23352",
+    "test_artifact": "tools/tests/test_dec10_modpack_alpha31_store_ui_recipe.py",
+    "date": "2026-12-10",
+    "scope": "Static Dec 10 pin (Chriz BG Modpack v0.2.0-alpha.31 with native engraved STORE_CHOOSER HUD for default UI, wide GUIERR6 CZSTL_CAUGHT dialog, full Gold/Reputation copy, and UpdateBuySellPanel flush order across Chriz Easy BG 0.1.16 and Chriz Easy IWD 0.1.31), source, and order assertions only; fresh source/package verification is in the 2026-12-10 release-intake TOML; not a full collection WeiDU install.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _DEC09_FPS_UI_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _DEC09_FPS_UI_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _DEC09_FPS_UI_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _DEC10_STORE_UI_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _DEC10_STORE_UI_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _DEC10_STORE_UI_EVIDENCE,
 }
 
 

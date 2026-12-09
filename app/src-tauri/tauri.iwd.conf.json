@@ -1,6 +1,6 @@
 {
   "productName": "Chriz Easy IWD",
-  "version": "0.1.30",
+  "version": "0.1.31",
   "mainBinaryName": "chriz-easy-iwd",
   "identifier": "dev.chrizhermann.iwdcollection",
   "build": {

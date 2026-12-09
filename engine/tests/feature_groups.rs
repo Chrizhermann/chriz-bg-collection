@@ -530,9 +530,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // and BuffBot v1.16.4; undoing those reproduces `alpha29_digests`.
     // Pinned on December 9 to SoD Remix v0.6.18 (keeping every component, order and selection);
     // restoring v0.6.17 reproduces `dec9_fps_ui_digests`.
+    // Pinned on December 10 to Modpack v0.2.0-alpha.31 (keeping every component, order and selection);
+    // restoring alpha.30 reproduces `alpha30_digests`.
     for (
         dir,
         current_digests,
+        alpha30_digests,
         dec9_fps_ui_digests,
         alpha29_digests,
         rebalance_0815_digests,
@@ -556,6 +559,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
+                "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
+                "85a99460b2fb4a51db32122556df659a51d6923b615a8e131723cbbf0cfc50d0",
+            ],
             [
                 "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
                 "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
@@ -660,6 +668,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
+                "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
+                "0024b4b5ed0372e29227047a58a1c0a6f93e3155ed20b79b3f5b469cc3588aa8",
+            ],
             [
                 "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
                 "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
@@ -769,6 +782,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.31 -> alpha.30 must reproduce `alpha30_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.31");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.30".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha30_digests,
+            "{dir} without Modpack alpha.31"
         );
 
         // Undoing SoD Remix v0.6.18 -> v0.6.17 must reproduce `dec9_fps_ui_digests`.

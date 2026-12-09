@@ -1,0 +1,18 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.13"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-10T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.12"
+
+[[changes]]
+id = "dec10-store-ui-and-sod-remix-0618"
+title = "Store & Fence carved stone-well UI, wide Caught RPG dialog, and SoD Remix v0.6.18"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.31 (replaces the procedural grey Store & Fence status box and Caught modal with native carved stone-well readouts in STORE_CHOOSER, the wide GUIERR6 Caught Red-Handed dialog with full Gold/Reputation prose, and custom-UI layout gating across Default, Lefreut, Dragonspear UI++, and Infinity UI++) alongside SoD Remix v0.6.18 (carried BG1/SoD companion continuity and Boareskyr Bridge demolition assault exit/rest lockdown)."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.31",
+  "artifact:chriz-sod-remix-0.6.18",
+]
