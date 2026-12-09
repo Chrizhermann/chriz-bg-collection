@@ -616,7 +616,7 @@
   {
     "version": "0.1.12",
     "from_commit": "42d3f19",
-    "to_commit": "PENDING",
+    "to_commit": "264b400",
     "subjects": [
       "artifact:buffbot-1.16.4",
       "artifact:chriz-bg-modpack-0.2.0-alpha.30",

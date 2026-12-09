@@ -18,7 +18,7 @@ from tools.curated_full_recipe import _effective_features, build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = ""
+PIN_COMMIT = "264b40029dbfabda2799fec573f1ab2e234c08ed"
 
 PINS = {
     "buffbot": {
