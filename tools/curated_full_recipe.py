@@ -778,7 +778,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _DEC10_DEFAULT_UI_SEARCH_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "fa8aaa68cabf9ac109dc0e15a27865fbb8728cdc",
     "test_artifact": "tools/tests/test_dec10_modpack_alpha32_default_ui_search_recipe.py",
     "date": "2026-12-10",
     "scope": "Static Dec 10 pin (Chriz BG Modpack v0.2.0-alpha.32 with default component 706 Default UI: Purist Inventory, Container/Bag & Shop Search and custom-UI conflicts across Chriz Easy BG and Chriz Easy IWD 0.1.40), source, and order assertions only; fresh source/package verification is in release-intake-20261210-chriz-bg-modpack-v0.2.0-alpha.32-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
