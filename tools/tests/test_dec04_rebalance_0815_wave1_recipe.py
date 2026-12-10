@@ -179,7 +179,7 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
         self.assertIn(bg_release["version"], ("0.1.10", "0.1.11", "0.1.12", "0.1.13"))
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"))
+        self.assertIn(iwd_release["version"], ("0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"))
 
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.10/ledger.toml")
         self.assertEqual((bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]), ("chriz-bg-collection", "0.1.10", "0.1.9"))

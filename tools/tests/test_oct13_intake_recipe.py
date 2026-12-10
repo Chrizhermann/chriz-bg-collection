@@ -33,7 +33,7 @@ MODPACK_ALPHA11_ORDER = [
 # alpha.15 declares 670 (offered November 3, test_nov03_modpack_alpha15_marek_dagger_recipe),
 # alpha.17 adds 680, alpha.18 adds 470, alpha.19 adds 695, alpha.20/alpha.21 add 696/697/698,
 # and alpha.22 adds 699/700; alpha.23 adds 136/690; alpha.24 adds 701; alpha.25 adds 702; alpha.27 adds 703; alpha.28 adds 704.
-LATER_ROWS = {135, 136, 239, 460, 470, 652, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705}
+LATER_ROWS = {135, 136, 239, 460, 470, 652, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706}
 SOD_V0613_RUN = [
     100, 110, 115, 120, 130, 135, 140, 150, 145, 160, 170, 180, 175, 177, 185, 190,
     195, 210, 197, 198, 187, 200, 215, 220, 225, 245, 230, 240, 250, 255, 256, 257,
@@ -93,7 +93,7 @@ class Oct13IntakeTests(unittest.TestCase):
             self.assertEqual(runs[LATE_RUN]["components"], [189, 237, 238, 239, 620])
             # Alpha.13's chapter caps 652 follow 651 (alpha.14 pin).
             self.assertEqual(runs[CAMPAIGN_RUN]["components"], [650, 651, 652])
-            self.assertEqual(runs[SCROLLS_RUN]["components"], [430, 702, 703, 704, 705])
+            self.assertEqual(runs[SCROLLS_RUN]["components"], [430, 702, 703, 704, 705, 706])
             for run_id in ("chriz-bg-modpack-bg2", LATE_RUN, CAMPAIGN_RUN, SCROLLS_RUN):
                 self.assertEqual(runs[run_id]["mod_id"], "chriz-bg-modpack")
                 self.assertEqual(runs[run_id]["phase"], "post-eet-end")
@@ -274,7 +274,7 @@ class Oct13IntakeTests(unittest.TestCase):
         # (test_oct14_intake_recipe), alpha.13 (test_oct20_intake_recipe), alpha.14
         # (test_oct26_alpha22_pins_recipe) and alpha.15
         # (test_nov03_modpack_alpha15_marek_dagger_recipe) supersede alpha.11 and keep these rows.
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.31")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.32")
         sod = tomllib.loads((self.output / "mods/chriz-sod-remix.toml").read_text(encoding="utf-8"))
         # SoD Remix v0.6.15 (test_oct23_sod_remix_recipe), v0.6.16
         # (test_oct29_sod_remix_pin_recipe), v0.6.17 (test_nov08_sod_remix_pin_recipe)

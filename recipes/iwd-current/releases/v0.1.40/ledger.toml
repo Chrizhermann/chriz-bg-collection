@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.40"
+published_at = "2026-12-10T12:16:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.39"
+
+[[changes]]
+id = "dec10-modpack-alpha32-default-ui-search"
+title = "Purist Default UI search bars across Inventory, Containers/Bags, and Shops"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.32 (adds default EEex component 706 Default UI: Purist Inventory, Container/Bag & Shop Search with Ctrl+F toggle, dark carved-stone search bars, live gold matched-slot borders, companion portrait badges, closed holding-container badges, and Store/Bag filtering on default UIs)."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.31",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.32",
+  "feature:feature:chriz-bg-modpack:component-706",
+  "run:chriz-bg-modpack-main",
+]

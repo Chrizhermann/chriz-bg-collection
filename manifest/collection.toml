@@ -605,7 +605,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430, 702, 703, 704, 705]
+components = [430, 702, 703, 704, 705, 706]
 args = []
 
 [[features]]
@@ -5505,6 +5505,18 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components", "feature:game-interface:infinity"]
 components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 705 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-706"
+title = "Default UI search bars"
+description = "Adds native dark-stone search bars (Ctrl+F and toggle icons) to the default UI inventory (with live matched-slot highlighting, companion badges, and closed holding-container badges), open bags/containers, and merchant buy/sell screens. Requires EEex and the default user interface."
+category = "interface"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 706 }]
+conflicts = [{ feature_id = "feature:game-interface:infinity", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:leui-bg2", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:leui-bg1", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:leui-sod", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:dragonspear", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

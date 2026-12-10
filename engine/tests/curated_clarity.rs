@@ -96,14 +96,15 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 2: Modpack alpha.28 adds default Combat & Targeting Quality of Life 704 (EEex).
         // December 4: Chriz Object Pool v0.1.0 adds default CGameObjectArray slot/ID recycling 0 (EEex).
         // December 4: BG Rebalance v0.8.15 adds default Wave 1 balance 221, 225-229, 371 (optional Challenge Mode 370).
-        490
+        // December 10: Modpack alpha.32 adds default 706 Default UI Search Bars (EEex).
+        491
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
-    // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, and 704 installs
-    // Combat & Targeting Quality of Life hooks after BuffBot.
+    // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, 704 installs
+    // Combat & Targeting Quality of Life hooks, and 706 adds Purist Default UI Search Bars after BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
     assert_eq!(tail.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(tail.components, vec![430, 702, 703, 704]);
+    assert_eq!(tail.components, vec![430, 702, 703, 704, 706]);
     let buffbot = rest.last().unwrap();
     assert_eq!(buffbot.mod_id, "buffbot");
     assert_eq!(buffbot.components, vec![1, 0]);

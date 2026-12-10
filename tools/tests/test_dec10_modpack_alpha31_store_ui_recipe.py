@@ -84,11 +84,12 @@ class Dec10ModpackAlpha31StoreUiTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                art = _load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(art["source"]["expected_filename"], FILENAME)
-                self.assertEqual(art["source"]["expected_length"], LENGTH)
-                self.assertEqual(art["source"]["sha256"], SHA256)
+                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.32"))
+                if mod["artifact_id"] == PIN or directory != iwd_root:
+                    art = _load(directory / f"artifacts/{PIN}.toml")
+                    self.assertEqual(art["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(art["source"]["expected_length"], LENGTH)
+                    self.assertEqual(art["source"]["sha256"], SHA256)
                 if directory == iwd_root:
                     self.assertFalse((directory / "artifacts/chriz-bg-modpack-0.2.0-alpha.30.toml").exists())
 
@@ -106,7 +107,7 @@ class Dec10ModpackAlpha31StoreUiTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.38", "0.1.39"))
+        self.assertIn(iwd_release["version"], ("0.1.38", "0.1.39", "0.1.40"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
         self.assertEqual(tauri_iwd["version"], "0.1.31")
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.38/ledger.toml")
@@ -117,7 +118,7 @@ class Dec10ModpackAlpha31StoreUiTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.38"]["content_sha256"], DIGEST_IWD_0138)
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
+        if not PIN_COMMIT or _load(ROOT / "manifest/mods/chriz-bg-modpack.toml")["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec10_modpack_alpha31_store_ui_recipe.py"
         for rel_path in (

@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.31"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.32"
 name = "Chriz BG Modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -45,3 +45,7 @@ name = "Combat & Targeting Quality of Life: ranged weapon depletion safety, quic
 [[components]]
 id = 705
 name = "Infinity UI++: throttle per-frame EEex HUD effect-bar and NPC-bar scans (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
+
+[[components]]
+id = 706
+name = "Default UI: Purist Inventory, Container/Bag & Shop Search (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"

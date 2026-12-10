@@ -180,7 +180,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((iwd_dir / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"))
+        self.assertIn(iwd_release["version"], ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"))
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
         self.assertIn(bg_release["version"], ("0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13"))
 
@@ -194,7 +194,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         self.assertIn("chriz_object_pool.log", catalog["runtime_files"])
         self.assertIn("chriz_object_pool.log", load(ROOT / "hotpatches/bg/catalog.toml")["runtime_files"])
         (hotpatch,) = [row for row in catalog["hotpatches"] if row["id"] == HOTPATCH]
-        earlier = [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.33", "iwd-0.1.34", "iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39")]
+        earlier = [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.33", "iwd-0.1.34", "iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39", "iwd-0.1.40")]
         self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(catalog["hotpatches"][-1]["id"], HOTPATCH)
 

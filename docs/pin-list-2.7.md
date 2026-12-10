@@ -30,7 +30,7 @@ no installer references, such as older versions, are not listed.
 | Bubb's Spell Menu Extended | 5.2 | `bubb-spell-menu` | `ac5380e99a53…` | [tag archive](https://codeload.github.com/Bubb13/Bubbs-Spell-Menu-Extended/zip/refs/tags/v5.2) |
 | BuffBot | 1.17.0 | `buffbot` | `3ad22d097cb0…` | [release asset](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.0/buffbot-v1.17.0.zip) |
 | The Tweaks Anthology | 7649ced6cd25865874d787ec1a9abbc67b068729 | `cdtweaks` | `117cd79cb518…` | [commit archive](https://codeload.github.com/Gibberlings3/Tweaks-Anthology/zip/7649ced6cd25865874d787ec1a9abbc67b068729) |
-| chriz-bg-modpack | 0.2.0-alpha.31 | `chriz-bg-modpack` | `daea527fca23…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.31/chriz-bg-modpack-v0.2.0-alpha.31.zip) |
+| chriz-bg-modpack | 0.2.0-alpha.32 | `chriz-bg-modpack` | `dfa2a69df8a4…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.32/chriz-bg-modpack-v0.2.0-alpha.32.zip) |
 | CHRIZ-BG-REBALANCE | 0.8.16 | `chriz-bg-rebalance` | `62b7b7aeed97…` | [release asset](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.16/chriz-bg-rebalance-v0.8.16-windows.zip) |
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
 | Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
@@ -106,7 +106,7 @@ no installer references, such as older versions, are not listed.
 | Black Hearts | 2.05 | `blackhearts` | `a1a6257a2c21…` | [release asset](https://github.com/A-Wizard-Did-It/Black-Hearts/releases/download/v2.05/BlackHearts-v2.05.iemod) |
 | Bubb's Spell Menu Extended | 5.2 | `bubb-spell-menu` | `ac5380e99a53…` | [tag archive](https://codeload.github.com/Bubb13/Bubbs-Spell-Menu-Extended/zip/refs/tags/v5.2) |
 | BuffBot | 1.17.0 | `buffbot` | `3ad22d097cb0…` | [release asset](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.0/buffbot-v1.17.0.zip) |
-| chriz-bg-modpack | 0.2.0-alpha.31 | `chriz-bg-modpack` | `daea527fca23…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.31/chriz-bg-modpack-v0.2.0-alpha.31.zip) |
+| chriz-bg-modpack | 0.2.0-alpha.32 | `chriz-bg-modpack` | `dfa2a69df8a4…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.32/chriz-bg-modpack-v0.2.0-alpha.32.zip) |
 | CHRIZ-BG-REBALANCE | 0.8.16 | `chriz-bg-rebalance` | `62b7b7aeed97…` | [release asset](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.16/chriz-bg-rebalance-v0.8.16-windows.zip) |
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
 | Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |

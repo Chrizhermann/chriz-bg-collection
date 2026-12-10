@@ -93,7 +93,7 @@ NATIVE_RUN_ORDERS = {
     "chriz-bg-rebalance-bg2": [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371],
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
-    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704, 705],
+    "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704, 705, 706],
     "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
 }
 
@@ -777,16 +777,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_DEC10_STORE_UI_EVIDENCE = {
-    "commit": "3bc382a85cf0a609839e87a13f665f52a5e23352",
-    "test_artifact": "tools/tests/test_dec10_modpack_alpha31_store_ui_recipe.py",
+_DEC10_DEFAULT_UI_SEARCH_EVIDENCE = {
+    "commit": "0000000000000000000000000000000000000000",
+    "test_artifact": "tools/tests/test_dec10_modpack_alpha32_default_ui_search_recipe.py",
     "date": "2026-12-10",
-    "scope": "Static Dec 10 pin (Chriz BG Modpack v0.2.0-alpha.31 with native engraved STORE_CHOOSER HUD for default UI, wide GUIERR6 CZSTL_CAUGHT dialog, full Gold/Reputation copy, and UpdateBuySellPanel flush order across Chriz Easy BG 0.1.16 and Chriz Easy IWD 0.1.31), source, and order assertions only; fresh source/package verification is in the 2026-12-10 release-intake TOML; not a full collection WeiDU install.",
+    "scope": "Static Dec 10 pin (Chriz BG Modpack v0.2.0-alpha.32 with default component 706 Default UI: Purist Inventory, Container/Bag & Shop Search and custom-UI conflicts across Chriz Easy BG and Chriz Easy IWD 0.1.40), source, and order assertions only; fresh source/package verification is in release-intake-20261210-chriz-bg-modpack-v0.2.0-alpha.32-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _DEC10_STORE_UI_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _DEC10_STORE_UI_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _DEC10_STORE_UI_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _DEC10_DEFAULT_UI_SEARCH_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _DEC10_DEFAULT_UI_SEARCH_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _DEC10_DEFAULT_UI_SEARCH_EVIDENCE,
 }
 
 

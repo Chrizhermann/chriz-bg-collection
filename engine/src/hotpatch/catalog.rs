@@ -640,6 +640,7 @@ mod tests {
                             | "iwd-0.1.37"
                             | "iwd-0.1.38"
                             | "iwd-0.1.39"
+                            | "iwd-0.1.40"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -666,6 +667,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.37").is_some());
         assert!(catalog.base("iwd-0.1.38").is_some());
         assert!(catalog.base("iwd-0.1.39").is_some());
+        assert!(catalog.base("iwd-0.1.40").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -721,7 +723,12 @@ mod tests {
                 .map(|base| base.id.clone())
                 .filter(|id| !matches!(
                     id.as_str(),
-                    "iwd-0.1.35" | "iwd-0.1.36" | "iwd-0.1.37" | "iwd-0.1.38" | "iwd-0.1.39"
+                    "iwd-0.1.35"
+                        | "iwd-0.1.36"
+                        | "iwd-0.1.37"
+                        | "iwd-0.1.38"
+                        | "iwd-0.1.39"
+                        | "iwd-0.1.40"
                 ))
                 .collect::<Vec<_>>()
         );
@@ -795,6 +802,7 @@ mod tests {
                             | "iwd-0.1.37"
                             | "iwd-0.1.38"
                             | "iwd-0.1.39"
+                            | "iwd-0.1.40"
                     )
                 })
                 .collect::<Vec<_>>()
