@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261202-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.27"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.26"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.31"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.32"
 TAG = "v0.2.0-alpha.27"
 SOURCE_COMMIT = "2ae8c615f5e4e67d0e6f1bc3284c1f386d96063b"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.27.zip"
@@ -152,7 +152,7 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
                     {704} if mod["artifact_id"] == SUCCESSOR else set()
                 )
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {705} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {705, 706} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -192,7 +192,7 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
 
     def test_iwd_0_1_31_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"))
+        self.assertIn(release["version"], ("0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
         self.assertIn(tauri_iwd["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.31/ledger.toml")

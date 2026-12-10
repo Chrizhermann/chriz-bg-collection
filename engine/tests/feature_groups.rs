@@ -534,9 +534,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // restoring alpha.30 reproduces `alpha30_digests`.
     // Pinned on December 10 to BuffBot v1.17.0 (keeping every component, order and selection);
     // restoring v1.16.4 reproduces `alpha31_digests`.
+    // Pinned on December 10 to Modpack v0.2.0-alpha.32 (adding default component 706 Default UI
+    // Search Bars, conflicting with custom UIs); undoing that reproduces `buffbot_1170_digests`.
     for (
         dir,
         current_digests,
+        buffbot_1170_digests,
         alpha31_digests,
         alpha30_digests,
         dec9_fps_ui_digests,
@@ -562,6 +565,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "234db392004c3ad68f4050c274e30583006b21eed8a7a176d86076ab9bf6093e",
+                "f2b7440dde2a5906b86e59e1d264464a07ed443806207b656e5f54b17e694545",
+                "748832e473b0972818ed8a7f694d63bf69f34bc871ba19d00cdb4fb6f43c26dd",
+            ],
             [
                 "77045bd0c6179880efe822ed7803d7e7455b7e6e3fe825e2815870d74ef43f3a",
                 "61ea990186ceafb29ada893a85712d03bffd31b0ce1ea64530c3698ed9ed1e9f",
@@ -676,6 +684,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "f90168fed9fb6783527199338396adec0cc72ae40ad53412730c36c3ee5c66b9",
+                "8087fc5137ad4fafdd98658e9b2613c3fac0b6f23e7f8d4010944f1694ea50a1",
+                "624c4904183300a8e7211c90873e82603fd5e9d72306b6fe47a74cc3f6c232f4",
+            ],
             [
                 "9b5387b72d2ac2f1383fd786654b1051ec0ef09a632fb76007a79ed37b159da5",
                 "7f7c648166d619136fae37ff9061ae7f47b92de3162c282f36e32e2c1e1a07a5",
@@ -795,6 +808,44 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing Modpack alpha.32 -> alpha.31 (removing 706 Default UI Search Bars)
+        // must reproduce `buffbot_1170_digests`.
+        let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+        assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.32");
+        modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.31".to_owned();
+        let components_before = modpack.components.len();
+        modpack.components.retain(|component| component.id != 706);
+        assert_eq!(modpack.components.len() + 1, components_before);
+        let modpack_scrolls_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+            .unwrap();
+        let run_components_before = modpack_scrolls_run.components.len();
+        modpack_scrolls_run.components.retain(|id| *id != 706);
+        assert_eq!(
+            modpack_scrolls_run.components.len() + 1,
+            run_components_before
+        );
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != "feature:chriz-bg-modpack:component-706");
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended
+            .selections
+            .remove("feature:chriz-bg-modpack:component-706")
+            .is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            buffbot_1170_digests,
+            "{dir} without Modpack alpha.32"
         );
 
         // Undoing BuffBot v1.17.0 -> v1.16.4 must reproduce `alpha31_digests`.

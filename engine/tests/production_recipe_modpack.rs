@@ -11,7 +11,7 @@ const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611, 620,
     630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702,
-    703, 704, 705, 650, 651, 652,
+    703, 704, 705, 706, 650, 651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -83,7 +83,11 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     // December 6: alpha.29 fixes Candlekeep Prologue (.CHR) reconciliation & legacy save healing for 650/652; alpha.28 stays as history.
     // December 9: alpha.30 adds mandatory EEex + Infinity UI++ component 705, fixes CZSTL_Tab crash in 701, and eliminates idle 696/698/610/611 overhead; alpha.29 stays as history.
     // December 10: alpha.31 upgrades 701 to engraved STORE_CHOOSER HUD + wide native GUIERR6 CZSTL_CAUGHT dialog; alpha.30 stays as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.31");
+    // December 10: alpha.32 adds default EEex component 706 Default UI: Purist Inventory, Container/Bag & Shop Search; alpha.31 stays as history.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.32");
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.31"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.30"));
@@ -133,22 +137,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.31");
+    assert_eq!(artifact.version, "0.2.0-alpha.32");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.31");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.32");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.31/chriz-bg-modpack-v0.2.0-alpha.31.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.32/chriz-bg-modpack-v0.2.0-alpha.32.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.31.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.32.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(10_247_004));
+    assert_eq!(artifact.source.expected_length, Some(10_271_247));
     assert_eq!(
         artifact.source.sha256,
-        "daea527fca230da02aa2b9089fe549aa8df4a541790800e5164c0e2372cd414c"
+        "dfa2a69df8a4c4d804bff6f74142d551b246f9e7ea2de397e0aa3940ec292039"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -218,14 +222,14 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     // October 26: alpha.13's chapter caps 652 follow 651, the alternative they exclude.
     assert_eq!(runs[campaign_xp].components, [650, 651, 652]);
     assert_eq!(runs[scrolls].phase, Phase::PostEetEnd);
-    assert_eq!(runs[scrolls].components, [430, 702, 703, 704, 705]);
+    assert_eq!(runs[scrolls].components, [430, 702, 703, 704, 705, 706]);
     assert_eq!(runs[edwin].phase, Phase::Main);
     assert_eq!(runs[edwin].components, [236]);
     assert_eq!(runs[baeloth].phase, Phase::PostEetEnd);
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.31");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.32");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");
@@ -289,7 +293,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 23: RAW specialist spell-scroll learning fix 470 (alpha.18 pin).
     for component in [
         110, 135, 136, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234,
-        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701, 702, 703, 704,
+        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701, 702, 703, 704, 706,
     ] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
@@ -406,7 +410,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
         evaluation
             .plan
             .components_for("chriz-bg-modpack-scrolls-bg2"),
-        Some(&[430, 702, 703, 704][..])
+        Some(&[430, 702, 703, 704, 706][..])
     );
     assert_eq!(
         evaluation
@@ -508,6 +512,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // December 2 adds Modpack Combat & Targeting Quality of Life 704 (+1 -> 387).
     // December 4 adds Chriz Object Pool 0 (+1 -> 388).
     // December 4 adds BG Rebalance v0.8.15 Wave 1 defaults 221, 225-229, 371 (+7 -> 395).
+    // December 10 adds Modpack alpha.32 default 706 Default UI Search Bars (+1 -> 396).
     assert_eq!(
         evaluation
             .plan
@@ -515,7 +520,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        395
+        396
     );
     let combat_qol = manifest
         .collection

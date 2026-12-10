@@ -325,7 +325,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 6: alpha.29 fixes Candlekeep Prologue (.CHR) reconciliation & save healing (650/652).
             # December 9: alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
             # December 10: alpha.31 upgrades component 701 HUD and wide GUIERR6 caught modal.
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.31")
+            # December 10: alpha.32 adds default EEex 706 Default UI Search Bars (conflicts with custom UIs).
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.32")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -509,7 +510,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # Dec 4 Chriz Object Pool v0.1.0 adds default EEex component 0 after Chriz Multiplayer Fix.
                 # Dec 4 BG Rebalance v0.8.15 adds Challenge Mode Wave 1 (221, 225-229, 370, 371).
                 # Dec 9 Modpack alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
-                "9231bbba36597c660ce294ea04337f1bf172caeab2d73e24801148326d9a1162",
+                # Dec 10 Modpack alpha.32 adds default Default UI Search Bars 706 (EEex, conflicts with custom UIs).
+                "fa6b2d8f28027e020c5e2ac042b267598560a38bfc3b616a3b8eb7fb6a1d2e35",
             )
 
             legacy_bg1npc_groups = {
@@ -1170,6 +1172,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
                     })
                     expected_omissions = {
                         "feature:stratagems:component-4115",
+                        "feature:chriz-bg-modpack:component-706",
                         *[f"feature:hiddengameplayoptions:component-{c}" for c in (29, 30, 300, 301)],
                     }
                     self.assertEqual({id_ for id_ in defaults if defaults[id_] and not infinity[id_]},

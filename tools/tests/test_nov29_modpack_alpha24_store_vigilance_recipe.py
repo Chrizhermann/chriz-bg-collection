@@ -23,7 +23,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261129-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.24"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.23"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.31"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.32"
 TAG = "v0.2.0-alpha.24"
 SOURCE_COMMIT = "71f945ff3f79d930d89f4dbb7e76ef86628361c5"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.24.zip"
@@ -146,7 +146,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {702, 703, 704, 705} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {702, 703, 704, 705, 706} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -160,7 +160,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
                 if is_iwd:
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, COMPONENT, 702, 703, 704, 705])
+                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, COMPONENT, 702, 703, 704, 705, 706])
                     self.assertEqual(feat["requires"], ["feature:eeex:component-1"])
                     base_sel = {
                         fid: "on" for fid, row in features.items() if row["decision"] == "default"
@@ -190,7 +190,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
     def test_iwd_0_1_25_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"))
+        self.assertIn(release["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.25/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -230,7 +230,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
             "71f945f",
             "Modpack PR #32",
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "80 current or historical entries; the collection exposes 63.",
+            "81 current or historical entries; the collection exposes 64.",
         ):
             self.assertIn(phrase, catalog)
 

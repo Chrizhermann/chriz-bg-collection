@@ -1,0 +1,32 @@
+id = "chriz-bg-modpack-0.2.0-alpha.32"
+name = "chriz-bg-modpack"
+version = "0.2.0-alpha.32"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.32/chriz-bg-modpack-v0.2.0-alpha.32.zip"
+reference = "v0.2.0-alpha.32"
+expected_filename = "chriz-bg-modpack-v0.2.0-alpha.32.zip"
+expected_length = 10271247
+sha256 = "dfa2a69df8a4c4d804bff6f74142d551b246f9e7ea2de397e0aa3940ec292039"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz-bg-modpack", "setup-chriz-bg-modpack.tp2"]
+tp2_paths = ["setup-chriz-bg-modpack.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 512
+max_entry_uncompressed_bytes = 16777216
+max_total_uncompressed_bytes = 33554432
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-bg-modpack"
+license = "MIT"
+url = "https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.32"
+reviewed_on = "2026-12-10"

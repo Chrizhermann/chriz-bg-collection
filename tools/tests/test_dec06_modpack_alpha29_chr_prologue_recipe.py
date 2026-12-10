@@ -23,7 +23,7 @@ EVIDENCE = "manifest/evidence/release-intake-20261206-chriz-bg-modpack-chriz-eas
 PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261202-chriz-bg-modpack-v0.2.0-alpha.28-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.29"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.31"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.32"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.28"
 TAG = "v0.2.0-alpha.29"
 SOURCE_COMMIT = "363eafced28f4b5c13331b909fcbee17805e251e"
@@ -134,11 +134,11 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {705} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {705, 706} <= native, r["run_id"])
 
                 if is_iwd:
                     (run,) = [run for run in collection["runs"] if run["run_id"] == IWD_RUN]
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705])
+                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706])
                     for bg_only in (136, 650, 651, 652, 695, 697, 698):
                         self.assertNotIn(bg_only, run["components"])
                 else:
@@ -173,7 +173,7 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.36", "0.1.37", "0.1.38", "0.1.39"))
+        self.assertIn(iwd_release["version"], ("0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
         self.assertIn(tauri_iwd["version"], ("0.1.29", "0.1.30", "0.1.31", "0.1.32"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.36/ledger.toml")

@@ -405,7 +405,7 @@ args = []
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705]
+components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706]
 args = []
 
 # Christopher's own EEex long-session stability mod (added 2026-12-04, on by default as in the BG
@@ -5094,6 +5094,22 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 705 }]
 requires = ["feature:eeex:component-1", "feature:infinity-ui:component-0"]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-706"
+title = "Default UI search bars"
+description = "Adds native dark-stone search bars (Ctrl+F and toggle icons) to the default UI inventory (with live matched-slot highlighting, companion badges, and closed holding-container badges), open bags/containers, and merchant buy/sell screens. Requires EEex and the default user interface."
+category = "interface"
+source_label = "Chriz BG Modpack"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 706 }]
+requires = ["feature:eeex:component-1"]
+conflicts = [
+  { feature_id = "feature:leui-iwdee:component-0", reason = "Default UI search bars refuses installation when Lefreut's Enhanced UI for IWD:EE is installed." },
+  { feature_id = "feature:infinity-ui:component-0", reason = "Default UI search bars refuses installation when Infinity UI++ is installed." },
+]
 
 [[features]]
 id = "mod:chriz-object-pool"
