@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 10 — Classic EE Themes, Game-Matched HUD Button & 3-Slice Search Bar (`BuffBot v1.17.0`), `Chriz Easy BG 0.1.17` (`0.1.14`) & `Chriz Easy IWD 0.1.32` (`0.1.39`) released
+
+Published from [main at 41b41b3c](https://github.com/Chrizhermann/chriz-bg-collection/commit/41b41b3c86ed8e923f5b625f2d89a545e0314b36)
+after [PR #208](https://github.com/Chrizhermann/chriz-bg-collection/pull/208) (`BuffBot v1.17.0` pin `0b58df07` / static commit `e5d45a76`) and [PR #209](https://github.com/Chrizhermann/chriz-bg-collection/pull/209) (`45d6095`).
+Standalone mod release [`Chrizhermann/bg-eeex-buffbot` `v1.17.0`](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.17.0) (`0897bffd`, `6,159,062` bytes, SHA-256 `3ad22d097cb08983ac34b3b8c94f2f3e686563fb0fb74db439865660e46484ac`),
+installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.17`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.17)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.32`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.32)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`cfaf4947`](https://github.com/Chrizhermann/chriz-easy-bg/commit/cfaf49479110d552c4073e706b706855794e0c5a) and
+[`e01e6088`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/e01e60889453f139db821da47cbfe7d99cb3f8cb)),
+and website PRs ([PR #144](https://github.com/Chrizhermann/twitch-setup-chriz/pull/144) + [PR #145](https://github.com/Chrizhermann/twitch-setup-chriz/pull/145)) went live and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **Classic Enhanced Edition UI themes, HUD button & 3-slice search bar (`BuffBot v1.17.0`):**
+  - Adds `BG1`, `SoD`, and `BG2` Classic EE themes (light & dark), auto-matching initial palette to the active game, with 9-language `EEex Options` theme labels (`@783`–`@785`).
+  - Updates `BFBOTAB.BAM` to a game-matched `54×54` actionbar button (BG2:EE leather/gold, BG1:EE blue-slate/silver, SoD basalt/bronze, IWD:EE ice-slate) and replaces single-slice search input art with a 3-slice `BFBSEAR.BAM` so window resizing never stretches the magnifying glass.
+- **Chriz Easy BG 0.1.17** bundles collection **0.1.14** (`490 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.17_x64-setup.exe` (`7,327,430` bytes, SHA-256 `7b53a2b90c14b36a16b53aa37b183d5801c92b5705a9cc116a79e6b867780089`), `latest.json` (`1,004` bytes, SHA-256 `24fe895f466ad035807fe5c7cb28f47baf48840d32645fcbc05375a38a2ee43e`).
+  See [package acceptance](package-acceptance-0.1.17-2026-12-10.md) and [release notes](release-notes-0.1.17.md).
+- **Chriz Easy IWD 0.1.32** bundles collection **0.1.39** (`iwd-0.1.39` hotpatch base `bf5bea64ac0052a7d4499800a60f9a94e83f61501a66ba63fcfb7485622a2bc8`, `156 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.32_x64-setup.exe` (`7,243,153` bytes, SHA-256 `7893f864cecfe8e829d383a16d5a12026b0d3825aa83db6e0b5d1f4c9579f7ac`), `latest.json` (`971` bytes, SHA-256 `e2ca5979367784551eadfb1eca790714f961f56c9eab10e570cb5c5021d761eb`).
+  See [package acceptance](package-acceptance-iwd-0.1.32-2026-12-10.md) and [release notes](release-notes-iwd-0.1.32.md).
+
 ## December 10 — Store & Fence Native UI Overhaul (`Chriz BG Modpack v0.2.0-alpha.31`), `Chriz Easy BG 0.1.16` (`0.1.13`) & `Chriz Easy IWD 0.1.31` (`0.1.38`) released
 
 Published from [main at eb0a8791](https://github.com/Chrizhermann/chriz-bg-collection/commit/eb0a87913917d82ea334fe6eedb48c28b3fac162)
