@@ -633,5 +633,13 @@
       "artifact:chriz-bg-modpack-0.2.0-alpha.31",
       "artifact:chriz-sod-remix-0.6.18"
     ]
+  },
+  {
+    "version": "0.1.14",
+    "from_commit": "3bc382a",
+    "to_commit": "e5d45a7",
+    "subjects": [
+      "artifact:buffbot-1.17.0"
+    ]
   }
 ]

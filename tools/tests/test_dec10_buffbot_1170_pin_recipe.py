@@ -113,10 +113,25 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         )
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
         self.assertEqual(bases["iwd-0.1.39"]["recipe_version"], "0.1.39")
-        self.assertEqual(bases["iwd-0.1.39"]["label"], "Chriz Easy IWD 0.1.31")
+        self.assertEqual(bases["iwd-0.1.39"]["label"], "Chriz Easy IWD 0.1.32")
         self.assertEqual(
             bases["iwd-0.1.39"]["content_sha256"],
             "bf5bea64ac0052a7d4499800a60f9a94e83f61501a66ba63fcfb7485622a2bc8",
+        )
+        bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
+        self.assertEqual(bg_release["version"], "0.1.14")
+        bg_ledger = _load(ROOT / "manifest/releases/v0.1.14/ledger.toml")
+        self.assertEqual(
+            (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
+            ("chriz-bg-collection", "0.1.14", "0.1.13"),
+        )
+        self.assertEqual(
+            json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
+            "0.1.17",
+        )
+        self.assertEqual(
+            json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
+            "0.1.32",
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

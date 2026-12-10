@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.14"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-10T12:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.13"
+
+[[changes]]
+id = "dec10-buffbot-1170-classic-ee-themes"
+title = "BuffBot 1.17.0 Classic Enhanced Edition UI themes, game-matched HUD button, and 3-slice search bar"
+summary = "Pins BuffBot v1.17.0 (was v1.16.4): adds Classic Enhanced Edition BG1/SoD/BG2 stone, leather, and bronze UI themes (light and dark), auto-matched initial palette, 9-language EEex Options labels, multi-game 54x54 actionbar button matching each game's HUD, and unstretched 3-slice search bar."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.17.0",
+]

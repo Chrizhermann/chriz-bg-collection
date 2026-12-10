@@ -182,7 +182,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         iwd_release = json.loads((iwd_dir / "release.json").read_text(encoding="utf-8"))
         self.assertIn(iwd_release["version"], ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"))
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13"))
+        self.assertIn(bg_release["version"], ("0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14"))
 
         iwd_ledger = load(iwd_dir / "releases/v0.1.33/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.33", "0.1.32"))
