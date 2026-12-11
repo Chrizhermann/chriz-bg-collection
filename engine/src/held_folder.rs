@@ -362,6 +362,7 @@ impl HeldFolder {
     }
 
     /// Remove this folder, which must be empty and opened with [`Self::open_for_removal`].
+    #[cfg(test)]
     pub(crate) fn remove(self) -> io::Result<()> {
         self.remove_folder(false)
     }
@@ -610,7 +611,7 @@ fn remove_contents_of(
             require_direct_directory(&inner, &child)?;
             remove_contents_of(&inner, &child, last, allow_file_link, before_remove)?;
             before_remove(&child).map_err(|error| EntryError::io(child.clone(), error))?;
-            handles::delete(&inner, false).map_err(|error| EntryError::io(child, error))?;
+            handles::delete(&inner, true).map_err(|error| EntryError::io(child, error))?;
         } else {
             let file = handles::open_removable_entry(folder, &name, false)
                 .map_err(|error| EntryError::io(child.clone(), error))?;
@@ -1081,6 +1082,20 @@ mod handles {
         .iter()
         .any(|code| error.raw_os_error() == Some(*code as i32));
         if unsupported {
+            if ignore_read_only {
+                if let Ok(writable) = open_relative(
+                    file,
+                    &[],
+                    FILE_READ_ATTRIBUTES
+                        | windows_sys::Win32::Storage::FileSystem::FILE_WRITE_ATTRIBUTES,
+                    SHARE_ALL,
+                    FILE_OPEN,
+                    0,
+                    0,
+                ) {
+                    let _ = crate::reparse::clear_readonly_handle(&writable);
+                }
+            }
             return delete_on_close(file);
         }
         Err(error)
@@ -1432,6 +1447,26 @@ pub(crate) mod tests {
             .remove_even_if_read_only()
             .unwrap();
         assert!(!folder.exists());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn removing_contents_deletes_nested_read_only_folders() {
+        let temp = tempfile::tempdir().unwrap();
+        let target = temp.path().join("managed");
+        let nested = target.join("game/override");
+        fs::create_dir_all(&nested).unwrap();
+        fs::write(nested.join("item.itm"), CONTENT).unwrap();
+        for dir in [&nested, &target.join("game"), &target] {
+            let mut permissions = fs::metadata(dir).unwrap().permissions();
+            permissions.set_readonly(true);
+            fs::set_permissions(dir, permissions).unwrap();
+        }
+
+        let held = HeldFolder::open_for_removal(&target).unwrap();
+        held.remove_contents(&[], &mut |_| Ok(())).unwrap();
+        held.remove_even_if_read_only().unwrap();
+        assert!(!target.exists());
     }
 
     /// Make `link` a junction to the folder `target`, as an unprivileged user can.
