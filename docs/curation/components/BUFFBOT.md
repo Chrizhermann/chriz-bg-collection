@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.17.0**, tag on commit `0897bff` (pinned 2026-12-10 in both Chriz Easy
+Target release: **v1.17.1**, tag on commit `062c838` (pinned 2026-12-11 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -251,4 +251,18 @@ candidate.
   verification covers 2,188 offline tests, `BfBot.Test.RunAll()` (all 30 phases) and 6 live OpenGL
   theme captures in BG2:EE 2.7.3.0 / EEex 1.3.1; live BG:EE/SoD and IWD:EE engine switching was
   verified offline.
+- v1.17.1 (released 2026-12-11, tag on commit `062c838`) locks unassigned/remote-controlled party
+  characters, summons, and clones read-only as casters in multiplayer (`bbRemoteLock` notice and
+  dimmed tab tooltip reusing existing 9-language `@508` `feedback.character_remote_control`, no
+  `UDAux` mutation on remote slots, write guards on all edit buttons/sub-menus, auto-select of the
+  first locally controlled character on open, and live `_SafetyTick` refresh on mid-session
+  Character Arbitration changes) while keeping every party member selectable as a buff recipient,
+  skipping remote-controlled casters/summon owners in `BfBot.Plan.ImportLegacy`,
+  `BfBot.Summon.PredictedSummons`, `BfBot.Persist.BuildQueueForSummon`, and `BfBot.Exec._BuildQueue`
+  so guests loading host saves see no false `caster_not_controlled` warnings. Component declarations
+  (`1`, `0`), order, defaults (`v10` save schema), and UI++ compatibility stay unchanged. Fresh-download
+  evidence: `manifest/evidence/release-intake-20261211-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`.
+  Owner verification covers 2,193 offline tests and `BfBot.Test.RunAll()` (all 30 phases including
+  `[7] MP unassigned-caster UI & plan read-only lock`, 23/23 Multiplayer checks) in BG2:EE 2.7.3.0 /
+  EEex 1.3.1; two live networked game instances over TCP/DirectPlay were not run.
 

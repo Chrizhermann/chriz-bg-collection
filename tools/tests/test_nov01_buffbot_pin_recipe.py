@@ -30,7 +30,7 @@ MOD = "buffbot"
 PIN = "buffbot-1.12.6"
 PREVIOUS = "buffbot-1.12.1"
 # The November 16 intake (test_nov16_buffbot_pin_recipe) moves both profiles to v1.16.2.
-SUCCESSOR = "buffbot-1.17.0"
+SUCCESSOR = "buffbot-1.17.1"
 # Older pins that stay as history next to the superseded one.
 HISTORY = ["buffbot-1.10.1", "buffbot-1.11.0"]
 TAG = "v1.12.6"

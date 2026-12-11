@@ -1,0 +1,23 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-12-11"
+generator = "tools/prepare_own_mod_pin.py"
+command = "chriz-bg-author artifact inspect <release asset URL> --cache-root <fresh cache> --expected-tp2 <TP2 path>; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id <mod> --archive <fresh downloaded ZIP>"
+scope = "BuffBot v1.17.1 (published 2026-12-11 11:11 UTC, a normal GitHub release, tag commit 062c838) replaces buffbot-1.17.0 in manifest, recipes/curated-full-current, recipes/iwd-current. Each archive was downloaded anonymously into a fresh cache for the inspection and for each recipe's artifact TOML, and passed the production acquisition and extraction contracts. The superseded evidence records stay as history, and so do the superseded artifact TOMLs in manifest, recipes/curated-full-current; in recipes/iwd-current the new artifact TOML replaces the superseded one. This is automated source/package verification, not a WeiDU install or gameplay acceptance."
+
+# 239 entries, 7,644,730 bytes uncompressed, largest entry 1,364,992 bytes, depth 4, compression ratio at most 7.5.
+[[artifacts]]
+mod_id = "buffbot"
+artifact_id = "buffbot-1.17.1"
+recipe_profiles = ["manifest", "recipes/curated-full-current", "recipes/iwd-current"]
+source_reference = "v1.17.1"
+source_commit = "062c8381051478979a3f3d722b58b63d8e04ef9a"
+immutable_source_url = "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.1/buffbot-v1.17.1.zip"
+actual_length = 6164372
+actual_sha256 = "e3266f46b940bd03b61d086af51301914ba98b5b5c086bc05f4c72bf9ca80c29"
+tp2_sha256 = "a9b2e0baaa12b64af5483022296a3117729e7bebda4f2e1cabfc84d31ccb9137"
+native_components = [1, 0]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true

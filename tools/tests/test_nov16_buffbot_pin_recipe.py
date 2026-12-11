@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261116-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.16.2"
-SUCCESSOR = "buffbot-1.17.0"
+SUCCESSOR = "buffbot-1.17.1"
 TAG = "v1.16.2"
 FILENAME = "buffbot-v1.16.2.zip"
 SHA256 = "ab2d95f589111d49f0b1e62cce47c2203e1cede91e7cd2316ffe76ce6ba6924a"
@@ -92,7 +92,7 @@ class Nov16BuffBotV1162PinTests(unittest.TestCase):
     def test_catalog_release_text_and_iwd_static_record_name_the_pin(self):
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
         self.assertTrue(
-            f"Target release: **{TAG}**" in catalog or "Target release: **v1.17.0**" in catalog
+            f"Target release: **{TAG}**" in catalog or "Target release: **v1.17.1**" in catalog
         )
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")

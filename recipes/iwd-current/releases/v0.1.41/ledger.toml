@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.41"
+published_at = "2026-12-11T11:15:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.40"
+
+[[changes]]
+id = "dec11-buffbot-1171-mp-remote-caster-lock"
+title = "BuffBot 1.17.1 multiplayer unassigned-caster read-only lock"
+summary = "Pins BuffBot v1.17.1 (was v1.17.0): locks unassigned/remote-controlled characters, summons, and clones read-only as casters in multiplayer while keeping every party member selectable as a buff recipient and clearing false caster_not_controlled guest save-load warnings."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.17.0",
+  "artifact:buffbot-1.17.1",
+]

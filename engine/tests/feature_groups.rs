@@ -536,9 +536,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // restoring v1.16.4 reproduces `alpha31_digests`.
     // Pinned on December 10 to Modpack v0.2.0-alpha.32 (adding default component 706 Default UI
     // Search Bars, conflicting with custom UIs); undoing that reproduces `buffbot_1170_digests`.
+    // Pinned on December 11 to BuffBot v1.17.1 (keeping every component, order and selection);
+    // restoring v1.17.0 reproduces `alpha32_digests`.
     for (
         dir,
         current_digests,
+        alpha32_digests,
         buffbot_1170_digests,
         alpha31_digests,
         alpha30_digests,
@@ -565,6 +568,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "234db392004c3ad68f4050c274e30583006b21eed8a7a176d86076ab9bf6093e",
+                "f2b7440dde2a5906b86e59e1d264464a07ed443806207b656e5f54b17e694545",
+                "8e2f65d6d1b879545ebc8a841caac9ff65822ff6992684f4ac5027f7912af529",
+            ],
             [
                 "234db392004c3ad68f4050c274e30583006b21eed8a7a176d86076ab9bf6093e",
                 "f2b7440dde2a5906b86e59e1d264464a07ed443806207b656e5f54b17e694545",
@@ -684,6 +692,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "f90168fed9fb6783527199338396adec0cc72ae40ad53412730c36c3ee5c66b9",
+                "8087fc5137ad4fafdd98658e9b2613c3fac0b6f23e7f8d4010944f1694ea50a1",
+                "1f11d7935c043fe35f62fb6fc47981e67fb22dac4d4df709e4d38fee6b1260a4",
+            ],
             [
                 "f90168fed9fb6783527199338396adec0cc72ae40ad53412730c36c3ee5c66b9",
                 "8087fc5137ad4fafdd98658e9b2613c3fac0b6f23e7f8d4010944f1694ea50a1",
@@ -808,6 +821,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BuffBot v1.17.1 -> v1.17.0 must reproduce `alpha32_digests`.
+        let buffbot = manifest.mods.get_mut("buffbot").unwrap();
+        assert_eq!(buffbot.artifact_id, "buffbot-1.17.1");
+        buffbot.artifact_id = "buffbot-1.17.0".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            alpha32_digests,
+            "{dir} without BuffBot v1.17.1"
         );
 
         // Undoing Modpack alpha.32 -> alpha.31 (removing 706 Default UI Search Bars)

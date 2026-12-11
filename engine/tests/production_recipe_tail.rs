@@ -45,7 +45,7 @@ fn recipe() -> Manifest {
 #[test]
 fn freezes_the_reviewed_scs_randomiser_and_buffbot_artifacts() {
     let manifest = recipe();
-    assert_eq!(manifest.mods["buffbot"].artifact_id, "buffbot-1.17.0");
+    assert_eq!(manifest.mods["buffbot"].artifact_id, "buffbot-1.17.1");
     let expected = [
         (
             "stratagems-35.21",
@@ -70,13 +70,13 @@ fn freezes_the_reviewed_scs_randomiser_and_buffbot_artifacts() {
             "randomiser/randomiser.tp2",
         ),
         (
-            "buffbot-1.17.0",
-            "1.17.0",
-            "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.0/buffbot-v1.17.0.zip",
-            "v1.17.0",
-            "buffbot-v1.17.0.zip",
-            6_159_062,
-            "3ad22d097cb08983ac34b3b8c94f2f3e686563fb0fb74db439865660e46484ac",
+            "buffbot-1.17.1",
+            "1.17.1",
+            "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.1/buffbot-v1.17.1.zip",
+            "v1.17.1",
+            "buffbot-v1.17.1.zip",
+            6_164_372,
+            "e3266f46b940bd03b61d086af51301914ba98b5b5c086bc05f4c72bf9ca80c29",
             "buffbot",
             "buffbot/setup-buffbot.tp2",
         ),

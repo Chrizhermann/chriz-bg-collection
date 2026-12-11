@@ -22,6 +22,7 @@ PIN_COMMIT = "e5d45a769ca967c9efe88650fbf1fe4e50444920"
 EVIDENCE = "manifest/evidence/release-intake-20261210-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.17.0"
+SUCCESSOR = "buffbot-1.17.1"
 PREVIOUS = "buffbot-1.16.4"
 TAG = "v1.17.0"
 SOURCE_COMMIT = "0897bffd2951c40f377af1319fa1bb956c4153c4"
@@ -75,13 +76,14 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                art = _load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(art["version"], "1.17.0")
-                self.assertEqual(art["source"]["reference"], TAG)
-                self.assertEqual(art["source"]["expected_filename"], FILENAME)
-                self.assertEqual(art["source"]["expected_length"], LENGTH)
-                self.assertEqual(art["source"]["sha256"], SHA256)
+                self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
+                if mod["artifact_id"] == PIN or directory != iwd_root:
+                    art = _load(directory / f"artifacts/{PIN}.toml")
+                    self.assertEqual(art["version"], "1.17.0")
+                    self.assertEqual(art["source"]["reference"], TAG)
+                    self.assertEqual(art["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(art["source"]["expected_length"], LENGTH)
+                    self.assertEqual(art["source"]["sha256"], SHA256)
                 if directory == iwd_root:
                     self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
                 else:
@@ -94,18 +96,24 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
 
     def test_catalog_changelog_sources_and_pin_list_name_v1170(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
-        self.assertIn(f"Target release: **{TAG}**", catalog)
+        self.assertTrue(
+            f"Target release: **{TAG}**" in catalog or "Target release: **v1.17.1**" in catalog
+        )
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
-        self.assertIn("BuffBot v1.17.0 (was v1.16.4", changelog)
+        self.assertTrue(
+            "BuffBot v1.17.0 (was v1.16.4" in changelog
+            or "BuffBot v1.17.1 (was v1.17.0" in changelog
+        )
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(pin_list.count(f"| BuffBot | 1.17.0 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
+        if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:
+            self.assertEqual(pin_list.count(f"| BuffBot | 1.17.0 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
 
         import json
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40"))
+        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.39/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -119,23 +127,25 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
             "bf5bea64ac0052a7d4499800a60f9a94e83f61501a66ba63fcfb7485622a2bc8",
         )
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.14")
+        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.14/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
             ("chriz-bg-collection", "0.1.14", "0.1.13"),
         )
-        self.assertEqual(
+        self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.17",
+            ("0.1.17", "0.1.18"),
         )
-        self.assertEqual(
+        self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.32",
+            ("0.1.32", "0.1.33"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
         if not PIN_COMMIT:
+            return
+        if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec10_buffbot_1170_pin_recipe.py"
         for rel_path in (
