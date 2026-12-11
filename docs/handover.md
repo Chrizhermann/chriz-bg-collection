@@ -2,6 +2,31 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 11 — Multiplayer Unassigned-Caster Lock (`BuffBot v1.17.1`) & Purist Default UI Search Bars (`Chriz BG Modpack v0.2.0-alpha.32` component `706`), `Chriz Easy BG 0.1.18` (`0.1.15`) & `Chriz Easy IWD 0.1.33` (`0.1.41`) released
+
+Published from [main at 3ff2acc4](https://github.com/Chrizhermann/chriz-bg-collection/commit/3ff2acc48fd74ef557756b964d596e599dc71c15)
+after [PR #211](https://github.com/Chrizhermann/chriz-bg-collection/pull/211) (`Chriz BG Modpack v0.2.0-alpha.32` pin `6f081789` / source `fa8aaa68`) and [PR #213](https://github.com/Chrizhermann/chriz-bg-collection/pull/213) (`BuffBot v1.17.1` pin + synchronized `0.1.18` / `0.1.33` release `7e4f1d6` + `000c1655`).
+Standalone mod release [`Chrizhermann/bg-eeex-buffbot` `v1.17.1`](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.17.1) (`062c8381`, `6,164,372` bytes, SHA-256 `e3266f46b940bd03b61d086af51301914ba98b5b5c086bc05f4c72bf9ca80c29`),
+installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.18`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.18)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.33`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.33)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`1dc74a42`](https://github.com/Chrizhermann/chriz-easy-bg/commit/1dc74a42dd94b3f26ec1e3731b518d8c934364aa) and
+[`811ff3f4`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/811ff3f4d0752472ec52733fb424d762db450d43)),
+and website [PR #146](https://github.com/Chrizhermann/twitch-setup-chriz/pull/146) (`5aeb5dba`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **Multiplayer unassigned-caster read-only lock (`BuffBot v1.17.1`):**
+  - Locks party members, summons, and clones unassigned to the local player read-only as casters in multiplayer (dimmed tab tooltip + 9-language read-only notice, no `UDAux` writes on remote slots, auto-select of first locally controlled character on open, live Character Arbitration refresh), while keeping all party members selectable as buff recipients and eliminating false `caster_not_controlled` warnings on guest save loads (`30/30` live quiet-lab phases in `BuffBot-Dev`, `23/23` Multiplayer checks).
+- **Purist Default UI search bars (`Chriz BG Modpack v0.2.0-alpha.32`, component `706`):**
+  - Adds native dark carved-stone search bars (`Ctrl+F` & icon toggles) to default `INVENTORY`, `ITEM_DESCRIPTION` (open bags/containers), and `STORE_BUYSELL` with live gold matched-slot borders, companion portrait hit badges, closed holding-container badges, and Store/Bag filtering (requires EEex; skips custom UIs).
+- **Chriz Easy BG 0.1.18** bundles collection **0.1.15** (`491 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.18_x64-setup.exe` (`7,329,791` bytes, SHA-256 `ea4d07dc515bd6d4e33d01d108acaa5eb1e9c30e89cc92127e7667c9a4aae3ce`), `latest.json` (`972` bytes, SHA-256 `b7c138fee6b5f7522c68eb020734121c1b12648f7dc5138f7f63415100ad7d57`).
+  See [package acceptance](package-acceptance-0.1.18-2026-12-11.md) and [release notes](release-notes-0.1.18.md).
+- **Chriz Easy IWD 0.1.33** bundles collection **0.1.41** (`iwd-0.1.41` hotpatch base `e24f07667dc079190841c01dcac779d645340eb4d96a293afc4da4c56da19e2f`, `157 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.33_x64-setup.exe` (`7,244,250` bytes, SHA-256 `38b8c997a32d70597fc0b09cfb287d23e49c043f6b906865b7a8f131099400ac`), `latest.json` (`977` bytes, SHA-256 `702da6e7e8e58f86e14e7ce225767659229f407852491e5b8dbab61f0041fc60`).
+  See [package acceptance](package-acceptance-iwd-0.1.33-2026-12-11.md) and [release notes](release-notes-iwd-0.1.33.md).
+
 ## December 10 — Classic EE Themes, Game-Matched HUD Button & 3-Slice Search Bar (`BuffBot v1.17.0`), `Chriz Easy BG 0.1.17` (`0.1.14`) & `Chriz Easy IWD 0.1.32` (`0.1.39`) released
 
 Published from [main at 41b41b3c](https://github.com/Chrizhermann/chriz-bg-collection/commit/41b41b3c86ed8e923f5b625f2d89a545e0314b36)
