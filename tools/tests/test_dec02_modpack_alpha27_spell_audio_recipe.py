@@ -194,7 +194,7 @@ class Dec02ModpackAlpha27SpellAudioTests(unittest.TestCase):
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
         self.assertIn(release["version"], ("0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33"))
+        self.assertIn(tauri_iwd["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.31/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
