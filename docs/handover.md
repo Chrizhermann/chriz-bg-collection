@@ -2,6 +2,29 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 11 — Stale & Read-Only Installation Removal Fixes, `Chriz Easy BG 0.1.19` (`0.1.15`) & `Chriz Easy IWD 0.1.34` (`0.1.41`) released
+
+Published from [main at 60489e63](https://github.com/Chrizhermann/chriz-bg-collection/commit/60489e63cb55767874258b4e3866c5425c6df135)
+after [PR #212](https://github.com/Chrizhermann/chriz-bg-collection/pull/212) (`dbbdd869` + `0134dfba`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.19`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.19)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.34`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.34)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`dde845ed`](https://github.com/Chrizhermann/chriz-easy-bg/commit/dde845eda5cef7def1e32d3f0f93a688c37507c6) and
+[`236a246c`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/236a246cd51d4aa6f383ab2882129f77c295c03d)),
+and website [PR #147](https://github.com/Chrizhermann/twitch-setup-chriz/pull/147) (`ac85b57d`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **Stale & read-only installation removal fixes (`engine/src/removal.rs`, `engine/src/held_folder.rs`):**
+  - Checks `fs::symlink_metadata(root)` before ancestor/overlap checks so manually deleted folders return `RemovalAction::Forget` and non-plain/linked/broken-ancestor paths return `RemovalAction::Unlist`, restricts overlap checks to `RemovalAction::Delete` (allowing missing nested paths and proven same-folder removal when a ghost entry shares the folder), and protects `unused_profile` against profiles still claimed by active sibling installs.
+  - Clears `FILE_ATTRIBUTE_READONLY` during `remove_tree` (`remove_even_if_read_only`) and subdirectory teardown (`ignore_read_only = true`), covered by 6 new regression tests.
+- **Chriz Easy BG 0.1.19** bundles collection **0.1.15** (`491 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.19_x64-setup.exe` (`7,335,264` bytes, SHA-256 `03acfcc3cf705bbb0f24e748fd9a4e42284b75a652d19e8967e800d5b89d31f1`), `latest.json` (`1,047` bytes, SHA-256 `67ac27196219a0615e798bfe16f4112e875a27f0bc07133b61a1e429034ac961`).
+  See [package acceptance](package-acceptance-0.1.19-2026-12-11.md) and [release notes](release-notes-0.1.19.md).
+- **Chriz Easy IWD 0.1.34** bundles collection **0.1.41** (`iwd-0.1.41` hotpatch base `e24f07667dc079190841c01dcac779d645340eb4d96a293afc4da4c56da19e2f`, `157 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.34_x64-setup.exe` (`7,249,155` bytes, SHA-256 `91d2a5a698bea1bd82927e79fe9610a0df72109a084b47aa1f6f283f84797c31`), `latest.json` (`1,052` bytes, SHA-256 `ed93ef64294bf97c412d91ba668c51e5a01cc97dd3e295e7db55ab8933aacb74`).
+  See [package acceptance](package-acceptance-iwd-0.1.34-2026-12-11.md) and [release notes](release-notes-iwd-0.1.34.md).
+
 ## December 11 — Multiplayer Unassigned-Caster Lock (`BuffBot v1.17.1`) & Purist Default UI Search Bars (`Chriz BG Modpack v0.2.0-alpha.32` component `706`), `Chriz Easy BG 0.1.18` (`0.1.15`) & `Chriz Easy IWD 0.1.33` (`0.1.41`) released
 
 Published from [main at 3ff2acc4](https://github.com/Chrizhermann/chriz-bg-collection/commit/3ff2acc48fd74ef557756b964d596e599dc71c15)
