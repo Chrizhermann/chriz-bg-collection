@@ -1,0 +1,29 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.15"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-11T11:30:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.14"
+
+[[changes]]
+id = "dec10-modpack-alpha32-default-ui-search"
+title = "Purist Default UI search bars across Inventory, Containers/Bags, and Shops"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.32 (was alpha.31): adds default EEex component 706 Default UI: Purist Inventory, Container/Bag & Shop Search with Ctrl+F toggle, dark carved-stone search bars, live gold matched-slot borders, companion portrait badges, closed holding-container badges, and Store/Bag filtering on default UIs (conflicting with custom UIs)."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.32",
+  "feature:feature:chriz-bg-modpack:component-706",
+  "run:chriz-bg-modpack-scrolls-bg2",
+]
+
+[[changes]]
+id = "dec11-buffbot-1171-mp-remote-caster-lock"
+title = "BuffBot 1.17.1 multiplayer unassigned-caster read-only lock"
+summary = "Pins BuffBot v1.17.1 (was v1.17.0): locks unassigned/remote-controlled characters, summons, and clones read-only as casters in multiplayer while keeping every party member selectable as a buff recipient and clearing false caster_not_controlled guest save-load warnings."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.17.1",
+]
