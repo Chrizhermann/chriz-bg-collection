@@ -32,7 +32,7 @@ PIN = "chriz-bg-rebalance-0.8.10"
 PREVIOUS = "chriz-bg-rebalance-0.8.9"
 # November 18 appends Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102.
 # November 30 moves to v0.8.14 (303); December 4 moves to v0.8.15 (Wave 1).
-SUCCESSOR = "chriz-bg-rebalance-0.8.16"
+SUCCESSOR = "chriz-bg-rebalance-0.8.17"
 TAG = "v0.8.10"
 COMMIT = "cd0ffa2dfa9b42e432e1ef9f59751eaa19cf75e1"
 URL = ("https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.10/"
@@ -150,6 +150,7 @@ class Nov03RebalanceV0810PinTests(unittest.TestCase):
         idx_101 = native.index(101)
         native.insert(idx_101 + 1, 102)
         native.insert(native.index(421) + 1, 303)
+        native.insert(native.index(303) + 1, 304)
         idx_220 = native.index(220)
         native[idx_220 + 1:idx_220 + 1] = [221, 225, 226, 227, 228, 229]
         self.assertEqual(NATIVE_RUN_ORDERS[RUN], [c for c in native if c in NATIVE_RUN_ORDERS[RUN]])
@@ -164,7 +165,7 @@ class Nov03RebalanceV0810PinTests(unittest.TestCase):
                 self.assertEqual([run["run_id"] for run in runs], [RUN])
                 self.assertEqual(runs[0]["components"], [c for c in native if c in runs[0]["components"]])
                 baseline = _selected(collection, preset)
-                self.assertEqual({component for run_id, component in baseline if run_id == RUN}, RECOMMENDED | {102, 221, 225, 226, 227, 228, 229, 303, 361, 371})
+                self.assertEqual({component for run_id, component in baseline if run_id == RUN}, RECOMMENDED | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 371})
                 # 302 stays a default with no requirement; without Spell Revisions it is still
                 # selected, which v0.8.10 now installs.
                 flail = features[FLAIL]
@@ -180,7 +181,7 @@ class Nov03RebalanceV0810PinTests(unittest.TestCase):
     def test_catalog_pin_list_and_changelog_draft_name_the_pin(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 361, 370, 371})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
         self.assertEqual(rows[302].decision, Decision.DEFAULT)
         catalog = " ".join((ROOT / "docs/curation/components/CHRIZ-BG-REBALANCE.md")
                            .read_text(encoding="utf-8").split())

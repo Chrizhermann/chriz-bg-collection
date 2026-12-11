@@ -43,8 +43,8 @@ TAG_COMMIT = "92479d1baa83e8b0780b7dfc3009dc8820478cc6"
 # November 18 appends Round Clock 361; November 29 (v0.8.13) appends Ducal Palace Coronation 102;
 # November 30 (v0.8.14) appends Fire Shield / Salamander insect-swarm immunity 303;
 # December 4 (v0.8.15) appends Challenge Mode Wave 1 (221, 225-229, 370, 371).
-SUCCESSOR = "chriz-bg-rebalance-0.8.16"
-SUCCESSOR_TAG = "v0.8.15"
+SUCCESSOR = "chriz-bg-rebalance-0.8.17"
+SUCCESSOR_TAG = "v0.8.17"
 RELEASED_010_TAG = "v0.8.9"
 RUN = "chriz-bg-rebalance-bg2"
 EEEX_RUN = "eeex-bg2"
@@ -207,7 +207,7 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
             self.assertEqual(features[ALAGHOR]["requires_any"], [ELDRITCH_KNIGHT, TRICKSTER_EQUIPMENT])
 
             baseline = self._selected(collection, preset)
-            self.assertEqual({component for run_id, component in baseline if run_id == RUN}, RECOMMENDED | {102, 221, 225, 226, 227, 228, 229, 303, 361, 371})
+            self.assertEqual({component for run_id, component in baseline if run_id == RUN}, RECOMMENDED | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 371})
             for component, feature_id in NEW.items():
                 self.assertEqual(baseline - self._selected(collection, preset, **{feature_id: "off"}),
                                  {(RUN, component)})
@@ -229,6 +229,7 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
         native = [*self.record["native_components"], 361, 370, 371]
         native.insert(native.index(101) + 1, 102)
         native.insert(native.index(421) + 1, 303)
+        native.insert(native.index(303) + 1, 304)
         idx_220 = native.index(220)
         native[idx_220 + 1:idx_220 + 1] = [221, 225, 226, 227, 228, 229]
         self.assertEqual(NATIVE_RUN_ORDERS[RUN], [c for c in native if c in NATIVE_RUN_ORDERS[RUN]])
@@ -261,7 +262,7 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
     def test_catalog_and_changelog_name_the_pin_the_decision_and_the_order(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 361, 370, 371})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
         for component in NEW:
             self.assertEqual(rows[component].decision, Decision.DEFAULT)
         text = (ROOT / "docs/curation/components/CHRIZ-BG-REBALANCE.md").read_text(encoding="utf-8")

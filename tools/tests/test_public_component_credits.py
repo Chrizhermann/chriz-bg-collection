@@ -119,7 +119,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(702, actual["chriz-bg-modpack-scrolls-bg2"])
         self.assertIn(703, actual["chriz-bg-modpack-scrolls-bg2"])
         self.assertIn(704, actual["chriz-bg-modpack-scrolls-bg2"])
-        self.assertEqual(self.result["componentCount"], 491)
+        self.assertEqual(self.result["componentCount"], 492)
         self.assertEqual(len(actual), 72)
 
     def test_contains_only_public_credit_fields_and_distinct_versions(self) -> None:
@@ -128,7 +128,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         recipe_version = json.loads((self.recipe / "release.json").read_text(encoding="utf-8"))["version"]
         self.assertEqual(self.result["applicationVersion"], app_version)
         self.assertEqual(self.result["recipeVersion"], recipe_version)
-        self.assertEqual(recipe_version, "0.1.15")
+        self.assertEqual(recipe_version, "0.1.16")
         encoded = json.dumps(self.result).lower()
         for forbidden in ("artifact_id", "source_reference", "expected_filename", ".zip", ".iemod", "c:\\\\", "creator-full"):
             self.assertNotIn(forbidden, encoded)

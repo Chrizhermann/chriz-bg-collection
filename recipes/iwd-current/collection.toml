@@ -391,7 +391,7 @@ args = []
 run_id = "chriz-bg-rebalance-main"
 mod_id = "chriz-bg-rebalance"
 phase = "main"
-components = [303, 361]
+components = [303, 304, 361]
 args = []
 
 # Chriz BG Modpack v0.2.0-alpha.28: mandatory RAW spell-scroll learning fix (470), default Fast
@@ -4933,7 +4933,7 @@ components = [{ run_id = "chriz-iwd-party-ai-main", component = 0 }]
 [[features]]
 id = "mod:chriz-bg-rebalance"
 title = "BG Rebalance"
-description = "Applies elapsed world time to personal rounds and cooldowns, and protects Fire/Frost Shields, Salamanders, and Elemental forms from insect swarms."
+description = "Applies elapsed world time to personal rounds and cooldowns, protects Fire/Frost Shields, Salamanders, and Elemental forms from insect swarms, and stops AoE/Scorcher ranged weapons from broadcasting shooter on-hit riders across the blast."
 category = "spells"
 source_label = "BG Rebalance"
 decision = "default"
@@ -4949,6 +4949,17 @@ decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 components = [{ run_id = "chriz-bg-rebalance-main", component = 303 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-304"
+title = "Fix AoE & Scorcher ranged weapon on-hit rider broadcast"
+description = "Routes AoE and Scorcher ranged projectiles (Arrows of Detonation, Jan's Frag Grenades, Scorcher & Flasher Launcher bolts, and Fire Bullets) through single-target delivery and an isolated on-hit blast subspell so shooter on-hit riders such as Assassin Poison Weapon or bow effects only hit the primary target instead of the entire blast."
+category = "items"
+source_label = "BG Rebalance"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+components = [{ run_id = "chriz-bg-rebalance-main", component = 304 }]
 
 [[features]]
 id = "feature:chriz-bg-rebalance:component-361"

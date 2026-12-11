@@ -22,7 +22,7 @@ PIN_COMMIT = "ce8e21a41bd550458fdfcf28670f5eb6f7876427"
 EVIDENCE = "manifest/evidence/release-intake-20261205-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-rebalance"
 PIN = "chriz-bg-rebalance-0.8.15"
-SUCCESSOR = "chriz-bg-rebalance-0.8.16"
+SUCCESSOR = "chriz-bg-rebalance-0.8.17"
 PRIOR_PIN = "chriz-bg-rebalance-0.8.14"
 TAG = "v0.8.15"
 FILENAME = "chriz-bg-rebalance-v0.8.15-windows.zip"
@@ -122,7 +122,7 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
                     self.assertFalse((directory / f"artifacts/{PRIOR_PIN}.toml").exists())
                     (run,) = [run for run in collection["runs"] if run["run_id"] == IWD_RUN]
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [303, 361])
+                    self.assertEqual(run["components"], [303, 304, 361])
                     for cid in WAVE1_ALL:
                         self.assertNotIn(f"feature:{MOD}:component-{cid}", features)
                     continue
@@ -131,10 +131,12 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
                 for cid in WAVE1_ALL:
                     self.assertIn(cid, names)
 
+                expected = list(NATIVE_COMPONENTS)
+                expected.insert(expected.index(303) + 1, 304)
                 (run,) = [run for run in collection["runs"] if run["run_id"] == BG_RUN]
                 self.assertEqual(
                     run["components"],
-                    [c for c in NATIVE_COMPONENTS if c in run["components"]],
+                    [c for c in expected if c in run["components"]],
                 )
                 idx_220 = run["components"].index(220)
                 idx_320 = run["components"].index(320)
@@ -177,9 +179,9 @@ class Dec04Rebalance0815Wave1Tests(unittest.TestCase):
 
     def test_release_ledgers_iwd_base_curation_and_acceptance_records(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15"))
+        self.assertIn(bg_release["version"], ("0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16"))
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41"))
+        self.assertIn(iwd_release["version"], ("0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42"))
 
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.10/ledger.toml")
         self.assertEqual((bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]), ("chriz-bg-collection", "0.1.10", "0.1.9"))

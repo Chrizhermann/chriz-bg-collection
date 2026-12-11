@@ -3,7 +3,7 @@
 Generated from `docs/curation/components/` plus `manifest/curation-map.toml`; no WeiDU log is used as an inclusion source.
 The source column records the pinned installer identity, while the status is the engine-equivalent resolved-selection outcome for the recommended preset.
 
-Engine-equivalent resolved-selection summary: 514 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 489.
+Engine-equivalent resolved-selection summary: 515 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 490.
 
 | Curated row | Decision | Semantic target | Status | Current source/component identity | Reason |
 |---|---|---|---|---|---|
@@ -258,43 +258,44 @@ Engine-equivalent resolved-selection summary: 514 default/mandatory rows — con
 | `CHRIZ-BG-MODPACK:640` | mandatory | `feature:chriz-bg-modpack:component-640` | conditional inactive | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.32 0.2.0-alpha.32 (v0.2.0-alpha.32), component 640 | Inactive under the recommended selection. |
 | `CHRIZ-BG-MODPACK:460` | default | `feature:chriz-bg-modpack:component-460` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.32 0.2.0-alpha.32 (v0.2.0-alpha.32), component 460 |  |
 | `CHRIZ-BG-MODPACK:470` | default | `feature:chriz-bg-modpack:component-470` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.32 0.2.0-alpha.32 (v0.2.0-alpha.32), component 470 |  |
-| `CHRIZ-BG-REBALANCE:130` | default | `feature:chriz-bg-rebalance:component-130` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 130 |  |
-| `CHRIZ-BG-REBALANCE:200` | default | `feature:chriz-bg-rebalance:component-200` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 200 |  |
-| `CHRIZ-BG-REBALANCE:210` | default | `feature:chriz-bg-rebalance:component-210` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 210 |  |
-| `CHRIZ-BG-REBALANCE:211` | default | `feature:chriz-bg-rebalance:component-211` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 211 |  |
-| `CHRIZ-BG-REBALANCE:220` | default | `feature:chriz-bg-rebalance:component-220` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 220 |  |
-| `CHRIZ-BG-REBALANCE:221` | default | `feature:chriz-bg-rebalance:component-221` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 221 |  |
-| `CHRIZ-BG-REBALANCE:225` | default | `feature:chriz-bg-rebalance:component-225` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 225 |  |
-| `CHRIZ-BG-REBALANCE:226` | default | `feature:chriz-bg-rebalance:component-226` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 226 |  |
-| `CHRIZ-BG-REBALANCE:227` | default | `feature:chriz-bg-rebalance:component-227` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 227 |  |
-| `CHRIZ-BG-REBALANCE:228` | default | `feature:chriz-bg-rebalance:component-228` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 228 |  |
-| `CHRIZ-BG-REBALANCE:229` | default | `feature:chriz-bg-rebalance:component-229` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 229 |  |
-| `CHRIZ-BG-REBALANCE:310` | default | `feature:chriz-bg-rebalance:component-310` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 310 |  |
-| `CHRIZ-BG-REBALANCE:320` | default | `feature:chriz-bg-rebalance:component-320` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 320 |  |
-| `CHRIZ-BG-REBALANCE:100` | mandatory | `feature:chriz-bg-rebalance:mandatory-components` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 100 |  |
-| `CHRIZ-BG-REBALANCE:101` | default | `feature:chriz-bg-rebalance:component-101` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 101 |  |
-| `CHRIZ-BG-REBALANCE:102` | default | `feature:chriz-bg-rebalance:component-102` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 102 |  |
-| `CHRIZ-BG-REBALANCE:111` | default | `feature:chriz-bg-rebalance:component-111` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 111 |  |
-| `CHRIZ-BG-REBALANCE:120` | mandatory | `feature:chriz-bg-rebalance:mandatory-components` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 120 |  |
-| `CHRIZ-BG-REBALANCE:121` | default | `feature:chriz-bg-rebalance:component-121` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 121 |  |
-| `CHRIZ-BG-REBALANCE:302` | default | `feature:chriz-bg-rebalance:component-302` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 302 |  |
-| `CHRIZ-BG-REBALANCE:303` | default | `feature:chriz-bg-rebalance:component-303` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 303 |  |
-| `CHRIZ-BG-REBALANCE:400` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 400 |  |
-| `CHRIZ-BG-REBALANCE:401` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 401 |  |
-| `CHRIZ-BG-REBALANCE:404` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 404 |  |
-| `CHRIZ-BG-REBALANCE:405` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 405 |  |
-| `CHRIZ-BG-REBALANCE:407` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 407 |  |
-| `CHRIZ-BG-REBALANCE:408` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 408 |  |
-| `CHRIZ-BG-REBALANCE:410` | default | `feature:chriz-bg-rebalance:component-410` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 410 |  |
-| `CHRIZ-BG-REBALANCE:411` | default | `feature:chriz-bg-rebalance:component-411` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 411 |  |
-| `CHRIZ-BG-REBALANCE:420` | default | `feature:chriz-bg-rebalance:bard-spell-ceilings` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 420 |  |
-| `CHRIZ-BG-REBALANCE:421` | default | `feature:chriz-bg-rebalance:bard-spell-ceilings` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 421 |  |
-| `CHRIZ-BG-REBALANCE:331` | default | `feature:chriz-bg-rebalance:component-331` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 331 |  |
-| `CHRIZ-BG-REBALANCE:332` | default | `feature:chriz-bg-rebalance:component-332` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 332 |  |
-| `CHRIZ-BG-REBALANCE:340` | default | `feature:chriz-bg-rebalance:component-340` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 340 |  |
-| `CHRIZ-BG-REBALANCE:360` | default | `feature:chriz-bg-rebalance:component-360` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 360 |  |
-| `CHRIZ-BG-REBALANCE:361` | default | `feature:chriz-bg-rebalance:component-361` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 361 |  |
-| `CHRIZ-BG-REBALANCE:371` | default | `feature:chriz-bg-rebalance:component-371` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.16 0.8.16 (v0.8.16), component 371 |  |
+| `CHRIZ-BG-REBALANCE:130` | default | `feature:chriz-bg-rebalance:component-130` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 130 |  |
+| `CHRIZ-BG-REBALANCE:200` | default | `feature:chriz-bg-rebalance:component-200` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 200 |  |
+| `CHRIZ-BG-REBALANCE:210` | default | `feature:chriz-bg-rebalance:component-210` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 210 |  |
+| `CHRIZ-BG-REBALANCE:211` | default | `feature:chriz-bg-rebalance:component-211` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 211 |  |
+| `CHRIZ-BG-REBALANCE:220` | default | `feature:chriz-bg-rebalance:component-220` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 220 |  |
+| `CHRIZ-BG-REBALANCE:221` | default | `feature:chriz-bg-rebalance:component-221` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 221 |  |
+| `CHRIZ-BG-REBALANCE:225` | default | `feature:chriz-bg-rebalance:component-225` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 225 |  |
+| `CHRIZ-BG-REBALANCE:226` | default | `feature:chriz-bg-rebalance:component-226` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 226 |  |
+| `CHRIZ-BG-REBALANCE:227` | default | `feature:chriz-bg-rebalance:component-227` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 227 |  |
+| `CHRIZ-BG-REBALANCE:228` | default | `feature:chriz-bg-rebalance:component-228` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 228 |  |
+| `CHRIZ-BG-REBALANCE:229` | default | `feature:chriz-bg-rebalance:component-229` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 229 |  |
+| `CHRIZ-BG-REBALANCE:310` | default | `feature:chriz-bg-rebalance:component-310` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 310 |  |
+| `CHRIZ-BG-REBALANCE:320` | default | `feature:chriz-bg-rebalance:component-320` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 320 |  |
+| `CHRIZ-BG-REBALANCE:100` | mandatory | `feature:chriz-bg-rebalance:mandatory-components` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 100 |  |
+| `CHRIZ-BG-REBALANCE:101` | default | `feature:chriz-bg-rebalance:component-101` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 101 |  |
+| `CHRIZ-BG-REBALANCE:102` | default | `feature:chriz-bg-rebalance:component-102` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 102 |  |
+| `CHRIZ-BG-REBALANCE:111` | default | `feature:chriz-bg-rebalance:component-111` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 111 |  |
+| `CHRIZ-BG-REBALANCE:120` | mandatory | `feature:chriz-bg-rebalance:mandatory-components` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 120 |  |
+| `CHRIZ-BG-REBALANCE:121` | default | `feature:chriz-bg-rebalance:component-121` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 121 |  |
+| `CHRIZ-BG-REBALANCE:302` | default | `feature:chriz-bg-rebalance:component-302` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 302 |  |
+| `CHRIZ-BG-REBALANCE:303` | default | `feature:chriz-bg-rebalance:component-303` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 303 |  |
+| `CHRIZ-BG-REBALANCE:304` | default | `feature:chriz-bg-rebalance:component-304` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 304 |  |
+| `CHRIZ-BG-REBALANCE:400` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 400 |  |
+| `CHRIZ-BG-REBALANCE:401` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 401 |  |
+| `CHRIZ-BG-REBALANCE:404` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 404 |  |
+| `CHRIZ-BG-REBALANCE:405` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 405 |  |
+| `CHRIZ-BG-REBALANCE:407` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 407 |  |
+| `CHRIZ-BG-REBALANCE:408` | default | `feature:chriz-bg-rebalance:tempus-bundle` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 408 |  |
+| `CHRIZ-BG-REBALANCE:410` | default | `feature:chriz-bg-rebalance:component-410` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 410 |  |
+| `CHRIZ-BG-REBALANCE:411` | default | `feature:chriz-bg-rebalance:component-411` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 411 |  |
+| `CHRIZ-BG-REBALANCE:420` | default | `feature:chriz-bg-rebalance:bard-spell-ceilings` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 420 |  |
+| `CHRIZ-BG-REBALANCE:421` | default | `feature:chriz-bg-rebalance:bard-spell-ceilings` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 421 |  |
+| `CHRIZ-BG-REBALANCE:331` | default | `feature:chriz-bg-rebalance:component-331` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 331 |  |
+| `CHRIZ-BG-REBALANCE:332` | default | `feature:chriz-bg-rebalance:component-332` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 332 |  |
+| `CHRIZ-BG-REBALANCE:340` | default | `feature:chriz-bg-rebalance:component-340` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 340 |  |
+| `CHRIZ-BG-REBALANCE:360` | default | `feature:chriz-bg-rebalance:component-360` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 360 |  |
+| `CHRIZ-BG-REBALANCE:361` | default | `feature:chriz-bg-rebalance:component-361` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 361 |  |
+| `CHRIZ-BG-REBALANCE:371` | default | `feature:chriz-bg-rebalance:component-371` | selected for installation | chriz-bg-rebalance → chriz-bg-rebalance-0.8.17 0.8.17 (v0.8.17), component 371 |  |
 | `CHRIZ-SOD-REMIX:100` | mandatory | `feature:chriz-sod-remix:mandatory-components` | selected for installation | chriz-sod-remix → chriz-sod-remix-0.6.18 0.6.18 (v0.6.18), component 100 |  |
 | `CHRIZ-SOD-REMIX:110` | mandatory | `feature:chriz-sod-remix:mandatory-components` | selected for installation | chriz-sod-remix → chriz-sod-remix-0.6.18 0.6.18 (v0.6.18), component 110 |  |
 | `CHRIZ-SOD-REMIX:115` | mandatory | `feature:chriz-sod-remix:mandatory-components` | selected for installation | chriz-sod-remix → chriz-sod-remix-0.6.18 0.6.18 (v0.6.18), component 115 |  |

@@ -89,7 +89,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
         run_id = "chriz-bg-rebalance-bg2"
         runs = tomllib.loads(collection)["runs"]
         run = next(run for run in runs if run["run_id"] == run_id)
-        self.assertEqual(run["components"][-25:], [408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371])
+        self.assertEqual(run["components"][-26:], [408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371])
         # Regression: sorting numerical IDs recreated the September 30 failure.
         sorted_source = collection.replace(
             f"components = {run['components']}",
@@ -511,7 +511,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # Dec 4 BG Rebalance v0.8.15 adds Challenge Mode Wave 1 (221, 225-229, 370, 371).
                 # Dec 9 Modpack alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
                 # Dec 10 Modpack alpha.32 adds default Default UI Search Bars 706 (EEex, conflicts with custom UIs).
-                "fa6b2d8f28027e020c5e2ac042b267598560a38bfc3b616a3b8eb7fb6a1d2e35",
+                # Dec 12 BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304 after 303 and reworks 371.
+                "dbad986b33c73e90527bdf98bd4423657456a8a54904cb1729438fff9a0cb557",
             )
 
             legacy_bg1npc_groups = {
@@ -830,25 +831,25 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertLess(order.index("cdtweaks-spell-save-penalties-bg2"), order.index("spell-rev-npc-spellbooks-bg2"))
             self.assertEqual(preset["selections"]["feature:evandra:component-1"], "on")
             bg_mod = tomllib.loads((output / "mods/chriz-bg-rebalance.toml").read_text(encoding="utf-8"))
-            # Challenge Mode Wave 1 arrives in v0.8.15; v0.8.16 removes idle scans. Earlier BG artifacts remain as pin history.
-            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.16")
+            # Challenge Mode Wave 1 arrives in v0.8.15; v0.8.16 removes idle scans; v0.8.17 adds 304 and rebalances AROW06 in 371. Earlier BG artifacts remain as pin history.
+            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.17")
             bg_artifact = tomllib.loads(
-                (output / "artifacts/chriz-bg-rebalance-0.8.16.toml").read_text(encoding="utf-8")
+                (output / "artifacts/chriz-bg-rebalance-0.8.17.toml").read_text(encoding="utf-8")
             )
-            for previous in ("0.8.15", "0.8.14", "0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
+            for previous in ("0.8.16", "0.8.15", "0.8.14", "0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
                 self.assertTrue((output / f"artifacts/chriz-bg-rebalance-{previous}.toml").exists())
             self.assertTrue((output / "artifacts/chriz-bg-rebalance-0.8.8.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.3.1.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.4.0.toml").exists())
-            self.assertEqual(bg_artifact["version"], "0.8.16")
-            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.16")
-            self.assertEqual(bg_artifact["source"]["expected_length"], 1872489)
+            self.assertEqual(bg_artifact["version"], "0.8.17")
+            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.17")
+            self.assertEqual(bg_artifact["source"]["expected_length"], 1878758)
             self.assertEqual(
                 bg_artifact["source"]["sha256"],
-                "62b7b7aeed973dd2159a5cc01b950e5308f7ff99dee99ac25d6bd7b1dba8343a",
+                "c7fbe10c66cbde6290196c6e5d7e9f61ca20508c6c5d317ec2b4cf11903da55e",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.15")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.16")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(
@@ -1212,7 +1213,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
         self.assertTrue(all(f"feature:chriz-bg-rebalance:component-{id_}" not in features for id_ in (420, 421)))
         run = next(run for run in collection["runs"] if run["run_id"] == "chriz-bg-rebalance-bg2")
         self.assertEqual(run["phase"], "post-eet-end")
-        self.assertEqual(run["components"][-25:], [408, 302, 410, 411, 420, 421, 303, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371])
+        self.assertEqual(run["components"][-26:], [408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371])
 
     def test_shifted_dialogue_is_optional_and_requires_either_kit_without_eeex(self) -> None:
         collection = tomllib.loads((self.root / "manifest/collection.toml").read_text(encoding="utf-8"))

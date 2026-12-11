@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.16"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-12T01:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.15"
+
+[[changes]]
+id = "dec12-rebalance-0817-aoe-rider-and-arow06"
+title = "AoE & Scorcher ranged on-hit rider fix (304) and tactical 3d6 Arrows of Detonation (371)"
+summary = "Pins BG Rebalance v0.8.17 (was v0.8.16): adds default non-EEex component 304 (isolating AoE/Scorcher ranged projectiles such as Arrows of Detonation, Jan's Frag Grenades, Scorcher & Flasher bolts, and Fire Bullets via single-target delivery + op146 blast subspell so shooter on-hit riders like Assassin Poison Weapon stay single-target), and reworks component 371 Arrows of Detonation into scarce, non-magical hit-only 12-ft 3d6 fire-blast arrows (Save vs. Breath for half, spell power 3 blocked by Minor Globe)."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.17",
+  "feature:feature:chriz-bg-rebalance:component-304",
+  "feature:feature:chriz-bg-rebalance:component-371",
+  "run:chriz-bg-rebalance-bg2",
+]

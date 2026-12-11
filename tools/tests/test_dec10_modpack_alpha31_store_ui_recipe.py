@@ -95,7 +95,7 @@ class Dec10ModpackAlpha31StoreUiTests(unittest.TestCase):
 
     def test_bg_0_1_13_and_iwd_0_1_38_ledgers_and_hotpatch_base(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.13", "0.1.14", "0.1.15"))
+        self.assertIn(bg_release["version"], ("0.1.13", "0.1.14", "0.1.15", "0.1.16"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.13/ledger.toml")
         self.assertEqual((bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]), ("chriz-bg-collection", "0.1.13", "0.1.12"))
         self.assertEqual(
@@ -107,9 +107,9 @@ class Dec10ModpackAlpha31StoreUiTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.38", "0.1.39", "0.1.40", "0.1.41"))
+        self.assertIn(iwd_release["version"], ("0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.31", "0.1.32", "0.1.33", "0.1.34"))
+        self.assertIn(tauri_iwd["version"], ("0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.38/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.38", "0.1.37"))
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}

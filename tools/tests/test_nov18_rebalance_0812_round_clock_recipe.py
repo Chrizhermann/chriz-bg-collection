@@ -51,13 +51,13 @@ class RoundClockIntakeTests(unittest.TestCase):
         for profile in PROFILES:
             with self.subTest(profile=profile):
                 mod = load(f"{profile}/mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], f"{MOD}-0.8.16")
+                self.assertEqual(mod["artifact_id"], f"{MOD}-0.8.17")
                 entries = {c["id"]: c["name"] for c in mod["components"]}
                 self.assertEqual(entries[361], MENU_NAME)
                 if profile == IWD:
                     self.assertFalse((ROOT / profile / f"artifacts/{PIN}.toml").exists())
-                    self.assertTrue((ROOT / profile / f"artifacts/{MOD}-0.8.16.toml").is_file())
-                    self.assertEqual(set(entries), {303, 361})
+                    self.assertTrue((ROOT / profile / f"artifacts/{MOD}-0.8.17.toml").is_file())
+                    self.assertEqual(set(entries), {303, 304, 361})
                     continue
                 artifact = load(f"{profile}/artifacts/{PIN}.toml")
                 self.assertEqual(artifact, load(f"manifest/artifacts/{PIN}.toml"))
@@ -87,7 +87,7 @@ class RoundClockIntakeTests(unittest.TestCase):
                 preset = load(f"{profile}/presets/chris-recommended.toml").get("selections", {})
                 if profile == IWD:
                     self.assertEqual(run["run_id"], f"{MOD}-main")
-                    self.assertEqual(run["components"], [303, 361])
+                    self.assertEqual(run["components"], [303, 304, 361])
                     order = [r["run_id"] for r in collection["runs"]]
                     index = order.index(run["run_id"])
                     self.assertEqual(order[index - 1:index + 2],
@@ -114,7 +114,7 @@ class RoundClockIntakeTests(unittest.TestCase):
     def test_source_register_and_bg_pin_list_move_on_after_round_clock(self):
         source = next(row for row in (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
                       if row.startswith("CHRIZ-BG-REBALANCE\t")).split("\t")
-        self.assertEqual(source[3], "v0.8.15")
+        self.assertEqual(source[3], "v0.8.17")
         pins = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         self.assertNotIn(f"| CHRIZ-BG-REBALANCE | 0.8.12 | `{MOD}` |", pins)
 
@@ -154,7 +154,7 @@ class RoundClockIntakeTests(unittest.TestCase):
         behavior, rest = current.split("### Changed behavior\n", 1)[1].split("### Mod versions\n", 1)
         versions, notes = rest.split("### Notes for the release integrator\n", 1)
         self.assertIn("**Round Clock** (BG Rebalance component 361, Default, requires EEex)", behavior)
-        self.assertIn("- BG Rebalance v0.8.16 (was v0.8.15;", versions)
+        self.assertIn("- BG Rebalance v0.8.17 (was v0.8.16;", versions)
         self.assertIn(f"manifest/evidence/release-intake-20261118-{MOD}-chriz-easy-bg-chriz-easy-iwd.toml", notes)
         self.assertIn(f"artifact:{PIN}", notes)
         self.assertIn(f"feature:{FEATURE}", notes)

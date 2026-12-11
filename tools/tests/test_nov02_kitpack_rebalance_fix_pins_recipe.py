@@ -60,7 +60,7 @@ PINS = {
         "sha256": "da03fe9e2a36f5af155311197e68d6f82ead270426015363fa161ad56e8ea6f2",
         # November 18 moves to v0.8.12 (Round Clock); November 29 moves to v0.8.13 (102);
         # November 30 moves to v0.8.14 (303); December 4 moves to v0.8.15 (Wave 1).
-        "successor": "chriz-bg-rebalance-0.8.16",
+        "successor": "chriz-bg-rebalance-0.8.17",
     },
 }
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"
@@ -175,6 +175,7 @@ class Nov02FixPinsTests(unittest.TestCase):
                         native = [*native, 361, 370, 371]
                         native.insert(native.index(101) + 1, 102)
                         native.insert(native.index(421) + 1, 303)
+                        native.insert(native.index(303) + 1, 304)
                         idx_220 = native.index(220)
                         native[idx_220 + 1:idx_220 + 1] = [221, 225, 226, 227, 228, 229]
                     self.assertTrue({component["id"] for component in mod["components"]} <= set(native), mod_id)
