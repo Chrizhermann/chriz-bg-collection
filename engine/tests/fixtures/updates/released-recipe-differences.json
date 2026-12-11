@@ -645,7 +645,7 @@
   {
     "version": "0.1.15",
     "from_commit": "e5d45a7",
-    "to_commit": "0000000",
+    "to_commit": "7e4f1d6",
     "subjects": [
       "artifact:buffbot-1.17.1",
       "artifact:chriz-bg-modpack-0.2.0-alpha.32",
