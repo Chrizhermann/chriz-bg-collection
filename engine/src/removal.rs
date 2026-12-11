@@ -115,26 +115,25 @@ fn preview_with(
         directory_identity: None,
         protected_paths: vec![app_data.to_path_buf()],
     };
-    reject_broad_root(root)?;
-    // The root itself may have been replaced by a link; it is inspected below without being
-    // followed, and such a folder is never deleted.
-    direct_ancestors(root.parent().unwrap_or(root))?;
-    for other in installs
+    let other_save_roots: Vec<&Path> = installs
         .iter()
-        .map(|card| (&card.record.install_id, &card.record.managed_root))
-        .chain(
-            campaigns
-                .iter()
-                .map(|card| (&card.record.install_id, &card.record.managed_root)),
-        )
-    {
-        if other.0 != install_id && overlap(root, other.1) {
-            return Err(failure("Another installation overlaps this folder."));
-        }
-    }
+        .filter(|card| card.record.install_id != install_id)
+        .map(|card| card.record.managed_save_root.as_path())
+        .collect();
+    reject_broad_root(root)?;
+    // Inspect the target path first: a missing root only forgets its entry, and a path that is
+    // no longer a plain direct folder (including under a linked/non-dir ancestor) is only unlisted
+    // without touching disk.
     match fs::symlink_metadata(root) {
         Err(error) if error.kind() == io::ErrorKind::NotFound => {
-            return Ok(with_unused_profile(plan))
+            return Ok(with_unused_profile(plan, &other_save_roots))
+        }
+        Err(error) if error.kind() == io::ErrorKind::NotADirectory => {
+            return Ok(unlisted(
+                plan,
+                None,
+                "Its location is no longer a plain folder.",
+            ));
         }
         Err(error) => return Err(io_at(root, error)),
         Ok(metadata) if !metadata.is_dir() || crate::reparse::metadata_is_link(root, &metadata) => {
@@ -145,6 +144,13 @@ fn preview_with(
             ));
         }
         Ok(_) => {}
+    }
+    if direct_ancestors(root.parent().unwrap_or(root)).is_err() {
+        return Ok(unlisted(
+            plan,
+            None,
+            "Its location is no longer a plain folder.",
+        ));
     }
     let canonical = crate::reparse::canonicalize_flexible(root).map_err(|e| io_at(root, e))?;
     if !crate::reparse::same_windows_path(&canonical, root) {
@@ -262,6 +268,26 @@ fn preview_with(
             }
         }
     }
+    for (other_id, other_root) in installs
+        .iter()
+        .map(|card| (&card.record.install_id, &card.record.managed_root))
+        .chain(
+            campaigns
+                .iter()
+                .map(|card| (&card.record.install_id, &card.record.managed_root)),
+        )
+    {
+        if other_id != install_id
+            && overlap(root, other_root)
+            && !crate::reparse::same_windows_path(root, other_root)
+            && !matches!(
+                fs::symlink_metadata(other_root),
+                Err(error) if error.kind() == io::ErrorKind::NotFound
+            )
+        {
+            return Err(failure("Another installation overlaps this folder."));
+        }
+    }
     if let Some(save) = &plan.preserved_save_path {
         plan.protected_paths.push(save.clone());
     }
@@ -285,7 +311,7 @@ fn preview_with(
     Ok(if interrupted {
         plan
     } else {
-        with_unused_profile(plan)
+        with_unused_profile(plan, &other_save_roots)
     })
 }
 
@@ -382,11 +408,11 @@ fn unlisted(mut plan: RemovalPlan, directory_identity: Option<u64>, reason: &str
 
 /// Names the plan's saved-game profile as unused instead of kept when the game never used it,
 /// so that removal deletes it too.
-fn with_unused_profile(mut plan: RemovalPlan) -> RemovalPlan {
+fn with_unused_profile(mut plan: RemovalPlan, other_save_roots: &[&Path]) -> RemovalPlan {
     if plan
         .preserved_save_path
         .as_deref()
-        .is_some_and(|profile| unused_profile(profile, &plan))
+        .is_some_and(|profile| unused_profile(profile, &plan, other_save_roots))
     {
         plan.unused_save_path = plan.preserved_save_path.take();
     }
@@ -397,7 +423,13 @@ fn with_unused_profile(mut plan: RemovalPlan) -> RemovalPlan {
 /// installation `plan` removes, or nothing at all, as an interrupted reservation or removal leaves
 /// it. The game writes its settings there when it first starts, so it never used such a profile.
 /// It is read through handles without following a link; a profile that cannot be read is kept.
-fn unused_profile(profile: &Path, plan: &RemovalPlan) -> bool {
+fn unused_profile(profile: &Path, plan: &RemovalPlan, other_save_roots: &[&Path]) -> bool {
+    if other_save_roots
+        .iter()
+        .any(|other| crate::reparse::same_windows_path(other, profile))
+    {
+        return false;
+    }
     let Ok(folder) = HeldFolder::open(profile, []) else {
         return false;
     };
@@ -704,7 +736,7 @@ fn remove_tree(
     .map_err(entry_failure)?;
     let path = root.path().to_path_buf();
     before_remove(&path).map_err(|e| io_at(&path, e))?;
-    root.remove().map_err(|e| io_at(&path, e))
+    root.remove_even_if_read_only().map_err(|e| io_at(&path, e))
 }
 
 #[cfg(test)]
@@ -1940,5 +1972,174 @@ mod tests {
         let plan2 = preview(&f2.app, "fixture-removal").unwrap();
         assert!(run(&f2, &plan2).is_err());
         assert_eq!(fs::read(&external).unwrap(), b"do not touch");
+    }
+
+    fn create_and_publish_campaign(f: &Fixture, install_id: &str, root: &Path) {
+        fs::create_dir_all(root.join("game")).unwrap();
+        fs::write(root.join("game/game.exe"), format!("fixture-{install_id}")).unwrap();
+        let payload = serde_json::to_vec(&serde_json::json!({
+            "display_name": format!("Fixture {install_id}"),
+            "bg1": {"root": f.source},
+            "bg2": {"root": f.source}
+        }))
+        .unwrap();
+        let selection = NormalizedSelection {
+            platform: "windows".into(),
+            features: BTreeMap::new(),
+            inputs: BTreeMap::new(),
+        };
+        let created = CampaignCreated {
+            install_id: install_id.into(),
+            attempt_id: format!("attempt-{install_id}"),
+            managed_root: root.to_path_buf(),
+            cache_root: f.cache.clone(),
+            recipe_payload_sha256: sha256_bytes(&payload),
+            recipe_payload: payload,
+            recipe_envelope: vec![],
+            recipe_envelope_sha256: sha256_bytes(&[]),
+            selection_sha256: selection_digest(&selection).unwrap(),
+            normalized_selection: selection,
+            plan_sha256: plan_digest(&InstallPlan { runs: vec![] }).unwrap(),
+            source_games: SourceGameFingerprints {
+                bg1: Some("11".repeat(32)),
+                bg2: "22".repeat(32),
+                standalone_role: None,
+            },
+            artifact_identities: vec![],
+            tool_identities: vec![],
+            staged_bg1: Some(root.join("bg1")),
+            staged_bg2: root.join("game"),
+        };
+        SessionStore::create(root, SessionEvent::Created(Box::new(created.clone()))).unwrap();
+        ManagedInstallRegistry::open_or_create(&f.app)
+            .unwrap()
+            .publish_campaign(&created)
+            .unwrap();
+    }
+
+    #[test]
+    fn stale_entry_sharing_folder_with_newer_installation_is_unlisted_without_touching_new_install()
+    {
+        let f = fixture();
+        fs::remove_dir_all(&f.root).unwrap();
+        create_and_publish_campaign(&f, "new-install", &f.root);
+
+        let old_plan = preview(&f.app, "fixture-removal").unwrap();
+        assert_eq!(old_plan.action, RemovalAction::Unlist);
+        assert_eq!(
+            old_plan.reason.as_deref(),
+            Some("Its CEBG install records belong to a different installation.")
+        );
+        run(&f, &old_plan).unwrap();
+
+        assert!(f.root.join("game/game.exe").is_file());
+        assert!(f.root.join(".chriz/ledger/0000000000.json").is_file());
+        assert_eq!(registered_campaigns(&f), 1);
+        let new_plan = preview(&f.app, "new-install").unwrap();
+        assert_eq!(new_plan.action, RemovalAction::Delete);
+    }
+
+    #[test]
+    fn proven_installation_can_be_deleted_even_when_stale_entry_still_names_same_folder() {
+        let f = fixture();
+        fs::remove_dir_all(&f.root).unwrap();
+        create_and_publish_campaign(&f, "new-install", &f.root);
+
+        let new_plan = preview(&f.app, "new-install").unwrap();
+        assert_eq!(new_plan.action, RemovalAction::Delete);
+        run(&f, &new_plan).unwrap();
+        assert!(!f.root.exists());
+        assert_eq!(registered_campaigns(&f), 1);
+
+        let old_plan = preview(&f.app, "fixture-removal").unwrap();
+        assert_eq!(old_plan.action, RemovalAction::Forget);
+        run(&f, &old_plan).unwrap();
+        assert_eq!(registered_campaigns(&f), 0);
+    }
+
+    #[test]
+    fn multiple_missing_installations_at_same_or_nested_paths_can_all_be_forgotten() {
+        let f = fixture();
+        let nested = f.root.join("nested");
+        create_and_publish_campaign(&f, "nested-install", &nested);
+        let shared_app = ManagedInstallRegistry::open_or_create(&f.app).unwrap();
+        let copy_record = ManagedInstallRegistry::open_or_create(&f.app)
+            .unwrap()
+            .list_campaigns()
+            .unwrap()
+            .into_iter()
+            .find(|c| c.record.install_id == "fixture-removal")
+            .unwrap()
+            .record;
+        let mut second_same_root = copy_record;
+        second_same_root.install_id = "second-same-root".into();
+        let second_path = f.app.join("managed-campaigns/second-same-root.json");
+        fs::write(
+            &second_path,
+            serde_json::to_vec_pretty(&second_same_root).unwrap(),
+        )
+        .unwrap();
+        drop(shared_app);
+
+        fs::remove_dir_all(&f.root).unwrap();
+        assert_eq!(registered_campaigns(&f), 3);
+
+        for id in ["fixture-removal", "second-same-root", "nested-install"] {
+            let plan = preview(&f.app, id).unwrap();
+            assert_eq!(plan.action, RemovalAction::Forget, "{id}");
+            run(&f, &plan).unwrap();
+        }
+        assert_eq!(registered_campaigns(&f), 0);
+    }
+
+    #[test]
+    fn deleting_proven_parent_or_child_refuses_when_nested_other_installation_folder_exists() {
+        let f = fixture();
+        let nested = f.root.join("nested");
+        create_and_publish_campaign(&f, "nested-install", &nested);
+
+        let err = preview(&f.app, "fixture-removal").unwrap_err();
+        assert!(
+            err.to_string()
+                .contains("Another installation overlaps this folder."),
+            "{err}"
+        );
+        let child_err = preview(&f.app, "nested-install").unwrap_err();
+        assert!(
+            child_err
+                .to_string()
+                .contains("Another installation overlaps this folder."),
+            "{child_err}"
+        );
+
+        // Once the nested folder is gone on disk, deleting the proven parent succeeds.
+        fs::remove_dir_all(&nested).unwrap();
+        let parent_plan = preview(&f.app, "fixture-removal").unwrap();
+        assert_eq!(parent_plan.action, RemovalAction::Delete);
+        run(&f, &parent_plan).unwrap();
+        assert!(!f.root.exists());
+
+        let forget_nested = preview(&f.app, "nested-install").unwrap();
+        assert_eq!(forget_nested.action, RemovalAction::Forget);
+        run(&f, &forget_nested).unwrap();
+        assert_eq!(registered_campaigns(&f), 0);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn read_only_installation_root_and_subfolders_are_deleted() {
+        let f = fixture();
+        for dir in [&f.root.join("game"), &f.root.join(".chriz"), &f.root] {
+            let mut permissions = fs::metadata(dir).unwrap().permissions();
+            permissions.set_readonly(true);
+            fs::set_permissions(dir, permissions).unwrap();
+        }
+
+        let plan = preview(&f.app, "fixture-removal").unwrap();
+        assert_eq!(plan.action, RemovalAction::Delete);
+        run(&f, &plan).unwrap();
+
+        assert!(!f.root.exists());
+        assert_eq!(registered_campaigns(&f), 0);
     }
 }

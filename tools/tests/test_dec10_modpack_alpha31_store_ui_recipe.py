@@ -109,7 +109,7 @@ class Dec10ModpackAlpha31StoreUiTests(unittest.TestCase):
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
         self.assertIn(iwd_release["version"], ("0.1.38", "0.1.39", "0.1.40", "0.1.41"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.31", "0.1.32", "0.1.33"))
+        self.assertIn(tauri_iwd["version"], ("0.1.31", "0.1.32", "0.1.33", "0.1.34"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.38/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.38", "0.1.37"))
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
