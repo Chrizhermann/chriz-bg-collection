@@ -2,6 +2,29 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 12 — AoE/Scorcher Ranged On-Hit Rider Isolation & Tactical Hit-Only Arrows of Detonation (`BG Rebalance v0.8.17`), `Chriz Easy BG 0.1.20` (`0.1.16`) & `Chriz Easy IWD 0.1.35` (`0.1.42`) released
+
+Published from [main at a839dd07](https://github.com/Chrizhermann/chriz-bg-collection/commit/a839dd070820357ee5235b61706074bc826fca58)
+after [PR #216](https://github.com/Chrizhermann/chriz-bg-collection/pull/216) (`b4655d21` + `fc6a377e`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.20`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.20)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.35`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.35)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`644de3bb`](https://github.com/Chrizhermann/chriz-easy-bg/commit/644de3bb04a1e207fca85a74d775e9a55603da23) and
+[`e6aa6714`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/e6aa671441aa86d6aae00117b5f0beaf2280d9bb)),
+and website [PR #149](https://github.com/Chrizhermann/twitch-setup-chriz/pull/149) (`525b5781`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **`BG Rebalance v0.8.17` (Component `304` + reworked `371`):**
+  - **Component `304` (default non-EEex right after `303` in both BG & IWD):** Isolates AoE and Scorcher ranged on-hit riders (`op146` subspell indirection, including `FRAG01`/`SECRET03` and `FLAM01`/`SECRET04`) so shooter on-hit effects stay single-target instead of spreading across splash areas.
+  - **Component `371` (`Arrows of Detonation`, Option A in BG):** Single-target non-magical arrow delivery triggering a 12-ft `3d6` Fire subspell only on a real hit (Save vs. Breath for half, Spell Power `3` blocked by *Minor Globe of Invulnerability*, keeping Assassin *Poison Weapon* / bow riders single-target), scarce at `400 gp` across limited stores, capped chests (`5`), elite archers (`1–2` droppable), and rare high-tier treasure. Verified in live quiet lab (`BuffBot-Dev`).
+- **Chriz Easy BG 0.1.20** bundles collection **0.1.16** (`492 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.20_x64-setup.exe` (`7,335,938` bytes, SHA-256 `a7d828dd188a0fc4726b739d9985e38f8d89f3f9a050a14b700a8ca0bd1c1873`), `latest.json` (`1,018` bytes, SHA-256 `48fe11220a83d0d3df9d0e15e88ba3ff72e9086789947f0f5e963f76895a58c7`).
+  See [package acceptance](package-acceptance-0.1.20-2026-12-12.md) and [release notes](release-notes-0.1.20.md).
+- **Chriz Easy IWD 0.1.35** bundles collection **0.1.42** (`iwd-0.1.42` hotpatch base `3edd055f818db00badee0bafb06bf28fc0c12428ac8651c2cc02db8b883a0ce0`, `158 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.35_x64-setup.exe` (`7,247,767` bytes, SHA-256 `6e115c98e90e3acc403d975a267314f2e9f8313df5561c47ca7a1b690b9e8bf4`), `latest.json` (`950` bytes, SHA-256 `4bffcad787af58cb42d803f94034161042db784f2275d0721b353a6ce8a65c2b`).
+  See [package acceptance](package-acceptance-iwd-0.1.35-2026-12-12.md) and [release notes](release-notes-iwd-0.1.35.md).
+
 ## December 11 — Stale & Read-Only Installation Removal Fixes, `Chriz Easy BG 0.1.19` (`0.1.15`) & `Chriz Easy IWD 0.1.34` (`0.1.41`) released
 
 Published from [main at 60489e63](https://github.com/Chrizhermann/chriz-bg-collection/commit/60489e63cb55767874258b4e3866c5425c6df135)
