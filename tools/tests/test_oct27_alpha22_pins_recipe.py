@@ -278,9 +278,10 @@ REBALANCE_COMMIT = "43b8811abe04ad71575c89d5589866919801bdff"
 # intake replaces v0.8.8 with v0.8.9, the November 3 intake v0.8.9 with v0.8.10, and the
 # November 8 intake v0.8.10 with v0.8.11; none changes a component.
 # November 18 adds Round Clock after 360; November 29 (v0.8.13) adds 102; November 30 (v0.8.14) adds 303;
-# December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371).
-REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.16"
-REBALANCE_LATER = {102, 221, 225, 226, 227, 228, 229, 303, 410, 411, 361, 370, 371}
+# December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371);
+# December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304.
+REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.17"
+REBALANCE_LATER = {102, 221, 225, 226, 227, 228, 229, 303, 304, 410, 411, 361, 370, 371}
 CLOCKS_TITLE = "True Time Stop – fair Haste & Slow"
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"
 CLOCKS = "feature:chriz-bg-rebalance:component-360"

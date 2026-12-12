@@ -160,7 +160,8 @@ class CatalogParserTests(unittest.TestCase):
         # December 4: BG Rebalance v0.8.15 adds Challenge Mode Wave 1 (7 defaults, 1 optional Challenge Mode).
         # December 9: Modpack alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
         # December 10: Modpack alpha.32 adds default Default UI Search Bars 706 (EEex).
-        self.assertEqual(len(rows), 1_383)
+        # December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
+        self.assertEqual(len(rows), 1_384)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -236,7 +237,8 @@ class CatalogParserTests(unittest.TestCase):
                 # December 4: Chriz Object Pool 0 is a default.
                 # December 4: Rebalance 221, 225-229, 371 are defaults.
                 # December 10: Modpack 706 (Default UI Search Bars) is a default.
-                Decision.DEFAULT: 359,
+                # December 12: Rebalance 304 (AoE/Scorcher on-hit rider fix) is a default.
+                Decision.DEFAULT: 360,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 # December 9: Modpack 705 (Infinity UI++ frame throttle) joins mandatory (needs EEex + Infinity UI++).
                 Decision.MANDATORY: 155,
@@ -487,9 +489,10 @@ default = "none"
         # December 4: BG Rebalance 221, 225-229, 370, 371 map to one feature each.
         # December 9: Modpack 705 maps to one feature.
         # December 10: Modpack 706 maps to one feature.
-        self.assertEqual(result.mapped_rows, 1_383)
+        # December 12: Rebalance 304 maps to one feature.
+        self.assertEqual(result.mapped_rows, 1_384)
         self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 856)
+        self.assertEqual(result.feature_rows + result.omission_rows, 857)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -503,7 +506,7 @@ default = "none"
         self.assertEqual(result.choice_groups, 88)
         self.assertEqual(result.optional_none_groups, 33)
         self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1383", coverage_report(rows, result))
+        self.assertIn("rows=1384", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]

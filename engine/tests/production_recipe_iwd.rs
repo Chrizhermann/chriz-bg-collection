@@ -176,7 +176,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-rebalance-main",
         "chriz-bg-rebalance",
         Phase::Main,
-        &[303, 361],
+        &[303, 304, 361],
     ),
     (
         "chriz-bg-modpack-main",
@@ -234,7 +234,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-rebalance",
-        "chriz-bg-rebalance-0.8.16",
+        "chriz-bg-rebalance-0.8.17",
         "setup-chriz-bg-rebalance.tp2",
     ),
     (
@@ -430,14 +430,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "dfa2a69df8a4c4d804bff6f74142d551b246f9e7ea2de397e0aa3940ec292039",
     },
     Pin {
-        id: "chriz-bg-rebalance-0.8.16",
-        version: "0.8.16",
+        id: "chriz-bg-rebalance-0.8.17",
+        version: "0.8.17",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.16/chriz-bg-rebalance-v0.8.16-windows.zip",
-        reference: "v0.8.16",
-        filename: "chriz-bg-rebalance-v0.8.16-windows.zip",
-        length: 1_872_489,
-        sha256: "62b7b7aeed973dd2159a5cc01b950e5308f7ff99dee99ac25d6bd7b1dba8343a",
+        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.17/chriz-bg-rebalance-v0.8.17-windows.zip",
+        reference: "v0.8.17",
+        filename: "chriz-bg-rebalance-v0.8.17-windows.zip",
+        length: 1_878_758,
+        sha256: "c7fbe10c66cbde6290196c6e5d7e9f61ca20508c6c5d317ec2b4cf11903da55e",
     },
     Pin {
         id: "chriz-iwd-encounters-0.3.7",
@@ -903,7 +903,7 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("chriz-multiplayer-fix-main", &[0, 1]),
     ("chriz-iwd-party-dialog-main", &[0]),
     ("chriz-iwd-party-ai-main", &[0]),
-    ("chriz-bg-rebalance-main", &[303, 361]),
+    ("chriz-bg-rebalance-main", &[303, 304, 361]),
     (
         "chriz-bg-modpack-main",
         &[470, 690, 701, 702, 703, 704, 706],
@@ -928,7 +928,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 350);
+    assert_eq!(manifest.collection.features.len(), 351);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1210,7 +1210,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 157);
+    assert_eq!(components, 158);
 }
 
 #[test]
@@ -1884,7 +1884,10 @@ fn round_clock_is_the_only_rebalance_component_and_needs_eeex() {
     assert_eq!(parent.decision, Decision::Default);
     assert_eq!(parent.readiness, Readiness::Ready);
     assert!(parent.selected);
-    assert_eq!(evaluation.plan.components_for(run), Some(&[303, 361][..]));
+    assert_eq!(
+        evaluation.plan.components_for(run),
+        Some(&[303, 304, 361][..])
+    );
 
     let mut disabled_rebalance = Selection::defaults("windows");
     disabled_rebalance.set_feature("mod:chriz-bg-rebalance", false);
@@ -1894,7 +1897,7 @@ fn round_clock_is_the_only_rebalance_component_and_needs_eeex() {
     let mut disabled_eeex = Selection::defaults("windows");
     disabled_eeex.set_feature("mod:eeex", false);
     let changed_eeex = evaluate(&manifest, &disabled_eeex).unwrap();
-    assert_eq!(changed_eeex.plan.components_for(run), Some(&[303][..]));
+    assert_eq!(changed_eeex.plan.components_for(run), Some(&[303, 304][..]));
 }
 
 #[test]

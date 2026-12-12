@@ -652,5 +652,16 @@
       "feature:feature:chriz-bg-modpack:component-706",
       "run:chriz-bg-modpack-scrolls-bg2"
     ]
+  },
+  {
+    "version": "0.1.16",
+    "from_commit": "7e4f1d6",
+    "to_commit": "b4655d2",
+    "subjects": [
+      "artifact:chriz-bg-rebalance-0.8.17",
+      "feature:feature:chriz-bg-rebalance:component-304",
+      "feature:feature:chriz-bg-rebalance:component-371",
+      "run:chriz-bg-rebalance-bg2"
+    ]
   }
 ]

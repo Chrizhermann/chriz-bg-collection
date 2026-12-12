@@ -132,6 +132,8 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
                         self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-modpack-0.2.0-alpha.31", "chriz-bg-modpack-0.2.0-alpha.32"))
                     elif mod_id == "buffbot":
                         self.assertIn(mod["artifact_id"], (spec["pin"], "buffbot-1.17.0", "buffbot-1.17.1"))
+                    elif mod_id == "chriz-bg-rebalance":
+                        self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-rebalance-0.8.17"))
                     else:
                         self.assertEqual(mod["artifact_id"], spec["pin"])
                     if mod["artifact_id"] == spec["pin"] or not is_iwd:
@@ -166,7 +168,7 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
 
     def test_bg_0_1_12_and_iwd_0_1_37_ledgers_and_hotpatch_base(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.12", "0.1.13", "0.1.14", "0.1.15"))
+        self.assertIn(bg_release["version"], ("0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.12/ledger.toml")
         self.assertEqual((bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]), ("chriz-bg-collection", "0.1.12", "0.1.11"))
         self.assertEqual(
@@ -181,9 +183,9 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41"))
+        self.assertIn(iwd_release["version"], ("0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"))
+        self.assertIn(tauri_iwd["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.37/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.37", "0.1.36"))
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
@@ -207,10 +209,13 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
             }
             modpack_active = _load(ROOT / "manifest/mods/chriz-bg-modpack.toml")["artifact_id"] == PINS["chriz-bg-modpack"]["pin"]
             buffbot_active = _load(ROOT / "manifest/mods/buffbot.toml")["artifact_id"] == PINS["buffbot"]["pin"]
+            rebalance_active = _load(ROOT / "manifest/mods/chriz-bg-rebalance.toml")["artifact_id"] == PINS["chriz-bg-rebalance"]["pin"]
             for mod_id, spec in PINS.items():
                 if mod_id == "chriz-bg-modpack" and not modpack_active:
                     continue
                 if mod_id == "buffbot" and not buffbot_active:
+                    continue
+                if mod_id == "chriz-bg-rebalance" and not rebalance_active:
                     continue
                 targets = (spec["iwd_run"],) if rel_path.startswith(IWD_PROFILE) else spec["bg_runs"]
                 for run_id in targets:

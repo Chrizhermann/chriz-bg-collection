@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.42"
+published_at = "2026-12-12T01:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.41"
+
+[[changes]]
+id = "dec12-rebalance-0817-aoe-rider-fix"
+title = "BG Rebalance v0.8.17: AoE & Scorcher ranged on-hit rider isolation (304)"
+summary = "Pins BG Rebalance v0.8.17 (was v0.8.16): adds default non-EEex component 304 right after 303, routing AoE and Scorcher ranged projectiles through single-target delivery and an op146 blast subspell so shooter on-hit riders such as Assassin Poison Weapon or weapon effects only apply to the direct target instead of broadcasting across the blast."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.16",
+  "artifact:chriz-bg-rebalance-0.8.17",
+  "feature:feature:chriz-bg-rebalance:component-304",
+  "feature:mod:chriz-bg-rebalance",
+  "run:chriz-bg-rebalance-main",
+]

@@ -1,5 +1,5 @@
 id = "chriz-bg-rebalance"
-artifact_id = "chriz-bg-rebalance-0.8.16"
+artifact_id = "chriz-bg-rebalance-0.8.17"
 name = "CHRIZ-BG-REBALANCE"
 tp2 = "setup-chriz-bg-rebalance.tp2"
 language = 0
@@ -155,6 +155,10 @@ id = 303
 name = "Fire Shield, Salamander & Elemental Transformation immunity to insect swarms (BG:EE / SoD / BG2:EE / EET / IWD:EE)"
 
 [[components]]
+id = 304
+name = "Fix AoE & Scorcher ranged weapon on-hit rider broadcast (Arrows of Detonation, Frag Grenades, Scorcher & Flasher bolts, Fire Bullets)"
+
+[[components]]
 id = 330
 name = "Potion uniqueness: all temporary potion types"
 
@@ -192,4 +196,4 @@ name = "Challenge Mode runtime rules: live-toggleable EEex Challenge Mode tab, t
 
 [[components]]
 id = 371
-name = "Challenge Mode arrow scarcity: remove Arrows of Detonation and make Arrows of Dispelling scarce, earned, and limited in shops"
+name = "Challenge Mode arrow rebalance & scarcity: tactical 3d6 Arrows of Detonation and scarce, earned Arrows of Dispelling"

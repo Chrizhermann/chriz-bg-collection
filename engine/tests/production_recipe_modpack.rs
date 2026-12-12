@@ -513,6 +513,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // December 4 adds Chriz Object Pool 0 (+1 -> 388).
     // December 4 adds BG Rebalance v0.8.15 Wave 1 defaults 221, 225-229, 371 (+7 -> 395).
     // December 10 adds Modpack alpha.32 default 706 Default UI Search Bars (+1 -> 396).
+    // December 12 adds BG Rebalance v0.8.17 default 304 AoE/Scorcher on-hit rider fix (+1 -> 397).
     assert_eq!(
         evaluation
             .plan
@@ -520,7 +521,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        396
+        397
     );
     let combat_qol = manifest
         .collection

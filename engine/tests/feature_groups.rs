@@ -538,9 +538,13 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Search Bars, conflicting with custom UIs); undoing that reproduces `buffbot_1170_digests`.
     // Pinned on December 11 to BuffBot v1.17.1 (keeping every component, order and selection);
     // restoring v1.17.0 reproduces `alpha32_digests`.
+    // Pinned on December 12 to BG Rebalance v0.8.17 (adding default non-EEex component 304 AoE
+    // & Scorcher on-hit rider fix after 303 and reworking 371 AROW06); undoing that reproduces
+    // `buffbot_1171_digests`.
     for (
         dir,
         current_digests,
+        buffbot_1171_digests,
         alpha32_digests,
         buffbot_1170_digests,
         alpha31_digests,
@@ -568,6 +572,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "7843317588813789238ca9b0963a7ee412a72b788b58723c3067d0a816575f0c",
+                "874c9a792950db919151ff5e50d21f3fdbb5ec2a568255a6b9b9f6a726f585de",
+                "714b8b57d2196d19bbb7c8907aa5cad7e9cb374a9c4a446e9ab39d1f71e0e183",
+            ],
             [
                 "234db392004c3ad68f4050c274e30583006b21eed8a7a176d86076ab9bf6093e",
                 "f2b7440dde2a5906b86e59e1d264464a07ed443806207b656e5f54b17e694545",
@@ -692,6 +701,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "c28bd8b5b63fab4d17331fe74939019d9598da89450fcef0b7462fcc58c87236",
+                "fba2a22279ccaaf3304244798c6fd518b2a1aa09e643a393cfa16c779d533c05",
+                "337c035e0a51829f173fc14ca5443858ee63f0d008a57247e931a1a38ba59101",
+            ],
             [
                 "f90168fed9fb6783527199338396adec0cc72ae40ad53412730c36c3ee5c66b9",
                 "8087fc5137ad4fafdd98658e9b2613c3fac0b6f23e7f8d4010944f1694ea50a1",
@@ -821,6 +835,53 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BG Rebalance v0.8.17 -> v0.8.16 (removing component 304 and restoring 371
+        // title/description) must reproduce `buffbot_1171_digests`.
+        let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+        assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.17");
+        rebalance.artifact_id = "chriz-bg-rebalance-0.8.16".to_owned();
+        let components_before = rebalance.components.len();
+        rebalance.components.retain(|component| component.id != 304);
+        assert_eq!(rebalance.components.len() + 1, components_before);
+        if let Some(comp_371) = rebalance.components.iter_mut().find(|c| c.id == 371) {
+            comp_371.name = "Challenge Mode arrow scarcity: remove Arrows of Detonation and make Arrows of Dispelling scarce, earned, and limited in shops".to_owned();
+        }
+        let rebalance_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
+            .unwrap();
+        let run_components_before = rebalance_run.components.len();
+        rebalance_run.components.retain(|id| *id != 304);
+        assert_eq!(rebalance_run.components.len() + 1, run_components_before);
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != "feature:chriz-bg-rebalance:component-304");
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        if let Some(feat_371) = manifest
+            .collection
+            .features
+            .iter_mut()
+            .find(|feature| feature.id == "feature:chriz-bg-rebalance:component-371")
+        {
+            feat_371.title = "Challenge Mode arrow scarcity".to_owned();
+            feat_371.description = "Removes Arrows of Detonation from shops, converts dungeon chest stacks and RNDMAGIC jackpots, marks enemy archer copies undroppable/unstealable, removes Arrows of Dispelling from general shops, and caps curated merchant stocks, archer drops, and dungeon containers.".to_owned();
+        }
+        let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+        assert!(recommended
+            .selections
+            .remove("feature:chriz-bg-rebalance:component-304")
+            .is_some());
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            buffbot_1171_digests,
+            "{dir} without BG Rebalance v0.8.17"
         );
 
         // Undoing BuffBot v1.17.1 -> v1.17.0 must reproduce `alpha32_digests`.
