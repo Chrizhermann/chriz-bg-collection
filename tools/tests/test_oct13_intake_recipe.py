@@ -231,12 +231,13 @@ class Oct13IntakeTests(unittest.TestCase):
                 "feature:chriz-bg-modpack:component-650",
                 "feature:chriz-bg-modpack:component-652",
             ])
-            self.assertEqual(group["members"][6:9], [
+            self.assertEqual(group["members"][6:10], [
                 "feature:chriz-bg-modpack:component-680",
                 "feature:chriz-bg-modpack:component-696",
                 "feature:chriz-bg-rebalance:component-370",
+                "feature:chriz-bg-rebalance:component-372",
             ])
-            self.assertEqual(group["members"][9:], ["feature:cdtweaks:component-2760"] if name == "curated" else [])
+            self.assertEqual(group["members"][10:], ["feature:cdtweaks:component-2760"] if name == "curated" else [])
 
     def test_release_gate_records_cover_only_what_the_default_selection_installs(self):
         for name, directory, collection, preset in self._each_profile():

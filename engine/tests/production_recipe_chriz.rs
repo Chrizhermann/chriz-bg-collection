@@ -43,6 +43,7 @@ const IMOEN_SOD_LEVEL_DUAL: &str = "feature:chriz-sod-remix:component-294";
 // v0.8.14 adds Fire Shield / Salamander & Elemental Transformation insect-swarm immunity 303 after 421 as a default.
 // v0.8.15 adds Challenge Mode Wave 1 defaults 221, 225-229 after 220 and 371 after 361, plus optional Challenge Mode EEex member 370.
 // v0.8.17 adds default non-EEex component 304 (AoE & Scorcher ranged on-hit rider fix) right after 303.
+// v0.8.18 adds optional Challenge Mode EEex member 372 (combat exit locks & dungeon pursuit) after 371.
 const BG_REBALANCE_COMPONENTS: &[u32] = &[
     100, 101, 102, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420,
     421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360, 361, 371,
@@ -50,7 +51,7 @@ const BG_REBALANCE_COMPONENTS: &[u32] = &[
 const BG_REBALANCE_RUN_COMPONENTS: &[u32] = &[
     100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408,
     302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331,
-    332, 340, 360, 361, 370, 371,
+    332, 340, 360, 361, 370, 371, 372,
 ];
 const TEMPUS_COMPONENTS: &[u32] = &[400, 401, 404, 405, 407, 408];
 
@@ -249,24 +250,24 @@ fn offers_imoen_in_shadows_of_amn_as_one_choice_with_the_vanilla_dual_by_default
 fn freezes_the_reviewed_bg_rebalance_release() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-rebalance"].artifact_id;
-    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.17");
+    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.18");
     let artifact = &manifest.artifacts[artifact_id];
-    assert_eq!(artifact.version, "0.8.17");
+    assert_eq!(artifact.version, "0.8.18");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.17/chriz-bg-rebalance-v0.8.17-windows.zip"
+        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.18/chriz-bg-rebalance-v0.8.18-windows.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.8.17");
+    assert_eq!(artifact.source.reference, "v0.8.18");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-rebalance-v0.8.17-windows.zip")
+        Some("chriz-bg-rebalance-v0.8.18-windows.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(1_878_758));
+    assert_eq!(artifact.source.expected_length, Some(1_896_550));
     assert_eq!(
         artifact.source.sha256,
-        "c7fbe10c66cbde6290196c6e5d7e9f61ca20508c6c5d317ec2b4cf11903da55e"
+        "00cd7519f901a41f00ac38934dbc60714bdf883865215c4ea7ccfceaec6716fe"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -495,6 +496,12 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
             (
                 "feature:chriz-bg-rebalance:component-371",
                 Decision::Default,
+                1
+            ),
+            // v0.8.18: Challenge Mode combat exit locks & dungeon pursuit 372 (optional, Challenge Mode member, EEex).
+            (
+                "feature:chriz-bg-rebalance:component-372",
+                Decision::Optional,
                 1
             ),
             // v0.8.8: Druid weapons 410 and Alaghor of Clangeddin weapons 411 (Christopher,

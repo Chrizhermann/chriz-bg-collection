@@ -113,7 +113,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         import json
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41", "0.1.42"))
+        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.39/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -127,7 +127,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
             "bf5bea64ac0052a7d4499800a60f9a94e83f61501a66ba63fcfb7485622a2bc8",
         )
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15", "0.1.16"))
+        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15", "0.1.16", "0.1.17"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.14/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),

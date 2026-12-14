@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.17"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-15T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.16"
+
+[[changes]]
+id = "dec15-rebalance-0818-combat-exit-locks-372"
+title = "Challenge Mode combat exit locks & dungeon pursuit (372)"
+summary = "Pins BG Rebalance v0.8.18 (was v0.8.17): adds standalone optional Challenge Mode EEex component 372 (Rule #24: seals verified BG1/SoD/BG2/ToB boss arenas including Type-1 script portals until 0 hostiles remain, locks core dungeon exits for 1 round during active contact without unseen-wing softlocks, binds open exits for 1 round after offensive actions or until incoming hostile projectiles land without resetting combat, and enables curated native 0x200 door pursuit while keeping peaceful towns and dragon lairs blocked) and integrates live DungeonPursuit control into component 370."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.18",
+  "feature:feature:chriz-bg-rebalance:component-372",
+  "run:chriz-bg-rebalance-bg2",
+]

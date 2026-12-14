@@ -43,8 +43,8 @@ TAG_COMMIT = "92479d1baa83e8b0780b7dfc3009dc8820478cc6"
 # November 18 appends Round Clock 361; November 29 (v0.8.13) appends Ducal Palace Coronation 102;
 # November 30 (v0.8.14) appends Fire Shield / Salamander insect-swarm immunity 303;
 # December 4 (v0.8.15) appends Challenge Mode Wave 1 (221, 225-229, 370, 371).
-SUCCESSOR = "chriz-bg-rebalance-0.8.17"
-SUCCESSOR_TAG = "v0.8.17"
+SUCCESSOR = "chriz-bg-rebalance-0.8.18"
+SUCCESSOR_TAG = "v0.8.18"
 RELEASED_010_TAG = "v0.8.9"
 RUN = "chriz-bg-rebalance-bg2"
 EEEX_RUN = "eeex-bg2"
@@ -226,7 +226,7 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
             self.assertFalse(set(NEW.values()) & set(group["members"]))
 
     def test_the_rebalance_run_follows_the_tp2_after_the_kitpack_yeslick_and_eeex(self):
-        native = [*self.record["native_components"], 361, 370, 371]
+        native = [*self.record["native_components"], 361, 370, 371, 372]
         native.insert(native.index(101) + 1, 102)
         native.insert(native.index(421) + 1, 303)
         native.insert(native.index(303) + 1, 304)
@@ -262,7 +262,7 @@ class Oct29RebalanceV088PinTests(unittest.TestCase):
     def test_catalog_and_changelog_name_the_pin_the_decision_and_the_order(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
         for component in NEW:
             self.assertEqual(rows[component].decision, Decision.DEFAULT)
         text = (ROOT / "docs/curation/components/CHRIZ-BG-REBALANCE.md").read_text(encoding="utf-8")
