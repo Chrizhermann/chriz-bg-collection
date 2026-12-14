@@ -311,7 +311,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
     def test_emotion_run_keeps_source_order_including_default_bard_ceilings(self):
         run_id = "chriz-bg-rebalance-bg2"
         self.assertEqual(self.runs[run_id]["components"],
-                         [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371])
+                         [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371, 372])
         for component in (420, 421):
             self.assertNotIn(f"feature:chriz-bg-rebalance:component-{component}", self.features)
             self.assertIn((run_id, component), self.selected())

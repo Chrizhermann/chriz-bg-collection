@@ -32,7 +32,7 @@ PIN = "chriz-bg-rebalance-0.8.10"
 PREVIOUS = "chriz-bg-rebalance-0.8.9"
 # November 18 appends Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102.
 # November 30 moves to v0.8.14 (303); December 4 moves to v0.8.15 (Wave 1).
-SUCCESSOR = "chriz-bg-rebalance-0.8.17"
+SUCCESSOR = "chriz-bg-rebalance-0.8.18"
 TAG = "v0.8.10"
 COMMIT = "cd0ffa2dfa9b42e432e1ef9f59751eaa19cf75e1"
 URL = ("https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.10/"
@@ -146,7 +146,7 @@ class Nov03RebalanceV0810PinTests(unittest.TestCase):
                              (ROOT / "manifest" / name).read_bytes())
 
     def test_components_order_and_recommended_stay_and_302_needs_no_spell_revisions(self):
-        native = [*self.record["native_components"], 361, 370, 371]
+        native = [*self.record["native_components"], 361, 370, 371, 372]
         idx_101 = native.index(101)
         native.insert(idx_101 + 1, 102)
         native.insert(native.index(421) + 1, 303)
@@ -181,7 +181,7 @@ class Nov03RebalanceV0810PinTests(unittest.TestCase):
     def test_catalog_pin_list_and_changelog_draft_name_the_pin(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
         self.assertEqual(rows[302].decision, Decision.DEFAULT)
         catalog = " ".join((ROOT / "docs/curation/components/CHRIZ-BG-REBALANCE.md")
                            .read_text(encoding="utf-8").split())

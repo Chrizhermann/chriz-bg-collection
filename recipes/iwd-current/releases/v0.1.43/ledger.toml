@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.43"
+published_at = "2026-12-15T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.42"
+
+[[changes]]
+id = "dec15-rebalance-0818-pin-sync"
+title = "BG Rebalance v0.8.18: shared release pin sync (IWD component set unchanged)"
+summary = "Pins BG Rebalance v0.8.18 (was v0.8.17) in step with Chriz Easy BG per our own-mod pin policy. New component 372 targets BG:EE/SoD/BG2:EE/EET only; Chriz Easy IWD keeps the exact same installed components (303, 304, and 361)."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.17",
+  "artifact:chriz-bg-rebalance-0.8.18",
+  "feature:mod:chriz-bg-rebalance",
+  "run:chriz-bg-rebalance-main",
+]

@@ -19,6 +19,8 @@ members = [
   "feature:chriz-bg-modpack:component-696",
   # Christopher, 2026-12-04: Challenge Mode Wave 1 adds live-toggleable EEex Challenge Mode runtime enforcement (Rebalance 370).
   "feature:chriz-bg-rebalance:component-370",
+  # Christopher, 2026-12-15: Challenge Mode Rule #24 adds standalone combat exit locks & dungeon pursuit (Rebalance 372).
+  "feature:chriz-bg-rebalance:component-372",
   "feature:cdtweaks:component-2760",
 ]
 # Christopher, 2026-10-14: Challenge Mode picks strict potion uniqueness (Rebalance 330);
@@ -444,7 +446,7 @@ args = []
 run_id = "chriz-bg-rebalance-bg2"
 mod_id = "chriz-bg-rebalance"
 phase = "post-eet-end"
-components = [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371]
+components = [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371, 372]
 args = []
 
 [[runs]]
@@ -5841,6 +5843,19 @@ decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 components = [{ run_id = "chriz-bg-rebalance-bg2", component = 371 }]
+
+[[features]]
+id = "feature:chriz-bg-rebalance:component-372"
+title = "Challenge Mode combat exit locks & dungeon pursuit"
+description = "Seals verified BG1, SoD, BG2, and ToB boss arenas (including script portals) until combat ends, locks core dungeon transitions for 1 round during active contact without softlocking unseen wings, holds open wilderness and building exits for 1 round after offensive actions or until incoming hostile projectiles land without resetting combat, and enables curated native door pursuit while keeping peaceful towns and dragon lairs blocked. Requires EEex."
+category = "rules"
+source_label = "BG Rebalance"
+group_label = "Challenge Mode"
+decision = "optional"
+readiness = "ready"
+parent = "mod:chriz-bg-rebalance"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-rebalance-bg2", component = 372 }]
 
 [[features]]
 id = "feature:chriz-bg-rebalance:component-410"

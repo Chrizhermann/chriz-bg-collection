@@ -83,10 +83,11 @@ SUCCESSORS.update({mod_id: "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
 # November 18 adds Round Clock 361; November 29 (v0.8.13) adds Ducal Palace Coronation 102;
 # November 30 (v0.8.14) adds Fire Shield, Salamander & Elemental Transformation insect immunity 303;
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371);
-# December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304.
-SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.17"
-LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
-LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
+# December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304;
+# December 15 (v0.8.18) adds Challenge Mode combat exit locks & dungeon pursuit 372.
+SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.18"
+LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
+LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
 # The November 3 intake (test_nov03_modpack_alpha15_marek_dagger_recipe) replaces Modpack
 # alpha.14 with alpha.15, which declares Marek's Boomerang Dagger 670 between 660 and 650;
 # alpha.16 keeps that declaration; alpha.17 adds 680 after 670; alpha.18 adds 470 after 460;
@@ -316,7 +317,7 @@ class Oct26Alpha22PinBatchTests(unittest.TestCase):
             self.assertEqual(preset.get(REVISIONS), "on")
             runs = {run["run_id"]: run for run in collection["runs"]}
             # v0.8.6 declares 360 after 340 (test_oct27_alpha22_pins_recipe).
-            self.assertEqual(runs[REBALANCE_RUN]["components"][-8:], [330, 331, 332, 340, 360, 361, 370, 371])
+            self.assertEqual(runs[REBALANCE_RUN]["components"][-9:], [330, 331, 332, 340, 360, 361, 370, 371, 372])
             self.assertEqual(runs[REBALANCE_RUN]["phase"], "post-eet-end")
             baseline = self._selected(collection, preset)
             self.assertIn((REBALANCE_RUN, 340), baseline)

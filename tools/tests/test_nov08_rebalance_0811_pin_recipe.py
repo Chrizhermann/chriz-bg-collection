@@ -107,7 +107,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
                 mod = _load(directory / f"mods/{MOD}.toml")
                 artifact = _load(directory / f"artifacts/{PIN}.toml")
                 previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
-                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.17")
+                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.18")
                 self.assertEqual(artifact["id"], PIN)
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["acquisition"], "fetch-only")
@@ -130,7 +130,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
     def test_v0811_components_order_and_recommendations_precede_later_additions(self):
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371})
+        self.assertEqual(set(rows), set(self.record["native_components"]) | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
         self.assertEqual(rows[420].decision, Decision.DEFAULT)
         expected_run = [*RUN_COMPONENTS]
         expected_run.insert(expected_run.index(101) + 1, 102)
@@ -138,7 +138,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
         expected_run.insert(expected_run.index(303) + 1, 304)
         idx_220 = expected_run.index(220)
         expected_run[idx_220 + 1:idx_220 + 1] = [221, 225, 226, 227, 228, 229]
-        expected_run.extend([361, 370, 371])
+        expected_run.extend([361, 370, 371, 372])
         self.assertEqual(NATIVE_RUN_ORDERS[RUN], expected_run)
         for _, directory in self.directories:
             collection = _load(directory / "collection.toml")

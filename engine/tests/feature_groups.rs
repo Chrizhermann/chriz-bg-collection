@@ -541,9 +541,13 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 12 to BG Rebalance v0.8.17 (adding default non-EEex component 304 AoE
     // & Scorcher on-hit rider fix after 303 and reworking 371 AROW06); undoing that reproduces
     // `buffbot_1171_digests`.
+    // Pinned on December 15 to BG Rebalance v0.8.18 (adding optional Challenge Mode EEex member
+    // 372 combat exit locks & dungeon pursuit after 371); undoing that reproduces
+    // `rebalance_0817_digests`.
     for (
         dir,
         current_digests,
+        rebalance_0817_digests,
         buffbot_1171_digests,
         alpha32_digests,
         buffbot_1170_digests,
@@ -572,6 +576,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
+                "9a9381ddc571f2e9aefcc287a5fed6a4199d25ec13d23a15e7d35154b878c2d0",
+                "5be4f064a8c9bb0c503ef9168dab36786c7e97d1918b285a5b69edbcb8fb59cd",
+            ],
             [
                 "7843317588813789238ca9b0963a7ee412a72b788b58723c3067d0a816575f0c",
                 "874c9a792950db919151ff5e50d21f3fdbb5ec2a568255a6b9b9f6a726f585de",
@@ -701,6 +710,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "76e18a226b5da323f9125c482c6bd8f92f5cf751ac1ade2b4db0a210efa05d55",
+                "e9f27e7f39f46aad024997bb452f748daa0536a6e10dcfc212adad2f6de3fddf",
+                "9443f747be7397fd58734d94b7a4e730f389835e291e9a98aaafe5aa6303bf7e",
+            ],
             [
                 "c28bd8b5b63fab4d17331fe74939019d9598da89450fcef0b7462fcc58c87236",
                 "fba2a22279ccaaf3304244798c6fd518b2a1aa09e643a393cfa16c779d533c05",
@@ -835,6 +849,43 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BG Rebalance v0.8.18 -> v0.8.17 (removing optional Challenge Mode EEex member 372)
+        // must reproduce `rebalance_0817_digests`.
+        let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+        assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.18");
+        rebalance.artifact_id = "chriz-bg-rebalance-0.8.17".to_owned();
+        let components_before = rebalance.components.len();
+        rebalance.components.retain(|component| component.id != 372);
+        assert_eq!(rebalance.components.len() + 1, components_before);
+        let rebalance_run = manifest
+            .collection
+            .runs
+            .iter_mut()
+            .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
+            .unwrap();
+        let run_components_before = rebalance_run.components.len();
+        rebalance_run.components.retain(|id| *id != 372);
+        assert_eq!(rebalance_run.components.len() + 1, run_components_before);
+        let features_before = manifest.collection.features.len();
+        manifest
+            .collection
+            .features
+            .retain(|feature| feature.id != "feature:chriz-bg-rebalance:component-372");
+        assert_eq!(manifest.collection.features.len() + 1, features_before);
+        for group in &mut manifest.collection.feature_groups {
+            if group.id == "challenge-mode" {
+                group
+                    .members
+                    .retain(|member| member != "feature:chriz-bg-rebalance:component-372");
+            }
+        }
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            rebalance_0817_digests,
+            "{dir} without BG Rebalance v0.8.18"
         );
 
         // Undoing BG Rebalance v0.8.17 -> v0.8.16 (removing component 304 and restoring 371

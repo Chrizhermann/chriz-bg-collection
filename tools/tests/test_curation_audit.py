@@ -161,7 +161,8 @@ class CatalogParserTests(unittest.TestCase):
         # December 9: Modpack alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
         # December 10: Modpack alpha.32 adds default Default UI Search Bars 706 (EEex).
         # December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
-        self.assertEqual(len(rows), 1_384)
+        # December 15: BG Rebalance v0.8.18 adds optional Challenge Mode combat exit locks & dungeon pursuit 372.
+        self.assertEqual(len(rows), 1_385)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -195,7 +196,8 @@ class CatalogParserTests(unittest.TestCase):
                 # on only with Challenge Mode (Christopher, 2026-11-27), and 699/700 (unpaused
                 # inventory always / combat only) are optional mutually exclusive (off by default).
                 # December 4: Rebalance 370 (Challenge Mode runtime rules) is optional.
-                Decision.OPTIONAL: 342,
+                # December 15: Rebalance 372 (Challenge Mode combat exit locks & dungeon pursuit) is optional.
+                Decision.OPTIONAL: 343,
                 # Approved Rebalance 111/302 defaults; Artisan 51010 is optional.
                 # October 13: bard ceilings Rebalance 420/421 and Bardic 3010 are defaults;
                 # EET 100 (desktop shortcut) leaves the defaults.
@@ -490,9 +492,10 @@ default = "none"
         # December 9: Modpack 705 maps to one feature.
         # December 10: Modpack 706 maps to one feature.
         # December 12: Rebalance 304 maps to one feature.
-        self.assertEqual(result.mapped_rows, 1_384)
+        # December 15: Rebalance 372 maps to one feature.
+        self.assertEqual(result.mapped_rows, 1_385)
         self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 857)
+        self.assertEqual(result.feature_rows + result.omission_rows, 858)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -506,7 +509,7 @@ default = "none"
         self.assertEqual(result.choice_groups, 88)
         self.assertEqual(result.optional_none_groups, 33)
         self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1384", coverage_report(rows, result))
+        self.assertIn("rows=1385", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]
