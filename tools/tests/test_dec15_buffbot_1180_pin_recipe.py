@@ -19,7 +19,7 @@ from tools.curated_full_recipe import build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = ""
+PIN_COMMIT = "be89062a64a91a137df145c402cdef5948504c44"
 
 EVIDENCE = "manifest/evidence/release-intake-20261215-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
