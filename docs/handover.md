@@ -2,6 +2,29 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 15 — Challenge Mode Combat Exit Locks & Dungeon Pursuit (`BG Rebalance v0.8.18`, `372`) + `BuffBot v1.18.0`, `Chriz Easy BG 0.1.21` (`0.1.17`) & `Chriz Easy IWD 0.1.36` (`0.1.43`) released
+
+Published from [main at 0e1acd4c](https://github.com/Chrizhermann/chriz-bg-collection/commit/0e1acd4c58be3b070a9e7b2f0bbc97da52277951)
+after [PR #219](https://github.com/Chrizhermann/chriz-bg-collection/pull/219) (`6cd7888c` + `0be7b9d5`) and [PR #220](https://github.com/Chrizhermann/chriz-bg-collection/pull/220) (`49ceb754` + `be89062a` + `70173ac2`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.21`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.21)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.36`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.36)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`d0c66f74`](https://github.com/Chrizhermann/chriz-easy-bg/commit/d0c66f744ba8507d20ff720e693df13ba39e4c70) and
+[`1af9cd70`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/1af9cd7057b27c4680eda84e8f79d4db9190bce8)),
+and website [PR #153](https://github.com/Chrizhermann/twitch-setup-chriz/pull/153) (`ca87329e`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **`BG Rebalance v0.8.18` (Component `372` + live `370` sync in BG; synchronized pin in IWD):**
+  - **Component `372` (optional EEex standalone toggle & Challenge Mode group member in BG):** Trilogy boss arena locks (including Type-1 script portals), 1-round core dungeon contact locks without unseen-wing softlocks, open-exit 1-round offensive action bind + live impact-pruned hostile projectile gate (zero combat reset), and curated native `0x200` dungeon pursuit protecting peaceful towns/hubs. Verified in live quiet lab (`BuffBot-Dev`, `8/8 PASS`).
+- **`BuffBot v1.18.0` (both BG & IWD):** Temporarily suppresses *Auto-Pause: Spell Cast* during active buff runs while preserving all other auto-pauses and restoring the player's preference automatically on completion, stop, timeout, or next-load recovery.
+- **Chriz Easy BG 0.1.21** bundles collection **0.1.17** (`492 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.21_x64-setup.exe` (`7,334,444` bytes, SHA-256 `7b561f833507cf695514d27b97c3f581f87d54ed27bb118e54a6a7f19d7aad74`), `latest.json` (`1,120` bytes, SHA-256 `15d9572f805edd1d7fe1dff26477e168ba3a6fba99cfa07f3cd9850cacc74472`).
+  See [package acceptance](package-acceptance-0.1.21-2026-12-15.md) and [release notes](release-notes-0.1.21.md).
+- **Chriz Easy IWD 0.1.36** bundles collection **0.1.43** (`iwd-0.1.43` hotpatch base `806cf6c9cbe109e650a7fbbb45a2a360d9126664ea7f446f1b7f124856588f54`, `158 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.36_x64-setup.exe` (`7,247,542` bytes, SHA-256 `b450f3c5b8b5b1f29b92a9b58695e05bec9f95dc6799fea4f55018a6c90fcaf9`), `latest.json` (`989` bytes, SHA-256 `66c22041cb1c78cde91934da6e1a071ccde74cd58ae947261abe5cf9991393dc`).
+  See [package acceptance](package-acceptance-iwd-0.1.36-2026-12-15.md) and [release notes](release-notes-iwd-0.1.36.md).
+
 ## December 12 — AoE/Scorcher Ranged On-Hit Rider Isolation & Tactical Hit-Only Arrows of Detonation (`BG Rebalance v0.8.17`), `Chriz Easy BG 0.1.20` (`0.1.16`) & `Chriz Easy IWD 0.1.35` (`0.1.42`) released
 
 Published from [main at a839dd07](https://github.com/Chrizhermann/chriz-bg-collection/commit/a839dd070820357ee5235b61706074bc826fca58)
