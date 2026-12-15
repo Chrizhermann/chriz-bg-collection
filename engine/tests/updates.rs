@@ -1550,7 +1550,7 @@ fn release_0_1_17_supersedes_0_1_16_with_rebalance_0_8_18() {
         UpdateDisposition::DeferredForNextPlaythrough
     );
     assert_eq!(current.changes, ledger.changes);
-    assert_eq!(ledger.changes.len(), 1);
+    assert_eq!(ledger.changes.len(), 2);
     assert!(ledger.changes.iter().all(|change| {
         change.save_applicability == SaveApplicability::NextPlaythrough
             && change.urgency == Urgency::Informational
@@ -1573,7 +1573,7 @@ fn release_0_1_17_supersedes_0_1_16_with_rebalance_0_8_18() {
         .find(|snapshot| snapshot["version"] == "0.1.17")
         .expect("the 0.1.17 differences are recorded");
     let differences = snapshot_differences(&snapshot);
-    assert_eq!(differences.len(), 3);
+    assert_eq!(differences.len(), 4);
     ensure_change_coverage(&differences, &ledger).unwrap();
     assert_eq!(
         ledger

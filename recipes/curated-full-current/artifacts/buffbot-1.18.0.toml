@@ -1,0 +1,32 @@
+id = "buffbot-1.18.0"
+name = "BuffBot"
+version = "1.18.0"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.18.0/buffbot-v1.18.0.zip"
+reference = "v1.18.0"
+expected_filename = "buffbot-v1.18.0.zip"
+expected_length = 6171081
+sha256 = "669c2d94f867622d8a819e5edc9fe20c7ec0f7b6d6b971865cf6375afbff58c0"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["buffbot"]
+tp2_paths = ["buffbot/setup-buffbot.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 256
+max_entry_uncompressed_bytes = 4194304
+max_total_uncompressed_bytes = 16777216
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/bg-eeex-buffbot"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.18.0"
+reviewed_on = "2026-12-15"

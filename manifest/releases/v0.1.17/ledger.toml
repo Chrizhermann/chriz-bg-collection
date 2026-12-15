@@ -17,3 +17,13 @@ covers = [
   "feature:feature:chriz-bg-rebalance:component-372",
   "run:chriz-bg-rebalance-bg2",
 ]
+
+[[changes]]
+id = "dec15-buffbot-1180-auto-pause-suppression"
+title = "BuffBot v1.18.0: suppress Auto-Pause: Spell Cast during buff runs"
+summary = "Pins BuffBot v1.18.0 (was v1.17.1): temporarily suppresses only the engine's Auto-Pause: Spell Cast option during active buff runs so queued casts continue unattended while keeping enemy-sighted, trap, and injury auto-pauses active, restoring the player's setting automatically on completion, stop, timeout, or next-load recovery."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.18.0",
+]

@@ -12,6 +12,8 @@ components across 72 install runs and 58 mods**. See the
   - **Core Dungeons:** Holds area exits for one combat round (6 seconds) after real enemy contact without locking unexplored wings.
   - **Open Exits & No Combat Reset:** One-round offensive action bind plus a live impact-pruned hostile projectile gate stops door-hopping spell/projectile cheese without ever resetting an ongoing encounter on accidental exit clicks.
   - **Curated Dungeon Pursuit:** Enables native enemy transition pursuit in curated dungeons while keeping peaceful hubs and neutral city exteriors protected (optional `DungeonPursuit` purity toggle).
+- **BuffBot v1.18.0 — Auto-Pause: Spell Cast suppression during buff runs:**
+  - Temporarily suppresses only the engine's *Auto-Pause: Spell Cast* option while a BuffBot run is active so queued casts execute unattended without spacebar presses while enemy-sighted, trap, injury, and per-character auto-pauses remain intact, restoring the player's setting automatically on finish, stop, timeout, or next-load recovery. Existing installations can also update BuffBot directly via **Updates -> BuffBot**.
 - **Carries everything from `0.1.20`, `0.1.19` & `0.1.18`** (`BG Rebalance` `304` AoE/Scorcher ranged on-hit rider isolation & reworked tactical `3d6` *Arrows of Detonation* `371`, stale & read-only installation removal fixes, `Chriz BG Modpack v0.2.0-alpha.32` `706` Purist Default UI `Ctrl+F` search bars, and `BuffBot v1.17.1` multiplayer unassigned-caster lock).
 
 ## Known issues

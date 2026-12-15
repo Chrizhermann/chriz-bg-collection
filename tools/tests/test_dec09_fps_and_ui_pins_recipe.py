@@ -131,7 +131,7 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
                     if mod_id == "chriz-bg-modpack":
                         self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-modpack-0.2.0-alpha.31", "chriz-bg-modpack-0.2.0-alpha.32"))
                     elif mod_id == "buffbot":
-                        self.assertIn(mod["artifact_id"], (spec["pin"], "buffbot-1.17.0", "buffbot-1.17.1"))
+                        self.assertIn(mod["artifact_id"], (spec["pin"], "buffbot-1.17.0", "buffbot-1.17.1", "buffbot-1.18.0"))
                     elif mod_id == "chriz-bg-rebalance":
                         self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-rebalance-0.8.17", "chriz-bg-rebalance-0.8.18"))
                     else:
