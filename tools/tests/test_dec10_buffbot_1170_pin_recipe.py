@@ -22,7 +22,7 @@ PIN_COMMIT = "e5d45a769ca967c9efe88650fbf1fe4e50444920"
 EVIDENCE = "manifest/evidence/release-intake-20261210-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.17.0"
-SUCCESSOR = "buffbot-1.17.1"
+SUCCESSOR = "buffbot-1.18.0"
 PREVIOUS = "buffbot-1.16.4"
 TAG = "v1.17.0"
 SOURCE_COMMIT = "0897bffd2951c40f377af1319fa1bb956c4153c4"
@@ -97,7 +97,9 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
     def test_catalog_changelog_sources_and_pin_list_name_v1170(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
         self.assertTrue(
-            f"Target release: **{TAG}**" in catalog or "Target release: **v1.17.1**" in catalog
+            f"Target release: **{TAG}**" in catalog
+            or "Target release: **v1.17.1**" in catalog
+            or "Target release: **v1.18.0**" in catalog
         )
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
@@ -105,6 +107,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         self.assertTrue(
             "BuffBot v1.17.0 (was v1.16.4" in changelog
             or "BuffBot v1.17.1 (was v1.17.0" in changelog
+            or "BuffBot v1.18.0 (was v1.17.1" in changelog
         )
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:
@@ -135,11 +138,11 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.17", "0.1.18", "0.1.19", "0.1.20"),
+            ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.32", "0.1.33", "0.1.34", "0.1.35"),
+            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

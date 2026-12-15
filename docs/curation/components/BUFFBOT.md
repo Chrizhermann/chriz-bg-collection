@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.17.1**, tag on commit `062c838` (pinned 2026-12-11 in both Chriz Easy
+Target release: **v1.18.0**, tag on commit `e16eab2` (pinned 2026-12-15 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -265,4 +265,18 @@ candidate.
   Owner verification covers 2,193 offline tests and `BfBot.Test.RunAll()` (all 30 phases including
   `[7] MP unassigned-caster UI & plan read-only lock`, 23/23 Multiplayer checks) in BG2:EE 2.7.3.0 /
   EEex 1.3.1; two live networked game instances over TCP/DirectPlay were not run.
+- v1.18.0 (released 2026-12-15, tag on commit `e16eab2`) adds temporary suppression of
+  *Auto-Pause: Spell Cast* (engine option `31`, panel `10`, bit `512`) during active buff runs
+  (`BfBotApz.lua`, contributed by robvoid, [#121](https://github.com/Chrizhermann/bg-eeex-buffbot/issues/121) /
+  [#122](https://github.com/Chrizhermann/bg-eeex-buffbot/pull/122)) so queued casts continue
+  unattended without spacebar presses while enemy-sighted, trap, injury, and per-character
+  auto-pauses stay active, restoring the player's setting on completion/stop/watchdog/reset,
+  preserving mid-run manual toggles, and recovering interrupted runs via `[BuffBot] AutoPauseRestore`
+  on the next world tick (`Infinity_RemoveINIEntry` cleanup). Component declarations (`1`, `0`),
+  order, defaults (`v10` save schema), and UI++ compatibility stay unchanged. Fresh-download
+  evidence: `manifest/evidence/release-intake-20261215-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`.
+  Owner verification covers 2,192 offline tests and `BfBot.Test.RunAll()` (all 31 phases including
+  `Auto-Pause Suppression` 18/18 checks and an unattended 4-cast `SpellRES` run with option `31`
+  enabled) in EET / BG2:EE 2.7.3.0 / EEex 1.3.1; standalone BG:EE/SoD/IWD:EE binaries were
+  verified offline and via `UI.MENU` option-ID inspection.
 

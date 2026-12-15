@@ -308,7 +308,7 @@ content_sha256 = "3edd055f818db00badee0bafb06bf28fc0c12428ac8651c2cc02db8b883a0c
 id = "iwd-0.1.43"
 label = "Chriz Easy IWD 0.1.36"
 recipe_version = "0.1.43"
-content_sha256 = "47d54757e874beca5c1feae1f72405790997612136c274d20c5ed554a374b58d"
+content_sha256 = "806cf6c9cbe109e650a7fbbb45a2a360d9126664ea7f446f1b7f124856588f54"
 
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party

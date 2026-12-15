@@ -24,6 +24,7 @@ PIN_COMMIT = "7e4f1d6adb41201249f6dc5b8661039399508c40"
 EVIDENCE = "manifest/evidence/release-intake-20261211-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.17.1"
+SUCCESSOR = "buffbot-1.18.0"
 PREVIOUS = "buffbot-1.17.0"
 TAG = "v1.17.1"
 SOURCE_COMMIT = "062c8381051478979a3f3d722b58b63d8e04ef9a"
@@ -78,13 +79,14 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                art = _load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(art["version"], "1.17.1")
-                self.assertEqual(art["source"]["reference"], TAG)
-                self.assertEqual(art["source"]["expected_filename"], FILENAME)
-                self.assertEqual(art["source"]["expected_length"], LENGTH)
-                self.assertEqual(art["source"]["sha256"], SHA256)
+                self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
+                if mod["artifact_id"] == PIN or directory != iwd_root:
+                    art = _load(directory / f"artifacts/{PIN}.toml")
+                    self.assertEqual(art["version"], "1.17.1")
+                    self.assertEqual(art["source"]["reference"], TAG)
+                    self.assertEqual(art["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(art["source"]["expected_length"], LENGTH)
+                    self.assertEqual(art["source"]["sha256"], SHA256)
                 if directory == iwd_root:
                     self.assertFalse((directory / f"artifacts/{PREVIOUS}.toml").exists())
                 else:
@@ -97,13 +99,19 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
 
     def test_catalog_changelog_sources_ledgers_and_pin_list_name_v1171(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
-        self.assertIn(f"Target release: **{TAG}**", catalog)
+        self.assertTrue(
+            f"Target release: **{TAG}**" in catalog or "Target release: **v1.18.0**" in catalog
+        )
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
-        self.assertIn("BuffBot v1.17.1 (was v1.17.0", changelog)
+        self.assertTrue(
+            "BuffBot v1.17.1 (was v1.17.0" in changelog
+            or "BuffBot v1.18.0 (was v1.17.1" in changelog
+        )
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(pin_list.count(f"| BuffBot | 1.17.1 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
+        if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:
+            self.assertEqual(pin_list.count(f"| BuffBot | 1.17.1 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
         self.assertIn(iwd_release["version"], ("0.1.41", "0.1.42", "0.1.43"))
@@ -126,15 +134,17 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.18", "0.1.19", "0.1.20"),
+            ("0.1.18", "0.1.19", "0.1.20", "0.1.21"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.33", "0.1.34", "0.1.35"),
+            ("0.1.33", "0.1.34", "0.1.35", "0.1.36"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
         if not PIN_COMMIT:
+            return
+        if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec11_buffbot_1171_pin_recipe.py"
         for rel_path in (

@@ -544,9 +544,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 15 to BG Rebalance v0.8.18 (adding optional Challenge Mode EEex member
     // 372 combat exit locks & dungeon pursuit after 371); undoing that reproduces
     // `rebalance_0817_digests`.
+    // Pinned on December 15 to BuffBot v1.18.0 (keeping every component, order and selection);
+    // restoring v1.17.1 reproduces `rebalance_0818_digests`.
     for (
         dir,
         current_digests,
+        rebalance_0818_digests,
         rebalance_0817_digests,
         buffbot_1171_digests,
         alpha32_digests,
@@ -576,6 +579,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
+                "9a9381ddc571f2e9aefcc287a5fed6a4199d25ec13d23a15e7d35154b878c2d0",
+                "9cfaa9e27ba5e3a94d11cbd447514a801c2253b5f7208d48400c7c776457fe6f",
+            ],
             [
                 "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
                 "9a9381ddc571f2e9aefcc287a5fed6a4199d25ec13d23a15e7d35154b878c2d0",
@@ -710,6 +718,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "76e18a226b5da323f9125c482c6bd8f92f5cf751ac1ade2b4db0a210efa05d55",
+                "e9f27e7f39f46aad024997bb452f748daa0536a6e10dcfc212adad2f6de3fddf",
+                "c076246d55bb59bf4d90c7f67bee62c2697843fe9c0bb275451723cb09351cfe",
+            ],
             [
                 "76e18a226b5da323f9125c482c6bd8f92f5cf751ac1ade2b4db0a210efa05d55",
                 "e9f27e7f39f46aad024997bb452f748daa0536a6e10dcfc212adad2f6de3fddf",
@@ -849,6 +862,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Undoing BuffBot v1.18.0 -> v1.17.1 must reproduce `rebalance_0818_digests`.
+        let buffbot = manifest.mods.get_mut("buffbot").unwrap();
+        assert_eq!(buffbot.artifact_id, "buffbot-1.18.0");
+        buffbot.artifact_id = "buffbot-1.17.1".to_owned();
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            rebalance_0818_digests,
+            "{dir} without BuffBot v1.18.0"
         );
 
         // Undoing BG Rebalance v0.8.18 -> v0.8.17 (removing optional Challenge Mode EEex member 372)

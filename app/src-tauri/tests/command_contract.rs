@@ -1204,6 +1204,8 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
         "feature:chriz-bg-modpack:component-696",
         // Christopher, 2026-12-04: Challenge Mode Wave 1 EEex runtime rules (Rebalance 370).
         "feature:chriz-bg-rebalance:component-370",
+        // Christopher, 2026-12-15: Challenge Mode combat exit locks & dungeon pursuit (Rebalance 372).
+        "feature:chriz-bg-rebalance:component-372",
     ];
     let evaluate = |features: &[(&str, bool)]| {
         bridge

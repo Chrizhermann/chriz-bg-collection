@@ -30,7 +30,7 @@ URL = f"https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/{TA
 LENGTH = 1_896_550
 SHA256 = "00cd7519f901a41f00ac38934dbc60714bdf883865215c4ea7ccfceaec6716fe"
 TP2_SHA256 = "fa2f0637af606d4b4b068c33cbc1896dc75dee02b5ffa184e64a84088bf209b7"
-DIGEST_IWD_0143 = "47d54757e874beca5c1feae1f72405790997612136c274d20c5ed554a374b58d"
+DIGEST_IWD_0143 = "806cf6c9cbe109e650a7fbbb45a2a360d9126664ea7f446f1b7f124856588f54"
 NATIVE_COMPONENTS = [
     100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301,
     400, 401, 402, 403, 404, 405, 406, 407, 409, 408, 302, 410, 411,
@@ -190,6 +190,14 @@ class Dec15Rebalance0818PinTests(unittest.TestCase):
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
             ("chriz-bg-collection", "0.1.17", "0.1.16"),
+        )
+        self.assertEqual(
+            json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
+            "0.1.21",
+        )
+        self.assertEqual(
+            json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
+            "0.1.36",
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
