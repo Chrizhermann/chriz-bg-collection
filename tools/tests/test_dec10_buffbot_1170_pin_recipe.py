@@ -135,11 +135,11 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.17", "0.1.18", "0.1.19", "0.1.20"),
+            ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.32", "0.1.33", "0.1.34", "0.1.35"),
+            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

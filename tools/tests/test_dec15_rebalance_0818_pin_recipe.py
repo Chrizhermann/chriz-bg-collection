@@ -191,6 +191,14 @@ class Dec15Rebalance0818PinTests(unittest.TestCase):
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
             ("chriz-bg-collection", "0.1.17", "0.1.16"),
         )
+        self.assertEqual(
+            json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
+            "0.1.21",
+        )
+        self.assertEqual(
+            json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
+            "0.1.36",
+        )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
         if not PIN_COMMIT:
