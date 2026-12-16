@@ -44,11 +44,13 @@ use crate::updates::{
 
 mod game_log;
 mod game_settings;
+mod ingame_qol;
 mod radar_launch;
 pub use game_log::{
     GameLogFileResponse, GameLogLaunchResponse, GameLogLaunchState, GameLogStatusResponse,
 };
 pub use game_settings::{GameSettingsResponse, GameSettingsState};
+pub use ingame_qol::IngameQolStatusResponse;
 pub use radar_launch::{
     LaunchInstallResponse, RadarLaunchResponse, RadarLaunchState, RadarProcessOutcome,
 };

@@ -13,6 +13,7 @@ pub mod games;
 mod held_folder;
 pub mod hotpatch;
 pub mod ingame_debug;
+pub mod ingame_qol;
 pub mod installed_updates;
 pub mod loader;
 pub mod lock;

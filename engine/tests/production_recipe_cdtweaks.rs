@@ -1,18 +1,11 @@
-//! Tweaks Anthology choices in the curated recipe that need more than a component number.
+//! Tweaks Anthology choices in the curated recipe: verifies that out-of-combat movement and
+//! casting speed (3340–3347) are no longer offered as install-time Tweaks Anthology choices now
+//! that Chriz Easy BG provides them live in-game via Options → EEex Options → Quality of Life.
 
 use std::path::PathBuf;
 
 use bg_engine::validate::validate;
 use bg_engine::Manifest;
-
-/// The reference setup's `cdtweaks/cdtweaks.txt` for 3347: party movement at 125 percent, no
-/// faster casting, portrait icons on (`docs/curation/components/CDTWEAKS.md`).
-const PARTY_SPEED_CONFIG: &str = concat!(
-    "OUTER_SET party_movement_speed_enabled = 1\n",
-    "OUTER_SET party_movement_speed_value = 125\n",
-    "OUTER_SET party_casting_speed_enabled = 0\n",
-    "OUTER_SET party_movement_speed_display_icons = 1\n",
-);
 
 fn curated() -> Manifest {
     Manifest::load(
@@ -22,7 +15,7 @@ fn curated() -> Manifest {
 }
 
 #[test]
-fn custom_party_speed_ships_the_reference_configuration_file() {
+fn ooc_speed_tweaks_are_excluded_in_favor_of_ingame_qol() {
     let manifest = curated();
     let declared = manifest
         .mods
@@ -41,20 +34,20 @@ fn custom_party_speed_ships_the_reference_configuration_file() {
         })
         .collect::<Vec<_>>();
 
-    assert_eq!(
-        declared,
-        [(
-            "cdtweaks",
-            3347,
-            "cdtweaks/cdtweaks.txt",
-            PARTY_SPEED_CONFIG
-        )]
+    assert!(
+        declared.is_empty(),
+        "no component should ship cdtweaks/cdtweaks.txt once 3340–3347 are replaced by in-game QoL: {declared:#?}"
     );
-    assert!(manifest
-        .collection
-        .runs
-        .iter()
-        .any(|run| run.mod_id == "cdtweaks" && run.components.contains(&3347)));
+    for component in 3340..=3347 {
+        assert!(
+            !manifest
+                .collection
+                .runs
+                .iter()
+                .any(|run| run.mod_id == "cdtweaks" && run.components.contains(&component)),
+            "cdtweaks component {component} should be omitted"
+        );
+    }
     assert!(
         !validate(&manifest)
             .iter()

@@ -674,5 +674,21 @@
       "feature:feature:chriz-bg-rebalance:component-372",
       "run:chriz-bg-rebalance-bg2"
     ]
+  },
+  {
+    "version": "0.1.18",
+    "from_commit": "be89062",
+    "to_commit": "0000000",
+    "subjects": [
+      "feature:feature:cdtweaks:component-3340",
+      "feature:feature:cdtweaks:component-3341",
+      "feature:feature:cdtweaks:component-3342",
+      "feature:feature:cdtweaks:component-3343",
+      "feature:feature:cdtweaks:component-3344",
+      "feature:feature:cdtweaks:component-3345",
+      "feature:feature:cdtweaks:component-3346",
+      "feature:feature:cdtweaks:component-3347",
+      "run:cdtweaks-bg2"
+    ]
   }
 ]

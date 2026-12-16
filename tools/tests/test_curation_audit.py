@@ -175,7 +175,9 @@ class CatalogParserTests(unittest.TestCase):
                 # and so do Modpack 135, 460 and 652 with the alpha.14 pin.
                 # October 29: Artisan tweak 1010000 leaves the excluded rows, and Sirene
                 # BG1's other portraits 1, 2, 4 and 5 are not offered.
-                Decision.EXCLUDED: 527,
+                # December 16: Tweaks Anthology 3340-3347 (OOC movement/casting speed) are excluded
+                # in favor of the live in-game Quality of Life EEex Options tab (M_CBMQOL.lua).
+                Decision.EXCLUDED: 535,
                 # September 22 approval moves HGO 38 from optional to default.
                 # October 12 moves Emotion 301 back to optional.
                 # October 13 makes EET's desktop shortcut (EET 100) optional.
@@ -197,7 +199,8 @@ class CatalogParserTests(unittest.TestCase):
                 # inventory always / combat only) are optional mutually exclusive (off by default).
                 # December 4: Rebalance 370 (Challenge Mode runtime rules) is optional.
                 # December 15: Rebalance 372 (Challenge Mode combat exit locks & dungeon pursuit) is optional.
-                Decision.OPTIONAL: 343,
+                # December 16: Tweaks Anthology 3340-3347 leave optional (replaced by in-game QoL).
+                Decision.OPTIONAL: 335,
                 # Approved Rebalance 111/302 defaults; Artisan 51010 is optional.
                 # October 13: bard ceilings Rebalance 420/421 and Bardic 3010 are defaults;
                 # EET 100 (desktop shortcut) leaves the defaults.
@@ -494,8 +497,8 @@ default = "none"
         # December 12: Rebalance 304 maps to one feature.
         # December 15: Rebalance 372 maps to one feature.
         self.assertEqual(result.mapped_rows, 1_385)
-        self.assertEqual(result.excluded_rows, 527)
-        self.assertEqual(result.feature_rows + result.omission_rows, 858)
+        self.assertEqual(result.excluded_rows, 535)
+        self.assertEqual(result.feature_rows + result.omission_rows, 850)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -506,8 +509,9 @@ default = "none"
         # single portrait option as a fixed group.
         # November 4: the Tweaks Anthology Higher HP on Level Up and Maximum HP Creatures
         # choices have none preselected.
-        self.assertEqual(result.choice_groups, 88)
-        self.assertEqual(result.optional_none_groups, 33)
+        # December 16: Tweaks Anthology OOC movement/casting speed choice group (3340-3347) removed.
+        self.assertEqual(result.choice_groups, 87)
+        self.assertEqual(result.optional_none_groups, 32)
         self.assertEqual(result.fixed_groups, 12)
         self.assertIn("rows=1385", coverage_report(rows, result))
 

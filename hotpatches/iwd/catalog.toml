@@ -58,6 +58,9 @@ runtime_files = [
     # In-game Save & Debug ZIP exporter (synced by the installer/launcher).
     "override/m_czzdbg.lua",
     "override/czzdbg.menu",
+    # In-game Quality of Life EEex Options (managed by the installer/launcher).
+    "override/m_cbmqol.lua",
+    "chriz_qol.log",
 ]
 
 # Christopher's rule (2026-10-28): hotpatches only for installations close to the recommended
@@ -309,6 +312,12 @@ id = "iwd-0.1.43"
 label = "Chriz Easy IWD 0.1.36"
 recipe_version = "0.1.43"
 content_sha256 = "806cf6c9cbe109e650a7fbbb45a2a360d9126664ea7f446f1b7f124856588f54"
+
+[[bases]]
+id = "iwd-0.1.44"
+label = "Chriz Easy IWD 0.1.37"
+recipe_version = "0.1.44"
+content_sha256 = "8a93f7c20a883d7af45e852e137a1232bbc744312c218ea9f5bd1f0a1a668fd1"
 
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party

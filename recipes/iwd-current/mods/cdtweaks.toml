@@ -923,38 +923,6 @@ id = 3320
 name = "No Depreciation in Stores"
 
 [[components]]
-id = 3340
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Movement speed by 50 percent"
-
-[[components]]
-id = 3341
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Movement speed by 100 percent"
-
-[[components]]
-id = 3342
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Movement speed by 150 percent"
-
-[[components]]
-id = 3343
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Movement speed by 50 percent and casting speed"
-
-[[components]]
-id = 3344
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Movement speed by 100 percent and casting speed"
-
-[[components]]
-id = 3345
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Movement speed by 150 percent and casting speed"
-
-[[components]]
-id = 3346
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Casting speed only"
-
-[[components]]
-id = 3347
-name = "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] -> Customize (via cdtweaks.txt)"
-
-[[components]]
 id = 3350
 name = "Create Interval Saves [argent77] -> Every 15 minutes (one save only)"
 
