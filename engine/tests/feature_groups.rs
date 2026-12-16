@@ -546,9 +546,14 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // `rebalance_0817_digests`.
     // Pinned on December 15 to BuffBot v1.18.0 (keeping every component, order and selection);
     // restoring v1.17.1 reproduces `rebalance_0818_digests`.
+    // Re-pinned on December 16 when Tweaks Anthology 3340-3347 (out-of-combat movement/casting
+    // speed) were retired from `curated-full-current` in favor of live in-game EEex QoL options
+    // (`0.1.18`); restoring 3340-3347 reproduces `buffbot_1180_digests` while leaving the
+    // Recommended plan unchanged.
     for (
         dir,
         current_digests,
+        buffbot_1180_digests,
         rebalance_0818_digests,
         rebalance_0817_digests,
         buffbot_1171_digests,
@@ -579,6 +584,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
+                "9a9381ddc571f2e9aefcc287a5fed6a4199d25ec13d23a15e7d35154b878c2d0",
+                "9cfaa9e27ba5e3a94d11cbd447514a801c2253b5f7208d48400c7c776457fe6f",
+            ],
             [
                 "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
                 "9a9381ddc571f2e9aefcc287a5fed6a4199d25ec13d23a15e7d35154b878c2d0",
@@ -718,6 +728,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "aa8e9ba0b4f9ff2793200fbf282fe706c9f7087e4d5e932deb9c12ff4fe23eb1",
+                "479282152b7510f8b53ae90a9b4e26fa34065e4730891e21673dd3153950e781",
+                "c076246d55bb59bf4d90c7f67bee62c2697843fe9c0bb275451723cb09351cfe",
+            ],
             [
                 "76e18a226b5da323f9125c482c6bd8f92f5cf751ac1ade2b4db0a210efa05d55",
                 "e9f27e7f39f46aad024997bb452f748daa0536a6e10dcfc212adad2f6de3fddf",
@@ -862,6 +877,104 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             recommended_digests(&manifest, &evaluation),
             current_digests,
             "{dir}"
+        );
+
+        // Restoring retired Tweaks Anthology 3340-3347 (replaced by live in-game EEex QoL options
+        // in 0.1.18) in `curated-full-current` must reproduce `buffbot_1180_digests`.
+        if dir == "../recipes/curated-full-current" {
+            let retired: [(u32, &str); 8] = [
+                (3340, "Movement speed by 50 percent"),
+                (3341, "Movement speed by 100 percent"),
+                (3342, "Movement speed by 150 percent"),
+                (3343, "Movement speed by 50 percent and casting speed"),
+                (3344, "Movement speed by 100 percent and casting speed"),
+                (3345, "Movement speed by 150 percent and casting speed"),
+                (3346, "Casting speed only"),
+                (3347, "Customize (via cdtweaks.txt)"),
+            ];
+            let cdtweaks_run = manifest
+                .collection
+                .runs
+                .iter_mut()
+                .find(|run| run.run_id == "cdtweaks-bg2")
+                .unwrap();
+            let pos = cdtweaks_run
+                .components
+                .iter()
+                .position(|id| *id == 3350)
+                .unwrap();
+            for (offset, (id, _)) in retired.iter().enumerate() {
+                cdtweaks_run.components.insert(pos + offset, *id);
+            }
+            let cdtweaks_mod = manifest.mods.get_mut("cdtweaks").unwrap();
+            let mod_pos = cdtweaks_mod
+                .components
+                .iter()
+                .position(|component| component.id == 3350)
+                .unwrap();
+            for (offset, (id, title)) in retired.iter().enumerate() {
+                cdtweaks_mod.components.insert(
+                    mod_pos + offset,
+                    Component {
+                        id: *id,
+                        name: (*title).to_owned(),
+                        stdin: None,
+                        prompts: Vec::new(),
+                        config_files: Vec::new(),
+                    },
+                );
+            }
+            let group_label =
+                "Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77]";
+            let choice_group = "choice:cdtweaks:increase-party-movement-speed-and-or-casting-speed-outside-of-combat-argent77";
+            let conflict_reason = format!("Choose at most one option for {group_label}.");
+            let feat_pos = manifest
+                .collection
+                .features
+                .iter()
+                .position(|feature| feature.id == "feature:cdtweaks:component-3350")
+                .unwrap();
+            for (offset, (id, title)) in retired.iter().enumerate() {
+                let conflicts = retired
+                    .iter()
+                    .filter(|(other_id, _)| other_id != id)
+                    .map(|(other_id, _)| Conflict {
+                        feature_id: format!("feature:cdtweaks:component-{other_id}"),
+                        reason: conflict_reason.clone(),
+                    })
+                    .collect();
+                manifest.collection.features.insert(
+                    feat_pos + offset,
+                    Feature {
+                        id: format!("feature:cdtweaks:component-{id}"),
+                        title: (*title).to_owned(),
+                        description: (*title).to_owned(),
+                        category: "convenience".to_owned(),
+                        source_label: Some("The Tweaks Anthology".to_owned()),
+                        group_label: Some(group_label.to_owned()),
+                        choice_group: Some(choice_group.to_owned()),
+                        decision: Decision::Optional,
+                        readiness: Readiness::Ready,
+                        unavailable_reason: None,
+                        parent: None,
+                        components: vec![ComponentRef {
+                            run_id: "cdtweaks-bg2".to_owned(),
+                            component: *id,
+                        }],
+                        requires: Vec::new(),
+                        requires_any: Vec::new(),
+                        conflicts,
+                        inputs: Vec::new(),
+                        core_components: None,
+                    },
+                );
+            }
+        }
+        let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+        assert_eq!(
+            recommended_digests(&manifest, &evaluation),
+            buffbot_1180_digests,
+            "{dir} with retired Tweaks Anthology 3340-3347 restored"
         );
 
         // Undoing BuffBot v1.18.0 -> v1.17.1 must reproduce `rebalance_0818_digests`.
