@@ -1,7 +1,7 @@
 import { BackendCommandError, type Backend } from "./backend";
 import { createAppShell } from "./components/app-shell";
 import type { TechnicalLogState } from "./components/technical-log";
-import type { BackendStatus, BuildSnapshot, DestinationEvaluation, GameCandidate, GameDiscovery, InstallationRemovalPreview, InstalledUpdatePlan, ManagedInstallation, ManualDownloadRequirement, ModUpgradePreview, Route, RunEventEnvelope, SaveSelection, UpdateSummary, PatchPreview, HotpatchPreview, ModUpdatePreview } from "./contracts";
+import type { BackendStatus, BuildSnapshot, DestinationEvaluation, GameCandidate, GameDiscovery, IngameQolStatus, InstallationRemovalPreview, InstalledUpdatePlan, ManagedInstallation, ManualDownloadRequirement, ModUpgradePreview, Route, RunEventEnvelope, SaveSelection, UpdateSummary, PatchPreview, HotpatchPreview, ModUpdatePreview } from "./contracts";
 import { buildScreen } from "./screens/build";
 import { updateBuildPhase } from "./build-progress";
 import { destinationScreen } from "./screens/destination";
@@ -202,6 +202,11 @@ class AppController implements AppHandle {
   #modUpdates: Readonly<Record<string, ModUpdatePreview | undefined>> = {};
   #modUpdateErrors: Readonly<Record<string, string | undefined>> = {};
   #modUpdateInstallId = "";
+  #ingameQolStatus: IngameQolStatus | null = null;
+  #ingameQolInstallId = "";
+  #ingameQolBusy = false;
+  #ingameQolError: string | undefined;
+  #ingameQolRevision = 0;
   /** The mod whose update operation runs. */
   #modUpdateBusyId: string | null = null;
   #installedUpdatePlan: InstalledUpdatePlan | null = null;
@@ -359,7 +364,7 @@ class AppController implements AppHandle {
   /** `focusTargetId` names the control to focus on the new screen instead of its heading. */
   async navigate(route: Route, focusTargetId?: string): Promise<void> {
     if ((this.#manualCheckpointBusy || this.#resuming) && route !== "build") return;
-    if ((this.#modUpgradeBusy || this.#modUpdateBusy) && route !== "updates") return;
+    if ((this.#modUpgradeBusy || this.#modUpdateBusy || this.#ingameQolBusy) && route !== "updates") return;
     const buildNeedsControls = this.#state.build !== null
       && (["running", "attention", "waiting-manual", "pausing"].includes(this.#state.build.state)
         || (this.#state.build.state === "failed" && this.#retryAvailable));
@@ -471,10 +476,16 @@ class AppController implements AppHandle {
       if (render) this.#render();
       this.#updateBadge();
     }
+    if (render && this.#state.route === "updates") {
+      const selected = selectedUpdateCopy(this.#updates.managedCopies, this.#installedUpdateInstallId || this.#installId || undefined);
+      if (selected && selected.state !== "stale") {
+        void this.#refreshIngameQol(selected.installId);
+      }
+    }
   }
 
   #selectInstalledUpdate(installId: string): void {
-    if (this.#modUpgradeBusy || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy || this.#installingUpdate) return;
+    if (this.#modUpgradeBusy || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy || this.#installingUpdate || this.#ingameQolBusy) return;
     if (!this.#updates.managedCopies.some(copy => copy.installId === installId)) return;
     ++this.#installedUpdateRevision;
     this.#installedUpdateInstallId = installId;
@@ -494,7 +505,64 @@ class AppController implements AppHandle {
     this.#modUpdateInstallId = installId;
     this.#modUpdates = {};
     this.#modUpdateErrors = {};
+    this.#ingameQolInstallId = installId;
+    this.#ingameQolStatus = null;
+    this.#ingameQolError = undefined;
     this.#render("updates-installation");
+    const copy = this.#updates.managedCopies.find(item => item.installId === installId);
+    if (copy && copy.state !== "stale") {
+      void this.#refreshIngameQol(installId);
+    }
+  }
+
+  async #refreshIngameQol(installId: string): Promise<void> {
+    if (!this.backend.ingameQolStatus) return;
+    const revision = ++this.#ingameQolRevision;
+    this.#ingameQolInstallId = installId;
+    this.#ingameQolError = undefined;
+    try {
+      const status = await this.backend.ingameQolStatus(installId);
+      if (revision !== this.#ingameQolRevision) return;
+      this.#ingameQolStatus = status;
+      this.#ingameQolError = undefined;
+    } catch (error: unknown) {
+      if (revision !== this.#ingameQolRevision) return;
+      this.#ingameQolError = error instanceof Error ? error.message : "Could not check in-game Quality of Life status.";
+    } finally {
+      if (revision === this.#ingameQolRevision) this.#render();
+    }
+  }
+
+  async #ingameQolOperation(installId: string, action: "install" | "remove"): Promise<void> {
+    const installation = this.#installations.find((item) => item.id === installId && item.available);
+    const runner = action === "install" ? this.backend.installIngameQol : this.backend.removeIngameQol;
+    if (installation === undefined || !runner || this.#ingameQolBusy || this.#installingUpdate || this.#modUpgradeBusy || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy || this.#installedUpdateBusy) return;
+    this.#ingameQolBusy = true;
+    this.#ingameQolInstallId = installId;
+    this.#ingameQolError = undefined;
+    this.#beginOperation(action === "install" ? "Updating in-game Quality of Life" : "Removing in-game Quality of Life", installId);
+    this.#render();
+    try {
+      const status = await runner.call(this.backend, installId);
+      this.#ingameQolStatus = status;
+      this.#ingameQolError = undefined;
+      this.#finishOperation(
+        action === "install" ? "In-game Quality of Life ready" : "In-game Quality of Life removed",
+        action === "install"
+          ? `Open Options → EEex Options → Quality of Life in ${installation.name}.`
+          : `In-game Quality of Life was removed from ${installation.name}.`,
+        true,
+        installId,
+      );
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "In-game Quality of Life could not be updated.";
+      this.#ingameQolError = message;
+      this.#finishOperation("In-game Quality of Life could not finish", "Close the game and try again.", false, installId);
+      throw error;
+    } finally {
+      this.#ingameQolBusy = false;
+      this.#render();
+    }
   }
 
   async #checkInstalledUpdate(installId: string): Promise<void> {
@@ -1959,7 +2027,7 @@ class AppController implements AppHandle {
 
   async #installRadar(installId: string): Promise<void> {
     const installation = this.#installations.find((item) => item.id === installId && item.available);
-    if (!flavor.features.radar || installation === undefined || this.#installingUpdate || this.#modUpgradeBusy || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy || this.#installedUpdateBusy) return;
+    if (!flavor.features.radar || installation === undefined || this.#installingUpdate || this.#modUpgradeBusy || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy || this.#installedUpdateBusy || this.#ingameQolBusy) return;
     this.#installingUpdate = true;
     this.#beginOperation("Updating BG Radar Overlay", installId);
     this.#render();
@@ -2432,7 +2500,7 @@ class AppController implements AppHandle {
           : undefined,
         remove: (installId) => safely(() => this.#previewInstallationRemoval(installId)),
         rename: this.backend.renameInstallation ? (installId, name) => this.#renameInstallation(installId, name) : undefined,
-        removalDisabled: this.#removalBusy || this.#installationActive() || this.#installingUpdate || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy,
+        removalDisabled: this.#removalBusy || this.#installationActive() || this.#installingUpdate || this.#patchBusy || this.#hotpatchBusy || this.#modUpdateBusy || this.#ingameQolBusy,
         gameLog: {
           toggle: (installId, open) => this.#toggleTroubleshooting(installId, open),
           set: (installId, enabled) => this.#gameLogOperation(installId, enabled),
@@ -2505,6 +2573,7 @@ class AppController implements AppHandle {
             }
             if (!customized && this.backend.inspectInstalledUpdate) await this.#checkInstalledUpdate(id);
             if (!customized && flavor.features.installPatches && this.backend.inspectInstallPatches) await this.#patchOperation("check", id);
+            if (this.backend.ingameQolStatus) await this.#refreshIngameQol(id);
           }) : undefined,
           checkAgain: () => safely(() => this.#checkUpdates()),
           installApplication: (version) => safely(() => this.#installAppUpdate(version)),
@@ -2512,6 +2581,15 @@ class AppController implements AppHandle {
           installRadar: flavor.features.radar && selectedInstallation && selected?.state !== "stale" ? () => safely(() => this.#installRadar(selectedInstallation.id)) : undefined,
           installationName: selectedInstallation?.name,
           radarVersion: selectedInstallation?.radarVersion ?? null,
+          ingameQol: this.#ingameQolInstallId === selected?.installId ? this.#ingameQolStatus : null,
+          ingameQolBusy: this.#ingameQolBusy,
+          ingameQolError: this.#ingameQolInstallId === selected?.installId ? this.#ingameQolError : undefined,
+          onInstallIngameQol: selectedInstallation && selected?.state !== "stale" && this.backend.installIngameQol
+            ? (id) => safely(() => this.#ingameQolOperation(id, "install"))
+            : undefined,
+          onRemoveIngameQol: selectedInstallation && selected?.state !== "stale" && this.backend.removeIngameQol
+            ? (id) => safely(() => this.#ingameQolOperation(id, "remove"))
+            : undefined,
           customized: this.#installations.find(item => item.id === selected?.installId)?.customized,
         }, this.#checkingUpdates, this.#installingUpdate);
         break;

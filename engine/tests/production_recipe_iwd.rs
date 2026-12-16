@@ -109,7 +109,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
             3071, 3072, 3073, 3080, 3081, 3082, 3083, 3090, 3091, 3092, 3093, 3100, 3101, 3102,
             3103, 3110, 3111, 3112, 3113, 3120, 3121, 3122, 3125, 3130, 3131, 3132, 3191, 3194,
             3195, 3196, 3197, 3198, 3200, 3205, 3240, 3241, 3242, 3290, 3291, 3292, 3293, 3294,
-            3295, 3310, 3320, 3340, 3341, 3342, 3343, 3344, 3345, 3346, 3347, 3350, 3351, 3352,
+            3295, 3310, 3320, 3350, 3351, 3352,
             3353, 3354, 3355, 3356, 3357, 3390, 3500,
         ],
     ),
@@ -928,7 +928,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 351);
+    assert_eq!(manifest.collection.features.len(), 343);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1265,7 +1265,7 @@ fn every_choice_group_offers_exclusive_alternatives() {
             groups.entry(group).or_default().push(feature.id.as_str());
         }
     }
-    assert_eq!(groups.len(), 31);
+    assert_eq!(groups.len(), 30);
     let evaluation = recommended(&manifest);
     for (group, members) in &groups {
         assert!(members.len() > 1, "{group}");

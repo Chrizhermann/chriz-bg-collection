@@ -652,6 +652,16 @@ export interface UpdateSummary {
   };
 }
 
+export type IngameQolState = "up-to-date" | "update-available" | "not-installed" | "unavailable";
+
+export interface IngameQolStatus {
+  readonly installId: string;
+  readonly state: IngameQolState;
+  readonly availableVersion: string;
+  readonly installed: boolean;
+  readonly detail: string | null;
+}
+
 export interface FixtureOptions {
   readonly evaluationDelays?: readonly number[];
   readonly managedInstallations?: readonly ManagedInstallation[];

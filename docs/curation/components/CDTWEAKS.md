@@ -73,11 +73,11 @@ what changed since v18 and Christopher's decisions.
   workaround is enabled. Validate them with the final Artisan proficiency/item rules;
   ordinary multiclasses such as the planned Viconia Cleric/Thief are not affected by that
   dual-class UI limitation.
-- `3347` is optional. When it is selected, the installer places the reference setup's
-  `cdtweaks/cdtweaks.txt` before the Tweaks Anthology run: movement enabled at `125`
-  percent, casting-speed increase disabled, portrait icon enabled. Only `3347` reads
-  these variables, and an existing file with other content stops the run instead of
-  being overwritten.
+- `3340`–`3347` (*Increase Party Movement Speed and/or Casting Speed Outside of Combat*) are
+  excluded: Chriz Easy BG and Chriz Easy IWD now ship a live in-game **Quality of Life** tab
+  under *Options → EEex Options* (`M_CBMQOL.lua`) that toggles out-of-combat movement speed,
+  casting speed, summons/familiars, Fast Traps, and Unpaused Inventory without reinstalling
+  or injecting timed spell effects.
 - `3390` is optional. EET satisfies its upstream availability predicate; it extends the
   final tracking-area scripts, so validate its order with IWDification and SCS.
 - `2720` and `3121` are deliberate new defaults rather than reference-install choices.
@@ -448,14 +448,14 @@ what changed since v18 and Christopher's decisions.
 | 3310 | Start New Games with Party AI Turned Off | Convenience Tweaks/Cheats |  | ✓ | default |
 | 3320 | No Depreciation in Stores | Convenience Tweaks/Cheats |  |  | optional |
 | 3330 | Make Party Members Less Likely to Die Irreversibly | Convenience Tweaks/Cheats |  |  | |
-| 3340 | Movement speed by 50 percent | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3341 | Movement speed by 100 percent | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3342 | Movement speed by 150 percent | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3343 | Movement speed by 50 percent and casting speed | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3344 | Movement speed by 100 percent and casting speed | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3345 | Movement speed by 150 percent and casting speed | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3346 | Casting speed only | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | optional |
-| 3347 | Customize (via cdtweaks.txt) | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] | ✓ | optional |
+| 3340 | Movement speed by 50 percent | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3341 | Movement speed by 100 percent | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3342 | Movement speed by 150 percent | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3343 | Movement speed by 50 percent and casting speed | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3344 | Movement speed by 100 percent and casting speed | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3345 | Movement speed by 150 percent and casting speed | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3346 | Casting speed only | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] |  | |
+| 3347 | Customize (via cdtweaks.txt) | Convenience Tweaks/Cheats | Increase Party Movement Speed and/or Casting Speed Outside of Combat [argent77] | ✓ | |
 | 3350 | Every 15 minutes (one save only) | Convenience Tweaks/Cheats | Create Interval Saves [argent77] |  | optional |
 | 3351 | Every 30 minutes (one save only) | Convenience Tweaks/Cheats | Create Interval Saves [argent77] |  | optional |
 | 3352 | Every 60 minutes (one save only) | Convenience Tweaks/Cheats | Create Interval Saves [argent77] |  | optional |

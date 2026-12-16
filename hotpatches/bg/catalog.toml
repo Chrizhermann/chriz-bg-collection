@@ -54,6 +54,9 @@ runtime_files = [
     # In-game Save & Debug ZIP exporter (synced by the installer/launcher).
     "override/m_czzdbg.lua",
     "override/czzdbg.menu",
+    # In-game Quality of Life EEex Options (managed by the installer/launcher).
+    "override/m_cbmqol.lua",
+    "chriz_qol.log",
 ]
 
 # The format asks for the rule hotpatches follow. Chriz Easy BG offers no hotpatches, so nothing

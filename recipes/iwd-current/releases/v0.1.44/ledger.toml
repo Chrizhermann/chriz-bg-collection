@@ -1,0 +1,24 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.44"
+published_at = "2026-12-16T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.43"
+
+[[changes]]
+id = "dec16-iwd-ingame-qol-replaces-cdtweaks-3340-3347"
+title = "In-game Quality of Life (EEex Options) replaces Tweaks Anthology OOC speed (3340–3347)"
+summary = "Removes the optional install-time Tweaks Anthology out-of-combat movement and casting speed components (3340–3347) now that Chriz Easy IWD ships a live in-game Quality of Life tab under Options → EEex Options (M_CBMQOL.lua) for both new and existing installations."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "feature:feature:cdtweaks:component-3340",
+  "feature:feature:cdtweaks:component-3341",
+  "feature:feature:cdtweaks:component-3342",
+  "feature:feature:cdtweaks:component-3343",
+  "feature:feature:cdtweaks:component-3344",
+  "feature:feature:cdtweaks:component-3345",
+  "feature:feature:cdtweaks:component-3346",
+  "feature:feature:cdtweaks:component-3347",
+  "run:cdtweaks-main",
+]

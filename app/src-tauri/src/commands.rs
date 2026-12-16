@@ -14,10 +14,11 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 use crate::bridge::{
     BootstrapResponse, DesktopShortcutResponse, DestinationEvaluationResponse,
     DiagnosticsExportResponse, EvaluateBuildResponse, FrozenReviewResponse, GameCandidateResponse,
-    GameDiscoveryResponse, GameLogStatusResponse, InstallationDefaultsResponse,
-    LaunchInstallResponse, ManagedInstallationResponse, ManualArchiveResponse,
-    ManualDownloadRequirementResponse, NativeBridge, ReportIssueResponse, RunEventEnvelope,
-    RunSnapshotResponse, SaveSelectionInput, SaveSlotResponse, StartBuildResponse,
+    GameDiscoveryResponse, GameLogStatusResponse, IngameQolStatusResponse,
+    InstallationDefaultsResponse, LaunchInstallResponse, ManagedInstallationResponse,
+    ManualArchiveResponse, ManualDownloadRequirementResponse, NativeBridge, ReportIssueResponse,
+    RunEventEnvelope, RunSnapshotResponse, SaveSelectionInput, SaveSlotResponse,
+    StartBuildResponse,
 };
 use crate::error::CommandError;
 use crate::updates::UpdateCenterResponse;
@@ -778,6 +779,45 @@ pub async fn set_game_log(
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .clone();
     background(move || bridge.set_game_log(&install_id, enabled)).await
+}
+
+#[tauri::command]
+pub async fn ingame_qol_status(
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<IngameQolStatusResponse, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || bridge.ingame_qol_status(&install_id)).await
+}
+
+#[tauri::command]
+pub async fn install_ingame_qol(
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<IngameQolStatusResponse, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || bridge.install_ingame_qol(&install_id)).await
+}
+
+#[tauri::command]
+pub async fn remove_ingame_qol(
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<IngameQolStatusResponse, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || bridge.remove_ingame_qol(&install_id)).await
 }
 
 #[tauri::command]

@@ -1,4 +1,4 @@
-import type { ManagedCopyUpdate, UpdateSummary } from "../contracts";
+import type { IngameQolStatus, ManagedCopyUpdate, UpdateSummary } from "../contracts";
 import { actionButton, element, screenIntro } from "../components/app-shell";
 import { installPatchesSection, type InstallPatchActions } from "../components/install-patches";
 import { hotpatchSection, type HotpatchActions } from "../components/hotpatch";
@@ -15,6 +15,11 @@ export interface UpdateActions extends InstallPatchActions, InstalledUpdateActio
   readonly installRadar?: () => void | Promise<void>;
   readonly installationName?: string;
   readonly radarVersion?: string | null;
+  readonly ingameQol?: IngameQolStatus | null;
+  readonly ingameQolBusy?: boolean;
+  readonly ingameQolError?: string;
+  readonly onInstallIngameQol?: (installId: string) => void | Promise<void>;
+  readonly onRemoveIngameQol?: (installId: string) => void | Promise<void>;
 }
 
 /** A single target for every game-specific control on Updates. */
@@ -118,8 +123,72 @@ function versionRow(
   return row;
 }
 
+const qolStateLabels: Readonly<Record<IngameQolStatus["state"], string>> = {
+  "up-to-date": "Up to date",
+  "update-available": "Update available",
+  "not-installed": "Not installed",
+  unavailable: "Requires EEex",
+};
+
+function ingameQolSection(copy: ManagedCopyUpdate, actions: UpdateActions, disabled: boolean): HTMLElement {
+  const status = actions.ingameQol?.installId === copy.installId ? actions.ingameQol : null;
+  const row = element("article", "update-row update-qol");
+  row.dataset.qolState = status?.state ?? "checking";
+  if (status?.state === "update-available") row.classList.add("available");
+
+  const installed = element("div", "update-installed");
+  installed.append(
+    element("h2", undefined, "In-game Quality of Life"),
+    element("p", undefined, status === null
+      ? "Checking…"
+      : status.state === "up-to-date"
+        ? `Installed: ${status.availableVersion}`
+        : status.state === "update-available"
+          ? "Installed (older copy)"
+          : status.state === "not-installed"
+            ? "Not installed"
+            : "Requires EEex"),
+    element("p", "update-purpose",
+      "Adds a Quality of Life tab in Options → EEex Options: Out-of-Combat Movement & Casting Speed, Fast Traps, and Unpaused Inventory. Toggle anytime in-game without reinstalling."),
+  );
+  if (status?.detail) installed.append(element("p", "update-note", status.detail));
+  if (actions.ingameQolError) {
+    const alert = element("p", "patch-error", actions.ingameQolError);
+    alert.setAttribute("role", "alert");
+    installed.append(alert);
+  }
+
+  const latest = element("div", "update-latest");
+  if (status !== null) {
+    latest.append(
+      element("span", "update-version-label", `Included: ${status.availableVersion}`),
+      element("span", `update-state ${status.state === "update-available" ? "available" : status.state}`, qolStateLabels[status.state]),
+    );
+  }
+
+  const controls = element("div", "update-qol-actions");
+  if (status?.state === "not-installed" && actions.onInstallIngameQol) {
+    const add = actionButton("Add Quality of Life", () => actions.onInstallIngameQol!(copy.installId), "quiet compact");
+    add.disabled = disabled;
+    controls.append(add);
+  } else if (status?.state === "update-available" && actions.onInstallIngameQol) {
+    const update = actionButton("Update Quality of Life", () => actions.onInstallIngameQol!(copy.installId), "primary compact");
+    update.disabled = disabled;
+    controls.append(update);
+  }
+  if ((status?.state === "up-to-date" || status?.state === "update-available") && actions.onRemoveIngameQol) {
+    const remove = actionButton("Remove", () => actions.onRemoveIngameQol!(copy.installId), "quiet compact");
+    remove.disabled = disabled;
+    controls.append(remove);
+  }
+
+  row.append(installed, latest);
+  if (controls.childElementCount > 0) row.append(controls);
+  return row;
+}
+
 export function updatesScreen(updates: UpdateSummary, actions: UpdateActions, checking = false, installing = false): HTMLElement {
-  const operationBusy = installing || actions.patchBusy === true || actions.installedUpdateBusy === true || actions.modUpgradeBusy === true || actions.hotpatchBusy === true || actions.modUpdateBusy === true;
+  const operationBusy = installing || actions.patchBusy === true || actions.installedUpdateBusy === true || actions.modUpgradeBusy === true || actions.hotpatchBusy === true || actions.modUpdateBusy === true || actions.ingameQolBusy === true;
   const page = element("div", "screen-stack updates-screen");
   const heading = element("div", "updates-heading");
   const check = actionButton(checking ? "Checking…" : "Check for updates", actions.checkAgain, "quiet");
@@ -129,7 +198,7 @@ export function updatesScreen(updates: UpdateSummary, actions: UpdateActions, ch
   const selected = selectedUpdateCopy(updates.managedCopies, actions.installedUpdateInstallId ?? actions.patchInstallId ?? actions.installedUpdatePlan?.installId ?? actions.patches?.installId);
   // Comparing is read-only and may be superseded; mutations and patch operations
   // keep the selector locked until their result has been recorded.
-  page.append(installationSelection(updates.managedCopies, selected, actions, installing || actions.patchBusy === true || actions.modUpgradeBusy === true || actions.hotpatchBusy === true || actions.modUpdateBusy === true));
+  page.append(installationSelection(updates.managedCopies, selected, actions, installing || actions.patchBusy === true || actions.modUpgradeBusy === true || actions.hotpatchBusy === true || actions.modUpdateBusy === true || actions.ingameQolBusy === true));
   const gameSections = element("div", "update-game-sections");
   const selectedCopies = selected ? [selected] : [];
   if (selected && actions.customized) {
@@ -201,8 +270,11 @@ export function updatesScreen(updates: UpdateSummary, actions: UpdateActions, ch
       notes.append(element("p", "update-note", `Installs into ${actions.installationName}.`));
     }
   }
+  if (selected && selected.state !== "stale" && actions.onInstallIngameQol !== undefined) {
+    gameSections.append(ingameQolSection(selected, actions, operationBusy));
+  }
   if (operationBusy) {
-    for (const container of [versions, gameSections.querySelector(".update-overlay")]) {
+    for (const container of [versions, gameSections.querySelector(".update-overlay"), gameSections.querySelector(".update-qol")]) {
       container?.querySelectorAll<HTMLButtonElement>("button").forEach((button) => { button.disabled = true; });
     }
   }

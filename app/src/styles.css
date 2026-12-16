@@ -758,7 +758,8 @@ fieldset {
 .updates-screen .install-patches,
 .updates-screen .hotpatch-section,
 .updates-screen .mod-update-section,
-.updates-screen .update-overlay {
+.updates-screen .update-overlay,
+.updates-screen .update-qol {
   padding: 0.8rem 1rem;
   border: 1px solid var(--slate-light);
   border-radius: var(--radius);
@@ -767,6 +768,13 @@ fieldset {
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     inset 0 0 0 1px rgba(0, 0, 0, 0.4),
     0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.update-qol-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .updates-screen .update-section-heading {

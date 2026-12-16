@@ -155,26 +155,21 @@ class CuratedFullRecipeTests(unittest.TestCase):
             for component in (2550, 2551, 2552):
                 self.assertNotIn(f"feature:cdtweaks:component-{component}", features)
 
-    def test_custom_party_speed_carries_the_reference_configuration_file(self) -> None:
+    def test_ooc_speed_tweaks_are_excluded_in_favor_of_ingame_qol(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             output = Path(temp_dir) / "recipe"
-            build_recipe(self.root, output, "d6d46647b24b1a4baa501bca8c1d23048da3e83f")
+            build_recipe(self.root, output, "a46c3e8c809137b32b7a23df57c2cddf4fc9f388")
             declared = [
                 (path.stem, component["id"], config)
                 for path in sorted((output / "mods").glob("*.toml"))
                 for component in tomllib.loads(path.read_text(encoding="utf-8"))["components"]
                 for config in component.get("config_files", [])
             ]
-            self.assertEqual(declared, [("cdtweaks", 3347, {
-                "path": "cdtweaks/cdtweaks.txt",
-                "content": "OUTER_SET party_movement_speed_enabled = 1\n"
-                           "OUTER_SET party_movement_speed_value = 125\n"
-                           "OUTER_SET party_casting_speed_enabled = 0\n"
-                           "OUTER_SET party_movement_speed_display_icons = 1\n",
-            })])
+            self.assertEqual(declared, [])
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             features = {feature["id"]: feature for feature in collection["features"]}
-            self.assertEqual(features["feature:cdtweaks:component-3347"]["decision"], "optional")
+            for comp in range(3340, 3348):
+                self.assertNotIn(f"feature:cdtweaks:component-{comp}", features)
 
     def test_screened_optional_batch_has_real_exclusivity_and_keeps_defaults(self) -> None:
         additions = {
@@ -513,7 +508,9 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # Dec 10 Modpack alpha.32 adds default Default UI Search Bars 706 (EEex, conflicts with custom UIs).
                 # Dec 12 BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304 after 303 and reworks 371.
                 # Dec 15 BG Rebalance v0.8.18 adds optional Challenge Mode EEex member 372 after 371.
-                "350347d843b22716e68abfffa4cf218b059c8ebd3aad0d295340ea43bca6e6f2",
+                # December 16: Tweaks Anthology OOC movement/casting speed (3340-3347) replaced by
+            # live in-game Quality of Life EEex Options (M_CBMQOL.lua).
+            "61b67d8f5cd0fbdb37f23938855a55d8a2747d3c3c16e2738de1060a691ffa08",
             )
 
             legacy_bg1npc_groups = {
@@ -849,8 +846,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "00cd7519f901a41f00ac38934dbc60714bdf883865215c4ea7ccfceaec6716fe",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.17")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.18")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

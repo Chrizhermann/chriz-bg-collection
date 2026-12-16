@@ -19,6 +19,7 @@ import type {
   GameLogStatus,
   GameRole,
   HotpatchPreview,
+  IngameQolStatus,
   InstallationDefaults,
   InstallationRemovalPreview,
   InstallationRemovalResult,
@@ -114,6 +115,12 @@ export interface Backend {
   gameLogStatus?(installId: string): Promise<GameLogStatus>;
   /** Turns the game log on or off for the next game start. */
   setGameLog?(installId: string, enabled: boolean): Promise<GameLogStatus>;
+  /** Reads only: status of the bundled in-game Quality of Life EEex Options module. */
+  ingameQolStatus?(installId: string): Promise<IngameQolStatus>;
+  /** Adds or updates the bundled in-game Quality of Life EEex Options module. */
+  installIngameQol?(installId: string): Promise<IngameQolStatus>;
+  /** Removes the bundled in-game Quality of Life EEex Options module cleanly. */
+  removeIngameQol?(installId: string): Promise<IngameQolStatus>;
   openInstallFolder(installId: string): Promise<void>;
   openProfileFolder(installId: string): Promise<void>;
   createDesktopShortcut(installId: string): Promise<{ readonly path: string }>;
@@ -774,6 +781,18 @@ export class NativeBackend implements Backend {
     return this.#command("set_game_log", { installId, enabled });
   }
 
+  ingameQolStatus(installId: string): Promise<IngameQolStatus> {
+    return this.#command("ingame_qol_status", { installId });
+  }
+
+  installIngameQol(installId: string): Promise<IngameQolStatus> {
+    return this.#command("install_ingame_qol", { installId });
+  }
+
+  removeIngameQol(installId: string): Promise<IngameQolStatus> {
+    return this.#command("remove_ingame_qol", { installId });
+  }
+
   previewInstallationRemoval(installId: string): Promise<InstallationRemovalPreview> {
     return this.#command("preview_installation_removal", { installId });
   }
@@ -1000,6 +1019,8 @@ export class FixtureBackend implements Backend {
   readonly #modUpgrades = new Map<string, ModUpgradePreview>();
   /** Installations whose game log is on. */
   readonly #gameLogs = new Set<string>();
+  /** Installations that have the bundled in-game Quality of Life module installed. */
+  readonly #ingameQol = new Set<string>();
   #patchReviewSequence = 0;
   readonly #removedInstallations = new Set<string>();
   readonly #removalTokens = new Map<string, string>();
@@ -1292,6 +1313,31 @@ export class FixtureBackend implements Backend {
     if (enabled) this.#gameLogs.add(installId);
     else this.#gameLogs.delete(installId);
     return this.gameLogStatus(installId);
+  }
+
+  async ingameQolStatus(installId: string): Promise<IngameQolStatus> {
+    const installation = (await this.listManagedInstallations()).find((copy) => copy.id === installId && copy.available);
+    if (!installation) throw new Error("Unknown fixture installation.");
+    const installed = this.#ingameQol.has(installId);
+    return {
+      installId,
+      state: installed ? "up-to-date" : "not-installed",
+      availableVersion: "1.0.0",
+      installed,
+      detail: null,
+    };
+  }
+
+  async installIngameQol(installId: string): Promise<IngameQolStatus> {
+    await this.ingameQolStatus(installId);
+    this.#ingameQol.add(installId);
+    return this.ingameQolStatus(installId);
+  }
+
+  async removeIngameQol(installId: string): Promise<IngameQolStatus> {
+    await this.ingameQolStatus(installId);
+    this.#ingameQol.delete(installId);
+    return this.ingameQolStatus(installId);
   }
 
   async previewInstallationRemoval(installId: string): Promise<InstallationRemovalPreview> {

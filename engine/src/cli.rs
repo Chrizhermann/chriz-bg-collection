@@ -7075,6 +7075,7 @@ impl<S: EventSink> InstallLogVerifier for GuardedCliDependencies<'_, S> {
             None,
             short_name,
         );
+        let _ = crate::ingame_qol::sync_for_managed_install(&self.created.managed_root);
         Ok(())
     }
 }
