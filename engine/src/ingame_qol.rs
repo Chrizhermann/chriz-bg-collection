@@ -117,14 +117,14 @@ pub fn status(managed_root: &Path) -> IngameQolStatus {
                         "An older or modified copy of M_CBMQOL.lua is installed.".to_owned(),
                     ),
                 },
-                Err(error) => IngameQolStatus::unavailable(format!(
-                    "Could not read {LUA_FILE}: {error}"
-                )),
+                Err(error) => {
+                    IngameQolStatus::unavailable(format!("Could not read {LUA_FILE}: {error}"))
+                }
             }
         }
-        Ok(_) => IngameQolStatus::unavailable(format!(
-            "{LUA_FILE} in override is not a regular file."
-        )),
+        Ok(_) => {
+            IngameQolStatus::unavailable(format!("{LUA_FILE} in override is not a regular file."))
+        }
         Err(error) if error.kind() == ErrorKind::NotFound => IngameQolStatus {
             state: IngameQolState::NotInstalled,
             available_version: QOL_VERSION.to_owned(),
