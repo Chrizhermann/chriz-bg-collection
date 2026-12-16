@@ -2,6 +2,31 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 16 — In-game EEex Quality of Life Options (`M_CBMQOL.lua` v1.0.0) & Tweaks Anthology `3340–3347` Retirement, `Chriz Easy BG 0.1.22` (`0.1.18`) & `Chriz Easy IWD 0.1.37` (`0.1.44`) released
+
+Published from [main at 7c97491c](https://github.com/Chrizhermann/chriz-bg-collection/commit/7c97491c6e34dd1d46dbf749c24314790b237002)
+after [PR #222](https://github.com/Chrizhermann/chriz-bg-collection/pull/222), alongside
+[`Chrizhermann/chriz-bg-modpack` PR #41](https://github.com/Chrizhermann/chriz-bg-modpack/pull/41) (`65cfc18`, component `708` `cbm_quality_of_life_options` merged to `main` without cutting a new tag yet so `own_mod_pins.py` stays aligned on `v0.2.0-alpha.32` while component `707` is WIP).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.22`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.22)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.37`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.37)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`40f8bf7`](https://github.com/Chrizhermann/chriz-easy-bg/commit/40f8bf7) and
+[`3300893`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/3300893)),
+and website [PR #154](https://github.com/Chrizhermann/twitch-setup-chriz/pull/154) (`94b77a47`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both setups).
+
+- **In-game Quality of Life (`M_CBMQOL.lua` v1.0.0, `Options -> EEex -> Quality of Life`):**
+  - Live per-profile EEex Options tab saved in `Baldur.lua`: Out-of-Combat Movement Speed (`Off/+50%/+100%/+150%`, default `Off`, live combat drop & Free Action/Haste compatibility, zero timed effects), Out-of-Combat Casting Speed (`Off/On`, default `Off`, preserves gear casting-speed bonuses), Affect Familiars & Summons (default `On`), Fast Trap Detection (default `On`, live `15↔100` tick toggle + legacy `M_CZFT.lua` coexistence), and Unpaused Inventory (`Off/In Combat Only/Always`, default `Off`).
+  - Bundled into every new BG & IWD install automatically and patchable/removable in one click for existing installations via **Updates -> In-game Quality of Life** (`engine/src/ingame_qol.rs`, hotpatch catalog allowlisted for `override/m_cbmqol.lua` + `chriz_qol.log`). Verified live in quiet labs on Seoul (`BuffBot-Dev` BG2:EE 2.7.3.0 & `IWD-MP-Lab-20261122` IWD:EE 2.7.3.0).
+- **Tweaks Anthology `3340–3347` retired (`0.1.18` / `0.1.44`):** Removed legacy install-time out-of-combat movement/casting speed choices from both recipes so there is zero overlap with the live EEex QoL tab.
+- **Chriz Easy BG 0.1.22** bundles collection **0.1.18** (`492 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.22_x64-setup.exe` (`7,355,556` bytes, SHA-256 `fa16b69f1147e9c860a66ea75737194e83c393db2bc75bddcf059786193af91f`), `latest.json` (`1,302` bytes, SHA-256 `01e223831638a4fb2229e1781d8ba2bfed8e4fd2a0c0bba267935a7d8af1ea84`).
+  See [package acceptance](package-acceptance-0.1.22-2026-12-16.md) and [release notes](release-notes-0.1.22.md).
+- **Chriz Easy IWD 0.1.37** bundles collection **0.1.44** (`iwd-0.1.44` hotpatch base `8a93f7c20a883d7af45e852e137a1232bbc744312c218ea9f5bd1f0a1a668fd1`, `158 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.37_x64-setup.exe` (`7,266,159` bytes, SHA-256 `4218d10e299dbdb2dd27845ed2cc7081fe708dd8424bd43a65e117505ebfc871`), `latest.json` (`1,305` bytes, SHA-256 `21c327076b03834619d29acd3b155ed5c9f81a002c4c8a3b5d203e4ec79a51c5`).
+  See [package acceptance](package-acceptance-iwd-0.1.37-2026-12-16.md) and [release notes](release-notes-iwd-0.1.37.md).
+
 ## December 15 — Challenge Mode Combat Exit Locks & Dungeon Pursuit (`BG Rebalance v0.8.18`, `372`) + `BuffBot v1.18.0`, `Chriz Easy BG 0.1.21` (`0.1.17`) & `Chriz Easy IWD 0.1.36` (`0.1.43`) released
 
 Published from [main at 0e1acd4c](https://github.com/Chrizhermann/chriz-bg-collection/commit/0e1acd4c58be3b070a9e7b2f0bbc97da52277951)
