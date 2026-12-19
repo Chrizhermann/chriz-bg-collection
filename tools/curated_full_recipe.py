@@ -770,7 +770,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _DEC20_IMMERSIVE_STEAL_UI_EVIDENCE = {
-    "commit": "0000000000000000000000000000000000000000",
+    "commit": "39482300b1b2295df4679b477768a9850b94040c",
     "test_artifact": "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
     "date": "2026-12-20",
     "scope": "Static Dec 20 pin (Chriz BG Modpack v0.2.0-alpha.36 upgrading 701 Store & Fence to immersive 6-tier word readout, Show Exact Steal Numbers toggle (+Alert), and non-thief auto-hide while keeping 708 and uncurated 710 excluded across Chriz Easy BG 0.1.23 / 0.1.19 and Chriz Easy IWD 0.1.38 / 0.1.45), source, and order assertions only; fresh source/package verification is in release-intake-20261220-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
