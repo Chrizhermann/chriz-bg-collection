@@ -176,7 +176,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                 native = set(self.record["native_components"])
                 # Alpha.22 adds 699/700; alpha.23 adds 136 and offers 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709, 710} <= native, r["run_id"])
 
                 if is_iwd:
                     self.assertEqual(names[QUICKLOOT], LABELS[QUICKLOOT])
@@ -186,7 +186,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, QUICKLOOT, 699, 700, 701, 702, 703, 704, 705, 706, 709])
+                    self.assertEqual(run["components"], [470, UNOFFERED, QUICKLOOT, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710])
                 else:
                     for cid, label in LABELS.items():
                         self.assertEqual(names[cid], label)
@@ -266,7 +266,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
 
     def test_iwd_0_1_21_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
+        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.21/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -308,7 +308,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
             f"| {QUICKLOOT} | {LABELS[QUICKLOOT]} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             f"| {TELEPORTERS} | {LABELS[TELEPORTERS]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             f"| {AREA_CLEANUP} | {LABELS[AREA_CLEANUP]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "85 current or historical entries; the collection exposes 66.",
+            "85 current or historical entries; the collection exposes 67.",
         ):
             self.assertIn(phrase, catalog)
 

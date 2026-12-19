@@ -181,7 +181,9 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709],
+        &[
+            470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710,
+        ],
     ),
     (
         "chriz-object-pool-main",
@@ -927,7 +929,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 344);
+    assert_eq!(manifest.collection.features.len(), 345);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -2056,6 +2058,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
         "feature:chriz-bg-modpack:component-704",
         "feature:chriz-bg-modpack:component-706",
         "feature:chriz-bg-modpack:component-709",
+        "feature:chriz-bg-modpack:component-710",
     ] {
         let feature = manifest
             .collection

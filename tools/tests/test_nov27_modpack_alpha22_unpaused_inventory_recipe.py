@@ -162,7 +162,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 701, 702, 703, 704, 705, 226, 706, 709, 710} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -171,7 +171,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
                         self.assertNotIn(f"feature:{MOD}:component-{cid}", features)
                         self.assertNotIn(cid, names)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, 696, ALWAYS, COMBAT, 701, 702, 703, 704, 705, 706, 709])
+                    self.assertEqual(run["components"], [470, UNOFFERED, 696, ALWAYS, COMBAT, 701, 702, 703, 704, 705, 706, 709, 710])
                     expected_req = ["feature:eeex:component-1"]
                 else:
                     self.assertEqual(run["phase"], "post-eet-end")
@@ -219,7 +219,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_iwd_0_1_23_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
+        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),

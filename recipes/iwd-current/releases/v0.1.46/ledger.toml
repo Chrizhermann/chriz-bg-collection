@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.46"
+published_at = "2026-12-20T17:30:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.45"
+
+[[changes]]
+id = "dec20-modpack-alpha36-enable-once-per-spell-learn-xp"
+title = "Chriz BG Modpack v0.2.0-alpha.36: Once-per-spell scribing XP (Challenge Mode 710)"
+summary = "Enables optional Challenge Mode EEex component 710 (Once-per-spell scribing XP, off by default in Chris's Recommended) from Chriz BG Modpack v0.2.0-alpha.36. Prevents a single character from earning spell-learning XP (opcode 147) more than once for the same spell while still allowing re-learning into the spellbook and letting other party members earn their own first-time XP. Persists across saves, LeaveParty/JoinParty, and respawned companion copies sharing the same script name."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "feature:feature:chriz-bg-modpack:component-710",
+  "run:chriz-bg-modpack-main",
+]

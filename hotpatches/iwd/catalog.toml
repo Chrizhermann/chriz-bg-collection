@@ -61,6 +61,7 @@ runtime_files = [
     # In-game Quality of Life EEex Options (managed by the installer/launcher).
     "override/m_cbmqol.lua",
     "chriz_qol.log",
+    "chriz_spell_learn_xp.log",
 ]
 
 # Christopher's rule (2026-10-28): hotpatches only for installations close to the recommended
@@ -324,6 +325,12 @@ id = "iwd-0.1.45"
 label = "Chriz Easy IWD 0.1.38"
 recipe_version = "0.1.45"
 content_sha256 = "2539c7a179b2800d154bbeb96b9c8c1e257606218829f444d26b8405ef253a4f"
+
+[[bases]]
+id = "iwd-0.1.46"
+label = "Chriz Easy IWD 0.1.39"
+recipe_version = "0.1.46"
+content_sha256 = "88aaaa75051f50f843e37511495f014d3bcc896f12ca7e8f38e77ccdf8175f7e"
 
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party

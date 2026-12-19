@@ -180,8 +180,8 @@ class CatalogParserTests(unittest.TestCase):
                 # December 16: Tweaks Anthology 3340-3347 (OOC movement/casting speed) are excluded
                 # in favor of the live in-game Quality of Life EEex Options tab (M_CBMQOL.lua).
                 # December 19: Modpack 708 (app-managed QoL) stays excluded; 709 moved to default.
-                # December 20: Modpack 710 (Once-per-spell learning XP, pending curation) stays excluded.
-                Decision.EXCLUDED: 537,
+                # December 20: Modpack 710 (Once-per-spell scribing XP) moves to optional Challenge Mode.
+                Decision.EXCLUDED: 536,
                 # September 22 approval moves HGO 38 from optional to default.
                 # October 12 moves Emotion 301 back to optional.
                 # October 13 makes EET's desktop shortcut (EET 100) optional.
@@ -204,7 +204,8 @@ class CatalogParserTests(unittest.TestCase):
                 # December 4: Rebalance 370 (Challenge Mode runtime rules) is optional.
                 # December 15: Rebalance 372 (Challenge Mode combat exit locks & dungeon pursuit) is optional.
                 # December 16: Tweaks Anthology 3340-3347 leave optional (replaced by in-game QoL).
-                Decision.OPTIONAL: 335,
+                # December 20: Modpack 710 (Once-per-spell scribing XP) joins optional Challenge Mode.
+                Decision.OPTIONAL: 336,
                 # Approved Rebalance 111/302 defaults; Artisan 51010 is optional.
                 # October 13: bard ceilings Rebalance 420/421 and Bardic 3010 are defaults;
                 # EET 100 (desktop shortcut) leaves the defaults.
@@ -502,10 +503,10 @@ default = "none"
         # December 12: Rebalance 304 maps to one feature.
         # December 15: Rebalance 372 maps to one feature.
         # December 19: Modpack 709 maps to one feature.
-        # December 20: Modpack 710 (pending curation) is excluded.
+        # December 20: Modpack 710 (once-per-spell scribing XP) moves to optional Challenge Mode.
         self.assertEqual(result.mapped_rows, 1_389)
-        self.assertEqual(result.excluded_rows, 537)
-        self.assertEqual(result.feature_rows + result.omission_rows, 852)
+        self.assertEqual(result.excluded_rows, 536)
+        self.assertEqual(result.feature_rows + result.omission_rows, 853)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as

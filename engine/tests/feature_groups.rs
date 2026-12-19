@@ -558,9 +558,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // immersive 6-tier word readout, Show Exact Steal Numbers toggle (+Alert), and non-thief
     // auto-hide; keeping 708 and uncurated 710 excluded); restoring alpha.34 reproduces
     // `alpha34_709_digests`.
+    // Enabled on December 20: optional Challenge Mode component 710 (once-per-spell scribing XP);
+    // removing 710 reproduces `alpha36_digests`.
     for (
         dir,
         current_digests,
+        alpha36_digests,
         alpha34_709_digests,
         qol_0118_digests,
         buffbot_1180_digests,
@@ -594,6 +597,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "c6c76cb72c81ca962163870479c0306c1a55f5f8850adf7d953f5819f31f1f34",
+                "deab0bdf8bfe47b0e22f1c46a76e5b5344ac6fac2d06cff83412848d98cfc3b2",
+                "e6802de388cc48f78922f99962f8c4de05b3ea1c9047cf4260334384b4f50fa4",
+            ],
             [
                 "de734f38e9f11484223103fd76b8db65572bbb4ed638233532456c96686e3238",
                 "d5862c68d23862cb29b74b936e741733a76bb9d8c4c64370764edebb02feddc2",
@@ -748,6 +756,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "75bfe6aedb439fd7021c8edb464ae7905dcc756a06469103906bf026bb20ce22",
+                "cbc20693a04ce128be458d13ef12fa01d9003c253f36820d66fcca9a03fe82d2",
+                "14bb44e526715fabcb8e6a29936c4296885e8832090a4d72c9f24d9396b1797b",
+            ],
             [
                 "31a840beed984e699ffd67a0719af94e9442320ed3d01870d592b9c74ff422bf",
                 "aea792db63d123345d745063df02173a98decf71b321c2e1a4eeac7dbcc4864f",
@@ -908,6 +921,36 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing Modpack component 710 (once-per-spell scribing XP) must reproduce `alpha36_digests`.
+        {
+            let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+            modpack.components.retain(|component| component.id != 710);
+            let scrolls_run = manifest
+                .collection
+                .runs
+                .iter_mut()
+                .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+                .unwrap();
+            scrolls_run.components.retain(|id| *id != 710);
+            manifest
+                .collection
+                .features
+                .retain(|feature| feature.id != "feature:chriz-bg-modpack:component-710");
+            for group in &mut manifest.collection.feature_groups {
+                if group.id == "challenge-mode" {
+                    group
+                        .members
+                        .retain(|member| member != "feature:chriz-bg-modpack:component-710");
+                }
+            }
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                alpha36_digests,
+                "{dir} without Modpack 710"
+            );
+        }
 
         // Undoing Modpack v0.2.0-alpha.36 -> v0.2.0-alpha.34 must reproduce `alpha34_709_digests`.
         {
