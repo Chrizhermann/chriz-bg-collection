@@ -116,7 +116,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         import json
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44"))
+        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.39/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),

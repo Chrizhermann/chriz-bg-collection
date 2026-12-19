@@ -63,7 +63,8 @@ NATIVE_RUN_ORDERS = {
     # between 7203 and 8204.
     "artisanskitpack-tweak-late-bg2": [51010, 12012, 3202, 3302, 7205, 8204, 1010000],
     # Modpack alpha.12 (October 14) declares companion stats 230-234 right after 225.
-    "chriz-bg-modpack-pre-continuity-bg2": [110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223, 224, 225, 230, 231, 232, 233, 234],
+    # Modpack alpha.34 (December 19) adds Safana: Bard - Abettor of Mask 226 right after 225.
+    "chriz-bg-modpack-pre-continuity-bg2": [110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223, 224, 225, 226, 230, 231, 232, 233, 234],
     # Modpack alpha.11 (October 13): scroll policy 430 moved to its own final run;
     # Degrodel 660 is declared after 640 and before the campaign XP pair 650/651.
     # Alpha.13 declares Dorn's ambush fix 135 after 130 and the party AI fix 460 after
@@ -461,6 +462,10 @@ CURATED_COMPONENT_NEEDS = """
 [[component_needs]]
 component = { run_id = "bardicwonders-progression-bg2", component = 3010 }
 needs = [{ run_id = "chriz-bg-rebalance-bg2", component = 420 }]
+
+[[component_needs]]
+component = { run_id = "chriz-bg-modpack-pre-continuity-bg2", component = 226 }
+needs = [{ run_id = "bardicwonders-bg2", component = 1004 }]
 """
 
 
@@ -764,16 +769,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_DEC10_DEFAULT_UI_SEARCH_EVIDENCE = {
-    "commit": "fa8aaa68cabf9ac109dc0e15a27865fbb8728cdc",
-    "test_artifact": "tools/tests/test_dec10_modpack_alpha32_default_ui_search_recipe.py",
-    "date": "2026-12-10",
-    "scope": "Static Dec 10 pin (Chriz BG Modpack v0.2.0-alpha.32 with default component 706 Default UI: Purist Inventory, Container/Bag & Shop Search and custom-UI conflicts across Chriz Easy BG and Chriz Easy IWD 0.1.40), source, and order assertions only; fresh source/package verification is in release-intake-20261210-chriz-bg-modpack-v0.2.0-alpha.32-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
+_DEC19_SAFANA_ABETTOR_EVIDENCE = {
+    "commit": "0000000000000000000000000000000000000000",
+    "test_artifact": "tools/tests/test_dec19_modpack_alpha34_safana_abettor_recipe.py",
+    "date": "2026-12-19",
+    "scope": "Static Dec 19 pin (Chriz BG Modpack v0.2.0-alpha.34 adding default Safana: Bard - Abettor of Mask 226, BD_JOINXP resets in 189/199, and SoA area-script discovery in 239 across Chriz Easy BG and Chriz Easy IWD 0.1.45), source, and order assertions only; fresh source/package verification is in release-intake-20261219-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _DEC10_DEFAULT_UI_SEARCH_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _DEC10_DEFAULT_UI_SEARCH_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _DEC10_DEFAULT_UI_SEARCH_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _DEC19_SAFANA_ABETTOR_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _DEC19_SAFANA_ABETTOR_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _DEC19_SAFANA_ABETTOR_EVIDENCE,
 }
 
 
@@ -785,6 +790,7 @@ def _update_release_records(destination: Path, commit: str) -> None:
         "feature:artisanskitpack-npc:component-99001",
         "feature:chriz-bg-modpack:component-224",
         "feature:chriz-bg-modpack:component-225",
+        "feature:chriz-bg-modpack:component-226",
     ]:
         pattern = re.compile(rf'(?ms)^\[\[omissions\]\]\nfeature_id = {re.escape(_q(feature_id))}\n.*?(?=^\[\[omissions\]\]|\Z)')
         limitations, count = pattern.subn("", limitations)
@@ -1219,6 +1225,22 @@ def build_recipe(root: Path, destination: Path, commit: str) -> None:
         "feature:artisanskitpack-npc:component-99001",
         {"readiness": '"ready"', "unavailable_reason": None},
         ['requires = ["feature:bardicwonders:component-1008"]'],
+    )
+    base_collection = _replace_feature(
+        base_collection,
+        "mod:safana",
+        {
+            "description": _q("Bring Safana into Shadows of Amn with her existing character progression, one-time arrival inventory cleanup, and Shadows of Amn join-XP catch-up."),
+        },
+    )
+    base_collection = _replace_feature(
+        base_collection,
+        "feature:chriz-bg-modpack:component-226",
+        {
+            "readiness": '"ready"',
+            "unavailable_reason": None,
+            "requires": '["mod:safana", "feature:bardicwonders:component-1004"]',
+        },
     )
     base_collection = _replace_feature(
         base_collection,

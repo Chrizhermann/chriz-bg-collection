@@ -1,0 +1,18 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.45"
+published_at = "2026-12-19T14:35:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.44"
+
+[[changes]]
+id = "dec19-modpack-alpha34-safana-abettor"
+title = "Chriz BG Modpack v0.2.0-alpha.34 pin sync"
+summary = "Synchronizes Chriz BG Modpack to v0.2.0-alpha.34 (adds BG/EET-only Safana: Bard - Abettor of Mask 226 and SoA join-XP fixes in 189/199/239; no IWD component change, keeping 708 app-managed and 709 uncurated)."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.32",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.34",
+  "run:chriz-bg-modpack-main",
+]

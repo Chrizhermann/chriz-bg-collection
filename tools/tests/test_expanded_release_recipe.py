@@ -103,11 +103,11 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: alpha.19 adds default BG1 early-party XP boost 695.
         # November 27: alpha.21 adds optional Challenge Mode 696 and defaults 697, 698;
         # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700 (both off).
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.32")
-        artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.32.toml").read_text())
-        self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.32")
-        self.assertEqual(artifact["source"]["expected_length"], 10271247)
-        self.assertEqual(artifact["source"]["sha256"], "dfa2a69df8a4c4d804bff6f74142d551b246f9e7ea2de397e0aa3940ec292039")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.34")
+        artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.34.toml").read_text())
+        self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.34")
+        self.assertEqual(artifact["source"]["expected_length"], 10315325)
+        self.assertEqual(artifact["source"]["sha256"], "4048f1a4286d48f860cf01ac5cb2d5226b27814f87b06d786de7420a605e9701")
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.28.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.27.toml").exists())
         self.assertTrue((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.26.toml").exists())
@@ -168,8 +168,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 4: BG Rebalance v0.8.15 adds 7 default Wave 1 components (221, 225-229, 371).
         # December 10: Modpack alpha.32 adds default 706 after 705.
         # December 12: BG Rebalance v0.8.17 adds default 304 after 303.
-        self.assertEqual(len(without_controls), 491)
-        self.assertEqual(len(selected), 492)
+        self.assertEqual(len(without_controls), 492)
+        self.assertEqual(len(selected), 493)
         self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
@@ -196,7 +196,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         self.assertEqual(self.positions[continuity] + 1, self.positions["eet-end-bg2"])
         self.assertLess(self.positions[pre], self.positions[continuity])
         # Modpack alpha.12 companion stats 230-234 follow the class/kit conversions.
-        self.assertEqual(self.runs[pre]["components"], [110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223, 224, 225, 230, 231, 232, 233, 234])
+        self.assertEqual(self.runs[pre]["components"], [110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223, 224, 225, 226, 230, 231, 232, 233, 234])
         for component in self.runs[pre]["components"]:
             self.assertNotIn(component, self.runs["chriz-bg-modpack-bg2"]["components"])
 
@@ -215,7 +215,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         self.assertLess(self.positions["chriz-sod-remix-bg2"], self.positions["chriz-bg-modpack-late-companions-bg2"])
         self.assertLess(self.positions["chriz-bg-modpack-late-companions-bg2"], self.positions["spell-rev-npc-spellbooks-bg2"])
         opted_out = self.selected({"mod:safana": "off"})
-        self.assertEqual(selected - opted_out, {("safana-bg2", 0), ("chriz-bg-modpack-late-companions-bg2", 189)})
+        self.assertEqual(selected - opted_out, {("safana-bg2", 0), ("chriz-bg-modpack-pre-continuity-bg2", 226), ("chriz-bg-modpack-late-companions-bg2", 189)})
         for unimplemented in (100, 150):
             self.assertNotIn(f"feature:chriz-bg-modpack:component-{unimplemented}", self.features)
 
@@ -291,7 +291,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 4: BG Rebalance v0.8.15 defaults 221, 225-229, 371 are selected by default.
         # December 10: Modpack 706 (Default UI Search Bars) is selected by default.
         # December 12: BG Rebalance v0.8.17 default 304 is selected by default.
-        self.assertEqual(len(baseline), 492)
+        self.assertEqual(len(baseline), 493)
         self.assertEqual(self.selected({feature_id: "off"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
         self.assertEqual(self.features[baeloth]["decision"], "optional")

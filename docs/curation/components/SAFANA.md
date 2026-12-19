@@ -15,18 +15,17 @@ Listed at installed version **v0.5**.
 
 ## Related Safana-Bard preset
 
-The reference stack also converts Safana to Bard/Abettor of Mask, removes her obsolete
-Thief snare, and supplies Bard spells. Preserve that as a planned default preset, but keep
-the whole preset unavailable for now:
+As of **Chriz BG Modpack `v0.2.0-alpha.34`** (2026-12-19), Safana's Bard / Abettor of
+Mask conversion is implemented and enabled by default in the generated full recipe:
 
-- It requires Bardic Wonders `1004` and a semantic, per-NPC replacement for the
-  monolithic `NPC_KIT_CHANGES` conversion.
-- `SAFANA_SNARE_FIX` is valid only after the class conversion and should then be
-  automatic.
-- `BARD_SPELL_FIX` and `SAFANA_LATE_SPELLS` are not safe with the selected Spell
-  Revisions build. They hardcode vanilla `SPWI` resource numbers that now identify
-  different spells. Rewrite them against effective semantic spell identities before
-  exposing or installing the preset.
+- Component `226` (`cbm_safana_abettor`) requires `mod:safana` and Bardic Wonders
+  `1004` (`C0ABETT`), removes obsolete Thief *Set Snare* (`SPCL412`) automatically,
+  preserves personal innates (`SPIN119`), sets pre-CLAB Lore and Pick Pockets, and
+  resolves L1–L5 Wizard spells semantically via `SPELL.IDS`, actual `.SPL` levels,
+  and `HIDESPL.2DA` (safe with Spell Revisions).
+- Component `189` resets `BD_JOINXP` to `0` at Safana's SoA arrival (`AR0311.BCS`),
+  and component `239` scans SoA area scripts (`AR0000`–`AR2999`) read-only to discover
+  `SAFANA2.BCS` and install the `125,000–1,250,000` SoA join-XP ladder.
 
 | # | Component | Group | Subgroup | ✓ | Decision |
 |---|---|---|---|---|---|

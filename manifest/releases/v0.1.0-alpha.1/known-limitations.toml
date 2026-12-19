@@ -107,6 +107,13 @@ reason = "The narrower authored fallback does not supply Evandra's core; the gen
 user_facing_limitation = "Evandra's custom portrait is available in the generated full recipe only."
 
 [[omissions]]
+feature_id = "feature:chriz-bg-modpack:component-226"
+approved_by = "Christopher"
+approved_on = "2026-12-19"
+reason = "The component requires Bardic Wonders' Abettor of Mask kit, which is supplied by the generated full recipe."
+user_facing_limitation = "Abettor of Mask Safana is available in the generated full recipe only."
+
+[[omissions]]
 feature_id = "feature:chriz-bg-modpack:component-130"
 approved_by = "Christopher"
 approved_on = "2026-11-03"

@@ -55,7 +55,7 @@ class EvandraDefaultTests(unittest.TestCase):
         return text
 
     def test_released_alpha9_catalogue_preserves_evandra_default_delivery(self):
-        self.assertEqual(self.modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.32")
+        self.assertEqual(self.modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.34")
         ids = [component["id"] for component in self.modpack["components"]]
         for component in (224, 225, 611, 630, 640):
             self.assertEqual(ids.count(component), 1)

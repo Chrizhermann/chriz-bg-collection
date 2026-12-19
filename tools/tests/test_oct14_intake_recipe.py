@@ -86,7 +86,9 @@ class Oct14IntakeTests(unittest.TestCase):
             features = {feature["id"]: feature for feature in collection["features"]}
             components = runs[PRE_RUN]["components"]
             self.assertEqual(components[-5:], [230, 231, 232, 233, 234])
-            self.assertEqual(components, self._native("chriz-bg-modpack", components))
+            # December 19 (Modpack alpha.34) adds Safana: Bard - Abettor of Mask 226 after 225.
+            pre_oct14 = [c for c in components if c != 226]
+            self.assertEqual(pre_oct14, self._native("chriz-bg-modpack", pre_oct14))
             self.assertLess(order.index(PRE_RUN), order.index("chriz-bg-modpack-continuity-bg2"))
             self.assertLess(order.index(PRE_RUN), order.index("eet-end-bg2"))
             baseline = self._selected(collection, preset)

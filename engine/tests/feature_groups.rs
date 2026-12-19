@@ -550,9 +550,14 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // speed) were retired from `curated-full-current` in favor of live in-game EEex QoL options
     // (`0.1.18`); restoring 3340-3347 reproduces `buffbot_1180_digests` while leaving the
     // Recommended plan unchanged.
+    // Pinned on December 19 to Chriz BG Modpack v0.2.0-alpha.34 (adding default Safana: Bard -
+    // Abettor of Mask 226 in curated Chriz Easy BG, BD_JOINXP resets in 189/199, and SoA area-script
+    // discovery in 239; blocked in fallback manifest); undoing 226 and restoring alpha.32 reproduces
+    // `qol_0118_digests`.
     for (
         dir,
         current_digests,
+        qol_0118_digests,
         buffbot_1180_digests,
         rebalance_0818_digests,
         rebalance_0817_digests,
@@ -584,6 +589,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "8a19591ec4cab9e5359722a7591008c3e8a77ba97de27666cbe0dddb8e4a4bb6",
+                "320ea924f76656816045ebd09d7f9fa779da71d81a9751f1903ba74b9f3b44b7",
+                "fc7a3acaa5e11a09ef015dba967526d3b1a9f5b9bb6602a6a5396f819e82faaf",
+            ],
             [
                 "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
                 "9a9381ddc571f2e9aefcc287a5fed6a4199d25ec13d23a15e7d35154b878c2d0",
@@ -728,6 +738,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "33d95ce72cb08a3d19c6145fa2b1621d53ebd200b51133804bec7dff459f9f6f",
+                "8cb5edf95239831a2b09ca4ed1bbdd6e7897908685bf66708a05e6c66d79a1c7",
+                "64ac860598d24620f5b923279dd190fede36022df2c90fd3b74e25958c61f34c",
+            ],
             [
                 "aa8e9ba0b4f9ff2793200fbf282fe706c9f7087e4d5e932deb9c12ff4fe23eb1",
                 "479282152b7510f8b53ae90a9b4e26fa34065e4730891e21673dd3153950e781",
@@ -878,6 +893,66 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing Modpack v0.2.0-alpha.34 -> v0.2.0-alpha.32 (removing Safana Abettor 226
+        // and restoring prior descriptions) must reproduce `qol_0118_digests`.
+        {
+            let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+            assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.34");
+            modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.32".to_owned();
+            modpack.components.retain(|component| component.id != 226);
+            let pre_run = manifest
+                .collection
+                .runs
+                .iter_mut()
+                .find(|run| run.run_id == "chriz-bg-modpack-pre-continuity-bg2")
+                .unwrap();
+            pre_run.components.retain(|id| *id != 226);
+            manifest
+                .collection
+                .features
+                .retain(|feature| feature.id != "feature:chriz-bg-modpack:component-226");
+            manifest.collection.component_needs.retain(|need| {
+                !(need.component.run_id == "chriz-bg-modpack-pre-continuity-bg2"
+                    && need.component.component == 226)
+            });
+            let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+            recommended
+                .selections
+                .remove("feature:chriz-bg-modpack:component-226");
+            if let Some(f) = manifest
+                .collection
+                .features
+                .iter_mut()
+                .find(|f| f.id == "mod:safana")
+            {
+                if dir == "../recipes/curated-full-current" {
+                    f.description = "Bring Safana into Shadows of Amn with her existing character progression and a one-time arrival inventory cleanup. Her planned Bard/Abettor conversion is not included.".to_owned();
+                }
+            }
+            if let Some(f) = manifest
+                .collection
+                .features
+                .iter_mut()
+                .find(|f| f.id == "feature:chriz-bg-modpack:component-189")
+            {
+                f.description = "Clear Safana's inherited SoD inventory at her first SoA arrival, while preserving equipment acquired later. Does not change her class or kit.".to_owned();
+            }
+            if let Some(f) = manifest
+                .collection
+                .features
+                .iter_mut()
+                .find(|f| f.id == "feature:chriz-bg-modpack:component-199")
+            {
+                f.description = "Carry the supported companions' developed character builds into BG2 while retaining their BG2 presentation. Works with vanilla classes too; it does not force a kit during transitions. New installations only.".to_owned();
+            }
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                qol_0118_digests,
+                "{dir} without Modpack alpha.34"
+            );
+        }
 
         // Restoring retired Tweaks Anthology 3340-3347 (replaced by live in-game EEex QoL options
         // in 0.1.18) in `curated-full-current` must reproduce `buffbot_1180_digests`.

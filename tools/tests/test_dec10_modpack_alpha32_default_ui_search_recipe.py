@@ -89,13 +89,14 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
+                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.34"))
                 comps = {c["id"]: c["name"] for c in mod["components"]}
                 self.assertEqual(comps[706], COMP_706_NAME)
-                art = _load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(art["source"]["expected_filename"], FILENAME)
-                self.assertEqual(art["source"]["expected_length"], LENGTH)
-                self.assertEqual(art["source"]["sha256"], SHA256)
+                if mod["artifact_id"] == PIN or directory != iwd_root:
+                    art = _load(directory / f"artifacts/{PIN}.toml")
+                    self.assertEqual(art["source"]["expected_filename"], FILENAME)
+                    self.assertEqual(art["source"]["expected_length"], LENGTH)
+                    self.assertEqual(art["source"]["sha256"], SHA256)
                 if directory == iwd_root:
                     self.assertFalse((directory / "artifacts/chriz-bg-modpack-0.2.0-alpha.31.toml").exists())
                 else:
@@ -142,7 +143,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
 
     def test_iwd_0_1_40_ledger_and_hotpatch_base(self) -> None:
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44"))
+        self.assertIn(iwd_release["version"], ("0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.40/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.40", "0.1.39"))
         self.assertEqual(
@@ -160,7 +161,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.40"]["content_sha256"], DIGEST_IWD_0140)
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
+        if not PIN_COMMIT or _load(ROOT / "manifest/mods/chriz-bg-modpack.toml")["artifact_id"] != PIN:
             return
         expected_artifact = "tools/tests/test_dec10_modpack_alpha32_default_ui_search_recipe.py"
         for rel_path in (
