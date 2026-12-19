@@ -162,7 +162,7 @@ class CatalogParserTests(unittest.TestCase):
         # December 10: Modpack alpha.32 adds default Default UI Search Bars 706 (EEex).
         # December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
         # December 15: BG Rebalance v0.8.18 adds optional Challenge Mode combat exit locks & dungeon pursuit 372.
-        # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226; 708 (app-managed) and 709 (pending curation) stay excluded.
+        # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226 and default Container QoL 709; 708 (app-managed) stays excluded.
         self.assertEqual(len(rows), 1_388)
         self.assertEqual(
             decision_totals(rows),
@@ -178,8 +178,8 @@ class CatalogParserTests(unittest.TestCase):
                 # BG1's other portraits 1, 2, 4 and 5 are not offered.
                 # December 16: Tweaks Anthology 3340-3347 (OOC movement/casting speed) are excluded
                 # in favor of the live in-game Quality of Life EEex Options tab (M_CBMQOL.lua).
-                # December 19: Modpack 708 (app-managed QoL) and 709 (pending curation) stay excluded.
-                Decision.EXCLUDED: 537,
+                # December 19: Modpack 708 (app-managed QoL) stays excluded; 709 moved to default.
+                Decision.EXCLUDED: 536,
                 # September 22 approval moves HGO 38 from optional to default.
                 # October 12 moves Emotion 301 back to optional.
                 # October 13 makes EET's desktop shortcut (EET 100) optional.
@@ -245,8 +245,8 @@ class CatalogParserTests(unittest.TestCase):
                 # December 4: Rebalance 221, 225-229, 371 are defaults.
                 # December 10: Modpack 706 (Default UI Search Bars) is a default.
                 # December 12: Rebalance 304 (AoE/Scorcher on-hit rider fix) is a default.
-                # December 19: Modpack 226 (Safana: Bard - Abettor of Mask) is a default.
-                Decision.DEFAULT: 361,
+                # December 19: Modpack 226 (Safana: Bard - Abettor of Mask) and 709 (Container QoL) are defaults.
+                Decision.DEFAULT: 362,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 # December 9: Modpack 705 (Infinity UI++ frame throttle) joins mandatory (needs EEex + Infinity UI++).
                 Decision.MANDATORY: 155,
@@ -499,9 +499,10 @@ default = "none"
         # December 10: Modpack 706 maps to one feature.
         # December 12: Rebalance 304 maps to one feature.
         # December 15: Rebalance 372 maps to one feature.
+        # December 19: Modpack 709 maps to one feature.
         self.assertEqual(result.mapped_rows, 1_388)
-        self.assertEqual(result.excluded_rows, 537)
-        self.assertEqual(result.feature_rows + result.omission_rows, 851)
+        self.assertEqual(result.excluded_rows, 536)
+        self.assertEqual(result.feature_rows + result.omission_rows, 852)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as

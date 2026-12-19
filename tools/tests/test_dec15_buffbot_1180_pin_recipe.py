@@ -126,7 +126,7 @@ class Dec15BuffBot1180PinTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.43"]["content_sha256"], DIGEST_IWD_0143)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.17", "0.1.18"))
+        self.assertIn(bg_release["version"], ("0.1.17", "0.1.18", "0.1.19"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.17/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -134,11 +134,11 @@ class Dec15BuffBot1180PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.21", "0.1.22"),
+            ("0.1.21", "0.1.22", "0.1.23"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.36", "0.1.37"),
+            ("0.1.36", "0.1.37", "0.1.38"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

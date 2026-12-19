@@ -146,7 +146,7 @@ class Dec01ModpackAlpha25GroupedProficienciesTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {703, 704, 705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {703, 704, 705, 226, 706, 709} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -188,7 +188,7 @@ class Dec01ModpackAlpha25GroupedProficienciesTests(unittest.TestCase):
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
         self.assertIn(release["version"], ("0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37"))
+        self.assertIn(tauri_iwd["version"], ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.29/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -228,7 +228,7 @@ class Dec01ModpackAlpha25GroupedProficienciesTests(unittest.TestCase):
             "40a9a19",
             "Modpack PR #33",
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "81 current or historical entries; the collection exposes 64.",
+            "84 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 

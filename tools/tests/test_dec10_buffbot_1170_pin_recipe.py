@@ -130,7 +130,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
             "bf5bea64ac0052a7d4499800a60f9a94e83f61501a66ba63fcfb7485622a2bc8",
         )
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18"))
+        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.14/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -138,11 +138,11 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22"),
+            ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37"),
+            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

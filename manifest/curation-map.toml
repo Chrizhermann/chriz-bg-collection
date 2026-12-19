@@ -195,7 +195,7 @@ excluded = []
 
 [[catalogs]]
 id = "CHRIZ-BG-MODPACK"
-excluded = [100, 120, 150, 160, 180, 200, 210, 300, 310, 420, 500, 510, 511, 512, 513, 514, 600, 708, 709]
+excluded = [100, 120, 150, 160, 180, 200, 210, 300, 310, 420, 500, 510, 511, 512, 513, 514, 600, 708]
 
 [[catalogs]]
 id = "CHRIZ-BG-REBALANCE"
@@ -4359,6 +4359,12 @@ parent = "mod:chriz-bg-modpack"
 id = "feature:chriz-bg-modpack:component-706"
 kind = "feature"
 rows = ["CHRIZ-BG-MODPACK:706"]
+parent = "mod:chriz-bg-modpack"
+
+[[targets]]
+id = "feature:chriz-bg-modpack:component-709"
+kind = "feature"
+rows = ["CHRIZ-BG-MODPACK:709"]
 parent = "mod:chriz-bg-modpack"
 
 [[targets]]

@@ -11,7 +11,7 @@ const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 226, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611,
     620, 630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701,
-    702, 703, 704, 705, 706, 650, 651, 652,
+    702, 703, 704, 705, 706, 709, 650, 651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -222,7 +222,10 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     // October 26: alpha.13's chapter caps 652 follow 651, the alternative they exclude.
     assert_eq!(runs[campaign_xp].components, [650, 651, 652]);
     assert_eq!(runs[scrolls].phase, Phase::PostEetEnd);
-    assert_eq!(runs[scrolls].components, [430, 702, 703, 704, 705, 706]);
+    assert_eq!(
+        runs[scrolls].components,
+        [430, 702, 703, 704, 705, 706, 709]
+    );
     assert_eq!(runs[edwin].phase, Phase::Main);
     assert_eq!(runs[edwin].components, [236]);
     assert_eq!(runs[baeloth].phase, Phase::PostEetEnd);
@@ -293,7 +296,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 23: RAW specialist spell-scroll learning fix 470 (alpha.18 pin).
     for component in [
         110, 135, 136, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234,
-        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701, 702, 703, 704, 706,
+        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701, 702, 703, 704, 706, 709,
     ] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
@@ -410,7 +413,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
         evaluation
             .plan
             .components_for("chriz-bg-modpack-scrolls-bg2"),
-        Some(&[430, 702, 703, 704, 706][..])
+        Some(&[430, 702, 703, 704, 706, 709][..])
     );
     assert_eq!(
         evaluation
@@ -514,7 +517,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // December 4 adds BG Rebalance v0.8.15 Wave 1 defaults 221, 225-229, 371 (+7 -> 395).
     // December 10 adds Modpack alpha.32 default 706 Default UI Search Bars (+1 -> 396).
     // December 12 adds BG Rebalance v0.8.17 default 304 AoE/Scorcher on-hit rider fix (+1 -> 397).
-    // December 19 adds Modpack alpha.34 default 226 Safana: Bard - Abettor of Mask (+1 -> 398, blocked in fallback manifest).
+    // December 19 adds Modpack alpha.34 default 226 Safana: Bard - Abettor of Mask (blocked in fallback manifest) and default 709 Container QoL (+1 -> 398).
     assert_eq!(
         evaluation
             .plan
@@ -522,7 +525,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        397
+        398
     );
     let combat_qol = manifest
         .collection

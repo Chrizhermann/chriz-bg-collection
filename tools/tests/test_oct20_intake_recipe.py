@@ -210,7 +210,7 @@ class Oct20IntakeTests(unittest.TestCase):
                 # keeps it, alpha.17 adds 680, alpha.18 adds 470, alpha.19 adds 695,
                 # alpha.20/alpha.21 add 696/697/698, alpha.22 adds 699/700, alpha.23 adds 136/690, alpha.24 adds 701, and alpha.25 adds 702.
                 for run in runs:
-                    components = [c for c in run["components"] if c not in (136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706)]
+                    components = [c for c in run["components"] if c not in (136, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709)]
                     self.assertEqual(components, [c for c in ALPHA13_NATIVE if c in components],
                                      run["run_id"])
         # The checked-in curated artifact is the generator's copy of the authored pin.

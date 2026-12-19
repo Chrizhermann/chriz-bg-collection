@@ -107,7 +107,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
             with self.subTest(profile=str(directory)):
                 collection = _load(directory / "collection.toml")
                 runs = {r["run_id"]: r for r in collection["runs"]}
-                self.assertEqual(runs["chriz-bg-modpack-scrolls-bg2"]["components"], [430, 702, 703, 704, 705, 706])
+                self.assertEqual(runs["chriz-bg-modpack-scrolls-bg2"]["components"], [430, 702, 703, 704, 705, 706, 709])
                 features = {f["id"]: f for f in collection["features"]}
                 f706 = features[FEATURE_706_ID]
                 self.assertEqual(f706["decision"], "default")
@@ -130,7 +130,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
 
         iwd_col = _load(ROOT / IWD_PROFILE / "collection.toml")
         iwd_runs = {r["run_id"]: r for r in iwd_col["runs"]}
-        self.assertEqual(iwd_runs[IWD_RUN]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706])
+        self.assertEqual(iwd_runs[IWD_RUN]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
         iwd_features = {f["id"]: f for f in iwd_col["features"]}
         iwd_706 = iwd_features[FEATURE_706_ID]
         self.assertEqual(iwd_706["decision"], "default")

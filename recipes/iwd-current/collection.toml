@@ -405,7 +405,7 @@ args = []
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706]
+components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709]
 args = []
 
 # Christopher's own EEex long-session stability mod (added 2026-12-04, on by default as in the BG
@@ -4945,6 +4945,18 @@ conflicts = [
   { feature_id = "feature:leui-iwdee:component-0", reason = "Default UI search bars refuses installation when Lefreut's Enhanced UI for IWD:EE is installed." },
   { feature_id = "feature:infinity-ui:component-0", reason = "Default UI search bars refuses installation when Infinity UI++ is installed." },
 ]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-709"
+title = "Container QoL: Store All + Direct Scroll, Identify & Potion Use"
+description = "Adds Store All inside party-owned holding containers, full-party Lore auto-identify and Spell/Scroll Identify on bagged items, Learnable scroll tinting with direct arcane Write Magic without free backpack slots, and out-of-combat potion/tome use from owned bags (merchant windows stay excluded). Requires EEex."
+category = "interface"
+source_label = "Chriz BG Modpack"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 709 }]
+requires = ["feature:eeex:component-1"]
 
 [[features]]
 id = "mod:chriz-object-pool"

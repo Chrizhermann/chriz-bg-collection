@@ -49,3 +49,7 @@ name = "Infinity UI++: throttle per-frame EEex HUD effect-bar and NPC-bar scans 
 [[components]]
 id = 706
 name = "Default UI: Purist Inventory, Container/Bag & Shop Search (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
+
+[[components]]
+id = 709
+name = "Container QoL: Store All + Direct Scroll, Identify & Potion Use (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
