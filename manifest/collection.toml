@@ -347,7 +347,7 @@ args = []
 run_id = "chriz-bg-modpack-pre-continuity-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223, 224, 225, 230, 231, 232, 233, 234]
+components = [110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223, 224, 225, 226, 230, 231, 232, 233, 234]
 args = []
 
 [[runs]]
@@ -5576,6 +5576,18 @@ requires = ["mod:evandra"]
 components = [{ run_id = "chriz-bg-modpack-pre-continuity-bg2", component = 225 }]
 
 [[features]]
+id = "feature:chriz-bg-modpack:component-226"
+title = "Safana: Abettor of Mask"
+description = "Convert Safana to a Bard with Bardic Wonders' Abettor of Mask kit and a Spell Revisions-safe arcane spellbook."
+category = "npcs"
+decision = "default"
+readiness = "blocked"
+unavailable_reason = "Requires the Bardic Wonders Abettor of Mask kit, which is supplied by the generated full recipe."
+parent = "mod:chriz-bg-modpack"
+requires = ["mod:safana"]
+components = [{ run_id = "chriz-bg-modpack-pre-continuity-bg2", component = 226 }]
+
+[[features]]
 id = "feature:chriz-bg-modpack:component-230"
 title = "Rasaad: Dexterity 17 and Constitution 16"
 description = "Set Rasaad's base Dexterity to 17 and Constitution to 16 in every campaign. Other scores, class, kit, equipment and current hit points stay as they are."
@@ -5727,7 +5739,7 @@ components = [{ run_id = "chriz-bg-modpack-pre-continuity-bg2", component = 188 
 [[features]]
 id = "feature:chriz-bg-modpack:component-189"
 title = "Clear Safana's carried-over arrival inventory once"
-description = "Clear Safana's inherited SoD inventory at her first SoA arrival, while preserving equipment acquired later. Does not change her class or kit."
+description = "Clear Safana's inherited SoD inventory at her first SoA arrival and reset BD_JOINXP so her SoA join-XP catch-up can run, while preserving equipment acquired later."
 category = "fixes"
 decision = "mandatory"
 readiness = "ready"
@@ -5738,7 +5750,7 @@ components = [{ run_id = "chriz-bg-modpack-late-companions-bg2", component = 189
 [[features]]
 id = "feature:chriz-bg-modpack:component-199"
 title = "Keep Xan and Yeslick's progression across EET"
-description = "Carry the supported companions' developed character builds into BG2 while retaining their BG2 presentation. Works with vanilla classes too; it does not force a kit during transitions. New installations only."
+description = "Carry the supported companions' developed character builds into BG2 while retaining their BG2 presentation and resetting BD_JOINXP so SoA join-XP catch-up can run. Works with vanilla classes too; it does not force a kit during transitions. New installations only."
 category = "fixes"
 decision = "default"
 readiness = "ready"

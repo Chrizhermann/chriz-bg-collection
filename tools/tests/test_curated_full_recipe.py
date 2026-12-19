@@ -321,7 +321,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 9: alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
             # December 10: alpha.31 upgrades component 701 HUD and wide GUIERR6 caught modal.
             # December 10: alpha.32 adds default EEex 706 Default UI Search Bars (conflicts with custom UIs).
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.32")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.34")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -510,7 +510,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # Dec 15 BG Rebalance v0.8.18 adds optional Challenge Mode EEex member 372 after 371.
                 # December 16: Tweaks Anthology OOC movement/casting speed (3340-3347) replaced by
             # live in-game Quality of Life EEex Options (M_CBMQOL.lua).
-            "61b67d8f5cd0fbdb37f23938855a55d8a2747d3c3c16e2738de1060a691ffa08",
+            # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226 after 225.
+            "107023f5cdee5c57120dcdf382be2f0bb59da126726078b7a974b24be2bc3fe4",
             )
 
             legacy_bg1npc_groups = {

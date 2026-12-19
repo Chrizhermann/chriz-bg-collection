@@ -114,7 +114,7 @@ class Dec15BuffBot1180PinTests(unittest.TestCase):
         self.assertEqual(pin_list.count(f"| BuffBot | 1.18.0 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.43", "0.1.44"))
+        self.assertIn(iwd_release["version"], ("0.1.43", "0.1.44", "0.1.45"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.43/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),

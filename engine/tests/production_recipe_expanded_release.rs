@@ -73,7 +73,7 @@ fn authors_the_six_runs_exactly() {
             // October 14: Modpack alpha.12 companion stats 230-234 in TP2 order.
             &[
                 110, 140, 170, 188, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 222, 223,
-                224, 225, 230, 231, 232, 233, 234,
+                224, 225, 226, 230, 231, 232, 233, 234,
             ],
         ),
         (CONTINUITY, "chriz-bg-modpack", Phase::Main, &[199]),
@@ -220,10 +220,10 @@ fn freezes_the_reviewed_release_sources() {
         ),
         (
             "chriz-bg-modpack",
-            "chriz-bg-modpack-0.2.0-alpha.32",
-            "v0.2.0-alpha.32",
-            10_271_247,
-            "dfa2a69df8a4c4d804bff6f74142d551b246f9e7ea2de397e0aa3940ec292039",
+            "chriz-bg-modpack-0.2.0-alpha.34",
+            "v0.2.0-alpha.34",
+            10_315_325,
+            "4048f1a4286d48f860cf01ac5cb2d5226b27814f87b06d786de7420a605e9701",
         ),
         (
             "safana",
