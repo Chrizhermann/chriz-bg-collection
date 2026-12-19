@@ -17,7 +17,7 @@ from tools.curated_full_recipe import build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = "0000000000000000000000000000000000000000"
+PIN_COMMIT = "ec58aedaa62dacb0f4b59f63cc226f92e64547ba"
 
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.36"
