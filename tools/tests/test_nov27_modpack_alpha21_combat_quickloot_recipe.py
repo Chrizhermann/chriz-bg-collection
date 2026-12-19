@@ -29,7 +29,7 @@ MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.21"
 ALPHA20 = "chriz-bg-modpack-0.2.0-alpha.20"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.19"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.34"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.36"
 TAG = "v0.2.0-alpha.21"
 SOURCE_COMMIT = "4e143894a8db7aef0ff4827dae096ba56aab2299"
 PIN_COMMIT = "5b178fb6ea390d52799bac5e6d00af7eeb6a8d4a"
@@ -308,7 +308,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
             f"| {QUICKLOOT} | {LABELS[QUICKLOOT]} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             f"| {TELEPORTERS} | {LABELS[TELEPORTERS]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             f"| {AREA_CLEANUP} | {LABELS[AREA_CLEANUP]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "84 current or historical entries; the collection exposes 66.",
+            "85 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -321,8 +321,8 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
         self.assertNotIn(f"| chriz-bg-modpack | {TAG.removeprefix('v')} |", pin_list)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.34"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.34"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.36"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.36"),
             ("docs/curation/iwdee/FOLLOW_UPS.md", "optional 696 combat Quick Loot disable"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)

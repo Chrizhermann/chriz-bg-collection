@@ -23,7 +23,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261123-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.19"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.18"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.34"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.36"
 TAG = "v0.2.0-alpha.19"
 SOURCE_COMMIT = "6e6b3643682d50a63abcfe99a958afeb0ae3a108"
 PIN_COMMIT = "864102896d76b54c5cdb6e4ca7ce68610dd0a77b"
@@ -206,7 +206,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
             "Modpack PR #26",
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "84 current or historical entries; the collection exposes 66.",
+            "85 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -219,8 +219,8 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
         self.assertNotIn(f"| chriz-bg-modpack | {TAG.removeprefix('v')} |", pin_list)
 
         for rel, fragment in (
-            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.34"),
-            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.34"),
+            ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha.36"),
+            ("docs/curation/iwdee/WORKSHEET.md", "v0.2.0-alpha.36"),
             ("docs/curation/iwdee/FOLLOW_UPS.md", "BG-only 136, 695, 697, and 698 omitted"),
         ):
             self.assertIn(fragment, (ROOT / rel).read_text(encoding="utf-8"), rel)

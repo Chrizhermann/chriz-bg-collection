@@ -129,7 +129,7 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
                 for mod_id, spec in PINS.items():
                     mod = _load(directory / f"mods/{mod_id}.toml")
                     if mod_id == "chriz-bg-modpack":
-                        self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-modpack-0.2.0-alpha.31", "chriz-bg-modpack-0.2.0-alpha.34"))
+                        self.assertIn(mod["artifact_id"], (spec["pin"], "chriz-bg-modpack-0.2.0-alpha.31", "chriz-bg-modpack-0.2.0-alpha.34", "chriz-bg-modpack-0.2.0-alpha.36"))
                     elif mod_id == "buffbot":
                         self.assertIn(mod["artifact_id"], (spec["pin"], "buffbot-1.17.0", "buffbot-1.17.1", "buffbot-1.18.0"))
                     elif mod_id == "chriz-bg-rebalance":

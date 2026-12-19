@@ -6,7 +6,11 @@
 
 ## Highlights
 
-- **Chriz BG Modpack v0.2.0-alpha.34 — Container QoL (Component `709`, Default, EEex):**
+- **Chriz BG Modpack v0.2.0-alpha.36 — Store & Fence Immersive Word-Tier Readout, `Show Exact Steal Numbers` Toggle & Non-Thief Auto-Hide (`701`):**
+  - Switches `CZSTL.lua` to a 6-tier immersive word readout by default (`Almost Certain`, `Likely`, `Even Odds`, `Risky`, `Long Shot`, `Near Impossible` plus stage name, zero raw numbers in the stone trough or combat log).
+  - Adds a live `Show Exact Steal Numbers` toggle (`[Merchant Vigilance] ShowExactNumbers`, default `0`) under `Esc -> Options -> EEex Options -> Store & Fence` showing `Steal: X% (+Y Alert)` (replacing `Vig`), `(vig/100)`, and combat-log roll breakdowns.
+  - Auto-hides steal odds and `Tier I`–`IV` badges when the selected character lacks active `Pick Pockets` capability, while keeping `UNDERWORLD FENCE`, `BANNED` fine payment, and active `+10% Buy Prices` notices visible. Component `710` remains excluded pending Challenge Mode curation.
+- **Chriz BG Modpack v0.2.0-alpha.36 — Container QoL (Component `709`, Default, EEex):**
   - Injects `M_CZBAG.lua` / `CZBAG.lua` / `CZBAG.MENU` cleanly via `EEex_Menu_InjectTemplate` across **BG:EE, SoD, BG2:EE, and EET `2.7.3.0`** without editing `UI.MENU` on disk or conflicting with custom UIs.
   - **Store All:** Adds a native `Store All` button inside party-owned holding containers (`Scroll Case`, `Potion Case`, `Gem Bag`, `Ammo Belt`, `Bag of Holding`, and compatible bags) with a native `CStore::CompressItems` trampoline so slots compact cleanly without item loss or ghost icons.
   - **Full-Party Lore & In-Container Identify:** Automatically checks full-party Lore to identify items stored in owned bags and lets Spell/Scroll `Identify` operate directly on container items even with a full `16/16` backpack.

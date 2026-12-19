@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261108-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.17"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.16"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.34"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.36"
 TAG = "v0.2.0-alpha.17"
 SOURCE_COMMIT = "5d93338aff1b85a2bc1ebc602084e255a8c11cea"
 PIN_COMMIT = "41e1ac82d45e93402707aaafc25337784fd11477"
@@ -196,7 +196,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             "Christopher's decision, 2026-11-22: on only with Challenge Mode, off by default.",
-            "84 current or historical entries; the collection exposes 66.",
+            "85 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 
@@ -211,7 +211,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             "  Modpack component 680)",
             behavior,
         )
-        self.assertIn("v0.2.0-alpha.34", versions)
+        self.assertIn("v0.2.0-alpha.36", versions)
         self.assertIn(EVIDENCE, notes)
         self.assertIn(f"feature:{FEATURE}", notes)
         old_draft = historical.split("\n## Installer changelog\n", 1)[0]

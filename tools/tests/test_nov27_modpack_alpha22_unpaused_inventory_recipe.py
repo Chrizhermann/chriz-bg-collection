@@ -126,7 +126,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_bg_and_iwd_expose_699_and_700_as_optional_mutually_exclusive_eeex_choices(self) -> None:
         iwd_root = ROOT / IWD_PROFILE
-        successor = "chriz-bg-modpack-0.2.0-alpha.34"
+        successor = "chriz-bg-modpack-0.2.0-alpha.36"
         for directory in [*self.bg_directories, iwd_root]:
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
@@ -269,7 +269,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
             line for line in (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
             if line.startswith("CHRIZ-BG-MODPACK\t")
         )
-        self.assertTrue("v0.2.0-alpha.29" in source or "v0.2.0-alpha.30" in source or "v0.2.0-alpha.31" in source or "v0.2.0-alpha.34" in source)
+        self.assertTrue("v0.2.0-alpha.29" in source or "v0.2.0-alpha.30" in source or "v0.2.0-alpha.31" in source or "v0.2.0-alpha.34" in source or "v0.2.0-alpha.36" in source)
 
         for rel, fragment in (
             ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha."),

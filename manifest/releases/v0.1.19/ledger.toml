@@ -29,3 +29,14 @@ covers = [
   "feature:feature:chriz-bg-modpack:component-709",
   "run:chriz-bg-modpack-scrolls-bg2",
 ]
+
+[[changes]]
+id = "dec20-modpack-alpha36-immersive-steal-ui"
+title = "Chriz BG Modpack v0.2.0-alpha.36: Store & Fence Immersive Word-Tier Readout, Exact Numbers Toggle & Non-Thief Auto-Hide"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.36, switching Component 701 Store & Fence to a 6-tier immersive word readout by default (zero raw numbers in the stone trough or combat log), adding a live Show Exact Steal Numbers toggle (+Alert) under EEex Options -> Store & Fence, and hiding steal odds and Tier I-IV badges when the selected character lacks Pick Pockets capability (keeping fences, ban fines, and +10% distrust notices visible). Component 710 remains excluded pending Challenge Mode curation."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.36",
+  "run:chriz-bg-modpack-scrolls-bg2",
+]

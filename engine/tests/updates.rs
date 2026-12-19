@@ -1649,7 +1649,7 @@ fn release_0_1_19_supersedes_0_1_18_with_safana_abettor_and_container_qol() {
         UpdateDisposition::DeferredForNextPlaythrough
     );
     assert_eq!(current.changes, ledger.changes);
-    assert_eq!(ledger.changes.len(), 2);
+    assert_eq!(ledger.changes.len(), 3);
     assert!(ledger.changes.iter().all(|change| {
         change.save_applicability == SaveApplicability::NextPlaythrough
             && change.urgency == Urgency::Informational
@@ -1672,7 +1672,7 @@ fn release_0_1_19_supersedes_0_1_18_with_safana_abettor_and_container_qol() {
         .find(|snapshot| snapshot["version"] == "0.1.19")
         .expect("the 0.1.19 differences are recorded");
     let differences = snapshot_differences(&snapshot);
-    assert_eq!(differences.len(), 5);
+    assert_eq!(differences.len(), 6);
     ensure_change_coverage(&differences, &ledger).unwrap();
     assert_eq!(
         ledger

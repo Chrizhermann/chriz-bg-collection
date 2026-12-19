@@ -7,13 +7,13 @@ supersedes = "0.1.44"
 
 [[changes]]
 id = "dec19-modpack-alpha34-container-qol"
-title = "Chriz BG Modpack v0.2.0-alpha.34: Container QoL (Store All, Direct Scroll Learn, Identify & Potion Use)"
-summary = "Pins Chriz BG Modpack v0.2.0-alpha.34 (also carrying BG/EET-only Safana: Bard - Abettor of Mask 226 and SoA join-XP fixes) and enables default EEex component 709 Container QoL (Store All button in party-owned containers, party-wide Lore auto-identify and Spell/Scroll Identify, Learnable scroll tinting with direct arcane Write Magic without free backpack slots, and out-of-combat potion or tome use directly from owned bags while keeping merchant/fence windows blocked via native CStore::CompressItems trampoline). Modpack 708 stays excluded because Chriz Easy IWD manages override/M_CBMQOL.lua natively."
+title = "Chriz BG Modpack v0.2.0-alpha.36: Container QoL & Store & Fence Immersive Word-Tier UI"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.36 (carrying BG/EET-only Safana: Bard - Abettor of Mask 226 and SoA join-XP fixes, uncurated 710), enables default EEex component 709 Container QoL (Store All button in party-owned containers, party-wide Lore auto-identify and Spell/Scroll Identify, Learnable scroll tinting with direct arcane Write Magic without free backpack slots, and out-of-combat potion or tome use directly from owned bags while keeping merchant/fence windows blocked via native CStore::CompressItems trampoline), and upgrades 701 Store & Fence to a 6-tier immersive word readout by default, a live Show Exact Steal Numbers toggle (+Alert) under EEex Options -> Store & Fence, and auto-hiding steal odds and Tier I-IV badges when the selected character lacks Pick Pockets capability. Modpack 708 stays excluded because Chriz Easy IWD manages override/M_CBMQOL.lua natively."
 save_applicability = "new-game-only"
 urgency = "informational"
 covers = [
   "artifact:chriz-bg-modpack-0.2.0-alpha.32",
-  "artifact:chriz-bg-modpack-0.2.0-alpha.34",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.36",
   "feature:feature:chriz-bg-modpack:component-709",
   "run:chriz-bg-modpack-main",
 ]

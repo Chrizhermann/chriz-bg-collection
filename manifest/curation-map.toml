@@ -1,7 +1,7 @@
 # Authored bridge from Christopher's component catalogs to Task 18 recipe targets.
 # Decisions stay authoritative in docs/curation/components; this file never infers them.
 schema = 1
-expected_rows = 1388
+expected_rows = 1389
 expected_choice_groups = 87
 expected_optional_none_groups = 32
 expected_fixed_groups = 12
@@ -195,7 +195,7 @@ excluded = []
 
 [[catalogs]]
 id = "CHRIZ-BG-MODPACK"
-excluded = [100, 120, 150, 160, 180, 200, 210, 300, 310, 420, 500, 510, 511, 512, 513, 514, 600, 708]
+excluded = [100, 120, 150, 160, 180, 200, 210, 300, 310, 420, 500, 510, 511, 512, 513, 514, 600, 708, 710]
 
 [[catalogs]]
 id = "CHRIZ-BG-REBALANCE"
