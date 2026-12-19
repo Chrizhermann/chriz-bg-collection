@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261201-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.26"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.25"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.34"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.36"
 TAG = "v0.2.0-alpha.26"
 SOURCE_COMMIT = "b667a5278f7788c7119646bd221a09bc6c510027"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.26.zip"
@@ -154,7 +154,7 @@ class Dec02ModpackAlpha26DragonspearUiFixTests(unittest.TestCase):
             self.assertIn(phrase, catalog)
         for path in ("docs/curation/iwdee/INVENTORY.md", "docs/curation/iwdee/WORKSHEET.md", "docs/curation/iwdee/FOLLOW_UPS.md"):
             content = (ROOT / path).read_text(encoding="utf-8")
-            self.assertTrue(any(v in content for v in ("v0.2.0-alpha.26", "v0.2.0-alpha.27", "v0.2.0-alpha.28", "v0.2.0-alpha.29", "v0.2.0-alpha.30", "v0.2.0-alpha.31", "v0.2.0-alpha.34")), path)
+            self.assertTrue(any(v in content for v in ("v0.2.0-alpha.26", "v0.2.0-alpha.27", "v0.2.0-alpha.28", "v0.2.0-alpha.29", "v0.2.0-alpha.30", "v0.2.0-alpha.31", "v0.2.0-alpha.34", "v0.2.0-alpha.36")), path)
 
     def test_iwd_0_1_30_release_ledger_and_hotpatch_base(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))

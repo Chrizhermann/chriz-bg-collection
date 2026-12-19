@@ -23,7 +23,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261129-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.24"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.23"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.34"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.36"
 TAG = "v0.2.0-alpha.24"
 SOURCE_COMMIT = "71f945ff3f79d930d89f4dbb7e76ef86628361c5"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.24.zip"
@@ -230,7 +230,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
             "71f945f",
             "Modpack PR #32",
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "84 current or historical entries; the collection exposes 66.",
+            "85 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 

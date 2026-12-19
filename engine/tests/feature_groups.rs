@@ -554,9 +554,14 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Abettor of Mask 226 in curated Chriz Easy BG, BD_JOINXP resets in 189/199, and SoA area-script
     // discovery in 239; blocked in fallback manifest); undoing 226 and restoring alpha.32 reproduces
     // `qol_0118_digests`.
+    // Pinned on December 20 to Chriz BG Modpack v0.2.0-alpha.36 (upgrading 701 Store & Fence to
+    // immersive 6-tier word readout, Show Exact Steal Numbers toggle (+Alert), and non-thief
+    // auto-hide; keeping 708 and uncurated 710 excluded); restoring alpha.34 reproduces
+    // `alpha34_709_digests`.
     for (
         dir,
         current_digests,
+        alpha34_709_digests,
         qol_0118_digests,
         buffbot_1180_digests,
         rebalance_0818_digests,
@@ -589,6 +594,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "de734f38e9f11484223103fd76b8db65572bbb4ed638233532456c96686e3238",
+                "d5862c68d23862cb29b74b936e741733a76bb9d8c4c64370764edebb02feddc2",
+                "e6802de388cc48f78922f99962f8c4de05b3ea1c9047cf4260334384b4f50fa4",
+            ],
             [
                 "de734f38e9f11484223103fd76b8db65572bbb4ed638233532456c96686e3238",
                 "d5862c68d23862cb29b74b936e741733a76bb9d8c4c64370764edebb02feddc2",
@@ -738,6 +748,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "31a840beed984e699ffd67a0719af94e9442320ed3d01870d592b9c74ff422bf",
+                "aea792db63d123345d745063df02173a98decf71b321c2e1a4eeac7dbcc4864f",
+                "14bb44e526715fabcb8e6a29936c4296885e8832090a4d72c9f24d9396b1797b",
+            ],
             [
                 "31a840beed984e699ffd67a0719af94e9442320ed3d01870d592b9c74ff422bf",
                 "aea792db63d123345d745063df02173a98decf71b321c2e1a4eeac7dbcc4864f",
@@ -893,6 +908,19 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing Modpack v0.2.0-alpha.36 -> v0.2.0-alpha.34 must reproduce `alpha34_709_digests`.
+        {
+            let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+            assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.36");
+            modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.34".to_owned();
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                alpha34_709_digests,
+                "{dir} without Modpack alpha.36"
+            );
+        }
 
         // Undoing Modpack v0.2.0-alpha.34 -> v0.2.0-alpha.32 (removing Safana Abettor 226
         // and restoring prior descriptions) must reproduce `qol_0118_digests`.

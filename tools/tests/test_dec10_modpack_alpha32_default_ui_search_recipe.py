@@ -89,7 +89,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.34"))
+                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.36"))
                 comps = {c["id"]: c["name"] for c in mod["components"]}
                 self.assertEqual(comps[706], COMP_706_NAME)
                 if mod["artifact_id"] == PIN or directory != iwd_root:

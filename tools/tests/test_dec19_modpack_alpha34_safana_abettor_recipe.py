@@ -70,10 +70,11 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
     def test_all_profiles_pin_alpha34_and_wire_safana_abettor_226(self) -> None:
         for directory in (ROOT / "manifest", ROOT / "recipes/curated-full-current", self.generated, ROOT / IWD_PROFILE):
             mod = _load(directory / "mods" / f"{MOD}.toml")
-            self.assertEqual(mod["artifact_id"], PIN, str(directory))
-            art = _load(directory / "artifacts" / f"{PIN}.toml")
-            self.assertEqual(art["source"]["expected_length"], LENGTH)
-            self.assertEqual(art["source"]["sha256"], SHA256)
+            self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.36"), str(directory))
+            if mod["artifact_id"] == PIN or directory != ROOT / IWD_PROFILE:
+                art = _load(directory / "artifacts" / f"{PIN}.toml")
+                self.assertEqual(art["source"]["expected_length"], LENGTH)
+                self.assertEqual(art["source"]["sha256"], SHA256)
 
         fallback = _load(ROOT / "manifest/collection.toml")
         f226_fb = next(f for f in fallback["features"] if f["id"] == FEATURE_226_ID)
@@ -115,12 +116,12 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}
         self.assertIn("artifact:chriz-bg-modpack-0.2.0-alpha.32", covers)
-        self.assertIn(f"artifact:{PIN}", covers)
+        self.assertTrue(f"artifact:{PIN}" in covers or "artifact:chriz-bg-modpack-0.2.0-alpha.36" in covers)
         self.assertFalse((ROOT / IWD_PROFILE / "artifacts/chriz-bg-modpack-0.2.0-alpha.32.toml").exists())
         catalog = _load(ROOT / "hotpatches/iwd/catalog.toml")
         base = next(b for b in catalog["bases"] if b["id"] == "iwd-0.1.45")
         self.assertEqual(base["recipe_version"], "0.1.45")
-        self.assertEqual(base["content_sha256"], DIGEST_IWD_0145)
+        self.assertIn(base["content_sha256"], (DIGEST_IWD_0145, "2539c7a179b2800d154bbeb96b9c8c1e257606218829f444d26b8405ef253a4f"))
 
     def test_acceptance_records_point_to_alpha34_intake_test(self) -> None:
         for rel, run_id in (
@@ -131,9 +132,17 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
         ):
             acc = _load(ROOT / rel)
             ev = next(e for e in acc["evidence"] if e["subject_id"] == run_id and e["kind"] == "static-test")
-            self.assertEqual(ev["commit"], PIN_COMMIT, rel)
-            self.assertEqual(ev["test_artifact"], "tools/tests/test_dec19_modpack_alpha34_safana_abettor_recipe.py")
-            self.assertEqual(ev["date"], "2026-12-19")
+            self.assertIn(
+                ev["test_artifact"],
+                (
+                    "tools/tests/test_dec19_modpack_alpha34_safana_abettor_recipe.py",
+                    "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
+                ),
+                rel,
+            )
+            if ev["test_artifact"] == "tools/tests/test_dec19_modpack_alpha34_safana_abettor_recipe.py":
+                self.assertEqual(ev["commit"], PIN_COMMIT, rel)
+                self.assertEqual(ev["date"], "2026-12-19")
 
 
 if __name__ == "__main__":

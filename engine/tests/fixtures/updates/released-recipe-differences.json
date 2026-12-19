@@ -697,6 +697,7 @@
     "to_commit": "0000000",
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.34",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.36",
       "feature:feature:chriz-bg-modpack:component-226",
       "feature:feature:chriz-bg-modpack:component-709",
       "run:chriz-bg-modpack-pre-continuity-bg2",

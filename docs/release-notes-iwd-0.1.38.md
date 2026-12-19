@@ -6,7 +6,11 @@
 
 ## Highlights
 
-- **Chriz BG Modpack v0.2.0-alpha.34 — Container QoL (Component `709`, Default, EEex):**
+- **Chriz BG Modpack v0.2.0-alpha.36 — Store & Fence Immersive Word-Tier Readout, `Show Exact Steal Numbers` Toggle & Non-Thief Auto-Hide (`701`):**
+  - Switches `CZSTL.lua` to a 6-tier immersive word readout by default (`Almost Certain`, `Likely`, `Even Odds`, `Risky`, `Long Shot`, `Near Impossible` plus stage name, zero raw numbers in the stone trough or combat log).
+  - Adds a live `Show Exact Steal Numbers` toggle (`[Merchant Vigilance] ShowExactNumbers`, default `0`) under `Esc -> Options -> EEex Options -> Store & Fence` showing `Steal: X% (+Y Alert)` (replacing `Vig`), `(vig/100)`, and combat-log roll breakdowns.
+  - Auto-hides steal odds and `Tier I`–`IV` badges when the selected character lacks active `Pick Pockets` capability, while keeping `UNDERWORLD FENCE`, `BANNED` fine payment, and active `+10% Buy Prices` notices visible. Component `710` remains excluded pending Challenge Mode curation.
+- **Chriz BG Modpack v0.2.0-alpha.36 — Container QoL (Component `709`, Default, EEex):**
   - Injects `M_CZBAG.lua` / `CZBAG.lua` / `CZBAG.MENU` cleanly via `EEex_Menu_InjectTemplate` across **IWD:EE `2.7.3.0` + EEex** without modifying `UI.MENU` on disk or conflicting with custom UIs.
   - **Store All:** Native `Store All` button inside party-owned containers in `STORE_BUYSELL` with automatic `CStore::CompressItems` slot compaction.
   - **Full-Party Lore & In-Container Identify:** Automatic party Lore identification and direct Spell/Scroll `Identify` on items inside owned containers even with a full backpack.
