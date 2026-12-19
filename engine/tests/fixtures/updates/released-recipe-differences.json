@@ -678,7 +678,7 @@
   {
     "version": "0.1.18",
     "from_commit": "be89062",
-    "to_commit": "0000000",
+    "to_commit": "7c97491",
     "subjects": [
       "feature:feature:cdtweaks:component-3340",
       "feature:feature:cdtweaks:component-3341",
@@ -689,6 +689,18 @@
       "feature:feature:cdtweaks:component-3346",
       "feature:feature:cdtweaks:component-3347",
       "run:cdtweaks-bg2"
+    ]
+  },
+  {
+    "version": "0.1.19",
+    "from_commit": "7c97491",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.34",
+      "feature:feature:chriz-bg-modpack:component-226",
+      "feature:feature:chriz-bg-modpack:component-709",
+      "run:chriz-bg-modpack-pre-continuity-bg2",
+      "run:chriz-bg-modpack-scrolls-bg2"
     ]
   }
 ]

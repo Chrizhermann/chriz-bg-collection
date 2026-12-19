@@ -134,11 +134,11 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
                 preset = _load(directory / "presets/chris-recommended.toml").get("selections", {})
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {705, 226, 706, 709} <= native, r["run_id"])
 
                 if is_iwd:
                     (run,) = [run for run in collection["runs"] if run["run_id"] == IWD_RUN]
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706])
+                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
                     for bg_only in (136, 650, 651, 652, 695, 697, 698):
                         self.assertNotIn(bg_only, run["components"])
                 else:
@@ -161,7 +161,7 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
 
     def test_bg_0_1_11_and_iwd_0_1_36_ledgers_hotpatch_base_and_docs(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18"))
+        self.assertIn(bg_release["version"], ("0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.11/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -175,7 +175,7 @@ class Dec06ModpackAlpha29ChrPrologueTests(unittest.TestCase):
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
         self.assertIn(iwd_release["version"], ("0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
         tauri_iwd = json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))
-        self.assertIn(tauri_iwd["version"], ("0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37"))
+        self.assertIn(tauri_iwd["version"], ("0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.36/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),

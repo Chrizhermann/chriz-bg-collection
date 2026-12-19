@@ -150,13 +150,13 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
                 # Alpha.19 adds 695; alpha.20/alpha.21 add 696/697/698; alpha.22 adds 699/700;
                 # alpha.23 adds 136 and offers 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
 
                 if is_iwd:
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [COMPONENT, UNOFFERED, 696, 699, 700, 701, 702, 703, 704, 705, 706])
+                    self.assertEqual(run["components"], [COMPONENT, UNOFFERED, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
                     order = [r["run_id"] for r in collection["runs"]]
                     index = order.index(IWD_RUN)
                     self.assertEqual(order[index - 1:index + 2], ["chriz-bg-rebalance-main", IWD_RUN, "chriz-object-pool-main"])
@@ -215,7 +215,7 @@ class Nov23ModpackAlpha18ScrollLearnFixTests(unittest.TestCase):
             "Modpack PRs #24 and #25",
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Spell and compatibility fixes | | | default |",
-            "81 current or historical entries; the collection exposes 64.",
+            "84 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 

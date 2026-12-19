@@ -590,9 +590,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         (
             "../manifest",
             [
-                "8a19591ec4cab9e5359722a7591008c3e8a77ba97de27666cbe0dddb8e4a4bb6",
-                "320ea924f76656816045ebd09d7f9fa779da71d81a9751f1903ba74b9f3b44b7",
-                "fc7a3acaa5e11a09ef015dba967526d3b1a9f5b9bb6602a6a5396f819e82faaf",
+                "de734f38e9f11484223103fd76b8db65572bbb4ed638233532456c96686e3238",
+                "d5862c68d23862cb29b74b936e741733a76bb9d8c4c64370764edebb02feddc2",
+                "5e3425badf934a929cd13b6cda99e6c9385ff51b8950056e2f97f701bb4ab5ff",
             ],
             [
                 "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
@@ -739,9 +739,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         (
             "../recipes/curated-full-current",
             [
-                "33d95ce72cb08a3d19c6145fa2b1621d53ebd200b51133804bec7dff459f9f6f",
-                "8cb5edf95239831a2b09ca4ed1bbdd6e7897908685bf66708a05e6c66d79a1c7",
-                "64ac860598d24620f5b923279dd190fede36022df2c90fd3b74e25958c61f34c",
+                "31a840beed984e699ffd67a0719af94e9442320ed3d01870d592b9c74ff422bf",
+                "aea792db63d123345d745063df02173a98decf71b321c2e1a4eeac7dbcc4864f",
+                "959d7ef5a137db98dfbbe6523b2b8a7760c6930f6e930831488e67fbe532aeef",
             ],
             [
                 "aa8e9ba0b4f9ff2793200fbf282fe706c9f7087e4d5e932deb9c12ff4fe23eb1",
@@ -916,10 +916,26 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
                 !(need.component.run_id == "chriz-bg-modpack-pre-continuity-bg2"
                     && need.component.component == 226)
             });
+            let scrolls_run = manifest
+                .collection
+                .runs
+                .iter_mut()
+                .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
+                .unwrap();
+            scrolls_run.components.retain(|id| *id != 709);
+            manifest
+                .collection
+                .features
+                .retain(|feature| feature.id != "feature:chriz-bg-modpack:component-709");
+            let modpack_mut = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+            modpack_mut.components.retain(|c| c.id != 709);
             let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
             recommended
                 .selections
                 .remove("feature:chriz-bg-modpack:component-226");
+            recommended
+                .selections
+                .remove("feature:chriz-bg-modpack:component-709");
             if let Some(f) = manifest
                 .collection
                 .features

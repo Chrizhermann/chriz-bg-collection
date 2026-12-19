@@ -176,7 +176,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                 native = set(self.record["native_components"])
                 # Alpha.22 adds 699/700; alpha.23 adds 136 and offers 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 699, 700, 701, 702, 703, 704, 705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
 
                 if is_iwd:
                     self.assertEqual(names[QUICKLOOT], LABELS[QUICKLOOT])
@@ -186,7 +186,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, QUICKLOOT, 699, 700, 701, 702, 703, 704, 705, 706])
+                    self.assertEqual(run["components"], [470, UNOFFERED, QUICKLOOT, 699, 700, 701, 702, 703, 704, 705, 706, 709])
                 else:
                     for cid, label in LABELS.items():
                         self.assertEqual(names[cid], label)
@@ -308,7 +308,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
             f"| {QUICKLOOT} | {LABELS[QUICKLOOT]} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             f"| {TELEPORTERS} | {LABELS[TELEPORTERS]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             f"| {AREA_CLEANUP} | {LABELS[AREA_CLEANUP]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "81 current or historical entries; the collection exposes 64.",
+            "84 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 

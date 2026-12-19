@@ -162,7 +162,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 701, 702, 703, 704, 705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -171,7 +171,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
                         self.assertNotIn(f"feature:{MOD}:component-{cid}", features)
                         self.assertNotIn(cid, names)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, 696, ALWAYS, COMBAT, 701, 702, 703, 704, 705, 706])
+                    self.assertEqual(run["components"], [470, UNOFFERED, 696, ALWAYS, COMBAT, 701, 702, 703, 704, 705, 706, 709])
                     expected_req = ["feature:eeex:component-1"]
                 else:
                     self.assertEqual(run["phase"], "post-eet-end")

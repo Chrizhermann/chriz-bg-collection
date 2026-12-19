@@ -98,15 +98,15 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 4: BG Rebalance v0.8.15 adds default Wave 1 balance 221, 225-229, 371 (optional Challenge Mode 370).
         // December 10: Modpack alpha.32 adds default 706 Default UI Search Bars (EEex).
         // December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
-        // December 19: Modpack alpha.34 adds default 226 Safana: Bard - Abettor of Mask.
-        493
+        // December 19: Modpack alpha.34 adds default 226 Safana: Bard - Abettor of Mask and default 709 Container QoL (EEex).
+        494
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
     // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, 704 installs
-    // Combat & Targeting Quality of Life hooks, and 706 adds Purist Default UI Search Bars after BuffBot.
+    // Combat & Targeting Quality of Life hooks, 706 adds Purist Default UI Search Bars, and 709 adds Container QoL after BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
     assert_eq!(tail.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(tail.components, vec![430, 702, 703, 704, 706]);
+    assert_eq!(tail.components, vec![430, 702, 703, 704, 706, 709]);
     let buffbot = rest.last().unwrap();
     assert_eq!(buffbot.mod_id, "buffbot");
     assert_eq!(buffbot.components, vec![1, 0]);

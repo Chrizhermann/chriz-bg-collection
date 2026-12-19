@@ -255,6 +255,10 @@ id = 706
 name = "Default UI: Purist Inventory, Container/Bag & Shop Search (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
 
 [[components]]
+id = 709
+name = "Container QoL: Store All + Direct Scroll, Identify & Potion Use (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
+
+[[components]]
 id = 650
 name = "Campaign XP caps - keep excess XP for later (BG1/SoD; experimental)"
 

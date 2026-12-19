@@ -168,8 +168,9 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 4: BG Rebalance v0.8.15 adds 7 default Wave 1 components (221, 225-229, 371).
         # December 10: Modpack alpha.32 adds default 706 after 705.
         # December 12: BG Rebalance v0.8.17 adds default 304 after 303.
-        self.assertEqual(len(without_controls), 492)
-        self.assertEqual(len(selected), 493)
+        # December 19: Modpack alpha.34 adds default 226 and 709.
+        self.assertEqual(len(without_controls), 493)
+        self.assertEqual(len(selected), 494)
         self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
@@ -291,7 +292,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 4: BG Rebalance v0.8.15 defaults 221, 225-229, 371 are selected by default.
         # December 10: Modpack 706 (Default UI Search Bars) is selected by default.
         # December 12: BG Rebalance v0.8.17 default 304 is selected by default.
-        self.assertEqual(len(baseline), 493)
+        # December 19: Modpack alpha.34 adds default 226 and 709.
+        self.assertEqual(len(baseline), 494)
         self.assertEqual(self.selected({feature_id: "off"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
         self.assertEqual(self.features[baeloth]["decision"], "optional")

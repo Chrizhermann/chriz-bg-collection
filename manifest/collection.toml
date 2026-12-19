@@ -607,7 +607,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430, 702, 703, 704, 705, 706]
+components = [430, 702, 703, 704, 705, 706, 709]
 args = []
 
 [[features]]
@@ -5540,6 +5540,17 @@ parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
 components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 706 }]
 conflicts = [{ feature_id = "feature:game-interface:infinity", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:leui-bg2", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:leui-bg1", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:leui-sod", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }, { feature_id = "feature:game-interface:dragonspear", reason = "Default UI search bars only installs on the default user interface. Your preference is remembered when you switch back." }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-709"
+title = "Container QoL: Store All + Direct Scroll, Identify & Potion Use"
+description = "Adds Store All inside party-owned holding containers, full-party Lore auto-identify and Spell/Scroll Identify on bagged items, Learnable scroll tinting with direct arcane Write Magic without free backpack slots, and out-of-combat potion/tome use from owned bags (merchant windows stay excluded). Requires EEex."
+category = "interface"
+decision = "default"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 709 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

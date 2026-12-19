@@ -186,7 +186,7 @@ class Nov03ModpackAlpha15Tests(unittest.TestCase):
     def test_catalog_pin_list_and_follow_ups_name_the_pin(self):
         catalog = (ROOT / "docs/curation/components/CHRIZ-BG-MODPACK.md").read_text(encoding="utf-8")
         self.assertIn(f"| 670 | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |", catalog)
-        self.assertIn("81 current or historical entries; the collection exposes 64.", catalog)
+        self.assertIn("84 current or historical entries; the collection exposes 66.", catalog)
         folded = " ".join(catalog.split())
         for phrase in ("**v0.2.0-alpha.15** (published 2026-11-03)",
                        "Marek's Boomerang Dagger `670` (alpha.15) is **default (Christopher, 2026-11-03)**",

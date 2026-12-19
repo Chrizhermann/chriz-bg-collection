@@ -145,7 +145,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
         runs = {row["run_id"]: row for row in collection["runs"]}
         order = [row["run_id"] for row in collection["runs"]]
 
-        self.assertEqual(runs["chriz-bg-modpack-main"]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706])
+        self.assertEqual(runs["chriz-bg-modpack-main"]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
         self.assertEqual(runs["chriz-iwd-party-ai-main"]["components"], [0])
         self.assertEqual(order.index("chriz-iwd-party-dialog-main") + 1, order.index("chriz-iwd-party-ai-main"))
         self.assertLess(order.index("chriz-iwd-party-ai-main"), order.index("chriz-bg-rebalance-main"))

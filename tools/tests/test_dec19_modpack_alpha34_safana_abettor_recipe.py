@@ -4,7 +4,8 @@ Pins Chriz BG Modpack v0.2.0-alpha.34 across Chriz Easy BG (curated recipe)
 and Chriz Easy IWD (0.1.45). Adds default component 226 (Safana: Bard - Abettor
 of Mask) in chriz-bg-modpack-pre-continuity-bg2 after 225, requiring mod:safana
 and feature:bardicwonders:component-1004; keeps 708 (app-managed M_CBMQOL.lua)
-and 709 (pending curation) excluded. Static source/package assertions only.
+and default EEex component 709 (Container QoL), keeping 708 (app-managed M_CBMQOL.lua)
+excluded. Static source/package assertions only.
 """
 
 import json
@@ -31,7 +32,7 @@ LENGTH = 10_315_325
 SHA256 = "4048f1a4286d48f860cf01ac5cb2d5226b27814f87b06d786de7420a605e9701"
 TP2_SHA256 = "494cb86844e8a6883d82fa698bf3377cf292baecfabcf91f24b92da0e50929b6"
 
-DIGEST_IWD_0145 = "d1914659fbbfbea977bf1325e46b89e07d122b8094a26f5691b23c111ee7599d"
+DIGEST_IWD_0145 = "7d6f31e4aa902a028dd8eded22be918c7fd3fb6968d047f1db78d2b02ac03995"
 FEATURE_226_ID = "feature:chriz-bg-modpack:component-226"
 
 
@@ -93,7 +94,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
             self.assertNotIn("unavailable_reason", f226)
             ids = {f["id"] for f in curated["features"]}
             self.assertNotIn("feature:chriz-bg-modpack:component-708", ids)
-            self.assertNotIn("feature:chriz-bg-modpack:component-709", ids)
+            self.assertIn("feature:chriz-bg-modpack:component-709", ids)
             needs = [
                 n for n in curated["component_needs"]
                 if n["component"] == {"run_id": "chriz-bg-modpack-pre-continuity-bg2", "component": 226}

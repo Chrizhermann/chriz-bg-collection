@@ -142,7 +142,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
                 # Alpha.20/alpha.21 add 696, 697, and 698 after 695 in BG; alpha.22 adds 699 and 700;
                 # alpha.23 adds 136 and offers 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
 
                 if is_iwd:
                     self.assertNotIn(FEATURE, features)
@@ -150,7 +150,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
                     (run,) = [run for run in collection["runs"] if run["mod_id"] == MOD]
                     self.assertEqual(run["run_id"], IWD_RUN)
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, UNOFFERED, 696, 699, 700, 701, 702, 703, 704, 705, 706])
+                    self.assertEqual(run["components"], [470, UNOFFERED, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
                     self.assertNotIn(COMPONENT, run["components"])
                 else:
                     feature = features[FEATURE]
@@ -206,7 +206,7 @@ class Nov26ModpackAlpha19Bg1EarlyPartyXpTests(unittest.TestCase):
             "Modpack PR #26",
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "81 current or historical entries; the collection exposes 64.",
+            "84 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 

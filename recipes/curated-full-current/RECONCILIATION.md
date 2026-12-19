@@ -3,7 +3,7 @@
 Generated from `docs/curation/components/` plus `manifest/curation-map.toml`; no WeiDU log is used as an inclusion source.
 The source column records the pinned installer identity, while the status is the engine-equivalent resolved-selection outcome for the recommended preset.
 
-Engine-equivalent resolved-selection summary: 516 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 491.
+Engine-equivalent resolved-selection summary: 517 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 492.
 
 | Curated row | Decision | Semantic target | Status | Current source/component identity | Reason |
 |---|---|---|---|---|---|
@@ -256,6 +256,7 @@ Engine-equivalent resolved-selection summary: 516 default/mandatory rows — con
 | `CHRIZ-BG-MODPACK:704` | default | `feature:chriz-bg-modpack:component-704` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 704 |  |
 | `CHRIZ-BG-MODPACK:705` | mandatory | `feature:chriz-bg-modpack:component-705` | conditional inactive | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 705 | Requires feature:game-interface:infinity. |
 | `CHRIZ-BG-MODPACK:706` | default | `feature:chriz-bg-modpack:component-706` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 706 |  |
+| `CHRIZ-BG-MODPACK:709` | default | `feature:chriz-bg-modpack:component-709` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 709 |  |
 | `CHRIZ-BG-MODPACK:640` | mandatory | `feature:chriz-bg-modpack:component-640` | conditional inactive | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 640 | Inactive under the recommended selection. |
 | `CHRIZ-BG-MODPACK:460` | default | `feature:chriz-bg-modpack:component-460` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 460 |  |
 | `CHRIZ-BG-MODPACK:470` | default | `feature:chriz-bg-modpack:component-470` | selected for installation | chriz-bg-modpack → chriz-bg-modpack-0.2.0-alpha.34 0.2.0-alpha.34 (v0.2.0-alpha.34), component 470 |  |

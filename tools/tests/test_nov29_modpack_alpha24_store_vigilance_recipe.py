@@ -146,7 +146,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
                 native = set(self.record["native_components"])
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {702, 703, 704, 705, 226, 706} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
 
                 run_id = IWD_RUN if is_iwd else BG_RUN
                 (run,) = [run for run in collection["runs"] if run["run_id"] == run_id]
@@ -160,7 +160,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
 
                 if is_iwd:
                     self.assertEqual(run["phase"], "main")
-                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, COMPONENT, 702, 703, 704, 705, 706])
+                    self.assertEqual(run["components"], [470, 690, 696, 699, 700, COMPONENT, 702, 703, 704, 705, 706, 709])
                     self.assertEqual(feat["requires"], ["feature:eeex:component-1"])
                     base_sel = {
                         fid: "on" for fid, row in features.items() if row["decision"] == "default"
@@ -230,7 +230,7 @@ class Nov29ModpackAlpha24StoreVigilanceTests(unittest.TestCase):
             "71f945f",
             "Modpack PR #32",
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
-            "81 current or historical entries; the collection exposes 64.",
+            "84 current or historical entries; the collection exposes 66.",
         ):
             self.assertIn(phrase, catalog)
 

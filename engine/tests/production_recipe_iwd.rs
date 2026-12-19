@@ -181,7 +181,7 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706],
+        &[470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709],
     ),
     (
         "chriz-object-pool-main",
@@ -905,7 +905,7 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
     ("chriz-bg-rebalance-main", &[303, 304, 361]),
     (
         "chriz-bg-modpack-main",
-        &[470, 690, 701, 702, 703, 704, 706],
+        &[470, 690, 701, 702, 703, 704, 706, 709],
     ),
     ("chriz-object-pool-main", &[0]),
 ];
@@ -927,7 +927,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 343);
+    assert_eq!(manifest.collection.features.len(), 344);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1209,7 +1209,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 158);
+    assert_eq!(components, 159);
 }
 
 #[test]
@@ -2045,7 +2045,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     assert!(combat_qol.selected);
     assert_eq!(
         evaluation.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 701, 702, 703, 704, 706][..])
+        Some(&[470, 690, 701, 702, 703, 704, 706, 709][..])
     );
 
     for eeex_feature_id in [
@@ -2055,6 +2055,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
         "feature:chriz-bg-modpack:component-701",
         "feature:chriz-bg-modpack:component-704",
         "feature:chriz-bg-modpack:component-706",
+        "feature:chriz-bg-modpack:component-709",
     ] {
         let feature = manifest
             .collection
@@ -2099,7 +2100,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let quickloot_eval = evaluate(&manifest, &with_quickloot).unwrap();
     assert_eq!(
         quickloot_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 696, 701, 702, 703, 704, 706][..])
+        Some(&[470, 690, 696, 701, 702, 703, 704, 706, 709][..])
     );
 
     let mut mod_off = Selection::defaults("windows");
@@ -2132,7 +2133,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
         let picked = evaluate(&manifest, &selection).unwrap();
         assert_eq!(
             picked.plan.components_for("chriz-bg-modpack-main"),
-            Some(&[470, 690, expected_id, 701, 702, 703, 704, 706][..])
+            Some(&[470, 690, expected_id, 701, 702, 703, 704, 706, 709][..])
         );
     }
 
@@ -2142,7 +2143,7 @@ fn chriz_bg_modpack_470_and_690_run_by_default_with_eeex_and_696_is_optional() {
     let conflict_eval = evaluate(&manifest, &both).unwrap();
     assert_eq!(
         conflict_eval.plan.components_for("chriz-bg-modpack-main"),
-        Some(&[470, 690, 701, 702, 703, 704, 706][..])
+        Some(&[470, 690, 701, 702, 703, 704, 706, 709][..])
     );
     assert!(
         !conflict_eval
