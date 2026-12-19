@@ -770,7 +770,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _DEC19_SAFANA_ABETTOR_EVIDENCE = {
-    "commit": "8eed42abd70bf1631eb8be32da3d8380c1a1f75b",
+    "commit": "eb33660d232c39342bf1e66ddae4cda058d01f2a",
     "test_artifact": "tools/tests/test_dec19_modpack_alpha34_safana_abettor_recipe.py",
     "date": "2026-12-19",
     "scope": "Static Dec 19 pin (Chriz BG Modpack v0.2.0-alpha.34 adding default Safana: Bard - Abettor of Mask 226, BD_JOINXP resets in 189/199, SoA area-script discovery in 239, and default EEex component 709 Container QoL across Chriz Easy BG 0.1.23 / 0.1.19 and Chriz Easy IWD 0.1.38 / 0.1.45), source, and order assertions only; fresh source/package verification is in release-intake-20261219-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
