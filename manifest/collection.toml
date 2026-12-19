@@ -21,6 +21,8 @@ members = [
   "feature:chriz-bg-rebalance:component-370",
   # Christopher, 2026-12-15: Challenge Mode Rule #24 adds standalone combat exit locks & dungeon pursuit (Rebalance 372).
   "feature:chriz-bg-rebalance:component-372",
+  # Christopher, 2026-12-20: Challenge Mode prevents earning spell-learning XP more than once per character and spell (Modpack 710).
+  "feature:chriz-bg-modpack:component-710",
 ]
 # Christopher, 2026-10-14: Challenge Mode picks strict potion uniqueness (Rebalance 330);
 # switching the group off restores the recommended 331.
@@ -607,7 +609,7 @@ args = []
 run_id = "chriz-bg-modpack-scrolls-bg2"
 mod_id = "chriz-bg-modpack"
 phase = "post-eet-end"
-components = [430, 702, 703, 704, 705, 706, 709]
+components = [430, 702, 703, 704, 705, 706, 709, 710]
 args = []
 
 [[features]]
@@ -5551,6 +5553,17 @@ readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
 components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 709 }]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-710"
+title = "Once-per-spell scribing XP"
+description = "Prevents a single character from earning spell-learning XP (opcode 147) more than once for the same spell — blocking learn, erase, and re-learn XP loops, erasing starting/NPC spells to re-scribe them, and duplicate grants — while still allowing spells to be re-learned into the spellbook and letting other party members earn their own first-time XP. Persists across saves, dismissing and re-recruiting companions, and respawned companion copies sharing the same script name. Requires EEex."
+category = "rules"
+decision = "optional"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 710 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-640"

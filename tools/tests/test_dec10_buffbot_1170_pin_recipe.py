@@ -116,7 +116,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         import json
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
+        self.assertIn(iwd_release["version"], ("0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.39/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -130,7 +130,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
             "bf5bea64ac0052a7d4499800a60f9a94e83f61501a66ba63fcfb7485622a2bc8",
         )
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19"))
+        self.assertIn(bg_release["version"], ("0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.14/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -138,11 +138,11 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23"),
+            ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38"),
+            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

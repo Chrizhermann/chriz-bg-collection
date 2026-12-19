@@ -91,7 +91,7 @@ class Nov08ModpackAlpha16PinTests(unittest.TestCase):
                 # Alpha.17 adds 680; alpha.18 adds 470; alpha.19 adds 695; alpha.20/alpha.21 add 696/697/698;
                 # alpha.22 adds 699/700; alpha.23 adds 136/690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for run in (run for run in collection["runs"] if run["mod_id"] == MOD):
-                    self.assertTrue(set(run["components"]) - {136, 680, 470, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709} <= native, run["run_id"])
+                    self.assertTrue(set(run["components"]) - {136, 680, 470, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709, 710} <= native, run["run_id"])
 
     def test_history_documents_name_alpha16_and_pin_list_moves_on(self):
         catalog = (ROOT / "docs/curation/components/CHRIZ-BG-MODPACK.md").read_text(encoding="utf-8")

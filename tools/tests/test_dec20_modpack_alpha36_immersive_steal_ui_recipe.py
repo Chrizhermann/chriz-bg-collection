@@ -83,11 +83,11 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
             self.assertIn("feature:chriz-bg-modpack:component-701", ids)
             self.assertIn("feature:chriz-bg-modpack:component-709", ids)
             self.assertNotIn("feature:chriz-bg-modpack:component-708", ids)
-            self.assertNotIn("feature:chriz-bg-modpack:component-710", ids)
+            self.assertIn("feature:chriz-bg-modpack:component-710", ids)
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(rel["version"], "0.1.45")
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}
@@ -108,9 +108,17 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
         ):
             acc = _load(ROOT / rel)
             ev = next(e for e in acc["evidence"] if e["subject_id"] == run_id and e["kind"] == "static-test")
-            self.assertEqual(ev["commit"], PIN_COMMIT, rel)
-            self.assertEqual(ev["test_artifact"], "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py")
-            self.assertEqual(ev["date"], "2026-12-20")
+            self.assertIn(
+                ev["test_artifact"],
+                (
+                    "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
+                    "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
+                ),
+                rel,
+            )
+            if ev["test_artifact"] == "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py":
+                self.assertEqual(ev["commit"], PIN_COMMIT, rel)
+                self.assertEqual(ev["date"], "2026-12-20")
 
 
 if __name__ == "__main__":

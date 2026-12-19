@@ -145,7 +145,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
         runs = {row["run_id"]: row for row in collection["runs"]}
         order = [row["run_id"] for row in collection["runs"]]
 
-        self.assertEqual(runs["chriz-bg-modpack-main"]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
+        self.assertEqual(runs["chriz-bg-modpack-main"]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710])
         self.assertEqual(runs["chriz-iwd-party-ai-main"]["components"], [0])
         self.assertEqual(order.index("chriz-iwd-party-dialog-main") + 1, order.index("chriz-iwd-party-ai-main"))
         self.assertLess(order.index("chriz-iwd-party-ai-main"), order.index("chriz-bg-rebalance-main"))
@@ -161,7 +161,7 @@ class Nov29SyncIntakeTests(unittest.TestCase):
         self.assertNotIn(("chriz-bg-modpack-main", 690), _selected(collection, {**choices, "mod:eeex": "off"}))
         self.assertIn(("chriz-bg-modpack-main", 696), _selected(collection, {**choices, "feature:chriz-bg-modpack:component-696": "on"}))
 
-        self.assertIn(json.loads((iwd / "release.json").read_text(encoding="utf-8"))["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
+        self.assertIn(json.loads((iwd / "release.json").read_text(encoding="utf-8"))["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46"))
         ledger = _load(iwd / "releases/v0.1.24/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.24", "0.1.23"))
         bases = {b["id"]: b for b in _load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}

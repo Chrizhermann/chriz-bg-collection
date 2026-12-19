@@ -11,7 +11,7 @@ const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 226, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611,
     620, 630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701,
-    702, 703, 704, 705, 706, 709, 650, 651, 652,
+    702, 703, 704, 705, 706, 709, 710, 650, 651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -224,7 +224,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[scrolls].phase, Phase::PostEetEnd);
     assert_eq!(
         runs[scrolls].components,
-        [430, 702, 703, 704, 705, 706, 709]
+        [430, 702, 703, 704, 705, 706, 709, 710]
     );
     assert_eq!(runs[edwin].phase, Phase::Main);
     assert_eq!(runs[edwin].components, [236]);

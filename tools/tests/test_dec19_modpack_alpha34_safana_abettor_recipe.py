@@ -111,7 +111,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(rel["version"], "0.1.45")
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}
@@ -137,6 +137,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
                 (
                     "tools/tests/test_dec19_modpack_alpha34_safana_abettor_recipe.py",
                     "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
+                    "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
                 ),
                 rel,
             )

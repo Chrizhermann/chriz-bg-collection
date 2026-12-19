@@ -137,7 +137,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
                 # Alpha.18 adds 470; alpha.19 adds 695; alpha.20/alpha.21 add 696, 697, 698;
                 # alpha.22 adds 699, 700; alpha.23 adds 136, 690; alpha.24 adds 701; alpha.25 adds 702; earlier declarations keep their order.
                 for r in (r for r in collection["runs"] if r["mod_id"] == MOD):
-                    self.assertTrue(set(r["components"]) - {136, 470, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709} <= native, r["run_id"])
+                    self.assertTrue(set(r["components"]) - {136, 470, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 226, 706, 709, 710} <= native, r["run_id"])
 
                 feature = features[FEATURE]
                 # Christopher, 2026-11-22: on only with Challenge Mode, off by default.
@@ -196,7 +196,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             EVIDENCE,
             f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
             "Christopher's decision, 2026-11-22: on only with Challenge Mode, off by default.",
-            "85 current or historical entries; the collection exposes 66.",
+            "85 current or historical entries; the collection exposes 67.",
         ):
             self.assertIn(phrase, catalog)
 
