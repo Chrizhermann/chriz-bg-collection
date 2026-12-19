@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 20 — Once-per-spell scribing XP (`Modpack 710`), `Store & Fence` 6-tier word readout (`701`), `Container QoL` (`709`) & Safana Abettor (`226`), `Chriz Easy BG 0.1.24` (`0.1.20`) & `Chriz Easy IWD 0.1.39` (`0.1.46`) released
+
+Published from [main at 80386c53](https://github.com/Chrizhermann/chriz-bg-collection/commit/80386c53)
+after [PR #229](https://github.com/Chrizhermann/chriz-bg-collection/pull/229), alongside
+[`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.35`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.35) (`c1d8137`, PR #44)
+and [`v0.2.0-alpha.36`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.36) (`6dcc985`, PR #45, pinned via [PR #227](https://github.com/Chrizhermann/chriz-bg-collection/pull/227) `f2682814`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.24`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.24)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.39`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.39)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`17b3bcd`](https://github.com/Chrizhermann/chriz-easy-bg/commit/17b3bcdde866aa103d0219f2083cc0ab58d2bb27) and
+[`f20936a`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/f20936ad6f585aa649c9aac143339b7f8994b97e)),
+and website [PR #155](https://github.com/Chrizhermann/twitch-setup-chriz/pull/155) (`5c03efe6`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both binaries and setups).
+
+- **Once-per-spell scribing XP (`Modpack 710`, Optional Challenge Mode member in BG, Optional in IWD, requires EEex):** Closes spell-learn → erase → re-learn XP loops (`opcode 147`) and duplicate grants per character while persisting across saves, `LeaveParty()` / `JoinParty()`, and respawned `.CRE` copies sharing the same Death Variable. Re-learning into the spellbook still works and other party members retain their own first-time XP. Verified live in quiet lab (`BG2:EE 2.7.3.0 + EEex v1.3.1`).
+- **`Store & Fence` 6-tier immersive readout (`701`), `Container QoL` (`709`), Safana Abettor (`226`) & join-XP fixes (`189`/`199`/`239`):** Default `701` now shows a 6-tier immersive word readout with live `Show Exact Steal Numbers` toggle and non-thief auto-hide; default `709` adds `Store All`, auto-identify, direct scroll scribing, and potion use inside bags; curated BG adds default `226` Safana Abettor of Mask and SoA join-XP fixes.
+- **Chriz Easy BG 0.1.24** bundles collection **0.1.20** (`494 default components across 72 install runs and 58 mods`):
+  `Chriz.Easy.BG_0.1.24_x64-setup.exe` (`7,367,172` bytes, SHA-256 `c104326032af3c159a93d9b92e4359d50cab1139318f84f34e412a9e3c089b10`), `latest.json` (`1,105` bytes, SHA-256 `92d0dfb80fe902dd4770f0a6772b76102ee618e7169b2d2dfc8a3ba1e531cf25`).
+  See [package acceptance](package-acceptance-0.1.24-2026-12-20.md) and [release notes](release-notes-0.1.24.md).
+- **Chriz Easy IWD 0.1.39** bundles collection **0.1.46** (`iwd-0.1.46` hotpatch base `88aaaa75051f50f843e37511495f014d3bcc896f12ca7e8f38e77ccdf8175f7e`, `159 default components across 38 install runs and 37 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.39_x64-setup.exe` (`7,262,283` bytes, SHA-256 `8e7d8082de37b5a6f7a8214e1878d7a2f748c664ea3f3267540724b20502bcee`), `latest.json` (`1,024` bytes, SHA-256 `f58ee73a3ace1ba7e37ccf2c7be196b638df1aa574f99265d35a17f582834402`).
+  See [package acceptance](package-acceptance-iwd-0.1.39-2026-12-20.md) and [release notes](release-notes-iwd-0.1.39.md).
+
 ## December 16 — In-game EEex Quality of Life Options (`M_CBMQOL.lua` v1.0.0) & Tweaks Anthology `3340–3347` Retirement, `Chriz Easy BG 0.1.22` (`0.1.18`) & `Chriz Easy IWD 0.1.37` (`0.1.44`) released
 
 Published from [main at 7c97491c](https://github.com/Chrizhermann/chriz-bg-collection/commit/7c97491c6e34dd1d46dbf749c24314790b237002)
