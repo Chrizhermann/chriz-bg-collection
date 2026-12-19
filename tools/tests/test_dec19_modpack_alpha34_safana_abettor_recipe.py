@@ -129,7 +129,6 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
             ("manifest/releases/v0.1.0-alpha.1/acceptance.toml", "chriz-bg-modpack-pre-continuity-bg2"),
             ("manifest/releases/v0.1.0-alpha.1/acceptance.toml", "chriz-bg-modpack-continuity-bg2"),
             ("manifest/releases/v0.1.0-alpha.1/acceptance.toml", "chriz-bg-modpack-late-companions-bg2"),
-            ("recipes/iwd-current/releases/v0.1.0-alpha.1/acceptance.toml", "chriz-bg-modpack-main"),
         ):
             acc = _load(ROOT / rel)
             ev = next(e for e in acc["evidence"] if e["subject_id"] == run_id and e["kind"] == "static-test")
