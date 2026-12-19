@@ -68,12 +68,14 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
             self.assertIs(rec[flag], True, flag)
 
     def test_all_profiles_pin_alpha34_and_wire_safana_abettor_226(self) -> None:
+        # Superseded by chriz-bg-modpack-0.2.0-alpha.35 (test_dec20_modpack_alpha35_spell_learn_xp_recipe).
         for directory in (ROOT / "manifest", ROOT / "recipes/curated-full-current", self.generated, ROOT / IWD_PROFILE):
             mod = _load(directory / "mods" / f"{MOD}.toml")
-            self.assertEqual(mod["artifact_id"], PIN, str(directory))
-            art = _load(directory / "artifacts" / f"{PIN}.toml")
-            self.assertEqual(art["source"]["expected_length"], LENGTH)
-            self.assertEqual(art["source"]["sha256"], SHA256)
+            self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.35"), str(directory))
+            art = _load(directory / "artifacts" / f"{mod['artifact_id']}.toml")
+            if mod["artifact_id"] == PIN:
+                self.assertEqual(art["source"]["expected_length"], LENGTH)
+                self.assertEqual(art["source"]["sha256"], SHA256)
 
         fallback = _load(ROOT / "manifest/collection.toml")
         f226_fb = next(f for f in fallback["features"] if f["id"] == FEATURE_226_ID)
@@ -110,7 +112,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(rel["version"], "0.1.45")
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}

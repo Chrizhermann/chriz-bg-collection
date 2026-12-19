@@ -103,7 +103,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: alpha.19 adds default BG1 early-party XP boost 695.
         # November 27: alpha.21 adds optional Challenge Mode 696 and defaults 697, 698;
         # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700 (both off).
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.34")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.35")
         artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.34.toml").read_text())
         self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.34")
         self.assertEqual(artifact["source"]["expected_length"], 10315325)

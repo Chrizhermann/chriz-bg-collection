@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.34"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.35"
 name = "Chriz BG Modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -53,3 +53,7 @@ name = "Default UI: Purist Inventory, Container/Bag & Shop Search (BG:EE, SoD, B
 [[components]]
 id = 709
 name = "Container QoL: Store All + Direct Scroll, Identify & Potion Use (BG:EE, SoD, BG2:EE, EET, IWD:EE; EEex)"
+
+[[components]]
+id = 710
+name = "Challenge Mode: grant spell-learning XP at most once per character and spell (BG:EE, SoD, BG2:EE, EET, IWD:EE; Windows EEex)"

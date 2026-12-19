@@ -646,6 +646,7 @@ mod tests {
                             | "iwd-0.1.43"
                             | "iwd-0.1.44"
                             | "iwd-0.1.45"
+                            | "iwd-0.1.46"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -744,6 +745,7 @@ mod tests {
                         | "iwd-0.1.43"
                         | "iwd-0.1.44"
                         | "iwd-0.1.45"
+                        | "iwd-0.1.46"
                 ))
                 .collect::<Vec<_>>()
         );
@@ -823,6 +825,7 @@ mod tests {
                             | "iwd-0.1.43"
                             | "iwd-0.1.44"
                             | "iwd-0.1.45"
+                            | "iwd-0.1.46"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -900,6 +903,7 @@ mod tests {
                 "override/czzdbg.menu",
                 "override/m_cbmqol.lua",
                 "chriz_qol.log",
+                "chriz_spell_learn_xp.log",
             ] {
                 assert!(catalog.runtime_files.matches(name), "{name}");
             }

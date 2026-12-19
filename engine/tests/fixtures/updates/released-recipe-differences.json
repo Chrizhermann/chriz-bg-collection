@@ -694,12 +694,23 @@
   {
     "version": "0.1.19",
     "from_commit": "7c97491",
-    "to_commit": "0000000",
+    "to_commit": "dfbbe6a",
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.34",
       "feature:feature:chriz-bg-modpack:component-226",
       "feature:feature:chriz-bg-modpack:component-709",
       "run:chriz-bg-modpack-pre-continuity-bg2",
+      "run:chriz-bg-modpack-scrolls-bg2"
+    ]
+  },
+  {
+    "version": "0.1.20",
+    "from_commit": "dfbbe6a",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.34",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.35",
+      "feature:feature:chriz-bg-modpack:component-710",
       "run:chriz-bg-modpack-scrolls-bg2"
     ]
   }

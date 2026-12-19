@@ -321,7 +321,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 9: alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
             # December 10: alpha.31 upgrades component 701 HUD and wide GUIERR6 caught modal.
             # December 10: alpha.32 adds default EEex 706 Default UI Search Bars (conflicts with custom UIs).
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.34")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.35")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -511,7 +511,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 # December 16: Tweaks Anthology OOC movement/casting speed (3340-3347) replaced by
             # live in-game Quality of Life EEex Options (M_CBMQOL.lua).
             # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226 after 225 and default Container QoL 709 after 706.
-            "e851742fb5b1fc623ec80f1ac6cb7f4b1d25608f4d75f674788f0a2f299c3a95",
+            "3a47a5ff2413d2ef3b78c12edf57afff7448ce9c7386fb2ed139b619edc6a0c7",
             )
 
             legacy_bg1npc_groups = {
@@ -847,8 +847,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "00cd7519f901a41f00ac38934dbc60714bdf883865215c4ea7ccfceaec6716fe",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.19")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.20")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(
@@ -1307,6 +1307,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             "feature:chriz-bg-rebalance:component-370",
             # Christopher, 2026-12-15: Challenge Mode Rule #24 combat exit locks & dungeon pursuit (Rebalance 372).
             "feature:chriz-bg-rebalance:component-372",
+            "feature:chriz-bg-modpack:component-710",
         ]
         [authored] = base["feature_groups"]
         self.assertEqual(authored["members"], fallback_members)

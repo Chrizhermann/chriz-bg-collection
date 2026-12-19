@@ -57,6 +57,7 @@ runtime_files = [
     # In-game Quality of Life EEex Options (managed by the installer/launcher).
     "override/m_cbmqol.lua",
     "chriz_qol.log",
+    "chriz_spell_learn_xp.log",
 ]
 
 # The format asks for the rule hotpatches follow. Chriz Easy BG offers no hotpatches, so nothing

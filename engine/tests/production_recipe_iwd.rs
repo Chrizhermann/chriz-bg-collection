@@ -181,7 +181,9 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         "chriz-bg-modpack-main",
         "chriz-bg-modpack",
         Phase::Main,
-        &[470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709],
+        &[
+            470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710,
+        ],
     ),
     (
         "chriz-object-pool-main",
@@ -228,7 +230,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-modpack",
-        "chriz-bg-modpack-0.2.0-alpha.34",
+        "chriz-bg-modpack-0.2.0-alpha.35",
         "setup-chriz-bg-modpack.tp2",
     ),
     (
@@ -419,14 +421,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
-        id: "chriz-bg-modpack-0.2.0-alpha.34",
-        version: "0.2.0-alpha.34",
+        id: "chriz-bg-modpack-0.2.0-alpha.35",
+        version: "0.2.0-alpha.35",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.34/chriz-bg-modpack-v0.2.0-alpha.34.zip",
-        reference: "v0.2.0-alpha.34",
-        filename: "chriz-bg-modpack-v0.2.0-alpha.34.zip",
-        length: 10_315_325,
-        sha256: "4048f1a4286d48f860cf01ac5cb2d5226b27814f87b06d786de7420a605e9701",
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.35/chriz-bg-modpack-v0.2.0-alpha.35.zip",
+        reference: "v0.2.0-alpha.35",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.35.zip",
+        length: 10_326_390,
+        sha256: "5985e64a21ef612b118b2f616929aa31ea9e89f6ca004f66434305b87b290207",
     },
     Pin {
         id: "chriz-bg-rebalance-0.8.18",
@@ -927,7 +929,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 344);
+    assert_eq!(manifest.collection.features.len(), 345);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",

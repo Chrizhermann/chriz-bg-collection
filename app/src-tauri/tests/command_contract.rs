@@ -1206,6 +1206,8 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
         "feature:chriz-bg-rebalance:component-370",
         // Christopher, 2026-12-15: Challenge Mode combat exit locks & dungeon pursuit (Rebalance 372).
         "feature:chriz-bg-rebalance:component-372",
+        // Christopher, 2026-12-20: Challenge Mode once-per-spell scribing XP (Modpack 710).
+        "feature:chriz-bg-modpack:component-710",
     ];
     let evaluate = |features: &[(&str, bool)]| {
         bridge

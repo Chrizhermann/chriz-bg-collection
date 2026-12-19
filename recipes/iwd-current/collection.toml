@@ -405,7 +405,7 @@ args = []
 run_id = "chriz-bg-modpack-main"
 mod_id = "chriz-bg-modpack"
 phase = "main"
-components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709]
+components = [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710]
 args = []
 
 # Christopher's own EEex long-session stability mod (added 2026-12-04, on by default as in the BG
@@ -4800,7 +4800,7 @@ requires = ["feature:eeex:component-1"]
 [[features]]
 id = "mod:chriz-bg-modpack"
 title = "Chriz BG Modpack"
-description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), restores classic 9-group weapon proficiencies (702), levels clipping spell audio / Grease & Web loops / Rest buff-expiry chimes (703), adds combat & targeting QoL fixes (704), and adds optional combat Quick Loot disable (696) plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
+description = "Fixes Enhanced Edition spell-scroll learning (470), speeds up Find Traps checks (690, Fast Traps), enables dynamic store stealing & frontier fences (701), restores classic 9-group weapon proficiencies (702), levels clipping spell audio / Grease & Web loops / Rest buff-expiry chimes (703), adds combat & targeting QoL fixes (704), adds Container QoL (709), and adds optional combat Quick Loot disable (696), optional once-per-spell scribing XP limit (710), plus mutually exclusive unpaused-inventory modes (699 always / 700 combat only)."
 category = "rules"
 source_label = "Chriz BG Modpack"
 decision = "default"
@@ -4956,6 +4956,18 @@ decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-main", component = 709 }]
+requires = ["feature:eeex:component-1"]
+
+[[features]]
+id = "feature:chriz-bg-modpack:component-710"
+title = "Once-per-spell scribing XP"
+description = "Prevents a single character from earning spell-learning XP (opcode 147) more than once for the same spell — blocking learn, erase, and re-learn XP loops, erasing starting/NPC spells to re-scribe them, and duplicate grants — while still allowing spells to be re-learned into the spellbook and letting other party members earn their own first-time XP. Persists across saves, dismissing and re-recruiting companions, and respawned companion copies sharing the same script name. Requires EEex."
+category = "rules"
+source_label = "Chriz BG Modpack"
+decision = "optional"
+readiness = "ready"
+parent = "mod:chriz-bg-modpack"
+components = [{ run_id = "chriz-bg-modpack-main", component = 710 }]
 requires = ["feature:eeex:component-1"]
 
 [[features]]

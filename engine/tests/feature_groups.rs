@@ -590,9 +590,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         (
             "../manifest",
             [
-                "de734f38e9f11484223103fd76b8db65572bbb4ed638233532456c96686e3238",
-                "d5862c68d23862cb29b74b936e741733a76bb9d8c4c64370764edebb02feddc2",
-                "5e3425badf934a929cd13b6cda99e6c9385ff51b8950056e2f97f701bb4ab5ff",
+                "c6c76cb72c81ca962163870479c0306c1a55f5f8850adf7d953f5819f31f1f34",
+                "deab0bdf8bfe47b0e22f1c46a76e5b5344ac6fac2d06cff83412848d98cfc3b2",
+                "c6acff7c2f9c336ec1505845fae1512c8d70ef25d307c5823d64de861beab88c",
             ],
             [
                 "fbec2435a4ea171a64a3e47e4140d82ced85b83a39191ad54203c227a6a0c615",
@@ -739,9 +739,9 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         (
             "../recipes/curated-full-current",
             [
-                "31a840beed984e699ffd67a0719af94e9442320ed3d01870d592b9c74ff422bf",
-                "aea792db63d123345d745063df02173a98decf71b321c2e1a4eeac7dbcc4864f",
-                "959d7ef5a137db98dfbbe6523b2b8a7760c6930f6e930831488e67fbe532aeef",
+                "6447ca5dc987f6168fdee70dbc68f83862b596b3c50040e65e2a8d5b5ac71d34",
+                "cbc20693a04ce128be458d13ef12fa01d9003c253f36820d66fcca9a03fe82d2",
+                "6bff61544cb951d5971342d88449b7ba801476c31ceed8db1d13d745dbe710a3",
             ],
             [
                 "aa8e9ba0b4f9ff2793200fbf282fe706c9f7087e4d5e932deb9c12ff4fe23eb1",
@@ -898,9 +898,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         // and restoring prior descriptions) must reproduce `qol_0118_digests`.
         {
             let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
-            assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.34");
+            assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.35");
             modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.32".to_owned();
-            modpack.components.retain(|component| component.id != 226);
+            modpack
+                .components
+                .retain(|component| component.id != 226 && component.id != 710);
             let pre_run = manifest
                 .collection
                 .runs
@@ -922,13 +924,25 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
                 .iter_mut()
                 .find(|run| run.run_id == "chriz-bg-modpack-scrolls-bg2")
                 .unwrap();
-            scrolls_run.components.retain(|id| *id != 709);
-            manifest
+            scrolls_run.components.retain(|id| *id != 709 && *id != 710);
+            manifest.collection.features.retain(|feature| {
+                feature.id != "feature:chriz-bg-modpack:component-709"
+                    && feature.id != "feature:chriz-bg-modpack:component-710"
+            });
+            if let Some(group) = manifest
                 .collection
-                .features
-                .retain(|feature| feature.id != "feature:chriz-bg-modpack:component-709");
+                .feature_groups
+                .iter_mut()
+                .find(|group| group.id == "challenge-mode")
+            {
+                group
+                    .members
+                    .retain(|member| member != "feature:chriz-bg-modpack:component-710");
+            }
             let modpack_mut = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
-            modpack_mut.components.retain(|c| c.id != 709);
+            modpack_mut
+                .components
+                .retain(|c| c.id != 709 && c.id != 710);
             let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
             recommended
                 .selections

@@ -11,7 +11,7 @@ const MODPACK_COMPONENTS: &[u32] = &[
     110, 130, 135, 136, 140, 170, 188, 189, 190, 192, 193, 194, 195, 196, 197, 198, 199, 220, 221,
     222, 223, 224, 225, 226, 230, 231, 232, 233, 234, 400, 410, 430, 440, 450, 460, 470, 610, 611,
     620, 630, 640, 235, 236, 237, 238, 239, 660, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701,
-    702, 703, 704, 705, 706, 709, 650, 651, 652,
+    702, 703, 704, 705, 706, 709, 710, 650, 651, 652,
 ];
 
 /// The September 16 intake split the single post-EET modpack run into the
@@ -84,7 +84,7 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     // December 9: alpha.30 adds mandatory EEex + Infinity UI++ component 705, fixes CZSTL_Tab crash in 701, and eliminates idle 696/698/610/611 overhead; alpha.29 stays as history.
     // December 10: alpha.31 upgrades 701 to engraved STORE_CHOOSER HUD + wide native GUIERR6 CZSTL_CAUGHT dialog; alpha.30 stays as history.
     // December 10: alpha.32 adds default EEex component 706 Default UI: Purist Inventory, Container/Bag & Shop Search; alpha.31 stays as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.34");
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.35");
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.31"));
@@ -137,22 +137,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.34");
+    assert_eq!(artifact.version, "0.2.0-alpha.35");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.34");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.35");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.34/chriz-bg-modpack-v0.2.0-alpha.34.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.35/chriz-bg-modpack-v0.2.0-alpha.35.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.34.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.35.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(10_315_325));
+    assert_eq!(artifact.source.expected_length, Some(10_326_390));
     assert_eq!(
         artifact.source.sha256,
-        "4048f1a4286d48f860cf01ac5cb2d5226b27814f87b06d786de7420a605e9701"
+        "5985e64a21ef612b118b2f616929aa31ea9e89f6ca004f66434305b87b290207"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -224,7 +224,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[scrolls].phase, Phase::PostEetEnd);
     assert_eq!(
         runs[scrolls].components,
-        [430, 702, 703, 704, 705, 706, 709]
+        [430, 702, 703, 704, 705, 706, 709, 710]
     );
     assert_eq!(runs[edwin].phase, Phase::Main);
     assert_eq!(runs[edwin].components, [236]);
@@ -232,7 +232,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.34");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.35");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");

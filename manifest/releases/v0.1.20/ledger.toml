@@ -1,0 +1,20 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.20"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-20T16:45:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.19"
+
+[[changes]]
+id = "dec20-modpack-alpha35-once-per-spell-learn-xp"
+title = "Chriz BG Modpack v0.2.0-alpha.35: Once-per-spell scribing XP (Challenge Mode 710)"
+summary = "Pins Chriz BG Modpack v0.2.0-alpha.35 and adds optional Challenge Mode EEex component 710 (Once-per-spell scribing XP, member of the Challenge Mode feature group, off by default in Chris's Recommended). Prevents a single character from earning spell-learning XP (opcode 147) more than once for the same spell — blocking learn/erase/re-learn loops, erasing starting/NPC spells to re-scribe them, and duplicate grants — while allowing re-learning into the spellbook and keeping other party members' first-time XP intact. Persists across saves, LeaveParty/JoinParty, and respawned companion copies sharing the same script name."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.34",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.35",
+  "feature:feature:chriz-bg-modpack:component-710",
+  "run:chriz-bg-modpack-scrolls-bg2",
+]

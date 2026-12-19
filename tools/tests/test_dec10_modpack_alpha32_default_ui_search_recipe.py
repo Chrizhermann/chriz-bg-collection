@@ -89,7 +89,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.34"))
+                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.35"))
                 comps = {c["id"]: c["name"] for c in mod["components"]}
                 self.assertEqual(comps[706], COMP_706_NAME)
                 if mod["artifact_id"] == PIN or directory != iwd_root:
@@ -107,7 +107,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
             with self.subTest(profile=str(directory)):
                 collection = _load(directory / "collection.toml")
                 runs = {r["run_id"]: r for r in collection["runs"]}
-                self.assertEqual(runs["chriz-bg-modpack-scrolls-bg2"]["components"], [430, 702, 703, 704, 705, 706, 709])
+                self.assertEqual(runs["chriz-bg-modpack-scrolls-bg2"]["components"], [430, 702, 703, 704, 705, 706, 709, 710])
                 features = {f["id"]: f for f in collection["features"]}
                 f706 = features[FEATURE_706_ID]
                 self.assertEqual(f706["decision"], "default")
@@ -130,7 +130,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
 
         iwd_col = _load(ROOT / IWD_PROFILE / "collection.toml")
         iwd_runs = {r["run_id"]: r for r in iwd_col["runs"]}
-        self.assertEqual(iwd_runs[IWD_RUN]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709])
+        self.assertEqual(iwd_runs[IWD_RUN]["components"], [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710])
         iwd_features = {f["id"]: f for f in iwd_col["features"]}
         iwd_706 = iwd_features[FEATURE_706_ID]
         self.assertEqual(iwd_706["decision"], "default")
@@ -143,7 +143,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
 
     def test_iwd_0_1_40_ledger_and_hotpatch_base(self) -> None:
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"))
+        self.assertIn(iwd_release["version"], ("0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.40/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.40", "0.1.39"))
         self.assertEqual(
