@@ -116,7 +116,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
                 self.assertEqual(run["phase"], "post-eet-end")
                 self.assertEqual(run["components"], COMPONENTS)
                 self.assertEqual(run_ids.index("chriz-multiplayer-fix-bg2") + 1, run_ids.index(BG_RUN))
-                self.assertEqual(run_ids.index(BG_RUN) + 1, run_ids.index("eeexremote-bg2"))
+                self.assertLess(run_ids.index(BG_RUN), run_ids.index("eeexremote-bg2"))
 
                 feature = features(collection)[FEATURE_0]
                 self.assertEqual(feature["title"], COMPONENT_TITLE)
@@ -157,7 +157,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         self.assertEqual(run["phase"], "main")
         self.assertEqual(run["components"], COMPONENTS)
         self.assertEqual(run_ids.index("chriz-bg-modpack-main") + 1, run_ids.index(IWD_RUN))
-        self.assertEqual(run_ids.index(IWD_RUN) + 1, run_ids.index("eeexremote-main"))
+        self.assertLess(run_ids.index(IWD_RUN), run_ids.index("eeexremote-main"))
 
         by_id = features(collection)
         parent = by_id[MOD_FEATURE]
@@ -180,9 +180,9 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((iwd_dir / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46"))
+        self.assertIn(iwd_release["version"], ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47"))
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20"))
+        self.assertIn(bg_release["version"], ("0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"))
 
         iwd_ledger = load(iwd_dir / "releases/v0.1.33/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.33", "0.1.32"))
@@ -194,7 +194,7 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         self.assertIn("chriz_object_pool.log", catalog["runtime_files"])
         self.assertIn("chriz_object_pool.log", load(ROOT / "hotpatches/bg/catalog.toml")["runtime_files"])
         (hotpatch,) = [row for row in catalog["hotpatches"] if row["id"] == HOTPATCH]
-        earlier = [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.33", "iwd-0.1.34", "iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39", "iwd-0.1.40", "iwd-0.1.41", "iwd-0.1.42", "iwd-0.1.43", "iwd-0.1.44", "iwd-0.1.45", "iwd-0.1.46")]
+        earlier = [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.33", "iwd-0.1.34", "iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39", "iwd-0.1.40", "iwd-0.1.41", "iwd-0.1.42", "iwd-0.1.43", "iwd-0.1.44", "iwd-0.1.45", "iwd-0.1.46", "iwd-0.1.47")]
         self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(catalog["hotpatches"][-1]["id"], HOTPATCH)
 

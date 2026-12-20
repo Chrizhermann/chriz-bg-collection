@@ -1,0 +1,32 @@
+id = "chriz-summon-formations-0.1.0"
+name = "Chriz Summon Formations"
+version = "0.1.0"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip"
+reference = "v0.1.0"
+expected_filename = "chriz-summon-formations-v0.1.0.zip"
+expected_length = 1288952
+sha256 = "81b307628a179f89428463a18ef86b037ec4a93256d47856422ef523c001c2a1"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz_summon_formations"]
+tp2_paths = ["chriz_summon_formations/setup-chriz_summon_formations.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 64
+max_entry_uncompressed_bytes = 4194304
+max_total_uncompressed_bytes = 8388608
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-summon-formations"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/chriz-summon-formations/releases/tag/v0.1.0"
+reviewed_on = "2026-12-21"

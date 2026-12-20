@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.47"
+published_at = "2026-12-21T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.46"
+
+[[changes]]
+id = "dec21-chriz-summon-formations-v010"
+title = "Chriz Summon Formations v0.1.0: Smart frontline & ring formations for controlled summons (EEex)"
+summary = "Adds Chriz Summon Formations v0.1.0 (component 0, on by default with EEex) as a UI-independent formation enhancement that keeps your chosen party formation intact while placing frontline summons in a Vanguard shield wall ahead of the party (Close / Standard / Wide) or an outward-facing Protective Ring, protects familiars and clones in the rear, sorts ranged and frail caster summons behind the party, fixes the vanilla 6-slot formation clamp, and adds a rebindable 1-key mode cycle (Left Alt+S) plus an optional experimental Find Traps auto-pause toggle under EEex Options."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-summon-formations-0.1.0",
+  "feature:mod:chriz-summon-formations",
+  "feature:feature:chriz-summon-formations:component-0",
+  "run:chriz-summon-formations-main",
+]

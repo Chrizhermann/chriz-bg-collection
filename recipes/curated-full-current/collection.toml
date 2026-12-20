@@ -480,6 +480,13 @@ components = [0]
 args = []
 
 [[runs]]
+run_id = "chriz-summon-formations-bg2"
+mod_id = "chriz-summon-formations"
+phase = "post-eet-end"
+components = [0]
+args = []
+
+[[runs]]
 run_id = "eeexremote-bg2"
 mod_id = "eeexremote"
 phase = "post-eet-end"
@@ -1250,6 +1257,18 @@ decision = "default"
 readiness = "ready"
 requires = ["feature:eeex:mandatory-components"]
 components = [{ run_id = "chriz-object-pool-bg2", component = 0 }]
+
+[[features]]
+id = "feature:chriz-summon-formations:component-0"
+title = "Smart Summon Formations (EEex)"
+description = "Places controlled frontline summons ahead of your intact party formation (Vanguard with Close / Standard / Wide spacing) or in an outward-facing Protective Ring, protects familiars and clones in the rear, sorts ranged and frail caster summons behind the party, fixes the vanilla 6-slot movement clamp, and adds a 1-key mode cycle (Left Alt+S) plus an optional experimental Find Traps auto-pause toggle in EEex Options."
+category = "convenience"
+source_label = "Chriz Summon Formations"
+group_label = "Convenience"
+decision = "default"
+readiness = "ready"
+requires = ["feature:eeex:mandatory-components"]
+components = [{ run_id = "chriz-summon-formations-bg2", component = 0 }]
 
 [[features]]
 id = "feature:bggo:component-0"

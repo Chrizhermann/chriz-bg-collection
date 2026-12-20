@@ -78,6 +78,11 @@ name = "Chriz Object Pool"
 repository = "Chrizhermann/chriz-object-pool"
 
 [[mods]]
+id = "chriz-summon-formations"
+name = "Chriz Summon Formations"
+repository = "Chrizhermann/chriz-summon-formations"
+
+[[mods]]
 id = "chriz-iwd-party-dialog"
 name = "Chriz IWD Party Dialog"
 repository = "Chrizhermann/chriz-iwd-party-dialog"

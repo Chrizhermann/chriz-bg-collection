@@ -191,6 +191,12 @@ const RUNS: &[(&str, &str, Phase, &[u32])] = &[
         Phase::Main,
         &[0],
     ),
+    (
+        "chriz-summon-formations-main",
+        "chriz-summon-formations",
+        Phase::Main,
+        &[0],
+    ),
     ("eeexremote-main", "eeexremote", Phase::Main, &[0]),
 ];
 
@@ -267,6 +273,11 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
         "chriz-overhead-text",
         "chriz-overhead-text-0.1.0",
         "chriz_overhead_text/setup-chriz_overhead_text.tp2",
+    ),
+    (
+        "chriz-summon-formations",
+        "chriz-summon-formations-0.1.0",
+        "chriz_summon_formations/setup-chriz_summon_formations.tp2",
     ),
     ("dendjelion", "dendjelion-2.1", "dendjelion/Dendjelion.tp2"),
     ("dusky", "dusky-2.5", "Dusky/Dusky.tp2"),
@@ -499,6 +510,16 @@ const ARTIFACTS: &[Pin] = &[
         filename: "chriz-overhead-text-v0.1.0.zip",
         length: 1_277_567,
         sha256: "a7023258fbc6f5621663ed40fd7927877f45a074d896002b36993c88b132ef9a",
+    },
+    Pin {
+        id: "chriz-summon-formations-0.1.0",
+        version: "0.1.0",
+        kind: SourceKind::GithubRelease,
+        url: "https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip",
+        reference: "v0.1.0",
+        filename: "chriz-summon-formations-v0.1.0.zip",
+        length: 1_288_952,
+        sha256: "81b307628a179f89428463a18ef86b037ec4a93256d47856422ef523c001c2a1",
     },
     Pin {
         id: "dendjelion-2.1",
@@ -910,6 +931,7 @@ const RECOMMENDED: &[(&str, &[u32])] = &[
         &[470, 690, 701, 702, 703, 704, 706, 709],
     ),
     ("chriz-object-pool-main", &[0]),
+    ("chriz-summon-formations-main", &[0]),
 ];
 
 #[test]
@@ -929,7 +951,7 @@ fn declares_a_standalone_iwdee_collection_with_its_own_data_folder() {
             .collect::<Vec<_>>(),
         [PRESET]
     );
-    assert_eq!(manifest.collection.features.len(), 345);
+    assert_eq!(manifest.collection.features.len(), 347);
     assert!(
         validate(&manifest).is_empty(),
         "authoring validation findings: {:?}",
@@ -1074,6 +1096,10 @@ fn pins_the_exact_ordered_runs_and_component_lists() {
     );
     assert_eq!(
         position(&manifest, "chriz-object-pool-main") + 1,
+        position(&manifest, "chriz-summon-formations-main")
+    );
+    assert_eq!(
+        position(&manifest, "chriz-summon-formations-main") + 1,
         position(&manifest, "eeexremote-main")
     );
 }
@@ -1211,7 +1237,7 @@ fn resolves_the_exact_recommended_plan() {
         .iter()
         .map(|run| run.components.len())
         .sum::<usize>();
-    assert_eq!(components, 159);
+    assert_eq!(components, 160);
 }
 
 #[test]

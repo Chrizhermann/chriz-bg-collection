@@ -492,6 +492,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     const SPELL_AUDIO_LEVELING: &str = "feature:chriz-bg-modpack:component-703";
     const COMBAT_TARGETING_QOL: &str = "feature:chriz-bg-modpack:component-704";
     const OBJECT_POOL: &str = "feature:chriz-object-pool:component-0";
+    const SUMMON_FORMATIONS: &str = "feature:chriz-summon-formations:component-0";
     const REBALANCE_0815_FEATURES: [&str; 8] = [
         "feature:chriz-bg-rebalance:component-221",
         "feature:chriz-bg-rebalance:component-225",
@@ -560,9 +561,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // `alpha34_709_digests`.
     // Enabled on December 20: optional Challenge Mode component 710 (once-per-spell scribing XP);
     // removing 710 reproduces `alpha36_digests`.
+    // Pinned on December 21: Chriz Summon Formations v0.1.0 (component 0 default with EEex);
+    // removing Chriz Summon Formations reproduces `modpack710_digests`.
     for (
         dir,
         current_digests,
+        modpack710_digests,
         alpha36_digests,
         alpha34_709_digests,
         qol_0118_digests,
@@ -597,6 +601,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
+                "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
+                "14ac7c732930cb26e763b65539c4d26a0564706b9c03a2ed3b42cbea9f71ac09",
+            ],
             [
                 "c6c76cb72c81ca962163870479c0306c1a55f5f8850adf7d953f5819f31f1f34",
                 "deab0bdf8bfe47b0e22f1c46a76e5b5344ac6fac2d06cff83412848d98cfc3b2",
@@ -756,6 +765,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
+                "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
+                "1e5d2ecbb9cb2784a4e0d48e40891eba83423c901aa825525efd303aa4927ea9",
+            ],
             [
                 "75bfe6aedb439fd7021c8edb464ae7905dcc756a06469103906bf026bb20ce22",
                 "cbc20693a04ce128be458d13ef12fa01d9003c253f36820d66fcca9a03fe82d2",
@@ -921,6 +935,27 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing Chriz Summon Formations v0.1.0 must reproduce `modpack710_digests`.
+        {
+            assert!(manifest.mods.remove("chriz-summon-formations").is_some());
+            manifest
+                .collection
+                .runs
+                .retain(|run| run.run_id != "chriz-summon-formations-bg2");
+            manifest
+                .collection
+                .features
+                .retain(|feature| feature.id != SUMMON_FORMATIONS);
+            let recommended = manifest.presets.get_mut("chris-recommended").unwrap();
+            assert!(recommended.selections.remove(SUMMON_FORMATIONS).is_some());
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                modpack710_digests,
+                "{dir} without Chriz Summon Formations"
+            );
+        }
 
         // Undoing Modpack component 710 (once-per-spell scribing XP) must reproduce `alpha36_digests`.
         {

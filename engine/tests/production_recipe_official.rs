@@ -477,6 +477,7 @@ fn authors_the_reviewed_official_run_order_and_filters_unresolved_duplicates() {
             "chriz-overhead-text-bg2",
             "chriz-multiplayer-fix-bg2",
             "chriz-object-pool-bg2",
+            "chriz-summon-formations-bg2",
             "eeexremote-bg2",
             "chriz-bg-modpack-bg2",
             "safana-bg2",

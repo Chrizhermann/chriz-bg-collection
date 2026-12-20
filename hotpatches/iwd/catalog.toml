@@ -32,6 +32,7 @@ runtime_files = [
     "buffbot_mp_guest.lua",
     "chriz_iwd_party_dialog.log",
     "chriz_object_pool.log",
+    "chriz_summon_formations.log",
     "override/bfbotbg*.mos",
     "override/bfbtch.spl",
     "override/bfbtcr.spl",
@@ -331,6 +332,12 @@ id = "iwd-0.1.46"
 label = "Chriz Easy IWD 0.1.39"
 recipe_version = "0.1.46"
 content_sha256 = "88aaaa75051f50f843e37511495f014d3bcc896f12ca7e8f38e77ccdf8175f7e"
+
+[[bases]]
+id = "iwd-0.1.47"
+label = "Chriz Easy IWD 0.1.40"
+recipe_version = "0.1.47"
+content_sha256 = "df19ead191d983789fd13a9fbc77fd5705d0a09d657a514202620aa2d53fef9c"
 
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party

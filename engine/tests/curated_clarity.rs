@@ -45,7 +45,8 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
     // run no longer runs by default.
     // The November 16 intake adds the default Chriz Overhead Text run.
     // The November 22 intake adds the default Chriz Multiplayer Fix run.
-    assert_eq!(result.plan.runs.len(), 72);
+    // The December 21 intake adds the default Chriz Summon Formations run.
+    assert_eq!(result.plan.runs.len(), 73);
     assert_eq!(
         result
             .plan
@@ -99,7 +100,8 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 10: Modpack alpha.32 adds default 706 Default UI Search Bars (EEex).
         // December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
         // December 19: Modpack alpha.34 adds default 226 Safana: Bard - Abettor of Mask and default 709 Container QoL (EEex).
-        494
+        // December 21: Chriz Summon Formations v0.1.0 adds default Smart Summon Formations 0 (EEex).
+        495
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
     // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, 704 installs

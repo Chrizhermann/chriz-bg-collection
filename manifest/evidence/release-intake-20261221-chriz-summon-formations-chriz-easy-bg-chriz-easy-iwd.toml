@@ -1,0 +1,38 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-12-21"
+generator = "Invoke-WebRequest + Get-FileHash + chriz-bg-author + check_native_component_order.py"
+command = "chriz-bg-author artifact inspect https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip --cache-root <fresh cache> --expected-tp2 chriz_summon_formations/setup-chriz_summon_formations.tp2; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache> for manifest, recipes/curated-full-current and recipes/iwd-current; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id chriz-summon-formations --archive <fresh downloaded ZIP>"
+scope = "Chriz Summon Formations v0.1.0 (published GitHub release, annotated tag v0.1.0 on commit 73ad4abd5f7c97c112ac4cbd7d4f323f19365b1e) is added as chriz-summon-formations-0.1.0 in manifest, recipes/curated-full-current, and recipes/iwd-current. On 2026-12-21 the published asset chriz-summon-formations-v0.1.0.zip was downloaded anonymously into an empty folder (1,288,952 bytes, SHA-256 as recorded below) and verified through fresh cache runs against all three artifact TOMLs, passing production acquisition and extraction contracts (direct-root layout with chriz_summon_formations/setup-chriz_summon_formations.tp2, 7 entries, 1,430,723 bytes uncompressed, largest entry 1,364,992 bytes, depth 3, compression ratio at most 3.49) and native WeiDU component order across all three recipes. The TP2 SHA-256 matches the tagged commit. Combined full-collection EET and IWD:EE installs and campaign playthrough remain tracked under collection acceptance."
+
+[[artifacts]]
+mod_id = "chriz-summon-formations"
+artifact_id = "chriz-summon-formations-0.1.0"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v0.1.0"
+source_commit = "73ad4abd5f7c97c112ac4cbd7d4f323f19365b1e"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip"
+actual_length = 1288952
+actual_sha256 = "81b307628a179f89428463a18ef86b037ec4a93256d47856422ef523c001c2a1"
+tp2_sha256 = "3f3c6a147063b3aa9c200cb7db3a661bb58062d097c26019c6e9c688fe18b66e"
+native_components = [0]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
+
+[[artifacts]]
+mod_id = "chriz-summon-formations"
+artifact_id = "chriz-summon-formations-0.1.0"
+recipe_profiles = ["recipes/iwd-current"]
+source_reference = "v0.1.0"
+source_commit = "73ad4abd5f7c97c112ac4cbd7d4f323f19365b1e"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip"
+actual_length = 1288952
+actual_sha256 = "81b307628a179f89428463a18ef86b037ec4a93256d47856422ef523c001c2a1"
+tp2_sha256 = "3f3c6a147063b3aa9c200cb7db3a661bb58062d097c26019c6e9c688fe18b66e"
+native_components = [0]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
