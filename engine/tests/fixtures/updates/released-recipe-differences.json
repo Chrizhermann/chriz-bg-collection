@@ -716,7 +716,7 @@
   {
     "version": "0.1.21",
     "from_commit": "80386c5",
-    "to_commit": "0000000",
+    "to_commit": "92d4e8d",
     "subjects": [
       "artifact:chriz-summon-formations-0.1.0",
       "feature:feature:chriz-summon-formations:component-0",

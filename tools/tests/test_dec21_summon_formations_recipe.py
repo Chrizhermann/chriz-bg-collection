@@ -20,7 +20,7 @@ from tools.curated_full_recipe import _effective_features, build_recipe
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PIN_COMMIT = ""
+PIN_COMMIT = "92d4e8d54718c7a40d05e6d74fdcb273688bb30b"
 EVIDENCE = (
     "manifest/evidence/"
     "release-intake-20261221-chriz-summon-formations-chriz-easy-bg-chriz-easy-iwd.toml"
