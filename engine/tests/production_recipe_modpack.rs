@@ -518,6 +518,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // December 10 adds Modpack alpha.32 default 706 Default UI Search Bars (+1 -> 396).
     // December 12 adds BG Rebalance v0.8.17 default 304 AoE/Scorcher on-hit rider fix (+1 -> 397).
     // December 19 adds Modpack alpha.34 default 226 Safana: Bard - Abettor of Mask (blocked in fallback manifest) and default 709 Container QoL (+1 -> 398).
+    // December 21 adds Chriz Summon Formations v0.1.0 default Smart Summon Formations 0 (+1 -> 399).
     assert_eq!(
         evaluation
             .plan
@@ -525,7 +526,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        398
+        399
     );
     let combat_qol = manifest
         .collection

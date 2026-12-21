@@ -419,6 +419,18 @@ phase = "main"
 components = [0]
 args = []
 
+# Christopher's own UI-independent EEex summon formation mod (added 2026-12-21, on by default as in
+# the BG installer): keeps the party formation intact while placing frontline summons in a Vanguard
+# shield wall ahead or in an outward-facing Protective Ring, protecting familiars and clones in the
+# rear, sorting ranged/frail casters behind, and unclamping CAIGroup::GroupSetTarget past slot 6.
+# Needs EEex #1 at install time; copies only override/M_CZSF.lua.
+[[runs]]
+run_id = "chriz-summon-formations-main"
+mod_id = "chriz-summon-formations"
+phase = "main"
+components = [0]
+args = []
+
 # Needs EEex #1 and #8 at install time.
 [[runs]]
 run_id = "eeexremote-main"
@@ -4989,4 +5001,25 @@ decision = "mandatory"
 readiness = "ready"
 parent = "mod:chriz-object-pool"
 components = [{ run_id = "chriz-object-pool-main", component = 0 }]
+requires = ["feature:eeex:component-1"]
+
+[[features]]
+id = "mod:chriz-summon-formations"
+title = "Chriz Summon Formations"
+description = "UI-independent EEex summon formations: places frontline summons in a Vanguard shield wall ahead of your intact party formation or an outward-facing Protective Ring, protects familiars and clones in the rear, sorts ranged and frail casters behind, and adds a 1-key mode cycle (Left Alt+S)."
+category = "convenience"
+source_label = "Chriz Summon Formations"
+decision = "default"
+readiness = "ready"
+
+[[features]]
+id = "feature:chriz-summon-formations:component-0"
+title = "Smart Summon Formations (EEex)"
+description = "Places controlled frontline summons ahead of your intact party formation (Vanguard with Close / Standard / Wide spacing) or in an outward-facing Protective Ring, protects familiars and clones in the rear, sorts ranged and frail caster summons behind the party, fixes the vanilla 6-slot movement clamp, and adds a 1-key mode cycle (Left Alt+S) plus an optional experimental Find Traps auto-pause toggle in EEex Options. Requires EEex."
+category = "convenience"
+source_label = "Chriz Summon Formations"
+decision = "mandatory"
+readiness = "ready"
+parent = "mod:chriz-summon-formations"
+components = [{ run_id = "chriz-summon-formations-main", component = 0 }]
 requires = ["feature:eeex:component-1"]

@@ -169,13 +169,14 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 10: Modpack alpha.32 adds default 706 after 705.
         # December 12: BG Rebalance v0.8.17 adds default 304 after 303.
         # December 19: Modpack alpha.34 adds default 226 and 709.
-        self.assertEqual(len(without_controls), 493)
-        self.assertEqual(len(selected), 494)
+        # December 21: Chriz Summon Formations v0.1.0 adds default component 0 in its own run.
+        self.assertEqual(len(without_controls), 494)
+        self.assertEqual(len(selected), 495)
         self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 700), selected)
-        self.assertEqual(len({run for run, _ in selected}), 72)
+        self.assertEqual(len({run for run, _ in selected}), 73)
         self.assertIn(("cdtweaks-bg2", 3354), selected)
         controls_ledger = tomllib.loads((self.output / "releases/v0.1.0-alpha.17/ledger.toml").read_text())
         controls_change = next(change for change in controls_ledger["changes"]
@@ -293,7 +294,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 10: Modpack 706 (Default UI Search Bars) is selected by default.
         # December 12: BG Rebalance v0.8.17 default 304 is selected by default.
         # December 19: Modpack alpha.34 adds default 226 and 709.
-        self.assertEqual(len(baseline), 494)
+        # December 21: Chriz Summon Formations v0.1.0 adds default component 0.
+        self.assertEqual(len(baseline), 495)
         self.assertEqual(self.selected({feature_id: "off"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
         self.assertEqual(self.features[baeloth]["decision"], "optional")

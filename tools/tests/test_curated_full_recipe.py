@@ -512,7 +512,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # live in-game Quality of Life EEex Options (M_CBMQOL.lua).
             # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226 after 225 and default Container QoL 709 after 706.
             # December 20: enable optional Challenge Mode component 710 (once-per-spell scribing XP) on alpha.36.
-            "3a47a5ff2413d2ef3b78c12edf57afff7448ce9c7386fb2ed139b619edc6a0c7",
+            # December 21: Chriz Summon Formations v0.1.0 adds default EEex component 0 after Chriz Object Pool.
+            "f779023df5683135377af491112c282d64754e6bd3cb668a3ae108ff5ffd47c7",
             )
 
             legacy_bg1npc_groups = {
@@ -848,8 +849,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "00cd7519f901a41f00ac38934dbc60714bdf883865215c4ea7ccfceaec6716fe",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.20")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.21")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

@@ -3,7 +3,7 @@
 Generated from `docs/curation/components/` plus `manifest/curation-map.toml`; no WeiDU log is used as an inclusion source.
 The source column records the pinned installer identity, while the status is the engine-equivalent resolved-selection outcome for the recommended preset.
 
-Engine-equivalent resolved-selection summary: 517 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 492.
+Engine-equivalent resolved-selection summary: 518 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 493.
 
 | Curated row | Decision | Semantic target | Status | Current source/component identity | Reason |
 |---|---|---|---|---|---|
@@ -343,6 +343,7 @@ Engine-equivalent resolved-selection summary: 517 default/mandatory rows — con
 | `CHRIZ_MULTIPLAYER_FIX:1` | default | `feature:chriz-multiplayer-fix:component-1` | selected for installation | chriz-multiplayer-fix → chriz-multiplayer-fix-0.1.0 0.1.0 (v0.1.0), component 1 |  |
 | `CHRIZ_OBJECT_POOL:0` | default | `feature:chriz-object-pool:component-0` | selected for installation | chriz-object-pool → chriz-object-pool-0.1.0 0.1.0 (v0.1.0), component 0 |  |
 | `CHRIZ_OVERHEAD_TEXT:0` | default | `feature:chriz-overhead-text:component-0` | selected for installation | chriz-overhead-text → chriz-overhead-text-0.1.0 0.1.0 (v0.1.0), component 0 |  |
+| `CHRIZ_SUMMON_FORMATIONS:0` | default | `feature:chriz-summon-formations:component-0` | selected for installation | chriz-summon-formations → chriz-summon-formations-0.1.0 0.1.0 (v0.1.0), component 0 |  |
 | `CROSSMODBG2:0` | default | `feature:crossmodbg2:component-0` | selected for installation | crossmodbg2 → crossmodbg2-30 30 (v30), component 0 |  |
 | `CROSSMODBG2:1` | default | `feature:crossmodbg2:component-1` | selected for installation | crossmodbg2 → crossmodbg2-30 30 (v30), component 1 |  |
 | `CROSSMODBG2:2` | default | `feature:crossmodbg2:component-2` | selected for installation | crossmodbg2 → crossmodbg2-30 30 (v30), component 2 |  |

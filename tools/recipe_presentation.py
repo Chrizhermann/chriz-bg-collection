@@ -216,6 +216,7 @@ SOURCE_LABELS = {
     "CHRIZ_MULTIPLAYER_FIX": "Chriz Multiplayer Fix",
     "CHRIZ_OBJECT_POOL": "Chriz Object Pool",
     "CHRIZ_OVERHEAD_TEXT": "Chriz Overhead Text",
+    "CHRIZ_SUMMON_FORMATIONS": "Chriz Summon Formations",
     "CROSSMODBG2": "Crossmod Banter Pack",
     "EEEXREMOTE": "EEex Remote Console",
     "HQ_SOUNDCLIPS_BG2EE": "HQ SoundClips for BG2EE",

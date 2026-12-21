@@ -28,6 +28,7 @@ runtime_files = [
     "buffbot_*.log",
     "buffbot_mp_guest.lua",
     "chriz_object_pool.log",
+    "chriz_summon_formations.log",
     "override/bfbotbg*.mos",
     "override/bfbtch.spl",
     "override/bfbtcr.spl",

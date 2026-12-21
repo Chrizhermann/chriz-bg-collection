@@ -39,7 +39,8 @@ WORLD_PROGRESSION_RUN = "chriz-bg-modpack-bg2"
 # December 4 adds Chriz Object Pool 0 and BG Rebalance v0.8.15 defaults 221, 225-229, 371 (370 is Challenge Mode and off here).
 # December 10 adds Modpack alpha.32 default 706 Default UI Search Bars.
 # December 12 adds BG Rebalance v0.8.17 default 304 AoE/Scorcher on-hit rider fix.
-PROFILES = {"manifest": 398, "recipes/curated-full-current": 494}
+# December 21 adds Chriz Summon Formations v0.1.0 default 0 Smart Summon Formations (EEex).
+PROFILES = {"manifest": 399, "recipes/curated-full-current": 495}
 
 
 def _load(path: Path) -> dict:
