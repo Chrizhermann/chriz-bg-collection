@@ -1234,6 +1234,7 @@ fn release_0_1_12_supersedes_0_1_11_with_fps_audit_and_ui_throttle() {
                 | "0.1.19"
                 | "0.1.20"
                 | "0.1.21"
+                | "0.1.22"
         )
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.11"));
@@ -1307,6 +1308,7 @@ fn release_0_1_13_supersedes_0_1_12_with_store_ui_and_sod_remix() {
                 | "0.1.19"
                 | "0.1.20"
                 | "0.1.21"
+                | "0.1.22"
         )
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.12"));
@@ -1370,7 +1372,17 @@ fn release_0_1_14_supersedes_0_1_13_with_buffbot_1_17_0() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.14" | "0.1.15" | "0.1.16" | "0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21")
+        Some(
+            "0.1.14"
+                | "0.1.15"
+                | "0.1.16"
+                | "0.1.17"
+                | "0.1.18"
+                | "0.1.19"
+                | "0.1.20"
+                | "0.1.21"
+                | "0.1.22"
+        )
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.13"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1433,7 +1445,7 @@ fn release_0_1_15_supersedes_0_1_14_with_default_ui_search_and_buffbot_1_17_1() 
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.15" | "0.1.16" | "0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21")
+        Some("0.1.15" | "0.1.16" | "0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21" | "0.1.22")
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.14"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1496,7 +1508,7 @@ fn release_0_1_16_supersedes_0_1_15_with_rebalance_0_8_17() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.16" | "0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21")
+        Some("0.1.16" | "0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21" | "0.1.22")
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.15"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1559,7 +1571,7 @@ fn release_0_1_17_supersedes_0_1_16_with_rebalance_0_8_18() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21")
+        Some("0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21" | "0.1.22")
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.16"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1622,7 +1634,7 @@ fn release_0_1_18_supersedes_0_1_17_with_ingame_qol() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.18" | "0.1.19" | "0.1.20" | "0.1.21")
+        Some("0.1.18" | "0.1.19" | "0.1.20" | "0.1.21" | "0.1.22")
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.17"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1658,7 +1670,7 @@ fn release_0_1_19_supersedes_0_1_18_with_safana_abettor_and_container_qol() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.19" | "0.1.20" | "0.1.21")
+        Some("0.1.19" | "0.1.20" | "0.1.21" | "0.1.22")
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.18"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1720,7 +1732,7 @@ fn release_0_1_20_supersedes_0_1_19_with_once_per_spell_scribing_xp() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.20" | "0.1.21")
+        Some("0.1.20" | "0.1.21" | "0.1.22")
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.19"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
@@ -1778,12 +1790,6 @@ fn release_0_1_21_supersedes_0_1_20_with_chriz_summon_formations() {
     let source = load_release(&root.join("manifest/releases/v0.1.21/ledger.toml")).unwrap();
     assert_eq!(ledger, source);
     assert_eq!(ledger.version, "0.1.21");
-    assert_eq!(
-        bg_engine::cli::recipe_release_version(&curated)
-            .unwrap()
-            .as_deref(),
-        Some("0.1.21")
-    );
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.20"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
 
@@ -1818,6 +1824,68 @@ fn release_0_1_21_supersedes_0_1_20_with_chriz_summon_formations() {
         .expect("the 0.1.21 differences are recorded");
     let differences = snapshot_differences(&snapshot);
     assert_eq!(differences.len(), 3);
+    ensure_change_coverage(&differences, &ledger).unwrap();
+    assert_eq!(
+        ledger
+            .changes
+            .iter()
+            .flat_map(|change| change.covers.iter().map(String::as_str))
+            .collect::<BTreeSet<_>>(),
+        differences
+            .iter()
+            .map(|difference| difference.subject.as_str())
+            .collect::<BTreeSet<_>>()
+    );
+}
+
+#[test]
+fn release_0_1_22_supersedes_0_1_21_with_bg_rebalance_0_8_19() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let curated = root.join("recipes/curated-full-current");
+    let ledger = load_release(&curated.join("releases/v0.1.22/ledger.toml")).unwrap();
+    let source = load_release(&root.join("manifest/releases/v0.1.22/ledger.toml")).unwrap();
+    assert_eq!(ledger, source);
+    assert_eq!(ledger.version, "0.1.22");
+    assert_eq!(
+        bg_engine::cli::recipe_release_version(&curated)
+            .unwrap()
+            .as_deref(),
+        Some("0.1.22")
+    );
+    assert_eq!(ledger.supersedes.as_deref(), Some("0.1.21"));
+    assert_eq!(ledger.minimum_app_version, "0.1.2");
+
+    let current = classify_updates("0.1.21", "0.1.2", std::slice::from_ref(&ledger)).unwrap();
+    assert_eq!(current.latest_version.as_deref(), Some("0.1.22"));
+    assert_eq!(
+        current.disposition,
+        UpdateDisposition::DeferredForNextPlaythrough
+    );
+    assert_eq!(current.changes, ledger.changes);
+    assert_eq!(ledger.changes.len(), 1);
+    assert!(ledger.changes.iter().all(|change| {
+        change.save_applicability == SaveApplicability::NextPlaythrough
+            && change.urgency == Urgency::Informational
+    }));
+
+    let v0121 = load_release(&curated.join("releases/v0.1.21/ledger.toml")).unwrap();
+    let skipped = classify_updates("0.1.20", "0.1.2", &[ledger.clone(), v0121.clone()]).unwrap();
+    assert_eq!(skipped.latest_version.as_deref(), Some("0.1.22"));
+    assert_eq!(
+        skipped.disposition,
+        UpdateDisposition::DeferredForNextPlaythrough
+    );
+    assert_eq!(
+        skipped.changes,
+        [v0121.changes, ledger.changes.clone()].concat()
+    );
+
+    let snapshot = released_snapshots()
+        .into_iter()
+        .find(|snapshot| snapshot["version"] == "0.1.22")
+        .expect("the 0.1.22 differences are recorded");
+    let differences = snapshot_differences(&snapshot);
+    assert_eq!(differences.len(), 1);
     ensure_change_coverage(&differences, &ledger).unwrap();
     assert_eq!(
         ledger

@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.22"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-23T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.21"
+
+[[changes]]
+id = "dec23-bg-rebalance-v0819"
+title = "BG Rebalance v0.8.19: Fix Wand Rebalance (225) double-cast, wrapper power, Frost cone, Monster Summoning & direct-wand timing"
+summary = "Pins BG Rebalance v0.8.19 (no component or selection changes). Fixes the Wand Rebalance (225) double-cast bug where rebalanced combat wands still fired their old instant ITM projectile before casting their timed spell, zeroes delivery wrapper power/resist so Spell Deflection and Spell Turning interact only with the real spell, fixes Wand of Frost's cone targeting and damage, resolves Monster Summoning I-IV dynamically via SPELL.IDS, fixes Lesser Wand of Paralyzation humanoid targeting, wraps bespoke direct wands (WAND18, IRENBRCH, IRENPRCE, BDWAND01, OHNWAND1) into real timed spells, and restores helper spell visuals and icons while keeping fixed per-wand caster levels."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.19",
+]
