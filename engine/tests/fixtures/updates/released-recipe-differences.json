@@ -726,7 +726,7 @@
   {
     "version": "0.1.22",
     "from_commit": "92d4e8d",
-    "to_commit": "0000000",
+    "to_commit": "d4fdf87",
     "subjects": [
       "artifact:chriz-bg-rebalance-0.8.19"
     ]
