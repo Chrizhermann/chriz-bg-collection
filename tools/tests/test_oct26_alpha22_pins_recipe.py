@@ -85,7 +85,7 @@ SUCCESSORS.update({mod_id: "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371);
 # December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304;
 # December 15 (v0.8.18) adds Challenge Mode combat exit locks & dungeon pursuit 372.
-SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.18"
+SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.19"
 LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
 LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
 # The November 3 intake (test_nov03_modpack_alpha15_marek_dagger_recipe) replaces Modpack

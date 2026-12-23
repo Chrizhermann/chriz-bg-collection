@@ -87,7 +87,7 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47"))
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}

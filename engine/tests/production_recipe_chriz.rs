@@ -250,24 +250,24 @@ fn offers_imoen_in_shadows_of_amn_as_one_choice_with_the_vanilla_dual_by_default
 fn freezes_the_reviewed_bg_rebalance_release() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-rebalance"].artifact_id;
-    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.18");
+    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.19");
     let artifact = &manifest.artifacts[artifact_id];
-    assert_eq!(artifact.version, "0.8.18");
+    assert_eq!(artifact.version, "0.8.19");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.18/chriz-bg-rebalance-v0.8.18-windows.zip"
+        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.19/chriz-bg-rebalance-v0.8.19-windows.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.8.18");
+    assert_eq!(artifact.source.reference, "v0.8.19");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-rebalance-v0.8.18-windows.zip")
+        Some("chriz-bg-rebalance-v0.8.19-windows.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(1_896_550));
+    assert_eq!(artifact.source.expected_length, Some(1_899_385));
     assert_eq!(
         artifact.source.sha256,
-        "00cd7519f901a41f00ac38934dbc60714bdf883865215c4ea7ccfceaec6716fe"
+        "4b3b294f21aae5fa46d3ba5f4932943eb8d4719d8674d99083f6dd79f672249d"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(

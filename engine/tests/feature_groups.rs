@@ -563,9 +563,12 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // removing 710 reproduces `alpha36_digests`.
     // Pinned on December 21: Chriz Summon Formations v0.1.0 (component 0 default with EEex);
     // removing Chriz Summon Formations reproduces `modpack710_digests`.
+    // Pinned on December 23: BG Rebalance v0.8.19 (Wand Rebalance 225 fixes, unchanged components);
+    // restoring v0.8.18 reproduces `summon_formations_digests`.
     for (
         dir,
         current_digests,
+        summon_formations_digests,
         modpack710_digests,
         alpha36_digests,
         alpha34_709_digests,
@@ -601,6 +604,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
+                "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
+                "cfcc575b873ecea7db28d2e0978fa5e481df9dfc30c3860163d60e61fbc24908",
+            ],
             [
                 "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
                 "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
@@ -765,6 +773,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
+                "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
+                "27b6d5f3b65be413020c5b78ea826a33a0180320f1ffc83ea5baf322043bd1f6",
+            ],
             [
                 "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
                 "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
@@ -935,6 +948,19 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing BG Rebalance v0.8.19 -> v0.8.18 must reproduce `summon_formations_digests`.
+        {
+            let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+            assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.19");
+            rebalance.artifact_id = "chriz-bg-rebalance-0.8.18".to_owned();
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                summon_formations_digests,
+                "{dir} without BG Rebalance v0.8.19"
+            );
+        }
 
         // Undoing Chriz Summon Formations v0.1.0 must reproduce `modpack710_digests`.
         {

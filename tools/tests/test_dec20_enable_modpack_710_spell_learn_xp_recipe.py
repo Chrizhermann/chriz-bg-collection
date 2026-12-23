@@ -66,7 +66,7 @@ class Dec20EnableModpack710SpellLearnXpTests(unittest.TestCase):
 
     def test_iwd_release_0146_exposes_710_optional_and_pins_digest(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.46", "0.1.47"))
+        self.assertIn(rel["version"], ("0.1.46", "0.1.47", "0.1.48"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.46/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.46", "0.1.45"))
 

@@ -281,7 +281,7 @@ REBALANCE_COMMIT = "43b8811abe04ad71575c89d5589866919801bdff"
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371);
 # December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304;
 # December 15 (v0.8.18) adds Challenge Mode combat exit locks & dungeon pursuit 372.
-REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.18"
+REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.19"
 REBALANCE_LATER = {102, 221, 225, 226, 227, 228, 229, 303, 304, 410, 411, 361, 370, 371, 372}
 CLOCKS_TITLE = "True Time Stop – fair Haste & Slow"
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"

@@ -722,5 +722,13 @@
       "feature:feature:chriz-summon-formations:component-0",
       "run:chriz-summon-formations-bg2"
     ]
+  },
+  {
+    "version": "0.1.22",
+    "from_commit": "92d4e8d",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:chriz-bg-rebalance-0.8.19"
+    ]
   }
 ]

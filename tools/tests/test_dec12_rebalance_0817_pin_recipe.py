@@ -23,7 +23,7 @@ PIN_COMMIT = "b4655d215e19a9f366dc90436ec645d209ee7f00"
 EVIDENCE = "manifest/evidence/release-intake-20261212-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-rebalance"
 PIN = "chriz-bg-rebalance-0.8.17"
-SUCCESSOR = "chriz-bg-rebalance-0.8.18"
+SUCCESSOR = "chriz-bg-rebalance-0.8.19"
 PREVIOUS = "chriz-bg-rebalance-0.8.16"
 TAG = "v0.8.17"
 TAG_COMMIT = "25a559bd66c066f1144aa0a24c925f28e6564310"
@@ -170,7 +170,7 @@ class Dec12Rebalance0817PinTests(unittest.TestCase):
         self.assertIn("| CHRIZ-BG-REBALANCE |", pin_list)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47"))
+        self.assertIn(iwd_release["version"], ("0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.42/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -182,7 +182,7 @@ class Dec12Rebalance0817PinTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.42"]["content_sha256"], DIGEST_IWD_0142)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"))
+        self.assertIn(bg_release["version"], ("0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.16/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -190,11 +190,11 @@ class Dec12Rebalance0817PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"),
+            ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39"),
+            ("0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

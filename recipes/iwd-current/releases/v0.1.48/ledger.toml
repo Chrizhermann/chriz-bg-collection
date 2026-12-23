@@ -1,0 +1,16 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.48"
+published_at = "2026-12-23T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.47"
+
+[[changes]]
+id = "dec23-bg-rebalance-v0819"
+title = "BG Rebalance v0.8.19: Synchronized pin (BG-only Wand Rebalance 225 fixes)"
+summary = "Pins BG Rebalance v0.8.19 across both installers to keep own-mod versions in lockstep. Chriz Easy IWD's selected BG Rebalance components (303, 304, and 361) and defaults stay unchanged."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.19",
+]
