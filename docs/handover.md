@@ -2,6 +2,29 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 23 — Wand Rebalance (`225`) Double-Cast & Ability Fixes (`BG Rebalance v0.8.19`) + `Smart Summon Formations v0.1.0`, `Chriz Easy BG 0.1.25` (`0.1.22`) & `Chriz Easy IWD 0.1.40` (`0.1.48`) released
+
+Published from [main at e3e889e5](https://github.com/Chrizhermann/chriz-bg-collection/commit/e3e889e5)
+after [PR #234](https://github.com/Chrizhermann/chriz-bg-collection/pull/234) (and carrying [PR #231](https://github.com/Chrizhermann/chriz-bg-collection/pull/231) `27f0cdb1`), alongside
+[`Chrizhermann/chriz-bg-rebalance` `v0.8.19`](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.19) (`43eb805`, PR #34).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.25`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.25)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.40`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.40)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`0aba8e0`](https://github.com/Chrizhermann/chriz-easy-bg/commit/0aba8e0d0e55d255896dd082dbedb82a5b8d29e3) and
+[`505caa6`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/505caa6f397eaebca59a56e9c5dda4a5402b1816)),
+and website [PR #157](https://github.com/Chrizhermann/twitch-setup-chriz/pull/157) (`1f8d3696`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both binaries and setups).
+
+- **`BG Rebalance v0.8.19` — Wand Rebalance (`225`) fixes:** Eliminates stray instant pre-cast double-projectiles (`+0x2A` -> `1` None) across all 16 `op146`/`op148`-converted combat wands, zeroes wrapper `power`/`resist_dispel` for clean *Spell Deflection* & *Spell Turning* handling, fixes *Wand of Frost* (`WAND06`) cone targeting/damage, resolves *Monster Summoning I–IV* dynamically via `SPELL.IDS`, fixes *Lesser Wand of Paralyzation* humanoid targeting, wraps bespoke direct wands (`WAND18`, `IRENBRCH`, `IRENPRCE`, `BDWAND01`, `OHNWAND1`) into real timed spells, and restores helper visuals & icons while preserving fixed per-wand caster levels (CL 5–9). Verified offline (`34/34`) and live in quiet lab (`BG2:EE 2.7.3.0 + EEex v1.3.1`).
+- **`Chriz Summon Formations v0.1.0` (Default, EEex — both BG & IWD):** Smart Vanguard & Protective Ring summon positioning, rear familiar/clone protection, role-based sorting, 6-slot unclamp, 1-key mode cycle (`Left Alt+S`), and optional experimental Find Traps auto-pause toggle.
+- **Chriz Easy BG 0.1.25** bundles collection **0.1.22** (`495 default components across 73 install runs and 59 mods`; standing `v1.x` `item-randomiser` hold refreshed to `v1.1.2`):
+  `Chriz.Easy.BG_0.1.25_x64-setup.exe` (`7,370,009` bytes, SHA-256 `1765503cf97834ae35f6980e2eb14d6fa0566da77f58f59cc8df5c1c81856ee3`), `latest.json` (`1,089` bytes, SHA-256 `31400c085960dfc85e25b2fd51f5bc4887be117b8c2d04a8d2d45346d93d6bba`).
+  See [package acceptance](package-acceptance-0.1.25-2026-12-23.md) and [release notes](release-notes-0.1.25.md).
+- **Chriz Easy IWD 0.1.40** bundles collection **0.1.48** (`iwd-0.1.48` hotpatch base `6c461bcdf529441ac6d793f845484978e14fd444c9e06dff83b4a8ec9883cf72`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.40_x64-setup.exe` (`7,264,773` bytes, SHA-256 `82d94cde4dd954e74d2c60b1237c82027c62e57fc595b9e9a2296567144f9c30`), `latest.json` (`1,066` bytes, SHA-256 `afd318f0a0196a75b55deefec8e36ca0503e90b257145f5cf944d5dcc03a6415`).
+  See [package acceptance](package-acceptance-iwd-0.1.40-2026-12-23.md) and [release notes](release-notes-iwd-0.1.40.md).
+
 ## December 20 — Once-per-spell scribing XP (`Modpack 710`), `Store & Fence` 6-tier word readout (`701`), `Container QoL` (`709`) & Safana Abettor (`226`), `Chriz Easy BG 0.1.24` (`0.1.20`) & `Chriz Easy IWD 0.1.39` (`0.1.46`) released
 
 Published from [main at 80386c53](https://github.com/Chrizhermann/chriz-bg-collection/commit/80386c53)
