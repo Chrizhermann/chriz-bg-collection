@@ -37,6 +37,7 @@ no installer references, such as older versions, are not listed.
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.19 | `chriz-sod-remix` | `6de6a34b6798…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.19/chriz-sod-remix-v0.6.19.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
+| Chriz Item Randomiser | 1.1.2 | `randomiser` | `c59be752ae40…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
 | DLC Merger | 2.1 | `dlcmerger` | `ea7584fd7285…` | [release asset](https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod) |
 | Dragonspear UI++ (anongit continuation) | 22.01.3 | `dragonspear-ui` | `81bf0403bc5f…` | [commit archive](https://codeload.github.com/anongit/DragonspearUI/zip/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0) |
@@ -58,7 +59,6 @@ no installer references, such as older versions, are not listed.
 | Northern Tales of the Sword Coast | f0ef95323630bc38df7dd4c969a2b48a71ebec82 | `ntotsc` | `b507d4b83367…` | [commit archive](https://codeload.github.com/Spellhold-Studios/NTotSC/zip/f0ef95323630bc38df7dd4c969a2b48a71ebec82) |
 | Pai'Na NPC | 1.9 | `paina` | `8b448170062e…` | [tag archive](https://codeload.github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/zip/refs/tags/v1.9) |
 | Portraits Portraits Everywhere (DaftHunk fork) | 417226ea6642b8c682b2d049d0ec6e86f38b7f47 | `ppe` | `fc250193d9cc…` | [commit archive](https://codeload.github.com/DaftHunk/Portraits-Portraits-Everywhere/zip/417226ea6642b8c682b2d049d0ec6e86f38b7f47) |
-| Item Randomiser | 8.1.1 | `randomiser` | `b5d95e801269…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v8.1.1/randomiser-v8.1.1.zip) |
 | Rogue Rebalancing | 4.92 | `rr` | `692297f6da8f…` | [release asset](https://github.com/Spellhold-Studios/Rogue-Rebalancing/releases/download/v4.92/rr-v492.zip) |
 | Safana in Amn | 05 | `safana` | `29672c878cfb…` | [tag archive](https://github.com/RoxanneSHS/SafanaBG2/archive/refs/tags/v05.zip) |
 | Sarah NPC Romance Mod for BG2:ToB | 8 | `sarahtob` | `061b1da90d8c…` | [release asset](https://github.com/Gibberlings3/Sarah/releases/download/v8/sarah-npc-romance-mod-for-bg2-tob-v8.iemod) |
@@ -114,6 +114,7 @@ no installer references, such as older versions, are not listed.
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.19 | `chriz-sod-remix` | `6de6a34b6798…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.19/chriz-sod-remix-v0.6.19.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
+| Chriz Item Randomiser | 1.1.2 | `randomiser` | `c59be752ae40…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
 | DLC Merger | 2.1 | `dlcmerger` | `ea7584fd7285…` | [release asset](https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod) |
 | Dragonspear UI++ (anongit continuation) | 22.01.3 | `dragonspear-ui` | `81bf0403bc5f…` | [commit archive](https://codeload.github.com/anongit/DragonspearUI/zip/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0) |
@@ -132,7 +133,6 @@ no installer references, such as older versions, are not listed.
 | Northern Tales of the Sword Coast | f0ef95323630bc38df7dd4c969a2b48a71ebec82 | `ntotsc` | `b507d4b83367…` | [commit archive](https://codeload.github.com/Spellhold-Studios/NTotSC/zip/f0ef95323630bc38df7dd4c969a2b48a71ebec82) |
 | Pai'Na NPC | 1.9 | `paina` | `8b448170062e…` | [tag archive](https://codeload.github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/zip/refs/tags/v1.9) |
 | Portraits Portraits Everywhere (DaftHunk fork) | 417226ea6642b8c682b2d049d0ec6e86f38b7f47 | `ppe` | `fc250193d9cc…` | [commit archive](https://codeload.github.com/DaftHunk/Portraits-Portraits-Everywhere/zip/417226ea6642b8c682b2d049d0ec6e86f38b7f47) |
-| Item Randomiser | 8.1.1 | `randomiser` | `b5d95e801269…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v8.1.1/randomiser-v8.1.1.zip) |
 | Rogue Rebalancing | 4.92 | `rr` | `692297f6da8f…` | [release asset](https://github.com/Spellhold-Studios/Rogue-Rebalancing/releases/download/v4.92/rr-v492.zip) |
 | Safana in Amn | 05 | `safana` | `29672c878cfb…` | [tag archive](https://github.com/RoxanneSHS/SafanaBG2/archive/refs/tags/v05.zip) |
 | Sarah NPC Romance Mod for BG2:ToB | 8 | `sarahtob` | `061b1da90d8c…` | [release asset](https://github.com/Gibberlings3/Sarah/releases/download/v8/sarah-npc-romance-mod-for-bg2-tob-v8.iemod) |
@@ -214,7 +214,7 @@ except AJANTISBG2 (language 1).
 | IEPBANTERS | v5.9 | v5.9 | unchanged (installed = latest) |
 | IWDIFICATION | v11 | v11 | unchanged (installed = latest) |
 | PAINA | — | v1.9 | upgrade ? -> v1.9 |
-| RANDOMISER | 7 | maintained fork v8.1.1 @ `f4a9dfb` | Immutable release asset pinned; same component ids and documented EEex-v1.2 legacy-BCS fallback. Clean rebuild and new-game live validation remain open. |
+| RANDOMISER | 7 | Chriz Item Randomiser v1.1.2 @ `20d8157` | Replaces legacy Randomiser v8.1.1 in Chriz Easy BG (`post-eet-end` before `buffbot-bg2`) with automatic default preset apply and launcher button. |
 | RR | v4.92 | v4.92 | unchanged (installed = latest) |
 | SAFANA | v0.5 | v05 | unchanged (tag is spelled v05); SoD-items carryover fix component still to be built |
 | SARAHTOB | v8 | v8 | Official v8 IEMOD frozen; custom portraits remain a separate blocked/manual asset decision. |

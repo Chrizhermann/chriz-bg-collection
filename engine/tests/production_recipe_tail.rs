@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use bg_engine::manifest::{
-    AcquisitionPolicy, ArchiveRootRule, Decision, InputValue, Phase, Readiness, SourceKind,
+    AcquisitionPolicy, ArchiveRootRule, Decision, Phase, Readiness, SourceKind,
 };
 use bg_engine::recipe_view::{evaluate, evaluate_preset};
 use bg_engine::resolve::Selection;
@@ -27,12 +27,9 @@ const SCS_RECOMMENDED: &[u32] = &[
     8080, 8085, 8100, 8110, 8120, 8130, 8140, 8150, 8160, 8170, 8180, 8190,
 ];
 
-// The v8.1.1 TP2 declares 1100 after 570 (found with issue 77); WeiDU installs a batch in
-// TP2 order, so the run requests it there.
-const RANDOMISER_AUTHORED: &[u32] = &[
-    500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300,
-];
-const RANDOMISER_RECOMMENDED: &[u32] = &[500, 530, 540, 560, 570, 1100, 9000, 10200, 10210];
+// Chriz Item Randomiser v1.1.2 replaces Wisp v8.1.1 with zero prompts and post-eet-end execution.
+const RANDOMISER_AUTHORED: &[u32] = &[0, 9000, 10200, 10210, 10300];
+const RANDOMISER_RECOMMENDED: &[u32] = &[0, 9000, 10200, 10210];
 
 fn recipe_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../manifest")
@@ -120,7 +117,7 @@ fn authors_the_tail_in_dependency_order_with_only_the_scroll_policy_after_buffbo
         .unwrap();
     let eet_end = run_ids.iter().position(|id| *id == "eet-end-bg2").unwrap();
     let buffbot = run_ids.iter().position(|id| *id == "buffbot-bg2").unwrap();
-    assert!(randomiser < scs && scs < eet_end && eet_end < buffbot);
+    assert!(scs < eet_end && eet_end < randomiser && randomiser < buffbot);
     // October 13: Modpack scroll policy 430 hashes the final scrolls and spells,
     // so its own run is the only one after BuffBot.
     assert_eq!(buffbot + 1, run_ids.len() - 1);
@@ -129,7 +126,7 @@ fn authors_the_tail_in_dependency_order_with_only_the_scroll_policy_after_buffbo
     let runs = &manifest.collection.runs;
     assert_eq!(runs[scs].phase, Phase::Main);
     assert_eq!(runs[scs].components, SCS_AUTHORED);
-    assert_eq!(runs[randomiser].phase, Phase::Main);
+    assert_eq!(runs[randomiser].phase, Phase::PostEetEnd);
     assert_eq!(runs[randomiser].components, RANDOMISER_AUTHORED);
     assert_eq!(runs[eet_end].phase, Phase::EetFinalization);
     assert_eq!(runs[buffbot].phase, Phase::PostEetEnd);
@@ -168,33 +165,17 @@ fn recommended_preset_resolves_exact_curated_defaults_and_blocks_the_duplicate_f
 }
 
 #[test]
-fn randomiser_percentage_is_typed_and_scs_spell_revision_conflict_is_authored() {
+fn cir_components_have_no_prompts_and_scs_spell_revision_conflict_is_authored() {
     let manifest = recipe();
-    let randomiser = manifest
+    assert!(manifest.mods["randomiser"]
+        .components
+        .iter()
+        .all(|component| component.prompts.is_empty()));
+    assert!(!manifest
         .collection
         .features
         .iter()
-        .find(|feature| feature.id == "feature:randomiser:component-510")
-        .expect("Randomiser percentage feature");
-    let input = randomiser
-        .inputs
-        .first()
-        .expect("Randomiser percentage input");
-    let serialized = toml::to_string(input).unwrap();
-    assert!(serialized.contains("kind = \"integer\""));
-    assert!(serialized.contains("min = 0"));
-    assert!(serialized.contains("max = 100"));
-
-    let component = manifest.mods["randomiser"]
-        .components
-        .iter()
-        .find(|component| component.id == 510)
-        .expect("Randomiser component 510");
-    assert_eq!(component.prompts.len(), 1);
-    assert_eq!(
-        component.prompts[0].expected_output,
-        "Please enter the chance for items to randomly not be randomised as a integet number (e.g. 10 for 10%)"
-    );
+        .any(|feature| feature.id == "feature:randomiser:component-510"));
 
     let scs_hla = manifest
         .collection
@@ -210,19 +191,13 @@ fn randomiser_percentage_is_typed_and_scs_spell_revision_conflict_is_authored() 
 }
 
 #[test]
-fn tail_toggles_and_randomiser_input_boundaries_resolve_semantically() {
+fn tail_toggles_and_cir_group_resolve_semantically() {
     let manifest = recipe();
     let mut selection = Selection::defaults("windows");
     selection.set_feature("feature:stratagems:component-3041", false);
     selection.set_feature("feature:stratagems:component-3040", true);
     selection.set_feature("feature:stratagems:component-3540", false);
     selection.set_feature("feature:stratagems:component-3541", true);
-    selection.set_feature("feature:randomiser:component-510", true);
-    selection.set_input(
-        "feature:randomiser:component-510",
-        "chance-percent",
-        InputValue::Integer(0),
-    );
     let evaluation = evaluate(&manifest, &selection).unwrap();
     let scs = evaluation.plan.components_for("stratagems-bg2").unwrap();
     assert!(scs.contains(&3040));
@@ -235,36 +210,11 @@ fn tail_toggles_and_randomiser_input_boundaries_resolve_semantically() {
         .iter()
         .find(|run| run.run_id == "randomiser-bg2")
         .unwrap();
-    assert!(randomiser.components.contains(&510));
-    let prompt = randomiser
-        .prompt_scripts
-        .iter()
-        .find(|script| script.component.component == 510)
-        .unwrap();
-    assert_eq!(prompt.steps[0].answer, "0\n");
+    assert_eq!(randomiser.components, RANDOMISER_RECOMMENDED);
+    assert!(randomiser.prompt_scripts.is_empty());
 
-    selection.set_input(
-        "feature:randomiser:component-510",
-        "chance-percent",
-        InputValue::Integer(100),
-    );
-    let evaluation = evaluate(&manifest, &selection).unwrap();
-    let prompt = evaluation
-        .plan
-        .runs
-        .iter()
-        .find(|run| run.run_id == "randomiser-bg2")
-        .unwrap()
-        .prompt_scripts
-        .iter()
-        .find(|script| script.component.component == 510)
-        .unwrap();
-    assert_eq!(prompt.steps[0].answer, "100\n");
-
-    selection.set_input(
-        "feature:randomiser:component-510",
-        "chance-percent",
-        InputValue::Integer(101),
-    );
-    assert!(evaluate(&manifest, &selection).is_err());
+    // Turning off CIR via mod:randomiser removes randomiser-bg2 completely.
+    selection.set_feature("mod:randomiser", false);
+    let without_cir = evaluate(&manifest, &selection).unwrap();
+    assert!(without_cir.plan.components_for("randomiser-bg2").is_none());
 }

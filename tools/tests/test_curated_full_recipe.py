@@ -513,7 +513,9 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226 after 225 and default Container QoL 709 after 706.
             # December 20: enable optional Challenge Mode component 710 (once-per-spell scribing XP) on alpha.36.
             # December 21: Chriz Summon Formations v0.1.0 adds default EEex component 0 after Chriz Object Pool.
-            "f779023df5683135377af491112c282d64754e6bd3cb668a3ae108ff5ffd47c7",
+            # December 28: Chriz Item Randomiser v1.1.2 replaces Wisp v8.1.1, moves randomiser-bg2 to post-eet-end,
+            # and adds the default-on item-randomiser feature group.
+            "2219f3f2ceac6257e5146ebe32cfef8503f9e77e6ba36a476bccaee7520c6cc6",
             )
 
             legacy_bg1npc_groups = {
@@ -625,12 +627,11 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertLess(artisan_components.index(10001), artisan_components.index(10002))
             self.assertLess(artisan_components.index(1100), artisan_components.index(1003))
             randomiser_components = runs["randomiser-bg2"]["components"]
-            self.assertLess(randomiser_components.index(1100), randomiser_components.index(9000))
+            self.assertEqual(randomiser_components, [0, 9000, 10200, 10210, 10300])
             randomiser = tomllib.loads((output / "mods/randomiser.toml").read_text(encoding="utf-8"))
-            compatibility_prompt = next(component for component in randomiser["components"] if component["id"] == 1100)["prompts"][0]
-            self.assertEqual(compatibility_prompt["when_any_features"], ["feature:xan:mandatory-components", "feature:rr:component-12"])
-            self.assertEqual(compatibility_prompt["answer"]["value"], {"kind": "choice", "value": "y"})
-            self.assertIn("leave these items where they are", compatibility_prompt["expected_output"])
+            self.assertEqual(randomiser["tp2"], "cir/cir.tp2")
+            for component in randomiser["components"]:
+                self.assertEqual(component.get("prompts", []), [])
             sod_mod = tomllib.loads((output / "mods/chriz-sod-remix.toml").read_text(encoding="utf-8"))
             self.assertEqual(sod_mod["artifact_id"], "chriz-sod-remix-0.6.19")
             # Setup-name WeiDU resolves the nested copy when both identical TP2s
@@ -821,8 +822,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertIn(3121, runs["cdtweaks-bg2"]["components"])
             self.assertEqual(runs["cdtweaks-spell-save-penalties-bg2"]["components"], [2310, 2311, 2312])
             order = list(runs)
-            self.assertLess(order.index("stratagems-bg2"), order.index("randomiser-bg2"))
-            self.assertLess(order.index("randomiser-bg2"), order.index("eet-end-bg2"))
+            self.assertLess(order.index("stratagems-bg2"), order.index("eet-end-bg2"))
+            self.assertLess(order.index("eet-end-bg2"), order.index("randomiser-bg2"))
             self.assertLess(order.index("artisanskitpack-main-bg2"), order.index("bardicwonders-garrick-bg2"))
             self.assertLess(order.index("bardicwonders-garrick-bg2"), order.index("artisanskitpack-npc-bg2"))
             self.assertLess(order.index("evandra-core-bg2"), order.index("xan-bg2"))
@@ -849,8 +850,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "f21ad32f208bd588798610f5d795b369839ff7fa52f6479600206fd33e300b2b",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.24")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.25")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(
@@ -1312,11 +1313,10 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # Christopher, 2026-12-20: Challenge Mode once-per-spell scribing XP (Modpack 710).
             "feature:chriz-bg-modpack:component-710",
         ]
-        [authored] = base["feature_groups"]
+        authored = next(g for g in base["feature_groups"] if g["id"] == "challenge-mode")
         self.assertEqual(authored["members"], fallback_members)
         self.assertEqual(collection["feature_groups"], _curated_feature_groups(base))
-        [group] = collection["feature_groups"]
-        self.assertEqual(group["id"], "challenge-mode")
+        group = next(g for g in collection["feature_groups"] if g["id"] == "challenge-mode")
         self.assertEqual({key: value for key, value in group.items() if key != "members"},
                          {key: value for key, value in authored.items() if key != "members"})
         # Tweaks Anthology exists only in this profile (Christopher, 2026-10-14).

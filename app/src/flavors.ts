@@ -23,6 +23,7 @@ export interface SourceDefinition {
 
 export interface FlavorFeatures {
   readonly radar: boolean;
+  readonly randomiserConfigurator?: boolean;
   readonly installPatches: boolean;
   /** Whole-mod upgrades such as BuffBot. */
   readonly modUpgrades: boolean;
@@ -108,6 +109,7 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
     ],
     features: {
       radar: true,
+      randomiserConfigurator: true,
       installPatches: true,
       modUpgrades: true,
       hotpatches: false,
@@ -150,6 +152,7 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
     ],
     features: {
       radar: true,
+      randomiserConfigurator: false,
       installPatches: false,
       modUpgrades: false,
       hotpatches: true,

@@ -1,0 +1,32 @@
+id = "cir-1.1.2"
+name = "Chriz Item Randomiser"
+version = "1.1.2"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip"
+reference = "v1.1.2"
+expected_filename = "cir-v1.1.2-windows.zip"
+expected_length = 6502398
+sha256 = "c59be752ae405f3dab6802e365362196c80caae72b706413ab8cf6141990f011"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["cir"]
+tp2_paths = ["cir/cir.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 1024
+max_entry_uncompressed_bytes = 16777216
+max_total_uncompressed_bytes = 33554432
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-item-randomiser"
+license = "MIT AND GPL-2.0-or-later AND LGPL-2.1-or-later"
+url = "https://github.com/Chrizhermann/chriz-item-randomiser/releases/tag/v1.1.2"
+reviewed_on = "2026-12-28"

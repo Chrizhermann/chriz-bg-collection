@@ -1223,17 +1223,28 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
     };
 
     let recommended = evaluate(&[]);
-    assert_eq!(recommended.view.groups.len(), 1);
-    assert_eq!(recommended.view.groups[0].id, "challenge-mode");
-    assert_eq!(recommended.view.groups[0].members, members);
-    assert_eq!(recommended.groups.len(), 1);
+    let cm_view = recommended
+        .view
+        .groups
+        .iter()
+        .find(|group| group.id == "challenge-mode")
+        .expect("challenge-mode view group");
+    assert_eq!(cm_view.members, members);
+    let cm_idx = recommended
+        .groups
+        .iter()
+        .position(|group| group.id == "challenge-mode")
+        .expect("challenge-mode group");
     let serialized = serde_json::to_value(&recommended).expect("serialize evaluation");
-    assert_eq!(serialized["groups"][0]["state"], "off");
+    assert_eq!(serialized["groups"][cm_idx]["state"], "off");
     assert_eq!(
-        serialized["groups"][0]["available_members"],
+        serialized["groups"][cm_idx]["available_members"],
         serde_json::json!(members)
     );
-    assert_eq!(serialized["view"]["groups"][0]["title"], "Challenge Mode");
+    assert_eq!(
+        serialized["view"]["groups"][cm_idx]["title"],
+        "Challenge Mode"
+    );
     // The derived state never becomes a stored selection key.
     assert!(!recommended
         .normalized_selection
@@ -1242,7 +1253,7 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
 
     let mixed = evaluate(&[(members[3], true)]);
     let serialized = serde_json::to_value(&mixed).expect("serialize evaluation");
-    assert_eq!(serialized["groups"][0]["state"], "mixed");
+    assert_eq!(serialized["groups"][cm_idx]["state"], "mixed");
     assert_eq!(
         serialized["groups"][0]["selected_members"],
         serde_json::json!([members[3]])
@@ -3666,4 +3677,70 @@ fn missing_infinity_loader_launch_reports_antivirus_quarantine_hint() {
         "{}",
         error.recovery_action
     );
+}
+
+#[test]
+fn open_cir_configurator_checks_marker_exe_recovery_and_flavor() {
+    let fixture = RadarLaunchFixture::new();
+    let game_dir = fixture.managed.join("game");
+    let cir_dir = game_dir.join("cir");
+    let cir_exe = cir_dir.join("cir-configurator.exe");
+    let marker = game_dir.join("override/flrandomiser3.mrk");
+
+    // Missing marker and exe -> unavailable.
+    let err = fixture
+        .bridge
+        .open_cir_configurator("radar-fixture")
+        .unwrap_err();
+    assert_eq!(err.code, "cir_configurator_unavailable");
+
+    // Marker only -> unavailable.
+    fs::create_dir_all(marker.parent().unwrap()).unwrap();
+    fs::write(&marker, b"").unwrap();
+    let err = fixture
+        .bridge
+        .open_cir_configurator("radar-fixture")
+        .unwrap_err();
+    assert_eq!(err.code, "cir_configurator_unavailable");
+
+    // Marker + exe -> launches cir/cir-configurator.exe with cwd cir/.
+    fs::create_dir_all(&cir_dir).unwrap();
+    fs::write(&cir_exe, b"fake cir configurator").unwrap();
+    let listed = fixture.bridge.list_managed_installations().unwrap();
+    assert!(listed[0].cir_configurator_available);
+    let launched_path = fixture
+        .bridge
+        .open_cir_configurator("radar-fixture")
+        .expect("CIR configurator launches when marker and exe exist");
+    assert_eq!(launched_path, display_windows_path(&cir_exe).unwrap());
+    let launches = fixture.system.launches.lock().unwrap();
+    assert_eq!(launches.len(), 1);
+    assert_eq!(launches[0].0, cir_exe);
+    assert_eq!(launches[0].1, cir_dir);
+    drop(launches);
+
+    // IWD flavor rejects open_cir_configurator.
+    let iwd_bridge = NativeBridge::with_engine_and_system(
+        fixture._temp.path().join("recipe"),
+        "recommended",
+        fixture._temp.path().join("cache"),
+        fixture._temp.path().join("app-data"),
+        fixture.engine.clone(),
+        fixture.system.clone(),
+    )
+    .with_flavor(&IWD);
+    let err = iwd_bridge
+        .open_cir_configurator("radar-fixture")
+        .unwrap_err();
+    assert_eq!(err.code, "feature_unavailable");
+
+    // Active patch recovery rejects open_cir_configurator.
+    let tx_dir = fixture.managed.join(".chriz/patches/cebg-v1/tx1");
+    fs::create_dir_all(&tx_dir).unwrap();
+    fs::write(tx_dir.join("applied.json"), b"{}").unwrap();
+    let err = fixture
+        .bridge
+        .open_cir_configurator("radar-fixture")
+        .unwrap_err();
+    assert_eq!(err.code, "patch_recovery_needed");
 }

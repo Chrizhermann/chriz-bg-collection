@@ -738,6 +738,7 @@ pub struct ManagedInstallationResponse {
     pub recipe_version: Option<String>,
     pub consistency: Option<crate::consistency::ConsistencySummary>,
     pub radar_version: Option<String>,
+    pub cir_configurator_available: bool,
     pub customized: bool,
 }
 
@@ -1979,6 +1980,70 @@ impl NativeBridge {
                 error,
             )
         })
+    }
+
+    /// Launches `cir/cir-configurator.exe` for an available managed installation that has CIR installed.
+    pub fn open_cir_configurator(&self, install_id: &str) -> Result<String, CommandError> {
+        self.ensure_feature(self.flavor.randomiser_configurator, "Chriz Item Randomiser")?;
+        // Serialize configurator launch with installer builds, updates, and local removal.
+        let runtime = self.runtime_lock();
+        if !runtime.active_runs.is_empty() || runtime.app_update_active || runtime.removal_active {
+            return Err(CommandError::new(
+                "build_active",
+                "Chriz Item Randomiser cannot be opened while an installer operation is running.",
+                "Wait for the active operation to finish before configuring Chriz Item Randomiser.",
+                "one or more installer operations are active",
+            ));
+        }
+        let record = self.available_managed_install(install_id)?.record;
+        let locks = self
+            .target_locks
+            .as_ref()
+            .ok_or_else(|| removal_error("Application data is unavailable."))?;
+        let _target_lock = locks.try_acquire(&record.managed_root).map_err(|error| {
+            CommandError::new(
+                "managed_install_busy",
+                "This installation is in use.",
+                "Wait for its installation or removal to finish before configuring Chriz Item Randomiser.",
+                error.to_string(),
+            )
+        })?;
+        if bg_engine::patches::launch_guard(&record.managed_root).is_err()
+            || bg_engine::mod_upgrades::launch_guard(&record.managed_root).is_err()
+            || bg_engine::hotpatch::launch_guard(&record.managed_root).is_err()
+        {
+            return Err(CommandError::new(
+                "patch_recovery_needed",
+                "Finish update recovery before configuring Chriz Item Randomiser.",
+                "Open Updates and restore the interrupted update first.",
+                "update recovery guard active",
+            ));
+        }
+        let Some(exe) = cir_configurator_executable(&record.managed_root) else {
+            return Err(CommandError::new(
+                "cir_configurator_unavailable",
+                "Chriz Item Randomiser configurator is not available in this installation.",
+                "Check Installation details to verify that Chriz Item Randomiser is installed.",
+                "missing override/flrandomiser3.mrk or cir/cir-configurator.exe",
+            ));
+        };
+        let cir_dir = exe.parent().ok_or_else(|| {
+            CommandError::new(
+                "cir_configurator_unavailable",
+                "Chriz Item Randomiser folder could not be resolved.",
+                "Open the game folder and start cir\\cir-configurator.exe manually.",
+                "missing parent directory for cir-configurator.exe",
+            )
+        })?;
+        self.system.launch(&exe, cir_dir).map_err(|error| {
+            CommandError::new(
+                "cir_configurator_failed",
+                "Chriz Item Randomiser configurator could not be started.",
+                "Open the game folder and double-click cir\\cir-configurator.exe manually.",
+                error,
+            )
+        })?;
+        display_windows_path(&exe)
     }
 
     /// Creates a launcher shortcut only after reloading an available registry identity.
@@ -4109,6 +4174,9 @@ fn project_managed_install(
     } else {
         None
     };
+    let cir_configurator_available = available
+        && !patch_recovery_needed
+        && cir_configurator_executable(&record.managed_root).is_some();
     let path = display_windows_path(&record.managed_root)?;
     let receipt = record.managed_root.join(".chriz/install-receipt.json");
     let receipt_path = display_windows_path(&receipt)?;
@@ -4137,8 +4205,40 @@ fn project_managed_install(
         recipe_version: Some(record.recipe_version),
         consistency,
         radar_version,
+        cir_configurator_available,
         customized,
     })
+}
+
+fn cir_configurator_executable(managed_root: &Path) -> Option<PathBuf> {
+    let game_root = managed_root.join("game");
+    let game_meta = fs::symlink_metadata(&game_root).ok()?;
+    if !game_meta.is_dir() || bg_engine::reparse::metadata_is_link(&game_root, &game_meta) {
+        return None;
+    }
+    let override_dir = game_root.join("override");
+    let override_meta = fs::symlink_metadata(&override_dir).ok()?;
+    if !override_meta.is_dir()
+        || bg_engine::reparse::metadata_is_link(&override_dir, &override_meta)
+    {
+        return None;
+    }
+    let marker = override_dir.join("flrandomiser3.mrk");
+    let marker_meta = fs::symlink_metadata(&marker).ok()?;
+    if !marker_meta.is_file() || bg_engine::reparse::metadata_is_link(&marker, &marker_meta) {
+        return None;
+    }
+    let cir_dir = game_root.join("cir");
+    let dir_meta = fs::symlink_metadata(&cir_dir).ok()?;
+    if !dir_meta.is_dir() || bg_engine::reparse::metadata_is_link(&cir_dir, &dir_meta) {
+        return None;
+    }
+    let exe = cir_dir.join("cir-configurator.exe");
+    let exe_meta = fs::symlink_metadata(&exe).ok()?;
+    if !exe_meta.is_file() || bg_engine::reparse::metadata_is_link(&exe, &exe_meta) {
+        return None;
+    }
+    Some(exe)
 }
 
 fn project_managed_campaign(
@@ -4182,6 +4282,7 @@ fn project_managed_campaign(
         consistency: None,
         patch_recovery_needed: false,
         radar_version: None,
+        cir_configurator_available: false,
         available: false,
         resumable,
         recipe_version: None,

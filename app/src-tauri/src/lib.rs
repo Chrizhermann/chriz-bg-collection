@@ -102,6 +102,7 @@ pub fn run() -> tauri::Result<()> {
             commands::install_radar,
             commands::open_install_folder,
             commands::open_profile_folder,
+            commands::open_cir_configurator,
             commands::create_desktop_shortcut,
             commands::check_updates,
             commands::record_install_lookup_client,

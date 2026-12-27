@@ -3,7 +3,7 @@
 Generated from `docs/curation/components/` plus `manifest/curation-map.toml`; no WeiDU log is used as an inclusion source.
 The source column records the pinned installer identity, while the status is the engine-equivalent resolved-selection outcome for the recommended preset.
 
-Engine-equivalent resolved-selection summary: 518 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 493.
+Engine-equivalent resolved-selection summary: 513 default/mandatory rows — conditional inactive: 21, deferred: 4, selected for installation: 488.
 
 | Curated row | Decision | Semantic target | Status | Current source/component identity | Reason |
 |---|---|---|---|---|---|
@@ -412,16 +412,11 @@ Engine-equivalent resolved-selection summary: 518 default/mandatory rows — con
 | `NTOTSC:0` | default | `feature:ntotsc:component-0` | conditional inactive | ntotsc → ntotsc-f0ef95323630bc38df7dd4c969a2b48a71ebec82 f0ef95323630bc38df7dd4c969a2b48a71ebec82 (f0ef95323630bc38df7dd4c969a2b48a71ebec82), component 0 | Parent mod:ntotsc is inactive. |
 | `PAINA:0` | mandatory | `feature:paina:mandatory-components` | selected for installation | paina → paina-1.9 1.9 (v1.9), component 0 |  |
 | `PPE:0` | default | `feature:ppe:component-0` | conditional inactive | ppe → ppe-417226ea6642b8c682b2d049d0ec6e86f38b7f47 417226ea6642b8c682b2d049d0ec6e86f38b7f47 (417226ea6642b8c682b2d049d0ec6e86f38b7f47), component 0 | Parent mod:ppe is inactive. |
-| `RANDOMISER:500` | default | `feature:randomiser:component-500` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 500 |  |
-| `RANDOMISER:530` | default | `feature:randomiser:component-530` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 530 |  |
-| `RANDOMISER:540` | default | `feature:randomiser:component-540` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 540 |  |
-| `RANDOMISER:560` | default | `feature:randomiser:component-560` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 560 |  |
-| `RANDOMISER:570` | default | `feature:randomiser:component-570` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 570 |  |
-| `RANDOMISER:1100` | mandatory | `feature:randomiser:mandatory-components` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 1100 |  |
-| `RANDOMISER:9000` | default | `feature:randomiser:component-9000` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 9000 |  |
-| `RANDOMISER:10200` | default | `feature:randomiser:component-10200` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 10200 |  |
-| `RANDOMISER:10210` | default | `feature:randomiser:component-10210` | selected for installation | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 10210 |  |
-| `RANDOMISER:10300` | default | `feature:randomiser:component-10300` | conditional inactive | randomiser → randomiser-8.1.1 8.1.1 (v8.1.1), component 10300 | Conflicts with feature:stratagems:mandatory-components. |
+| `RANDOMISER:0` | mandatory | `feature:randomiser:mandatory-components` | selected for installation | randomiser → cir-1.1.2 1.1.2 (v1.1.2), component 0 |  |
+| `RANDOMISER:9000` | default | `feature:randomiser:component-9000` | selected for installation | randomiser → cir-1.1.2 1.1.2 (v1.1.2), component 9000 |  |
+| `RANDOMISER:10200` | default | `feature:randomiser:component-10200` | selected for installation | randomiser → cir-1.1.2 1.1.2 (v1.1.2), component 10200 |  |
+| `RANDOMISER:10210` | default | `feature:randomiser:component-10210` | selected for installation | randomiser → cir-1.1.2 1.1.2 (v1.1.2), component 10210 |  |
+| `RANDOMISER:10300` | default | `feature:randomiser:component-10300` | conditional inactive | randomiser → cir-1.1.2 1.1.2 (v1.1.2), component 10300 | Conflicts with feature:stratagems:mandatory-components. |
 | `RR:0` | default | `feature:rr:component-0` | selected for installation | rr → rr-4.92 4.92 (v4.92), component 0 |  |
 | `RR:3` | default | `feature:rr:component-3` | selected for installation | rr → rr-4.92 4.92 (v4.92), component 3 |  |
 | `RR:7` | default | `feature:rr:component-7` | selected for installation | rr → rr-4.92 4.92 (v4.92), component 7 |  |

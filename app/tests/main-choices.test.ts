@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mountApp } from "../src/app";
 import { FixtureBackend } from "../src/backend";
 import type { FeatureControl, FeatureGroup, GameDiscovery, NormalizedSelection, SelectionEvaluation } from "../src/contracts";
+import { featureGroupChanges } from "../src/customization";
 import { installScreen, type InstallScreenActions, type InstallScreenModel } from "../src/screens/install";
 
 const EMOTION = "feature:chriz-bg-rebalance:component-301";
@@ -262,5 +263,87 @@ describe("main choices in the app", () => {
     expect(backend.requests.at(-1)?.features).toMatchObject(ALL_OFF);
     expect(backend.requests.at(-1)?.features[FLAIL]).not.toBe(false);
     root.remove();
+  });
+
+  it("shows Chriz Item Randomiser as a second default-on main choice that toggles off and back on", async () => {
+    const CIR_PARENT = "mod:randomiser";
+    const CIR_SCROLLS = "feature:randomiser:component-9000";
+    const CIR_MEMBERS = [CIR_PARENT, CIR_SCROLLS];
+    const evaluateWithCir = (features: Readonly<Record<string, boolean>>): SelectionEvaluation => {
+      const base = evaluate(features);
+      const desired = { [CIR_PARENT]: true, [CIR_SCROLLS]: true, ...features };
+      const parentOn = Boolean(desired[CIR_PARENT]);
+      const controls: FeatureControl[] = [
+        ...base.view.controls,
+        { id: CIR_PARENT, title: "Chriz Item Randomiser", description: "Shuffles items.", category: "randomisation", decision: "default", readiness: "ready", parent: null, selected: parentOn, interactive: true, unavailableReason: null, inputs: [] },
+        { id: CIR_SCROLLS, title: "Randomise scrolls", description: "Shuffles scrolls.", category: "randomisation", decision: "default", readiness: "ready", parent: CIR_PARENT, selected: parentOn && Boolean(desired[CIR_SCROLLS]), interactive: parentOn, unavailableReason: parentOn ? null : "Requires Chriz Item Randomiser.", inputs: [] },
+      ];
+      const byId = new Map(controls.map(control => [control.id, control]));
+      const selectedMembers = CIR_MEMBERS.filter(id => byId.get(id)!.selected);
+      // Matches the engine: a member whose only unmet requirement is another member counts as available.
+      const availableMembers = [...CIR_MEMBERS];
+      const cirGroup: FeatureGroup = {
+        id: "item-randomiser", title: "Chriz Item Randomiser", description: "Shuffles item locations on every new game.", members: CIR_MEMBERS,
+        state: selectedMembers.length === 0 ? "off" : availableMembers.every(id => selectedMembers.includes(id)) ? "on" : "mixed",
+        selectedMembers, availableMembers,
+        unavailableMembers: [],
+        disabledReason: null,
+      };
+      return {
+        ...base,
+        view: { categories: [...base.view.categories, "randomisation"], controls },
+        normalizedSelection: { ...base.normalizedSelection, features: { ...base.normalizedSelection.features, ...desired } },
+        selectedChoiceCount: controls.filter(control => control.selected).length,
+        featureGroups: [...base.featureGroups!, cirGroup],
+      };
+    };
+
+    class TwoGroupBackend extends GroupBackend {
+      override async evaluateBuild(selection: NormalizedSelection): Promise<SelectionEvaluation> {
+        this.requests.push(selection);
+        return evaluateWithCir(selection.features);
+      }
+    }
+
+    const backend = new TwoGroupBackend();
+    const root = document.createElement("div");
+    document.body.append(root);
+    await mountApp(root, backend);
+    const user = userEvent.setup();
+    const cirCheckbox = () => getByRole(root, "checkbox", { name: "Chriz Item Randomiser" }) as HTMLInputElement;
+    const switches = within(root.querySelector<HTMLElement>(".main-choices")!).getAllByRole("checkbox") as HTMLInputElement[];
+    expect(switches).toHaveLength(2);
+    expect(cirCheckbox().checked).toBe(true);
+    await user.click(cirCheckbox());
+    await waitFor(() => {
+      expect(cirCheckbox().checked).toBe(false);
+      expect(backend.requests.at(-1)?.features).toMatchObject({ [CIR_PARENT]: false, [CIR_SCROLLS]: false });
+    });
+    await user.click(cirCheckbox());
+    await waitFor(() => {
+      expect(cirCheckbox().checked).toBe(true);
+      expect(backend.requests.at(-1)?.features).toMatchObject({ [CIR_PARENT]: true, [CIR_SCROLLS]: true });
+    });
+    root.remove();
+  });
+
+  it("restores unavailable default-decision members when switching a feature group back on", () => {
+    const CIR_PARENT = "mod:randomiser";
+    const CIR_SPAWNS = "feature:randomiser:component-10300";
+    const group: FeatureGroup = {
+      id: "item-randomiser", title: "Chriz Item Randomiser", description: "Shuffles items.",
+      members: [CIR_PARENT, CIR_SPAWNS], state: "off", selectedMembers: [],
+      availableMembers: [CIR_PARENT],
+      unavailableMembers: [{ featureId: CIR_SPAWNS, reason: "Already provided by SCS." }],
+      disabledReason: null,
+    };
+    const controls: FeatureControl[] = [
+      { id: CIR_PARENT, title: "Chriz Item Randomiser", description: "Core.", category: "randomisation", decision: "default", readiness: "ready", parent: null, selected: false, interactive: true, unavailableReason: null, inputs: [] },
+      { id: CIR_SPAWNS, title: "Randomise spawns", description: "Spawns.", category: "randomisation", decision: "default", readiness: "ready", parent: CIR_PARENT, selected: false, interactive: false, unavailableReason: "Already provided by SCS.", inputs: [] },
+    ];
+    expect(featureGroupChanges(group, true, controls)).toEqual({
+      [CIR_PARENT]: true,
+      [CIR_SPAWNS]: true,
+    });
   });
 });

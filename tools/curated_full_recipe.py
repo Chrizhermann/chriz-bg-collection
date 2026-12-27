@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.24"
+RECIPE_VERSION = "0.1.25"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -45,7 +45,7 @@ BG1NPC_NATIVE_ORDER = [
     240, 241, 150, 155, 160, 200,
 ]
 
-# Exact pinned Artisan v4.81a-dev.85928f9-chriz.6 (same order as chriz.5; chriz.5's tweak TP2 added 7205) and Randomiser v8.1.1
+# Exact pinned Artisan v4.81a-dev.85928f9-chriz.6 (same order as chriz.5; chriz.5's tweak TP2 added 7205) and Chriz Item Randomiser v1.1.2
 # TP2 order, restricted to offered choices. Re-audit a newly offered ID instead of guessing its
 # position. Since issue 77 the manifest base follows these orders too, and
 # tools/tests/test_native_run_orders.py holds both bundled profiles to them.
@@ -97,7 +97,7 @@ NATIVE_RUN_ORDERS = {
     "chriz-bg-modpack-edwin-bg2": [236],
     "chriz-bg-modpack-baeloth-bg2": [235],
     "chriz-bg-modpack-scrolls-bg2": [430, 702, 703, 704, 705, 706, 709, 710],
-    "randomiser-bg2": [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300],
+    "randomiser-bg2": [0, 9000, 10200, 10210, 10300],
 }
 
 
@@ -1167,7 +1167,7 @@ def build_recipe(root: Path, destination: Path, commit: str) -> None:
         ('[[runs]]\nrun_id = "artisanskitpack-main-bg2"', run_blocks["before-artisan"]),
         ('[[runs]]\nrun_id = "artisanskitpack-npc-bg2"', run_blocks["before-artisan-npc"]),
         ('[[runs]]\nrun_id = "crossmodbg2-bg2"', run_blocks["before-crossmod"]),
-        ('[[runs]]\nrun_id = "randomiser-bg2"', run_blocks["before-randomiser"]),
+        ('[[runs]]\nrun_id = "srcb-rr-compat-bg2"', run_blocks["before-randomiser"]),
         ('[[runs]]\nrun_id = "chriz-sod-remix-bg2"', run_blocks["after-eet-end"]),
         ('[[runs]]\nrun_id = "spell-rev-npc-spellbooks-bg2"', run_blocks["late-spell-scan"]),
         ('[[runs]]\nrun_id = "buffbot-bg2"', run_blocks["before-buffbot"]),
@@ -1184,19 +1184,6 @@ def build_recipe(root: Path, destination: Path, commit: str) -> None:
         raise ValueError("Bardic kit spell progression needs one Rebalance run followed by another run")
     rebalance_end = rebalance_runs[0].end()
     base_collection = base_collection[:rebalance_end] + run_blocks["after-rebalance"] + base_collection[rebalance_end:]
-
-    # RANDOMISER.md explicitly keeps the fresh-stack run after SCS. Leave the
-    # earlier Tweaks/IWDification insertions in place; move only Randomiser's run.
-    randomiser_runs = list(re.finditer(
-        r'(?ms)^\[\[runs\]\]\nrun_id = "randomiser-bg2"\n.*?(?=^\[\[runs\]\])',
-        base_collection,
-    ))
-    late_kit_marker = '[[runs]]\nrun_id = "artisanskitpack-tweak-late-bg2"'
-    if len(randomiser_runs) != 1 or base_collection.count(late_kit_marker) != 1:
-        raise ValueError("Randomiser's reviewed post-SCS placement is ambiguous")
-    randomiser_run = randomiser_runs[0].group(0)
-    base_collection = base_collection.replace(randomiser_run, "", 1)
-    base_collection = base_collection.replace(late_kit_marker, randomiser_run + late_kit_marker, 1)
 
     base_collection = _replace_feature(
         base_collection,

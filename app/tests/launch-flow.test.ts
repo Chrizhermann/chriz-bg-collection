@@ -222,3 +222,31 @@ describe("optional Radar launch", () => {
     expect(invoke).toHaveBeenCalledWith("launch_install", { installId: "one", startRadar });
   });
 });
+
+describe("Chriz Item Randomiser configurator button", () => {
+  it("shows Configure Item Randomiser, lists First-play tip, and calls openCirConfigurator", async () => {
+    const backend = new LaunchBackend([installation("one", { cirConfiguratorAvailable: true })]);
+    const open = vi.spyOn(backend, "openCirConfigurator").mockResolvedValue("D:\\one\\game\\cir\\cir-configurator.exe");
+    const { root, user } = await mount(backend);
+    const button = getByRole(root, "button", { name: "Configure Item Randomiser" });
+    expect(root.textContent).toContain("Use Configure Item Randomiser in the launcher");
+    await user.click(button);
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(open).toHaveBeenCalledWith("one");
+  });
+
+  it("hides Configure Item Randomiser during patch recovery or when unavailable", async () => {
+    const recovery = await mount(new LaunchBackend([installation("one", { cirConfiguratorAvailable: true, patchRecoveryNeeded: true })]));
+    expect(queryByRole(recovery.root, "button", { name: "Configure Item Randomiser" })).toBeNull();
+    recovery.root.remove();
+
+    const absent = await mount(new LaunchBackend([installation("one", { cirConfiguratorAvailable: false })]));
+    expect(queryByRole(absent.root, "button", { name: "Configure Item Randomiser" })).toBeNull();
+  });
+
+  it("routes openCirConfigurator through the native bridge command", async () => {
+    const invoke = vi.fn(async () => "D:\\one\\game\\cir\\cir-configurator.exe");
+    await expect(new NativeBackend(invoke).openCirConfigurator("one")).resolves.toBe("D:\\one\\game\\cir\\cir-configurator.exe");
+    expect(invoke).toHaveBeenCalledWith("open_cir_configurator", { installId: "one" });
+  });
+});

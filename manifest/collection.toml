@@ -30,6 +30,18 @@ variants = [
   { choice_group = "potion-uniqueness", option = "feature:chriz-bg-rebalance:component-330", label = "Potions: strict (Potions of Genius don't stack either)" },
 ]
 
+[[feature_groups]]
+id = "item-randomiser"
+title = "Chriz Item Randomiser"
+description = "Shuffles item locations afresh for every new adventure through EEex, using the recommended setup applied automatically at the end of installation. Existing saves keep their layout."
+members = [
+  "mod:randomiser",
+  "feature:randomiser:component-9000",
+  "feature:randomiser:component-10200",
+  "feature:randomiser:component-10210",
+  "feature:randomiser:component-10300",
+]
+
 [[runs]]
 run_id = "dlcmerger-bg1"
 mod_id = "dlcmerger"
@@ -308,13 +320,6 @@ run_id = "thalan-bg2"
 mod_id = "thalan"
 phase = "main"
 components = [0]
-args = []
-
-[[runs]]
-run_id = "randomiser-bg2"
-mod_id = "randomiser"
-phase = "main"
-components = [500, 510, 530, 540, 560, 570, 1100, 9000, 10200, 10210, 10300]
 args = []
 
 [[runs]]
@@ -604,6 +609,13 @@ phase = "post-eet-end"
 components = [0]
 args = []
 
+
+[[runs]]
+run_id = "randomiser-bg2"
+mod_id = "randomiser"
+phase = "post-eet-end"
+components = [0, 9000, 10200, 10210, 10300]
+args = []
 
 [[runs]]
 run_id = "buffbot-bg2"
@@ -4441,73 +4453,12 @@ components = [{ run_id = "stratagems-bg2", component = 8090 }]
 
 [[features]]
 id = "mod:randomiser"
-title = "Item Randomiser"
-description = "Randomise curated items in-game after all item and store patchers."
+title = "Chriz Item Randomiser"
+description = "Install Chriz Item Randomiser and apply the recommended item-randomisation setup automatically for new adventures."
 category = "randomisation"
 decision = "default"
 readiness = "ready"
-
-[[features]]
-id = "feature:randomiser:component-500"
-title = "Randomise the TotSC wisdom tome"
-description = "Replace the TotSC wisdom tome with a random ability tome."
-category = "randomisation"
-decision = "default"
-readiness = "ready"
-parent = "mod:randomiser"
-components = [{ run_id = "randomiser-bg2", component = 500 }]
-
-[[features]]
-id = "feature:randomiser:component-510"
-title = "Chance to leave an item in place"
-description = "Optionally set a percentage chance for an item not to be randomised."
-category = "randomisation"
-decision = "optional"
-readiness = "ready"
-parent = "mod:randomiser"
-components = [{ run_id = "randomiser-bg2", component = 510 }]
-inputs = [{ kind = "integer", id = "chance-percent", default = 10, min = 0, max = 100 }]
-
-[[features]]
-id = "feature:randomiser:component-530"
-title = "Randomise scrolls"
-description = "Include curated scrolls in randomisation."
-category = "randomisation"
-decision = "default"
-readiness = "ready"
-parent = "mod:randomiser"
-components = [{ run_id = "randomiser-bg2", component = 530 }]
-
-[[features]]
-id = "feature:randomiser:component-540"
-title = "Randomise Flail of Ages heads"
-description = "Include the heads of the Flail of Ages in randomisation."
-category = "randomisation"
-decision = "default"
-readiness = "ready"
-parent = "mod:randomiser"
-components = [{ run_id = "randomiser-bg2", component = 540 }]
-
-[[features]]
-id = "feature:randomiser:component-560"
-title = "More Spell Shield scrolls"
-description = "Increase Spell Shield scroll availability."
-category = "randomisation"
-decision = "default"
-readiness = "ready"
-parent = "mod:randomiser"
-components = [{ run_id = "randomiser-bg2", component = 560 }]
-
-[[features]]
-id = "feature:randomiser:component-570"
-title = "Randomise cursed-item appearance"
-description = "Randomise the appearance of cursed items."
-category = "randomisation"
-decision = "default"
-readiness = "ready"
-parent = "mod:randomiser"
-conflicts = [{ feature_id = "feature:chriz-bg-modpack:component-630", reason = "Choose either Randomiser's cursed-item appearance or the unidentified-appearance helper, not both. Ordinary loot randomization remains available." }]
-components = [{ run_id = "randomiser-bg2", component = 570 }]
+requires = ["feature:eeex:mandatory-components"]
 
 [[features]]
 id = "feature:randomiser:component-9000"
@@ -4552,13 +4503,13 @@ components = [{ run_id = "randomiser-bg2", component = 10300 }]
 
 [[features]]
 id = "feature:randomiser:mandatory-components"
-title = "Safe in-game randomisation"
-description = "Use Mode 1 in-game scripts so no items are lost."
+title = "Campaign item randomisation runtime"
+description = "Shuffles item locations afresh for every new game through EEex while keeping existing saves on their original layout."
 category = "randomisation"
 decision = "mandatory"
 readiness = "ready"
 parent = "mod:randomiser"
-components = [{ run_id = "randomiser-bg2", component = 1100 }]
+components = [{ run_id = "randomiser-bg2", component = 0 }]
 
 [[features]]
 id = "mod:chriz-sod-remix"
@@ -5376,13 +5327,12 @@ components = [{ run_id = "chriz-bg-modpack-bg2", component = 611 }]
 [[features]]
 id = "feature:chriz-bg-modpack:component-630"
 title = "Hide unidentified item appearance"
-description = "Use generic item art until identification on Windows with EEex. Optional; incompatible only with Randomiser's cursed-item appearance, not ordinary loot randomization."
+description = "Use generic item art until identification on Windows with EEex. Optional; when enabled, the default Chriz Item Randomiser setup automatically leaves cursed-item disguises off."
 category = "items"
 decision = "optional"
 readiness = "experimental"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components", "mod:eet-end"]
-conflicts = [{ feature_id = "feature:randomiser:component-570", reason = "Turn off Randomiser's cursed-item appearance before enabling this helper. Ordinary loot randomization can stay enabled." }]
 components = [{ run_id = "chriz-bg-modpack-bg2", component = 630 }]
 
 [[features]]

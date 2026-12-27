@@ -100,7 +100,11 @@ fn authors_the_exact_spell_revisions_menu_and_split_run_order() {
     // October 22: the 18 sound-only player voicepacks run between Baeloth and BuffBot.
     assert_eq!(baeloth + 1, position("voicepack-neera-bg2"));
     assert_eq!(baeloth + 18, position("voicepack-garithos-bg2"));
-    assert_eq!(position("voicepack-garithos-bg2") + 1, buffbot);
+    assert_eq!(
+        position("voicepack-garithos-bg2") + 1,
+        position("randomiser-bg2")
+    );
+    assert_eq!(position("randomiser-bg2") + 1, buffbot);
     // Modpack scroll policy 430 follows every spell writer, including SR's late runs.
     assert_eq!(buffbot + 1, scrolls);
     assert_eq!(scrolls, runs.len() - 1);

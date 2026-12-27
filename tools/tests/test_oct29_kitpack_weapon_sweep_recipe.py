@@ -107,9 +107,10 @@ class Oct29KitpackWeaponSweepTests(unittest.TestCase):
                                 "stratagems-bg2"):
                     self.assertLess(order.index(earlier), order.index(RUN), earlier)
                 if "cdtweaks-bg2" in order:
-                    for earlier in ("cdtweaks-bg2", "iwdification-bg2", "randomiser-bg2"):
+                    for earlier in ("cdtweaks-bg2", "iwdification-bg2"):
                         self.assertLess(order.index(earlier), order.index(RUN), earlier)
                 self.assertLess(order.index(RUN), order.index("eet-end-bg2"))
+                self.assertLess(order.index("eet-end-bg2"), order.index("randomiser-bg2"))
 
     def test_default_with_eeex_and_an_eldritch_knight_or_arcane_trickster_source(self):
         for _, _, collection, preset in self._each_profile():

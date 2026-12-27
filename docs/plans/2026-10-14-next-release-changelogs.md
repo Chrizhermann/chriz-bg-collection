@@ -14,6 +14,14 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **Chriz Item Randomiser v1.1.2 replaces legacy Item Randomiser v8.1.1** (Default, new
+  Main Choice switch `Chriz Item Randomiser`, requires EEex with LuaJIT). Every new game
+  shuffles item locations afresh while existing saves keep their layout. The recommended
+  default setup is applied automatically at the end of installation (disabling cursed-item
+  disguises when Hide Unidentified Item Appearance is selected), and the launcher adds a
+  **Configure Item Randomiser** button (`cir\cir-configurator.exe`) to customize presets
+  and pools for your next new game. Design overview:
+  [`docs/plans/2026-12-28-run-modes-randomiser-and-certificates.md`](2026-12-28-run-modes-randomiser-and-certificates.md).
 - **Saving and resting with passive kit abilities and bard songs.** Recurring Artisan's
   Kitpack effects such as Awareness, Combat Casting and Tracking, and Bardic Wonders'
   songs, Inspirations and kit auras now use projectiles that allow saving and resting.

@@ -15,9 +15,7 @@ export function featureInputs(
     const { spec } = input;
     const id = `input-${feature.id}-${spec.id}`;
     const row = element("div", "feature-input");
-    const title = feature.id === "feature:randomiser:component-510" && spec.id === "chance-percent"
-      ? "Chance to leave an item in place (%)"
-      : spec.id.replaceAll("-", " ").replace(/^./, letter => letter.toUpperCase());
+    const title = spec.id.replaceAll("-", " ").replace(/^./, letter => letter.toUpperCase());
     const label = element("label", undefined, title);
     label.htmlFor = id;
     const field = spec.kind === "choice" ? element("select") : element("input");

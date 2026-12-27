@@ -201,7 +201,11 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     // October 22: the 18 sound-only player voicepacks run between Baeloth and BuffBot.
     assert_eq!(baeloth + 1, position("voicepack-neera-bg2"));
     assert_eq!(baeloth + 18, position("voicepack-garithos-bg2"));
-    assert_eq!(position("voicepack-garithos-bg2") + 1, buffbot);
+    assert_eq!(
+        position("voicepack-garithos-bg2") + 1,
+        position("randomiser-bg2")
+    );
+    assert_eq!(position("randomiser-bg2") + 1, buffbot);
     // 430 hashes the final scrolls and spells at install time, so it runs last.
     assert_eq!(buffbot + 1, scrolls);
     assert_eq!(position("artisanskitpack-npc-bg2") + 1, edwin);
@@ -530,7 +534,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        399
+        394
     );
     let combat_qol = manifest
         .collection
@@ -786,20 +790,37 @@ fn story_xp_is_default_and_appearance_is_an_independent_optional_choice() {
         }
         let mut selection = baseline.normalized_selection.to_selection();
         selection.set_feature("feature:chriz-bg-modpack:component-630", true);
-        assert!(!evaluate(&manifest, &selection)
-            .unwrap()
-            .plan
-            .components_for(run)
-            .unwrap()
-            .contains(&630));
-        selection.set_feature("feature:randomiser:component-570", false);
+        // CIR handles cursed-item disguise removal headlessly in cir_setup.rs instead of a WeiDU component-570 conflict.
         let appearance = evaluate(&manifest, &selection).unwrap();
         assert!(appearance.plan.components_for(run).unwrap().contains(&630));
         assert!(appearance
             .plan
             .components_for("randomiser-bg2")
             .unwrap()
-            .contains(&1100));
+            .contains(&0));
+        let root_log = bg_engine::weidu::log::parse_active_entries(
+            "~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #630 // Hide Unidentified Item Appearance\n",
+        )
+        .unwrap();
+        assert!(root_log
+            .iter()
+            .any(bg_engine::cir_setup::is_modpack_630_entry));
+        let (_, template_body) = bg_engine::cir_setup::build_template_body(
+            &serde_json::json!({
+                "id": "eet-original",
+                "items": "extended",
+                "targets": "extended",
+                "options": {}
+            }),
+            root_log
+                .iter()
+                .any(bg_engine::cir_setup::is_modpack_630_entry),
+        )
+        .unwrap();
+        assert_eq!(
+            template_body["options"]["cursed_disguise"],
+            serde_json::Value::Bool(false)
+        );
         assert!(
             appearance
                 .view
@@ -826,13 +847,13 @@ fn story_xp_is_default_and_appearance_is_an_independent_optional_choice() {
         };
         for earlier in [
             "stratagems-bg2",
-            "randomiser-bg2",
             "eet-end-bg2",
             "chriz-bg-rebalance-bg2",
             "chriz-sod-remix-bg2",
         ] {
             assert!(positions(earlier) < positions(run));
         }
+        assert!(positions(run) < positions("randomiser-bg2"));
     }
 }
 

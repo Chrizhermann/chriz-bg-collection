@@ -1,0 +1,22 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-12-28"
+generator = "manual-package-1"
+command = "chriz-bg-author artifact verify manifest/artifacts/cir-1.1.2.toml --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root manifest --mod-id randomiser --archive <cir-v1.1.2-windows.zip>"
+scope = "Chriz Item Randomiser v1.1.2 (cir-v1.1.2-windows.zip, tag commit 20d8157eae0e9cef4a9b50ef49b142763f149a02) replaces randomiser-8.1.1 in manifest and recipes/curated-full-current (Chriz Easy IWD does not ship item-randomiser). Superseded randomiser-8.1.1 artifact TOML stays as history."
+
+[[artifacts]]
+mod_id = "randomiser"
+artifact_id = "cir-1.1.2"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v1.1.2"
+source_commit = "20d8157eae0e9cef4a9b50ef49b142763f149a02"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip"
+actual_length = 6502398
+actual_sha256 = "c59be752ae405f3dab6802e365362196c80caae72b706413ab8cf6141990f011"
+tp2_sha256 = "d6ec9be4d0e8149c0d6ff30d2e1e6c2d2b5661641125d7d51869ab2106768a98"
+native_components = [0, 9000, 10100, 10200, 10210, 10300]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true

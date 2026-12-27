@@ -12,6 +12,8 @@ export interface HomeActions {
   readonly openFolder: (installId: string) => void | Promise<void>;
   /** Opens the isolated game profile in Documents, where saves and custom portraits live. */
   readonly openProfileFolder?: (installId: string) => void | Promise<void>;
+  /** Launches `cir/cir-configurator.exe` so players can customize pools/presets for their next new game. */
+  readonly openCirConfigurator?: (installId: string) => void | Promise<void>;
   readonly resume: (installId: string) => void | Promise<void>;
   readonly select: (installId: string) => void | Promise<void>;
   readonly createShortcut: (installId: string) => void | Promise<void>;
@@ -162,6 +164,10 @@ export function firstPlayGuide(installation: ManagedInstallation): HTMLDetailsEl
       ? `BG Radar Overlay ${installation.radarVersion} is installed. Select Start Radar with the game before pressing Play if you want to use it. Windows may ask for administrator approval. Its executable is in the BG Radar Overlay folder inside the game folder.`
       : "BG Radar Overlay is optional. You can add it from Updates after setup."));
   }
+  const cirInstalled = flavor.features.randomiserConfigurator && Boolean(installation.cirConfiguratorAvailable);
+  if (cirInstalled) {
+    steps.append(element("li", undefined, "Chriz Item Randomiser is ready with the default setup — every new game shuffles item locations automatically. Use Configure Item Randomiser in the launcher (cir\\cir-configurator.exe) before starting a new game if you want different presets or pools."));
+  }
   steps.append(element("li", undefined, "Need to share a bug report while playing? Press Ctrl+F12 (or open EEex Options -> Bug Report, or click Bug ZIP on Load Game) to bundle your save, mod list, and logs."));
   guide.append(steps);
   return guide;
@@ -250,6 +256,12 @@ export function homeScreen(
     if (flavor.features.radar) cta.append(radarOption);
     hero.append(cta);
 
+    if (flavor.features.randomiserConfigurator && !patchRecoveryNeeded && selected.cirConfiguratorAvailable && actions.openCirConfigurator) {
+      const configureCir = actionButton("Configure Item Randomiser", () => actions.openCirConfigurator!(selected.id), "quiet");
+      configureCir.id = "configure-item-randomiser";
+      configureCir.title = "Opens cir\\cir-configurator.exe in your browser to change presets or item pools for your next new game. Existing saves keep their layout.";
+      utilities.append(configureCir);
+    }
     utilities.append(actionButton("Open game folder", () => actions.openFolder(selected.id), "quiet"));
     const openProfileFolder = actions.openProfileFolder;
     if (selected.profilePath && openProfileFolder) {

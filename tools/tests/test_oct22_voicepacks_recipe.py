@@ -180,9 +180,9 @@ class Oct22VoicepacksTests(unittest.TestCase):
             for writer in POST_EET_WRITERS:
                 self.assertLess(order.index(writer), start, writer)
             end = start + len(RUNS)
-            # Klatu (curated profile only) keeps its place right before BuffBot.
+            # CIR runs in post-eet-end right after voicepacks; Klatu (curated profile only) precedes BuffBot.
             following = ["klatu-armor-thieving-bg2"] if "klatu-armor-thieving-bg2" in order else []
-            self.assertEqual(order[end:], [*following, "buffbot-bg2", "chriz-bg-modpack-scrolls-bg2"], name)
+            self.assertEqual(order[end:], ["randomiser-bg2", *following, "buffbot-bg2", "chriz-bg-modpack-scrolls-bg2"], name)
             self.assertEqual(order[-1], "chriz-bg-modpack-scrolls-bg2")
 
     def test_voicepacks_are_independent_ready_defaults_in_the_voicepacks_group(self):

@@ -746,20 +746,20 @@ fn quest_mod_runs_keep_the_reviewed_order_in_recipe_and_plan() {
                 assert!(at(THALAN) < at("cdtweaks-bg2"));
             }
             for earlier in [NTOTSC, AC_QUEST] {
-                assert!(at(earlier) < at("randomiser-bg2"));
                 assert!(at(earlier) < at("stratagems-bg2"));
+                assert!(at(earlier) < at("randomiser-bg2"));
             }
             // PPE after every other main-phase run except Modpack continuity 199, which
-            // immediately precedes EET_end.
+            // immediately precedes EET_end; CIR runs post-EET_end.
             assert_eq!(at(PPE) + 1, at(CONTINUITY), "{profile} {name}");
             assert_eq!(at(CONTINUITY) + 1, eet_end, "{profile} {name}");
-            for run in [
-                "randomiser-bg2",
-                "stratagems-bg2",
-                "chriz-bg-modpack-pre-continuity-bg2",
-            ] {
+            for run in ["stratagems-bg2", "chriz-bg-modpack-pre-continuity-bg2"] {
                 assert!(at(run) < at(PPE), "{profile} {name}: {run}");
             }
+            assert!(
+                at(PPE) < at("randomiser-bg2"),
+                "{profile} {name}: randomiser-bg2"
+            );
         }
         // Every main-phase run of the recipe other than continuity precedes PPE.
         let ppe = recipe_order.iter().position(|id| *id == PPE).unwrap();

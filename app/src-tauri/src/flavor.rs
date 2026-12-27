@@ -31,6 +31,8 @@ pub struct AppFlavor {
     pub standalone: Option<StandaloneCollection>,
     /// BG Radar Overlay: its installation, updates and launch option.
     pub radar: bool,
+    /// Chriz Item Randomiser post-install configurator launch button.
+    pub randomiser_configurator: bool,
     /// Signed game fixes for completed installations.
     pub install_patches: bool,
     /// Whole-mod updates of installed mods, such as BuffBot.
@@ -81,6 +83,7 @@ pub const BG: AppFlavor = AppFlavor {
     default_installation_name: DEFAULT_INSTALLATION_NAME,
     standalone: None,
     radar: true,
+    randomiser_configurator: true,
     install_patches: true,
     mod_upgrades: true,
     app_updates: true,
@@ -109,6 +112,7 @@ pub const IWD: AppFlavor = AppFlavor {
     }),
     // The overlay finds Icewind Dale: Enhanced Edition by its process name as well.
     radar: true,
+    randomiser_configurator: false,
     install_patches: false,
     mod_upgrades: false,
     // Its own feed and key on the chriz-easy-iwd releases; see docs/iwd-release.md.

@@ -7000,6 +7000,7 @@ impl<S: EventSink> InstallLogVerifier for GuardedCliDependencies<'_, S> {
             ));
         }
         let mut logs = Vec::new();
+        let mut bg2_entries = Vec::new();
         for target in self.frozen.targets() {
             let bytes = read_optional_weidu_log(self.target_root(target)?)?;
             let entries =
@@ -7030,6 +7031,9 @@ impl<S: EventSink> InstallLogVerifier for GuardedCliDependencies<'_, S> {
                 sha256: sha256_bytes(&bytes),
                 components: entries.iter().map(log_component_receipt).collect(),
             });
+            if target == GameRoot::Bg2 {
+                bg2_entries = entries;
+            }
         }
         let fallback = self
             .frozen
@@ -7060,6 +7064,14 @@ impl<S: EventSink> InstallLogVerifier for GuardedCliDependencies<'_, S> {
                 )
             },
         };
+        if layout.primary_role() != GameRole::Iwdee {
+            crate::cir_setup::apply_default_for_finished_game(
+                layout.game_root(),
+                &bg2_entries,
+                None,
+            )
+            .map_err(StepFailure::new)?;
+        }
         // Game updates later compare the folder with what the installer finished.
         let game_files =
             crate::game_files::capture(layout.game_root()).map_err(StepFailure::new)?;
