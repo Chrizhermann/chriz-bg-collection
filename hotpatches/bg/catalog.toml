@@ -59,6 +59,8 @@ runtime_files = [
     "override/m_cbmqol.lua",
     "chriz_qol.log",
     "chriz_spell_learn_xp.log",
+    # Chriz Item Randomiser runtime error log (written if a placement fault occurs in play).
+    "randomiser-campaigns/last-error.txt",
 ]
 
 # The format asks for the rule hotpatches follow. Chriz Easy BG offers no hotpatches, so nothing

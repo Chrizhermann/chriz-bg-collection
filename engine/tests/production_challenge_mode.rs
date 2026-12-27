@@ -128,9 +128,10 @@ fn both_profiles_define_challenge_mode_with_exactly_their_optional_members() {
     for (dir, manifest) in profiles() {
         let members = members(dir);
         let groups = &manifest.collection.feature_groups;
-        assert_eq!(groups.len(), 1, "{dir}");
-        let group = &groups[0];
-        assert_eq!(group.id, GROUP, "{dir}");
+        let group = groups
+            .iter()
+            .find(|group| group.id == GROUP)
+            .unwrap_or_else(|| panic!("missing {GROUP} in {dir}"));
         assert_eq!(group.title, "Challenge Mode", "{dir}");
         assert_eq!(group.members, members, "{dir}");
         assert_eq!(

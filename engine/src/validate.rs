@@ -1964,12 +1964,12 @@ fn check_feature_groups(manifest: &Manifest, findings: &mut Vec<Finding>) {
                 );
                 continue;
             };
-            if feature.decision != Decision::Optional {
+            if !matches!(feature.decision, Decision::Optional | Decision::Default) {
                 error(
                     findings,
                     RULE_FEATURE_GROUP_MEMBER_DECISIONS,
                     format!(
-                        "feature group {:?} member {member:?} must be an optional feature, not {}",
+                        "feature group {:?} member {member:?} must be an optional or default feature, not {}",
                         group.id,
                         format!("{:?}", feature.decision).to_lowercase()
                     ),

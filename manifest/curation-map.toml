@@ -1,10 +1,10 @@
 # Authored bridge from Christopher's component catalogs to Task 18 recipe targets.
 # Decisions stay authoritative in docs/curation/components; this file never infers them.
 schema = 1
-expected_rows = 1390
+expected_rows = 1370
 expected_choice_groups = 87
 expected_optional_none_groups = 32
-expected_fixed_groups = 12
+expected_fixed_groups = 11
 
 parents = [
   "mod:artisanskitpack",
@@ -295,7 +295,7 @@ excluded = [310, 320]
 
 [[catalogs]]
 id = "RANDOMISER"
-excluded = [520, 1200, 1300, 1400, 5005, 5015, 5025, 5035, 5045, 5055, 5065, 5075, 5085, 9050, 10100]
+excluded = [10100]
 
 [[catalogs]]
 id = "RR"
@@ -507,7 +507,7 @@ parent = "mod:paina"
 [[targets]]
 id = "feature:randomiser:mandatory-components"
 kind = "feature"
-rows = ["RANDOMISER:1100"]
+rows = ["RANDOMISER:0"]
 parent = "mod:randomiser"
 
 [[targets]]
@@ -2629,36 +2629,6 @@ kind = "feature"
 rows = ["IWDIFICATION:190"]
 
 [[targets]]
-id = "feature:randomiser:component-500"
-kind = "feature"
-rows = ["RANDOMISER:500"]
-
-[[targets]]
-id = "feature:randomiser:component-510"
-kind = "feature"
-rows = ["RANDOMISER:510"]
-
-[[targets]]
-id = "feature:randomiser:component-530"
-kind = "feature"
-rows = ["RANDOMISER:530"]
-
-[[targets]]
-id = "feature:randomiser:component-540"
-kind = "feature"
-rows = ["RANDOMISER:540"]
-
-[[targets]]
-id = "feature:randomiser:component-560"
-kind = "feature"
-rows = ["RANDOMISER:560"]
-
-[[targets]]
-id = "feature:randomiser:component-570"
-kind = "feature"
-rows = ["RANDOMISER:570"]
-
-[[targets]]
 id = "feature:randomiser:component-9000"
 kind = "feature"
 rows = ["RANDOMISER:9000"]
@@ -3976,13 +3946,6 @@ catalog = "EET_END"
 subgroup = "EET end (last mod in install order)"
 options = ["EET_END:0"]
 reason = "The collection fixes normal EET_END component 0 and excludes the recovery alternative."
-
-[[fixed_groups]]
-id = "fixed:randomiser-mode"
-catalog = "RANDOMISER"
-subgroup = "Randomise items"
-options = ["RANDOMISER:1100"]
-reason = "The collection deliberately fixes safe Mode 1 and excludes the other randomisation modes."
 
 [[fixed_groups]]
 id = "fixed:sarah-audio"

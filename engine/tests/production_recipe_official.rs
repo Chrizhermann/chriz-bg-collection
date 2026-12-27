@@ -460,7 +460,6 @@ fn authors_the_reviewed_official_run_order_and_filters_unresolved_duplicates() {
             // the Item Randomiser.
             "zg-iwd-voices-bg2",
             "thalan-bg2",
-            "randomiser-bg2",
             "srcb-rr-compat-bg2",
             "stratagems-bg2",
             "artisanskitpack-tweak-late-bg2",
@@ -505,15 +504,16 @@ fn authors_the_reviewed_official_run_order_and_filters_unresolved_duplicates() {
             "voicepack-viconia-bg1-bg2",
             "voicepack-viconia-bg2-bg2",
             "voicepack-garithos-bg2",
+            "randomiser-bg2",
             "buffbot-bg2",
             "chriz-bg-modpack-scrolls-bg2",
         ]
     );
-    // The six October 23 quest-mod runs are main-phase runs before EET_end too.
-    assert!(manifest.collection.runs[6..47]
+    // The six October 23 quest-mod runs are main-phase runs before EET_end too; CIR moved post-EET_end.
+    assert!(manifest.collection.runs[6..46]
         .iter()
         .all(|run| run.phase == Phase::Main));
-    assert_eq!(manifest.collection.runs[47].run_id, "eet-end-bg2");
+    assert_eq!(manifest.collection.runs[46].run_id, "eet-end-bg2");
     assert_eq!(manifest.collection.runs[6].components, EEEX_RUN_COMPONENTS);
     assert_eq!(
         manifest.collection.runs[19].components,

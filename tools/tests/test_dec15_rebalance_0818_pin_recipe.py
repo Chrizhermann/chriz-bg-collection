@@ -143,8 +143,7 @@ class Dec15Rebalance0818PinTests(unittest.TestCase):
                     self.assertEqual(feat_372["parent"], f"mod:{MOD}")
                     self.assertEqual(feat_372["requires"], ["feature:eeex:mandatory-components"])
 
-                    [group] = collection["feature_groups"]
-                    self.assertEqual(group["id"], "challenge-mode")
+                    group = next(g for g in collection["feature_groups"] if g["id"] == "challenge-mode")
                     self.assertIn(FEATURE_372_ID, group["members"])
 
                     baseline = _selected(collection, preset)
@@ -184,7 +183,7 @@ class Dec15Rebalance0818PinTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.43"]["content_sha256"], DIGEST_IWD_0143)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"))
+        self.assertIn(bg_release["version"], ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.17/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -192,7 +191,7 @@ class Dec15Rebalance0818PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27"),
+            ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],

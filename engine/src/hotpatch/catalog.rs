@@ -920,6 +920,11 @@ mod tests {
             ] {
                 assert!(catalog.runtime_files.matches(name), "{name}");
             }
+            if folder == "hotpatches/bg" {
+                assert!(catalog
+                    .runtime_files
+                    .matches("randomiser-campaigns/last-error.txt"));
+            }
             for name in [
                 "weidu.log",
                 "chitin.key",

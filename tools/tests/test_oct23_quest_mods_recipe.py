@@ -477,10 +477,11 @@ class Oct23QuestModsIntakeTests(unittest.TestCase):
                         if later in order:
                             self.assertLess(at("thalan-bg2"), at(later))
                             self.assertLess(at("ac-quest-bg2"), at(later))
-                    # PPE after the NPC mods, SCS, the Item Randomiser and the companion
-                    # conversions, directly before continuity 199, which precedes EET_end.
-                    for earlier in ("randomiser-bg2", "stratagems-bg2", "chriz-bg-modpack-pre-continuity-bg2"):
+                    # PPE after the NPC mods, SCS and the companion conversions, directly
+                    # before continuity 199, which precedes EET_end; CIR runs post-EET_end.
+                    for earlier in ("stratagems-bg2", "chriz-bg-modpack-pre-continuity-bg2"):
                         self.assertLess(at(earlier), at("ppe-bg2"))
+                    self.assertLess(at("ppe-bg2"), at("randomiser-bg2"))
                     self.assertEqual(at("ppe-bg2") + 1, at("chriz-bg-modpack-continuity-bg2"))
                     self.assertEqual(at("chriz-bg-modpack-continuity-bg2") + 1, at("eet-end-bg2"))
             main_after_ppe = [run for run in recipe[recipe.index("ppe-bg2") + 1:] if phases[run] == "main"]

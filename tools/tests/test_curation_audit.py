@@ -165,7 +165,7 @@ class CatalogParserTests(unittest.TestCase):
         # December 19: Modpack alpha.34 adds default Safana: Bard - Abettor of Mask 226 and default Container QoL 709; 708 (app-managed) stays excluded.
         # December 20: Modpack alpha.36 adds 710 (Once-per-spell learning XP, pending curation, excluded).
         # December 21: Chriz Summon Formations v0.1.0 adds default Smart Summon Formations 0 (EEex).
-        self.assertEqual(len(rows), 1_390)
+        self.assertEqual(len(rows), 1_370)
         self.assertEqual(
             decision_totals(rows),
             {
@@ -182,7 +182,7 @@ class CatalogParserTests(unittest.TestCase):
                 # in favor of the live in-game Quality of Life EEex Options tab (M_CBMQOL.lua).
                 # December 19: Modpack 708 (app-managed QoL) stays excluded; 709 moved to default.
                 # December 20: Modpack 710 (Once-per-spell scribing XP) moves to optional Challenge Mode.
-                Decision.EXCLUDED: 536,
+                Decision.EXCLUDED: 522,
                 # September 22 approval moves HGO 38 from optional to default.
                 # October 12 moves Emotion 301 back to optional.
                 # October 13 makes EET's desktop shortcut (EET 100) optional.
@@ -206,7 +206,7 @@ class CatalogParserTests(unittest.TestCase):
                 # December 15: Rebalance 372 (Challenge Mode combat exit locks & dungeon pursuit) is optional.
                 # December 16: Tweaks Anthology 3340-3347 leave optional (replaced by in-game QoL).
                 # December 20: Modpack 710 (Once-per-spell scribing XP) joins optional Challenge Mode.
-                Decision.OPTIONAL: 336,
+                Decision.OPTIONAL: 335,
                 # Approved Rebalance 111/302 defaults; Artisan 51010 is optional.
                 # October 13: bard ceilings Rebalance 420/421 and Bardic 3010 are defaults;
                 # EET 100 (desktop shortcut) leaves the defaults.
@@ -251,7 +251,7 @@ class CatalogParserTests(unittest.TestCase):
                 # December 12: Rebalance 304 (AoE/Scorcher on-hit rider fix) is a default.
                 # December 19: Modpack 226 (Safana: Bard - Abettor of Mask) and 709 (Container QoL) are defaults.
                 # December 21: Chriz Summon Formations 0 (Smart Summon Formations) is a default.
-                Decision.DEFAULT: 363,
+                Decision.DEFAULT: 358,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 # December 9: Modpack 705 (Infinity UI++ frame throttle) joins mandatory (needs EEex + Infinity UI++).
                 Decision.MANDATORY: 155,
@@ -507,9 +507,9 @@ default = "none"
         # December 19: Modpack 709 maps to one feature.
         # December 20: Modpack 710 (once-per-spell scribing XP) moves to optional Challenge Mode.
         # December 21: Chriz Summon Formations 0 maps to one feature.
-        self.assertEqual(result.mapped_rows, 1_390)
-        self.assertEqual(result.excluded_rows, 536)
-        self.assertEqual(result.feature_rows + result.omission_rows, 854)
+        self.assertEqual(result.mapped_rows, 1_370)
+        self.assertEqual(result.excluded_rows, 522)
+        self.assertEqual(result.feature_rows + result.omission_rows, 848)
         # October 14: Rebalance potion uniqueness and SCS fine weapons choices.
         # October 23: the SoD Remix Imoen in Shadows of Amn choice.
         # October 23: ten quest-mod choices (Ascalon's three with their first variant as
@@ -523,8 +523,8 @@ default = "none"
         # December 16: Tweaks Anthology OOC movement/casting speed choice group (3340-3347) removed.
         self.assertEqual(result.choice_groups, 87)
         self.assertEqual(result.optional_none_groups, 32)
-        self.assertEqual(result.fixed_groups, 12)
-        self.assertIn("rows=1390", coverage_report(rows, result))
+        self.assertEqual(result.fixed_groups, 11)
+        self.assertIn("rows=1370", coverage_report(rows, result))
 
     def test_september16_intake_rows_match_the_approved_recipe_features(self) -> None:
         root = Path(__file__).resolve().parents[2]

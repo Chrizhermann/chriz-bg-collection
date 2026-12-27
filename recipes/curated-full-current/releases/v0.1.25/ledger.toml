@@ -1,0 +1,32 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.25"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-28T00:00:00Z"
+minimum_app_version = "0.1.28"
+supersedes = "0.1.24"
+
+[[changes]]
+id = "dec28-cir-v112-integration"
+title = "Chriz Item Randomiser v1.1.2 replaces Item Randomiser v8.1.1 with automatic default setup and launcher button"
+summary = "Replaces legacy Item Randomiser v8.1.1 (phase main) with Chriz Item Randomiser v1.1.2 (cir/cir.tp2, post-eet-end immediately before buffbot-bg2 in manifest and before klatu-armor-thieving-bg2 / buffbot-bg2 in curated-full-current). Adds the default-ON item-randomiser Main Choice (allowing Decision::Default members in feature groups), automatically applies the recommended default CIR configuration headlessly at the end of installation (disabling cursed-item disguises when Modpack component 630 is selected), and adds a Configure Item Randomiser button to the launcher home screen. Removes obsolete WeiDU-time component toggles 500, 510, 530, 540, 560, and 570."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:cir-1.1.2",
+  "feature:feature:chriz-bg-modpack:component-630",
+  "feature:feature:randomiser:component-10200",
+  "feature:feature:randomiser:component-10210",
+  "feature:feature:randomiser:component-10300",
+  "feature:feature:randomiser:component-500",
+  "feature:feature:randomiser:component-510",
+  "feature:feature:randomiser:component-530",
+  "feature:feature:randomiser:component-540",
+  "feature:feature:randomiser:component-560",
+  "feature:feature:randomiser:component-570",
+  "feature:feature:randomiser:component-9000",
+  "feature:feature:randomiser:mandatory-components",
+  "feature:mod:randomiser",
+  "input:feature:randomiser:component-510/chance-percent",
+  "run:randomiser-bg2",
+]

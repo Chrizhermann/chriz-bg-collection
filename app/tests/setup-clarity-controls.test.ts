@@ -22,7 +22,7 @@ describe("typed Customize inputs", () => {
     const changed = vi.fn();
     const page = setupScreen(evaluation(), () => {}, () => {}, () => {}, { search: "", category: "", advancedOpen: true }, { change: () => {}, reset: () => {}, input: changed });
     document.body.append(page);
-    const field = getByRole(page, "spinbutton", { name: /Chance to leave/ });
+    const field = getByRole(page, "spinbutton", { name: /Chance percent/ });
     fireEvent.change(field, { target: { value: String(value) } });
     expect(changed).toHaveBeenCalledWith(id, "chance-percent", { kind: "integer", value }, `input-${id}-chance-percent`);
     const state = reduce(initialState(), { type: "set-input", featureId: id, inputId: "chance-percent", value: { kind: "integer", value } });

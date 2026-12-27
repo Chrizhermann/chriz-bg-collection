@@ -382,6 +382,7 @@ export interface ManagedInstallation {
   readonly patchRecoveryNeeded?: boolean;
   readonly recipeVersion?: string | null;
   readonly radarVersion?: string | null;
+  readonly cirConfiguratorAvailable?: boolean;
   readonly consistency?: {
     readonly state: "matches" | "changed" | "unavailable";
     readonly detail: string;

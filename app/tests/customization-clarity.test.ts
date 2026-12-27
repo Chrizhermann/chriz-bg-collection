@@ -56,11 +56,8 @@ describe("common bundle explanations", () => {
     expect(bundleChanges(e, bardic, false)).toEqual({ "mod:bardicwonders": false });
   });
 
-  it("distinguishes the Randomiser from other item changes", () => {
+  it("omits the Randomiser from common bundles now that it is a main choice", () => {
     const e = evaluation(["mod:randomiser", "feature:rr:component-7"]);
-    const bundle = commonBundles(e).find(item => item.id === "randomiser")!;
-    expect(bundle.description).toContain("eligible item locations");
-    expect(bundle.description).toContain("not other item changes");
-    expect(bundleChanges(e, bundle, false)).toEqual({ "mod:randomiser": false });
+    expect(commonBundles(e).find(item => item.id === "randomiser")).toBeUndefined();
   });
 });

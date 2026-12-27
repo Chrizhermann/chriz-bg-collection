@@ -614,6 +614,20 @@ pub fn feature_group_changes(
                 .iter()
                 .map(|member| (member.clone(), true))
                 .collect::<BTreeMap<_, _>>();
+            let features = manifest
+                .collection
+                .features
+                .iter()
+                .map(|feature| (feature.id.as_str(), feature))
+                .collect::<BTreeMap<_, _>>();
+            for member in &group.members {
+                if features
+                    .get(member.as_str())
+                    .is_some_and(|feature| feature.decision == Decision::Default)
+                {
+                    changes.insert(member.clone(), true);
+                }
+            }
             for variant in state.variants.iter().filter(|variant| variant.available) {
                 for option in choice_group_options(manifest, &variant.choice_group) {
                     changes.insert(option.id.clone(), option.id == variant.option);

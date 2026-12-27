@@ -388,7 +388,7 @@ export function installScreen(model: InstallScreenModel, actions: InstallScreenA
         readinessDetail.textContent = "This will only take a moment.";
         recipeSummary.textContent = "Checking your choices…";
       },
-    }, model.starting || model.changingProfile === true));
+    }, model.starting || model.changingProfile === true, model.evaluation?.view.controls));
   }
   page.append(recipe);
   if (model.manualDownloadGateVisible && model.manualDownloads.length > 0) {

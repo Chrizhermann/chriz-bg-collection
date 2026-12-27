@@ -92,8 +92,9 @@ fn offers_remote_console_as_an_experimental_advanced_tool_before_buffbot() {
     );
     assert_eq!(
         position("voicepack-garithos-bg2") + 1,
-        position("buffbot-bg2")
+        position("randomiser-bg2")
     );
+    assert_eq!(position("randomiser-bg2") + 1, position("buffbot-bg2"));
 
     let run = &runs[position("eeexremote-bg2")];
     assert_eq!(run.phase, Phase::PostEetEnd);

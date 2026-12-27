@@ -1993,6 +1993,10 @@ class AppController implements AppHandle {
     await this.backend.openProfileFolder(installId);
   }
 
+  async #openCirConfigurator(installId: string): Promise<void> {
+    await this.backend.openCirConfigurator?.(installId);
+  }
+
   async #createDesktopShortcut(installId: string): Promise<void> {
     if (!this.#installations.some((installation) => installation.id === installId && installation.available)) return;
     try {
@@ -2491,6 +2495,9 @@ class AppController implements AppHandle {
         setStartRadar: flavor.features.radar ? (installId, enabled) => this.#radarLaunchPreferences.set(installId, enabled) : undefined,
         openFolder: (installId) => safely(() => this.#openInstallFolder(installId)),
         openProfileFolder: (installId) => safely(() => this.#openProfileFolder(installId)),
+        openCirConfigurator: flavor.features.randomiserConfigurator && this.backend.openCirConfigurator
+          ? (installId) => safely(() => this.#openCirConfigurator(installId))
+          : undefined,
         resume: (installId) => safely(() => this.#resumeManagedInstall(installId)),
         select: (installId) => this.#selectManagedInstallation(installId),
         createShortcut: (installId) => this.#createDesktopShortcut(installId),

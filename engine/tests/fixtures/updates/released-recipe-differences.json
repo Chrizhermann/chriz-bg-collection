@@ -748,5 +748,28 @@
     "subjects": [
       "artifact:chriz-sod-remix-0.6.19"
     ]
+  },
+  {
+    "version": "0.1.25",
+    "from_commit": "b0eccf6",
+    "to_commit": "eab5c0e",
+    "subjects": [
+      "artifact:cir-1.1.2",
+      "feature:feature:chriz-bg-modpack:component-630",
+      "feature:feature:randomiser:component-10200",
+      "feature:feature:randomiser:component-10210",
+      "feature:feature:randomiser:component-10300",
+      "feature:feature:randomiser:component-500",
+      "feature:feature:randomiser:component-510",
+      "feature:feature:randomiser:component-530",
+      "feature:feature:randomiser:component-540",
+      "feature:feature:randomiser:component-560",
+      "feature:feature:randomiser:component-570",
+      "feature:feature:randomiser:component-9000",
+      "feature:feature:randomiser:mandatory-components",
+      "feature:mod:randomiser",
+      "input:feature:randomiser:component-510/chance-percent",
+      "run:randomiser-bg2"
+    ]
   }
 ]

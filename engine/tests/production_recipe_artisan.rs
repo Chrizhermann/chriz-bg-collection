@@ -175,11 +175,11 @@ fn keeps_the_reviewed_split_positions_and_dependency_safe_recommended_route() {
             && iep < crossmod
             && crossmod < early_tweaks
             && early_tweaks < hq
-            && hq < randomiser
-            && randomiser < scs
+            && hq < scs
             && scs < late_tweaks
             && late_tweaks < late_npc
             && late_npc < eet_end
+            && eet_end < randomiser
     );
     for id in [
         "artisanskitpack-main-bg2",

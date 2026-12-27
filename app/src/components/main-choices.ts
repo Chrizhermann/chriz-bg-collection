@@ -1,4 +1,4 @@
-import type { FeatureGroup } from "../contracts";
+import type { FeatureControl, FeatureGroup } from "../contracts";
 import { actionButton, element } from "./app-shell";
 import { featureGroupCheckbox, featureGroupStateText, type FeatureGroupChange } from "./feature-group-card";
 
@@ -24,6 +24,7 @@ export function mainChoicesCard(
   groups: readonly FeatureGroup[],
   actions: MainChoiceActions,
   disabled: boolean,
+  controls?: readonly FeatureControl[],
 ): HTMLElement {
   const card = element("section", "main-choices card");
   card.setAttribute("aria-labelledby", "main-choices-title");
@@ -34,7 +35,7 @@ export function mainChoicesCard(
     const id = mainChoiceControlId(group);
     const row = element("div", `main-choice is-${group.state}`);
     row.dataset.group = group.id;
-    const checkbox = featureGroupCheckbox(group, id, actions.change, actions.requested);
+    const checkbox = featureGroupCheckbox(group, id, actions.change, actions.requested, controls);
     checkbox.disabled = disabled;
     const label = element("label", "main-choice-title", group.title);
     label.htmlFor = id;

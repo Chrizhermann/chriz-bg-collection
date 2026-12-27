@@ -1,4 +1,4 @@
-import type { FeatureGroup, SelectionEvaluation } from "../contracts";
+import type { FeatureControl, FeatureGroup, SelectionEvaluation } from "../contracts";
 import { featureGroupChanges } from "../customization";
 import { element } from "./app-shell";
 
@@ -30,6 +30,7 @@ export function featureGroupCheckbox(
   id: string,
   change: FeatureGroupChange,
   requested?: () => void,
+  controls?: readonly FeatureControl[],
 ): HTMLInputElement {
   const checkbox = element("input");
   checkbox.type = "checkbox";
@@ -50,7 +51,7 @@ export function featureGroupCheckbox(
     checkbox.addEventListener("change", () => {
       checkbox.setAttribute("aria-checked", String(checkbox.checked));
       requested?.();
-      void change(featureGroupChanges(group, checkbox.checked), checkbox.id);
+      void change(featureGroupChanges(group, checkbox.checked, controls), checkbox.id);
     });
   }
   return checkbox;
@@ -71,7 +72,7 @@ export function featureGroupCard(
   card.setAttribute("aria-labelledby", `${id}-label`);
 
   const header = element("div", "feature-group-header");
-  const checkbox = featureGroupCheckbox(group, id, change);
+  const checkbox = featureGroupCheckbox(group, id, change, undefined, evaluation.view.controls);
   const label = element("label", "feature-group-title", group.title);
   label.id = `${id}-label`;
   label.htmlFor = id;

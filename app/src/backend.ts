@@ -123,6 +123,7 @@ export interface Backend {
   removeIngameQol?(installId: string): Promise<IngameQolStatus>;
   openInstallFolder(installId: string): Promise<void>;
   openProfileFolder(installId: string): Promise<void>;
+  openCirConfigurator?(installId: string): Promise<string>;
   createDesktopShortcut(installId: string): Promise<{ readonly path: string }>;
   installRadar(installId: string): Promise<void>;
   getUpdates(): Promise<UpdateSummary>;
@@ -319,6 +320,7 @@ type ManagedInstallationWire = {
   readonly patch_recovery_needed?: boolean;
   readonly recipe_version?: string | null;
   readonly radar_version?: string | null;
+  readonly cir_configurator_available?: boolean;
   readonly consistency?: {
     readonly state: "matches" | "changed" | "unavailable";
     readonly detail: string;
@@ -743,6 +745,7 @@ export class NativeBackend implements Backend {
       completed_at_millis: completedAtMillis,
       recipe_version: recipeVersion,
       radar_version: radarVersion,
+      cir_configurator_available: cirConfiguratorAvailable,
       patch_recovery_needed: patchRecoveryNeeded,
       consistency,
       ...installation
@@ -754,6 +757,7 @@ export class NativeBackend implements Backend {
       completedAtMillis,
       recipeVersion,
       radarVersion,
+      cirConfiguratorAvailable,
       patchRecoveryNeeded,
       consistency: consistency == null ? undefined : {
         state: consistency.state,
@@ -807,6 +811,10 @@ export class NativeBackend implements Backend {
 
   async openProfileFolder(installId: string): Promise<void> {
     await this.#command("open_profile_folder", { installId });
+  }
+
+  openCirConfigurator(installId: string): Promise<string> {
+    return this.#command("open_cir_configurator", { installId });
   }
 
   createDesktopShortcut(installId: string): Promise<{ readonly path: string }> {
@@ -1364,6 +1372,10 @@ export class FixtureBackend implements Backend {
 
   openProfileFolder(_installId: string): Promise<void> {
     return Promise.resolve();
+  }
+
+  openCirConfigurator(_installId: string): Promise<string> {
+    return Promise.resolve("C:\\Games\\Chriz Easy BG\\game\\cir\\cir-configurator.exe");
   }
 
   createDesktopShortcut(_installId: string): Promise<{ readonly path: string }> {

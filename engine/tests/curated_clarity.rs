@@ -101,7 +101,7 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
         // December 19: Modpack alpha.34 adds default 226 Safana: Bard - Abettor of Mask and default 709 Container QoL (EEex).
         // December 21: Chriz Summon Formations v0.1.0 adds default Smart Summon Formations 0 (EEex).
-        495
+        490
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
     // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, 704 installs

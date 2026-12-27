@@ -111,12 +111,3 @@ repository = "Chrizhermann/chriz-spell-revisions-patch"
 id = "item-randomiser"
 name = "Item Randomiser (our fork)"
 repository = "Chrizhermann/chriz-item-randomiser"
-
-# A hold keeps a mod's newest release out of the installers on purpose. It names that
-# release, why, and since when; `installers` lists each installer's pin while they differ.
-# Remove a hold in the pull request that ends it. Only Christopher decides a hold.
-[[holds]]
-mod = "item-randomiser"
-release = "v1.1.2"
-reason = "v1.x is the Campaign Item Randomiser, which replaces Randomiser v8.1.1 only after its integration into the collection and a lab test."
-decided = "2026-12-23"

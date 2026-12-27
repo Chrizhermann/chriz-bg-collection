@@ -860,6 +860,19 @@ pub async fn open_profile_folder(
 }
 
 #[tauri::command]
+pub async fn open_cir_configurator(
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<String, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || bridge.open_cir_configurator(&install_id)).await
+}
+
+#[tauri::command]
 pub async fn create_desktop_shortcut(
     state: State<'_, BridgeState>,
     install_id: String,

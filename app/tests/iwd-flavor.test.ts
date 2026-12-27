@@ -132,7 +132,7 @@ describe("Chriz Easy IWD build flavor", () => {
     expect(flavor.productName).toBe("Chriz Easy IWD");
     expect(flavor.sources).toEqual([{ slot: "bg2", role: "iwdee", label: "Icewind Dale: Enhanced Edition", name: "Icewind Dale: Enhanced Edition", reviewLabel: "Game source" }]);
     expect(sourceSlots).toEqual(["bg2"]);
-    expect(flavor.features).toEqual({ radar: true, installPatches: false, modUpgrades: false, hotpatches: true, manualPauses: true, appUpdates: true, buffBotTip: true, radarTip: true });
+    expect(flavor.features).toEqual({ radar: true, installPatches: false, modUpgrades: false, hotpatches: true, manualPauses: true, appUpdates: true, buffBotTip: true, radarTip: true, randomiserConfigurator: false });
     expect(flavor.modUpdates).toEqual([{ modId: "buffbot", title: "BuffBot" }]);
   });
 
@@ -490,10 +490,11 @@ describe("Chriz Easy IWD build flavor", () => {
     document.body.replaceChildren();
 
     // A returning player: launcher with details, troubleshooting, Updates and removal.
-    const returning = new m.FixtureBackend({ managedInstallations: [installation(), installation({ id: "second", name: "Second run", path: "D:\\Games\\Second run", radarVersion: null })] });
+    const returning = new m.FixtureBackend({ managedInstallations: [installation({ cirConfiguratorAvailable: true }), installation({ id: "second", name: "Second run", path: "D:\\Games\\Second run", radarVersion: null })] });
     vi.spyOn(returning, "getUpdates").mockResolvedValue(updatesWithBgExtras());
     const second = rootElement();
     const launcher = await m.mountApp(second, returning);
+    expect(queryByRole(second, "button", { name: "Configure Item Randomiser" })).toBeNull();
     second.querySelectorAll("details").forEach(details => { details.open = true; });
     snapshot("home", second);
     fireEvent.click(getByRole(second, "button", { name: "Play Chriz Easy IWD" }));
@@ -658,7 +659,7 @@ describe("Baldur's Gate flavor", () => {
         { slot: "bg1", role: "bgee_sod", label: "Baldur's Gate + Siege of Dragonspear", name: "Baldur's Gate", reviewLabel: "BG1 source" },
         { slot: "bg2", role: "bg2ee", label: "Baldur's Gate II", name: "Baldur's Gate II", reviewLabel: "BG2 source" },
       ],
-      features: { radar: true, installPatches: true, modUpgrades: true, hotpatches: false, manualPauses: true, appUpdates: true, buffBotTip: true, radarTip: true },
+      features: { radar: true, installPatches: true, modUpgrades: true, hotpatches: false, manualPauses: true, appUpdates: true, buffBotTip: true, radarTip: true, randomiserConfigurator: true },
       modUpdates: [{ modId: "buffbot", title: "BuffBot" }],
       report: { issuesLabel: "github.com/Chrizhermann/chriz-easy-bg", chatLabel: "ChrizFader's Discord", chatChannel: "#mod-feedback" },
       text: {

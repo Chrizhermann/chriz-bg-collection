@@ -27,14 +27,15 @@ class PercentageBackend extends FixtureBackend {
       throw new Error("Invalid percentage received by test backend");
     }
     const controls: FeatureControl[] = [
+      { id: "mod:spell-rev", title: "Spell Revisions", description: "Rebalance spells.", category: "spells", decision: "default", readiness: "ready", parent: null, selected: true, interactive: true, unavailableReason: null, inputs: [] },
       { id: "mod:randomiser", title: "Item Randomiser", description: "Randomize items.", category: "randomisation", decision: "default", readiness: "ready", parent: null, selected: true, interactive: true, unavailableReason: null, inputs: [] },
       { id: featureId, title: "Chance to leave an item in place", description: "Set the percentage chance.", category: "randomisation", decision: "optional", readiness: "ready", parent: "mod:randomiser", selected, interactive: true, unavailableReason: null,
         inputs: [{ spec: { kind: "integer", id: inputId, min: 0, max: 100, default: 10 }, value, interactive: selected }] },
     ];
     return {
       view: { categories: ["randomisation"], controls },
-      normalizedSelection: { platform: "windows", features: { "mod:randomiser": true, [featureId]: selected }, inputs: { [featureId]: { [inputId]: value } } },
-      findings: [], plan: { phases: [] }, selectedChoiceCount: selected ? 2 : 1,
+      normalizedSelection: { platform: "windows", features: { "mod:spell-rev": true, "mod:randomiser": true, [featureId]: selected }, inputs: { [featureId]: { [inputId]: value } } },
+      findings: [], plan: { phases: [] }, selectedChoiceCount: selected ? 3 : 2,
     };
   }
 }
@@ -51,7 +52,7 @@ async function open() {
 }
 
 function percentage(root: HTMLElement): HTMLInputElement {
-  return getByRole(root, "spinbutton", { name: "Chance to leave an item in place (%)" }) as HTMLInputElement;
+  return getByRole(root, "spinbutton", { name: "Chance percent" }) as HTMLInputElement;
 }
 
 async function setPercentage(opened: Awaited<ReturnType<typeof open>>, value: number) {

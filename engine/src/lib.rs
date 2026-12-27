@@ -1,4 +1,5 @@
 pub mod acquire;
+pub mod cir_setup;
 pub mod cli;
 mod contained;
 pub mod decision;

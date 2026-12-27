@@ -29,7 +29,6 @@ export function commonBundles(evaluation: SelectionEvaluation): CommonBundle[] {
   const existing = new Set(controls.map(c => c.id));
   const bundles: CommonBundle[] = [
     { id: "original-companions", title: "Original companion classes & kits", description: "Use the games’ original classes and mod companions’ author defaults. Keep portraits, voices and spellbook tweaks. Keeping Yeslick’s original class also leaves out the combined Yeslick/Keldorn dispel fix. New installations only; existing saves stay unchanged.", ids: controls.filter(c => originalConversions.has(c.id) || c.id.startsWith("feature:artisanskitpack-npc:component-")).map(c => c.id) },
-    { id: "randomiser", title: "Item Randomiser", description: "Randomizes eligible item locations. Turning this off leaves out the Randomiser and its options, not other item changes.", ids: ["mod:randomiser"] },
     { id: "artisan", title: "Artisan’s Kitpack", description: "Class and kit overhauls, companion kit assignments and related tweaks. Turning this off leaves out all three parts and fixes that need them.", ids: ["mod:artisanskitpack", "mod:artisanskitpack-npc", "mod:artisanskitpack-tweak"] },
     { id: "bardic", title: "Artisan’s Bardic Wonders", description: "Adds bard kits, abilities and spells. Turning this off also leaves out companion kit choices and patches that need it.", ids: existing.has("mod:bardicwonders") ? ["mod:bardicwonders"] : controls.filter(c => c.id.startsWith("feature:bardicwonders:")).map(c => c.id) },
     { id: "spell-revisions", title: "Spell Revisions", description: "Rebalances many existing spells. Turning this off does not remove IWDification’s Icewind Dale spells or other mods’ spell tweaks. Related fixes follow automatically.", ids: ["mod:spell-rev"] },
@@ -137,10 +136,22 @@ export function bulkCategoryChanges(e: SelectionEvaluation, category: string, se
  * restores each variant's choice group to its recipe default. Unavailable members and
  * variants are never forced on and no other feature is touched.
  */
-export function featureGroupChanges(group: FeatureGroup, on: boolean): Record<string, boolean> {
+export function featureGroupChanges(
+  group: FeatureGroup,
+  on: boolean,
+  controls?: readonly FeatureControl[],
+): Record<string, boolean> {
   const changes: Record<string, boolean> = on
     ? Object.fromEntries(group.availableMembers.map(id => [id, true]))
     : Object.fromEntries(group.members.map(id => [id, false]));
+  if (on && controls) {
+    const byId = new Map(controls.map(control => [control.id, control]));
+    for (const memberId of group.members) {
+      if (byId.get(memberId)?.decision === "default") {
+        changes[memberId] = true;
+      }
+    }
+  }
   for (const variant of group.variants ?? []) {
     if (on && !variant.available) continue;
     for (const option of variant.options) {
