@@ -2,6 +2,22 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 28 — SoD Remix `v0.6.19` (Direct Ducal Palace Start, Post-War-Council Korlasz & Native Pre-SoD 3-Choice Skip Menu), `Chriz Easy BG 0.1.27` (`0.1.24`) released
+
+Published from [main at 33144359](https://github.com/Chrizhermann/chriz-bg-collection/commit/331443590db45f9cf6f56cad2536e8fcafe1ef42)
+after [PR #241](https://github.com/Chrizhermann/chriz-bg-collection/pull/241), alongside
+[`Chrizhermann/chriz-sod-rebalance` `v0.6.19`](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/tag/v0.6.19) (`a8b165f`, [PR #43](https://github.com/Chrizhermann/chriz-sod-rebalance/pull/43)).
+Installer release [`Chrizhermann/chriz-easy-bg` `v0.1.27`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.27)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json)),
+distribution `README.md` update
+([`c3f3f25`](https://github.com/Chrizhermann/chriz-easy-bg/commit/c3f3f2576f5b074059107d8923ec429d67a1a18c)),
+and website [PR #159](https://github.com/Chrizhermann/twitch-setup-chriz/pull/159) (`17447be3`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both binary and setup). Chriz Easy IWD does not ship SoD Remix and stays on `0.1.41` (`0.1.49`).
+
+- **`SoD Remix v0.6.19`:** Replaces the `BD0120` Korlasz dungeon detour and repeated XP chimes with a direct silent `BD0103` Ducal Palace start (both BG1 -> SoD and standalone SoD starts; standalone SoA starts intact), moves Korlasz's basement jailbreak (`BD0116`) behind the Ducal War Council (`CSR_COUNCIL_DONE`) with journal guidance so players can recruit companions first, leaves Branwen absent if never freed in BG1 (`198`), and upgrades `910` to an engine-native pre-SoD modal menu (*Play SoD*, *Skip to BG2 (Keep current XP)*, *Skip to BG2 (+250,000 XP)* with optional Challenge Mode purity notice). Verified offline (`598` checks + WeiDU 249 `--parse-check`) and live in `5/5` EET `2.7.3.0` + EEex `v1.3.1` + LeUI-SoD quiet-lab scenarios.
+- **Chriz Easy BG 0.1.27** bundles collection **0.1.24** (`495 default components across 73 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.27_x64-setup.exe` (`7,367,915` bytes, SHA-256 `86ec426f22a75cf2c027a271423398f182f5eed9387cee50978e64c38bdf721d`), `latest.json` (`1,090` bytes, SHA-256 `11dd7af615016e40d11af73b600484273154e7fac888c14ab98dda415825c15c`).
+  See [package acceptance](package-acceptance-0.1.27-2026-12-28.md) and [release notes](release-notes-0.1.27.md).
+
 ## December 28 — 15-Switch Live Challenge Mode Menu, Wave-1 EEex Gameplay/QoL Toggles & Kitpack Fixes (`BG Rebalance v0.8.20`, `Modpack v0.2.0-alpha.37`, `IWD Party Dialog v0.2.0`, `Artisan's Kitpack chriz.9`), `Chriz Easy BG 0.1.26` (`0.1.23`) & `Chriz Easy IWD 0.1.41` (`0.1.49`) released
 
 Published from [main at 98acce01](https://github.com/Chrizhermann/chriz-bg-collection/commit/98acce01ce566d01082994e42f3fa593c0aed863)
