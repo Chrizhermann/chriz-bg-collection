@@ -1,0 +1,107 @@
+name: Standalone Challenge Mode Pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version (without leading v)"
+        required: true
+        default: "0.1.0"
+      rebalance_ref:
+        description: "Branch/tag/SHA of Chrizhermann/chriz-bg-rebalance"
+        required: false
+        default: "main"
+      modpack_ref:
+        description: "Branch/tag/SHA of Chrizhermann/chriz-bg-modpack"
+        required: false
+        default: "main"
+      publish:
+        description: "Publish release to Chrizhermann/chriz-challenge-mode"
+        required: false
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "challenge-mode-v*"
+
+jobs:
+  build-and-verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout chriz-bg-collection
+        uses: actions/checkout@v4
+        with:
+          path: collection
+
+      - name: Checkout chriz-bg-rebalance
+        uses: actions/checkout@v4
+        with:
+          repository: Chrizhermann/chriz-bg-rebalance
+          ref: ${{ inputs.rebalance_ref || 'main' }}
+          path: rebalance
+
+      - name: Checkout chriz-bg-modpack
+        uses: actions/checkout@v4
+        with:
+          repository: Chrizhermann/chriz-bg-modpack
+          ref: ${{ inputs.modpack_ref || 'main' }}
+          path: modpack
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.ref }}" -like "refs/tags/challenge-mode-v*") {
+            $v = "${{ github.ref_name }}" -replace "^challenge-mode-v", ""
+          } else {
+            $v = "${{ inputs.version || '0.1.0' }}" -replace "^v", ""
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build standalone package
+        shell: pwsh
+        run: |
+          python collection/tools/build_standalone_challenge_mode.py `
+            --rebalance-dir rebalance `
+            --modpack-dir modpack `
+            --out-dir dist/standalone `
+            --version "${{ steps.ver.outputs.version }}"
+
+      - name: Test standalone package
+        shell: pwsh
+        env:
+          CCM_REBALANCE_DIR: ${{ github.workspace }}/rebalance
+          CCM_MODPACK_DIR: ${{ github.workspace }}/modpack
+        run: python -m unittest discover -s collection/tools/tests -p "test_standalone_challenge_mode.py" -v
+
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: chriz-challenge-mode-v${{ steps.ver.outputs.version }}
+          path: |
+            dist/standalone/chriz-challenge-mode-v${{ steps.ver.outputs.version }}.zip
+            dist/standalone/chriz-challenge-mode-v${{ steps.ver.outputs.version }}.zip.sha256
+            dist/standalone/README.md
+
+      - name: Publish GitHub Release to Chrizhermann/chriz-challenge-mode
+        if: ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/challenge-mode-v')) || inputs.publish == true }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.CHALLENGE_MODE_RELEASE_TOKEN }}
+        run: |
+          if (-not $env:GH_TOKEN) {
+            throw "Missing secret CHALLENGE_MODE_RELEASE_TOKEN for publishing to Chrizhermann/chriz-challenge-mode."
+          }
+          $tag = "v${{ steps.ver.outputs.version }}"
+          $zip = "dist/standalone/chriz-challenge-mode-$tag.zip"
+          $sha = "$zip.sha256"
+          $notes = "dist/standalone/README.md"
+          gh release create $tag $zip $sha `
+            --repo Chrizhermann/chriz-challenge-mode `
+            --title "Chriz Challenge Mode $tag" `
+            --notes-file $notes
