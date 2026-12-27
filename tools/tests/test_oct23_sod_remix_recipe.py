@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]
 MOD_ID = "chriz-sod-remix"
 ARTIFACT_ID = "chriz-sod-remix-0.6.15"
 PREVIOUS_ARTIFACT_ID = "chriz-sod-remix-0.6.13"
-# The December 9 intake replaces v0.6.17 with v0.6.18, which keeps every component and the order.
-SUCCESSOR_ARTIFACT_ID = "chriz-sod-remix-0.6.18"
+# The December 28 intake replaces v0.6.18 with v0.6.19, which keeps every component and the order.
+SUCCESSOR_ARTIFACT_ID = "chriz-sod-remix-0.6.19"
 SOD_RUN = "chriz-sod-remix-bg2"
 SOD = "feature:chriz-sod-remix:component-{}"
 BUNDLE = "feature:chriz-sod-remix:mandatory-components"

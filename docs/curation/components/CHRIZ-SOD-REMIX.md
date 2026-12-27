@@ -1,7 +1,7 @@
 # CHRIZ-SOD-REMIX — components
 
-Pinned public release **v0.6.18** from `Chrizhermann/chriz-sod-rebalance` (published
-2026-12-09). This catalog has 46 current or historical entries; the recommended EET
+Pinned public release **v0.6.19** from `Chrizhermann/chriz-sod-rebalance` (published
+2026-12-28). This catalog has 46 current or historical entries; the recommended EET
 setup installs 41 components: the 40-row mandatory bundle plus Imoen choice `292`.
 Rows `177`, `198` and `285` arrived with v0.6.13 (October 13 intake, see
 [next batch intake](../../plans/2026-10-13-next-batch-intake.md)) and are mandatory
@@ -19,6 +19,12 @@ Bridgefort Wardstone/Spellstone dialogue (`BDPFAUG`/`BDTROLL2`/`KHALIJ`), and lo
 `BD2000` exits and resting during the Boareskyr Bridge demolition assault with an active
 quest journal entry and guaranteed timer-expiry Game Over; components, order and defaults
 stay the same.
+v0.6.19 replaces the Korlasz dungeon bounce with a direct `BD0103` Ducal Palace start
+(silent lump-sum XP, zero dungeon detour, clean standalone SoD and SoA starts), moves the
+Korlasz cellar jailbreak behind the Ducal War Council (`BD0102`) with explicit journal
+guidance and optional companion recruitment, and replaces the palace bedroom skip dialog
+with an engine-native pre-SoD modal menu (`910`, offering Play SoD, Skip to BG2 keeping
+XP, or Skip to BG2 with +250,000 XP); components, order and defaults stay the same.
 Existing-save repairs `176` and `291` and alternative `901` stay out of the recipe. The [September 16 candidate](../../alpha16-candidate-2026-09-16.md)
 approved normal components `115`, `135`, `256`, `265`, and `266` in the mandatory bundle,
 with `257` optional and unchecked. Component `901` remains the unselected alternative
@@ -61,6 +67,18 @@ The Dev marks below retain their historical scope and do not certify the new add
 
 ## Source/version and follow-up checks
 
+- The pinned `v0.6.19` release (2026-12-28, tag commit `a8b165f`; evidence in
+  `manifest/evidence/release-intake-20261228-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
+  49 native declarations, component order, and Chris's Recommended selections unchanged from
+  `v0.6.18`. Components `140`/`145`/`150`/`170`/`175`/`177`/`180`/`198` land directly in
+  `BD0103` without the `BD0120` bounce or repeated XP chimes, schedule the Korlasz cellar
+  jailbreak (`BD0116`) after the Ducal War Council (`CSR_COUNCIL_DONE`) so players can
+  recruit companions first, and let Branwen remain absent if never freed in BG1 (`198`);
+  component `910` presents an engine-native pre-SoD modal menu (`CSR_SKIP_MENU`) with
+  three choices (*Play Siege of Dragonspear*, *Skip to BG2 (Keep current XP)*, and
+  *Skip to BG2 (+250,000 XP)*, including an optional Challenge Mode purity notice). Source
+  owner verification covers 598 offline checks, WeiDU 249 `--parse-check`, and 5/5 live
+  EET `2.7.3.0` + EEex `v1.3.1` + LeUI-SoD quiet-lab scenarios.
 - The pinned `v0.6.18` release (2026-12-09, tag commit `b74828e`; evidence in
   `manifest/evidence/release-intake-20261209-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
   49 native declarations, component order, and Chris's Recommended selections unchanged from

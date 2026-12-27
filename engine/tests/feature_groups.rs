@@ -568,9 +568,13 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Pinned on December 28: BG Rebalance v0.8.20, Chriz BG Modpack v0.2.0-alpha.37, and
     // Artisan's Kitpack chriz.9 (unchanged components and defaults); restoring v0.8.19, alpha.36,
     // and chriz.8 reproduces `rebalance_0819_digests`.
+    // Pinned on December 28: SoD Remix v0.6.19 (direct BD0103 start, post-War-Council Korlasz,
+    // native pre-SoD Skip modal; unchanged components and defaults); restoring v0.6.18 reproduces
+    // `dec28_live_options_digests`.
     for (
         dir,
         current_digests,
+        dec28_live_options_digests,
         rebalance_0819_digests,
         summon_formations_digests,
         modpack710_digests,
@@ -608,6 +612,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
+                "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
+                "f5599cfe33f2ffe0aca3a64de1e8b6302d3355bc27ccc8b8915b42852cb45b38",
+            ],
             [
                 "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
                 "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
@@ -782,6 +791,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
+                "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
+                "bf26150e7ac75b9c78f8134fec9551f948328e7aebfd4cd08ec88ec89ebc0864",
+            ],
             [
                 "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
                 "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
@@ -962,6 +976,19 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing SoD Remix v0.6.19 -> v0.6.18 must reproduce `dec28_live_options_digests`.
+        {
+            let sod_remix = manifest.mods.get_mut("chriz-sod-remix").unwrap();
+            assert_eq!(sod_remix.artifact_id, "chriz-sod-remix-0.6.19");
+            sod_remix.artifact_id = "chriz-sod-remix-0.6.18".to_owned();
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                dec28_live_options_digests,
+                "{dir} without SoD Remix v0.6.19"
+            );
+        }
 
         // Undoing December 28 pins (BG Rebalance v0.8.20 -> v0.8.19, Modpack alpha.37 -> alpha.36,
         // Artisan's Kitpack chriz.9 -> chriz.8) must reproduce `rebalance_0819_digests`.

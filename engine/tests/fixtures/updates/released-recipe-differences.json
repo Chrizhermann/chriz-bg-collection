@@ -740,5 +740,13 @@
       "artifact:chriz-bg-modpack-0.2.0-alpha.37",
       "artifact:chriz-bg-rebalance-0.8.20"
     ]
+  },
+  {
+    "version": "0.1.24",
+    "from_commit": "0de2a79",
+    "to_commit": "pending",
+    "subjects": [
+      "artifact:chriz-sod-remix-0.6.19"
+    ]
   }
 ]

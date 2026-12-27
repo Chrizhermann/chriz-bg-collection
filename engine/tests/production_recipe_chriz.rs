@@ -11,7 +11,9 @@ use bg_engine::Manifest;
 /// The October 23 intake (v0.6.15) adds the Imoen in Shadows of Amn choice after 910;
 /// Recommended installs its default 292. v0.6.17 (November 8 intake) writes every component's
 /// decided result regardless of existing game data; v0.6.18 (December 9 intake) adds carried
-/// companion continuity fixes and the Boareskyr Bridge lockdown/Game Over fix with identical order.
+/// companion continuity fixes and the Boareskyr Bridge lockdown/Game Over fix; v0.6.19
+/// (December 28 intake) adds the direct BD0103 opening, post-War-Council Korlasz, and native
+/// pre-SoD Skip menu with identical order.
 const SOD_REMIX_COMPONENTS: &[u32] = &[
     100, 110, 115, 120, 130, 135, 140, 150, 145, 160, 170, 180, 175, 177, 185, 190, 195, 210, 197,
     198, 187, 200, 215, 220, 225, 245, 230, 240, 250, 255, 256, 260, 265, 266, 270, 280, 285, 290,
@@ -68,25 +70,25 @@ fn freezes_the_reviewed_sod_remix_release() {
     let manifest = recipe();
     assert_eq!(
         manifest.mods["chriz-sod-remix"].artifact_id,
-        "chriz-sod-remix-0.6.18"
+        "chriz-sod-remix-0.6.19"
     );
-    let artifact = &manifest.artifacts["chriz-sod-remix-0.6.18"];
-    assert_eq!(artifact.version, "0.6.18");
+    let artifact = &manifest.artifacts["chriz-sod-remix-0.6.19"];
+    assert_eq!(artifact.version, "0.6.19");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.18/chriz-sod-remix-v0.6.18.zip"
+        "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.19/chriz-sod-remix-v0.6.19.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.6.18");
+    assert_eq!(artifact.source.reference, "v0.6.19");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-sod-remix-v0.6.18.zip")
+        Some("chriz-sod-remix-v0.6.19.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(3_096_463));
+    assert_eq!(artifact.source.expected_length, Some(3_119_081));
     assert_eq!(
         artifact.source.sha256,
-        "e97639ba2540a8bd82b64a15366eb0a266d5c933f55468507ddb46e81c3b8e22"
+        "6de6a34b679842769c060bffce008366318f2de325b2921f4c7f7ed4838043be"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
