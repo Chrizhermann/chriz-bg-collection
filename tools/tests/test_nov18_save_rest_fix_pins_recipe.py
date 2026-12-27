@@ -136,7 +136,7 @@ class Nov18SaveRestFixPinsTests(unittest.TestCase):
                     mod = load(descriptor)
                     artifact = load(ROOT / profile / f"artifacts/{artifact_id}.toml")
                     expected_mod_artifact = (
-                        "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+                        "artisans-kitpack-4.81a-dev.85928f9-chriz.9"
                         if artifact_id == ARTISAN
                         else artifact_id
                     )

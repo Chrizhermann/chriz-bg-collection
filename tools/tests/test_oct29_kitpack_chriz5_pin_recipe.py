@@ -38,7 +38,7 @@ SHA256 = "b5527feef6d641a61f90c8faddaa98d1b81cff43a0141cd4748d9c099a5412a6"
 LENGTH = 89_698_447
 TAG_COMMIT = "10a4a2987c8a2898534022d1ce138ac5fd395ca4"
 # The November 2, November 18, and November 29 intakes move all three installers to chriz.6, chriz.7, and chriz.8.
-SUCCESSOR = "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+SUCCESSOR = "artisans-kitpack-4.81a-dev.85928f9-chriz.9"
 SUCCESSOR_TAG = "v4.81a-dev.85928f9-chriz.8"
 COLLECTION_010_TAG = "v4.81a-dev.85928f9-chriz.6"
 # Mod id, its TP2 and the catalog that lists its components.

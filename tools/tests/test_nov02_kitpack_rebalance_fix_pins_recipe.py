@@ -45,7 +45,7 @@ PINS = {
         "length": 89_856_136,
         "sha256": "9644f01cdeeebf56912723e53267e91feb4404fb5c8d7305e0b112189095777e",
         # November 18 moves to chriz.7; November 29 moves to chriz.8.
-        "successor": "artisans-kitpack-4.81a-dev.85928f9-chriz.8",
+        "successor": "artisans-kitpack-4.81a-dev.85928f9-chriz.9",
     },
     "rebalance": {
         "mods": ("chriz-bg-rebalance",),
@@ -60,7 +60,7 @@ PINS = {
         "sha256": "da03fe9e2a36f5af155311197e68d6f82ead270426015363fa161ad56e8ea6f2",
         # November 18 moves to v0.8.12 (Round Clock); November 29 moves to v0.8.13 (102);
         # November 30 moves to v0.8.14 (303); December 4 moves to v0.8.15 (Wave 1).
-        "successor": "chriz-bg-rebalance-0.8.19",
+        "successor": "chriz-bg-rebalance-0.8.20",
     },
 }
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"

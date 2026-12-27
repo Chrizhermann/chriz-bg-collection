@@ -321,7 +321,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 9: alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
             # December 10: alpha.31 upgrades component 701 HUD and wide GUIERR6 caught modal.
             # December 10: alpha.32 adds default EEex 706 Default UI Search Bars (conflicts with custom UIs).
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.36")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.37")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -832,25 +832,25 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertLess(order.index("cdtweaks-spell-save-penalties-bg2"), order.index("spell-rev-npc-spellbooks-bg2"))
             self.assertEqual(preset["selections"]["feature:evandra:component-1"], "on")
             bg_mod = tomllib.loads((output / "mods/chriz-bg-rebalance.toml").read_text(encoding="utf-8"))
-            # Challenge Mode Wave 1 arrives in v0.8.15; v0.8.16 removes idle scans; v0.8.17 adds 304 and rebalances AROW06 in 371; v0.8.18 adds optional Challenge Mode member 372; v0.8.19 fixes Wand Rebalance (225) double-cast and ability bugs. Earlier BG artifacts remain as pin history.
-            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.19")
+            # Challenge Mode Wave 1 arrives in v0.8.15; v0.8.16 removes idle scans; v0.8.17 adds 304 and rebalances AROW06 in 371; v0.8.18 adds optional Challenge Mode member 372; v0.8.19 fixes Wand Rebalance (225) double-cast and ability bugs; v0.8.20 expands Challenge Mode (370) to 15 live switches and adds Wave-1 live EEex toggles for 310/360/361. Earlier BG artifacts remain as pin history.
+            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.20")
             bg_artifact = tomllib.loads(
-                (output / "artifacts/chriz-bg-rebalance-0.8.19.toml").read_text(encoding="utf-8")
+                (output / "artifacts/chriz-bg-rebalance-0.8.20.toml").read_text(encoding="utf-8")
             )
-            for previous in ("0.8.18", "0.8.17", "0.8.16", "0.8.15", "0.8.14", "0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
+            for previous in ("0.8.19", "0.8.18", "0.8.17", "0.8.16", "0.8.15", "0.8.14", "0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
                 self.assertTrue((output / f"artifacts/chriz-bg-rebalance-{previous}.toml").exists())
             self.assertTrue((output / "artifacts/chriz-bg-rebalance-0.8.8.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.3.1.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.4.0.toml").exists())
-            self.assertEqual(bg_artifact["version"], "0.8.19")
-            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.19")
-            self.assertEqual(bg_artifact["source"]["expected_length"], 1899385)
+            self.assertEqual(bg_artifact["version"], "0.8.20")
+            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.20")
+            self.assertEqual(bg_artifact["source"]["expected_length"], 1909157)
             self.assertEqual(
                 bg_artifact["source"]["sha256"],
-                "4b3b294f21aae5fa46d3ba5f4932943eb8d4719d8674d99083f6dd79f672249d",
+                "f21ad32f208bd588798610f5d795b369839ff7fa52f6479600206fd33e300b2b",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.22")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.23")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

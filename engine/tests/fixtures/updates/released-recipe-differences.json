@@ -730,5 +730,15 @@
     "subjects": [
       "artifact:chriz-bg-rebalance-0.8.19"
     ]
+  },
+  {
+    "version": "0.1.23",
+    "from_commit": "d4fdf87",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:artisans-kitpack-4.81a-dev.85928f9-chriz.9",
+      "artifact:chriz-bg-modpack-0.2.0-alpha.37",
+      "artifact:chriz-bg-rebalance-0.8.20"
+    ]
   }
 ]

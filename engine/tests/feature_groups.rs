@@ -565,9 +565,13 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // removing Chriz Summon Formations reproduces `modpack710_digests`.
     // Pinned on December 23: BG Rebalance v0.8.19 (Wand Rebalance 225 fixes, unchanged components);
     // restoring v0.8.18 reproduces `summon_formations_digests`.
+    // Pinned on December 28: BG Rebalance v0.8.20, Chriz BG Modpack v0.2.0-alpha.37, and
+    // Artisan's Kitpack chriz.9 (unchanged components and defaults); restoring v0.8.19, alpha.36,
+    // and chriz.8 reproduces `rebalance_0819_digests`.
     for (
         dir,
         current_digests,
+        rebalance_0819_digests,
         summon_formations_digests,
         modpack710_digests,
         alpha36_digests,
@@ -604,6 +608,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     ) in [
         (
             "../manifest",
+            [
+                "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
+                "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
+                "8d5ecd5dcbdc0d59c1834fd8f26ca45d8411791f94fb4a989a76bc8c614e38f8",
+            ],
             [
                 "cdb5140f57f9d2ea5fd1d552379c4fbcee587058e2a10ecb93cbc6134afd4fa8",
                 "a2ade51a7d01e6cfbbce649c11179a1110b17104efc41150fd7419cf3612fa14",
@@ -773,6 +782,11 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         ),
         (
             "../recipes/curated-full-current",
+            [
+                "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
+                "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
+                "586d6564fee1859472ca5a7a2fbdda5e8544c1c9dbb97623947f124ae9d0c7a0",
+            ],
             [
                 "9a4f6167329c83b789eb449553a600f32d0117047ba564bdfbb0fc79d30aff0d",
                 "347c73b1dc8dc8ca14be37bd907fb8abbe8d9ddc5af567ff3080d062e2f408c9",
@@ -948,6 +962,35 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             current_digests,
             "{dir}"
         );
+
+        // Undoing December 28 pins (BG Rebalance v0.8.20 -> v0.8.19, Modpack alpha.37 -> alpha.36,
+        // Artisan's Kitpack chriz.9 -> chriz.8) must reproduce `rebalance_0819_digests`.
+        {
+            let rebalance = manifest.mods.get_mut("chriz-bg-rebalance").unwrap();
+            assert_eq!(rebalance.artifact_id, "chriz-bg-rebalance-0.8.20");
+            rebalance.artifact_id = "chriz-bg-rebalance-0.8.19".to_owned();
+            let modpack = manifest.mods.get_mut("chriz-bg-modpack").unwrap();
+            assert_eq!(modpack.artifact_id, "chriz-bg-modpack-0.2.0-alpha.37");
+            modpack.artifact_id = "chriz-bg-modpack-0.2.0-alpha.36".to_owned();
+            for artisan_mod in [
+                "artisanskitpack",
+                "artisanskitpack-npc",
+                "artisanskitpack-tweak",
+            ] {
+                let entry = manifest.mods.get_mut(artisan_mod).unwrap();
+                assert_eq!(
+                    entry.artifact_id,
+                    "artisans-kitpack-4.81a-dev.85928f9-chriz.9"
+                );
+                entry.artifact_id = "artisans-kitpack-4.81a-dev.85928f9-chriz.8".to_owned();
+            }
+            let evaluation = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
+            assert_eq!(
+                recommended_digests(&manifest, &evaluation),
+                rebalance_0819_digests,
+                "{dir} without December 28 live options & Kitpack chriz.9 bundle"
+            );
+        }
 
         // Undoing BG Rebalance v0.8.19 -> v0.8.18 must reproduce `summon_formations_digests`.
         {

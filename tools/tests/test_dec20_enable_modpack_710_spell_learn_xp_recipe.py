@@ -21,6 +21,7 @@ PIN_COMMIT = "ec58aedaa62dacb0f4b59f63cc226f92e64547ba"
 
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.36"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.37"
 FEATURE_710 = "feature:chriz-bg-modpack:component-710"
 DIGEST_IWD_0146 = "88aaaa75051f50f843e37511495f014d3bcc896f12ca7e8f38e77ccdf8175f7e"
 
@@ -43,7 +44,7 @@ class Dec20EnableModpack710SpellLearnXpTests(unittest.TestCase):
     def test_bg_profiles_expose_710_as_optional_challenge_mode_member(self) -> None:
         for directory in (ROOT / "manifest", ROOT / "recipes/curated-full-current", self.generated):
             mod = _load(directory / "mods" / f"{MOD}.toml")
-            self.assertEqual(mod["artifact_id"], PIN, str(directory))
+            self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR), str(directory))
             self.assertIn(710, [c["id"] for c in mod["components"]], str(directory))
 
             col = _load(directory / "collection.toml")
@@ -66,12 +67,12 @@ class Dec20EnableModpack710SpellLearnXpTests(unittest.TestCase):
 
     def test_iwd_release_0146_exposes_710_optional_and_pins_digest(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.46", "0.1.47", "0.1.48"))
+        self.assertIn(rel["version"], ("0.1.46", "0.1.47", "0.1.48", "0.1.49"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.46/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.46", "0.1.45"))
 
         mod = _load(ROOT / IWD_PROFILE / "mods" / f"{MOD}.toml")
-        self.assertEqual(mod["artifact_id"], PIN)
+        self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
         self.assertIn(710, [c["id"] for c in mod["components"]])
 
         col = _load(ROOT / IWD_PROFILE / "collection.toml")
@@ -101,9 +102,17 @@ class Dec20EnableModpack710SpellLearnXpTests(unittest.TestCase):
         ):
             acc = _load(ROOT / rel)
             ev = next(e for e in acc["evidence"] if e["subject_id"] == run_id and e["kind"] == "static-test")
-            self.assertEqual(ev["test_artifact"], "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py", rel)
-            self.assertEqual(ev["commit"], PIN_COMMIT, rel)
-            self.assertEqual(ev["date"], "2026-12-20")
+            self.assertIn(
+                ev["test_artifact"],
+                (
+                    "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
+                    "tools/tests/test_dec28_live_options_bundle_recipe.py",
+                ),
+                rel,
+            )
+            if ev["test_artifact"] == "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py":
+                self.assertEqual(ev["commit"], PIN_COMMIT, rel)
+                self.assertEqual(ev["date"], "2026-12-20")
 
 
 if __name__ == "__main__":

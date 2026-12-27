@@ -70,7 +70,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
     def test_all_profiles_pin_alpha34_and_wire_safana_abettor_226(self) -> None:
         for directory in (ROOT / "manifest", ROOT / "recipes/curated-full-current", self.generated, ROOT / IWD_PROFILE):
             mod = _load(directory / "mods" / f"{MOD}.toml")
-            self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.36"), str(directory))
+            self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.37"), str(directory))
             if mod["artifact_id"] == PIN or directory != ROOT / IWD_PROFILE:
                 art = _load(directory / "artifacts" / f"{PIN}.toml")
                 self.assertEqual(art["source"]["expected_length"], LENGTH)
@@ -111,7 +111,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48"))
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}
