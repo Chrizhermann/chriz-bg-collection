@@ -22,7 +22,7 @@ from tools.curated_full_recipe import build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = ""
+PIN_COMMIT = "0de2a792cc59b88bba4ffffefe26025fff3a1cbf"
 
 DIGEST_IWD_0149 = "a6ae9fe13bf9cf4310e824a0ac11b2f8a74e89e92c64fa5347d7bc3a7aeabc92"
 
