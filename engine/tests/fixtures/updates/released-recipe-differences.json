@@ -752,7 +752,7 @@
   {
     "version": "0.1.25",
     "from_commit": "b0eccf6",
-    "to_commit": "3314435",
+    "to_commit": "eab5c0e",
     "subjects": [
       "artifact:cir-1.1.2",
       "feature:feature:chriz-bg-modpack:component-630",
