@@ -2,6 +2,33 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 28 — 15-Switch Live Challenge Mode Menu, Wave-1 EEex Gameplay/QoL Toggles & Kitpack Fixes (`BG Rebalance v0.8.20`, `Modpack v0.2.0-alpha.37`, `IWD Party Dialog v0.2.0`, `Artisan's Kitpack chriz.9`), `Chriz Easy BG 0.1.26` (`0.1.23`) & `Chriz Easy IWD 0.1.41` (`0.1.49`) released
+
+Published from [main at 98acce01](https://github.com/Chrizhermann/chriz-bg-collection/commit/98acce01ce566d01082994e42f3fa593c0aed863)
+after [PR #238](https://github.com/Chrizhermann/chriz-bg-collection/pull/238), alongside
+[`Chrizhermann/chriz-bg-rebalance` `v0.8.20`](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.20) (`803e5f5`, PR #36),
+[`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.37`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.37) (`724f0f8`, PR #47),
+[`Chrizhermann/chriz-iwd-party-dialog` `v0.2.0`](https://github.com/Chrizhermann/chriz-iwd-party-dialog/releases/tag/v0.2.0) (`239fb7d`, PR #1),
+and [`Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch` `v4.81a-dev.85928f9-chriz.9`](https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/tag/v4.81a-dev.85928f9-chriz.9) (`f2b1ded`, PR #23 & #24).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.26`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.26)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.41`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.41)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`1162e3d`](https://github.com/Chrizhermann/chriz-easy-bg/commit/1162e3d1bafd7050bd8bc7d9cde471ade18e7cd3) and
+[`ced6bc0`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/ced6bc0a7989a34d564bee3b053d73e6479eb5bb)),
+and website [PR #158](https://github.com/Chrizhermann/twitch-setup-chriz/pull/158) (`f8519ce5`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both binaries and setups).
+
+- **15-Switch Live Challenge Mode Menu & Wave-1 EEex Toggles (`BG Rebalance v0.8.20` + `Modpack v0.2.0-alpha.37`):** Expands **Options -> EEex Options -> Challenge Mode** to 15 live switches (adding Chapter XP Caps & Bank `650/652`, Once-per-Spell Scribing XP `710`, Store Vigilance & Fence Lock `701`, Block Quick Loot in Combat `696`, and Party Physical DR Cap `310`), adds the bilingual EN / DE purity confirmation modal (`CBRCHM_TAINT_CONFIRM`), wires live 2-way companion sync, and ships standalone live toggles for *Party Physical DR Cap* (`310`, pause-safe), *True Time Stop/Haste/Slow Clocks* (`360`), and *Personal Round Clock* (`361`, single-column **Chriz QoL** tab). Verified offline (`1,040` Rebalance / `517` Modpack tests) and live in quiet lab (`BG2:EE 2.7.3.0 + EEex v1.3.1`).
+- **Live EEex Toggle for Party-Wide Dialogue Checks (`Chriz IWD Party Dialog v0.2.0`):** Adds an in-game **Chriz QoL** toggle (EN / DE, persisted in `Baldur.lua`, taking effect on next dialogue) stacked cleanly alongside *Personal Round Clock* (`361`) and *Summon Formations* (`v0.1.0`) with zero horizontal clipping. Verified offline (`163/163`) and live in quiet lab (`IWD:EE 2.7.3.0 + EEex v1.3.1`).
+- **Artisan's Kitpack (`v4.81a-dev.85928f9-chriz.9`):** Fixes *Eldritch Knight* clone/image spellcasting in armour and restores the *Arcane Trickster* sorcerer backstab multiplier (`8004`, x2/x3/x4 regardless of install order). Verified offline (`159 passed`).
+- **Chriz Easy BG 0.1.26** bundles collection **0.1.23** (`495 default components across 73 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.26_x64-setup.exe` (`7,366,356` bytes, SHA-256 `373acbe2e570bf7e296e8c0647496402a34666329f7ecaf8690551cbcc03171f`), `latest.json` (`1,246` bytes, SHA-256 `d042d2a05ba682272ff97ab0023f76fdf3bf336786962add48cafdc80cb6b799`).
+  See [package acceptance](package-acceptance-0.1.26-2026-12-28.md) and [release notes](release-notes-0.1.26.md).
+- **Chriz Easy IWD 0.1.41** bundles collection **0.1.49** (`iwd-0.1.49` hotpatch base `a6ae9fe13bf9cf4310e824a0ac11b2f8a74e89e92c64fa5347d7bc3a7aeabc92`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.41_x64-setup.exe` (`7,269,245` bytes, SHA-256 `360ab2757cc27c5ad75d626ba8b3a9c722761c3b5240a211febf52857aa5d5a9`), `latest.json` (`1,170` bytes, SHA-256 `108a7c53c16c97805f9a4bb345e1bcf7a03495e15ecd65c7ee064c48abfb119b`).
+  See [package acceptance](package-acceptance-iwd-0.1.41-2026-12-28.md) and [release notes](release-notes-iwd-0.1.41.md).
+
 ## December 23 — Wand Rebalance (`225`) Double-Cast & Ability Fixes (`BG Rebalance v0.8.19`) + `Smart Summon Formations v0.1.0`, `Chriz Easy BG 0.1.25` (`0.1.22`) & `Chriz Easy IWD 0.1.40` (`0.1.48`) released
 
 Published from [main at e3e889e5](https://github.com/Chrizhermann/chriz-bg-collection/commit/e3e889e5)
