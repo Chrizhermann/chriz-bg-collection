@@ -1525,7 +1525,17 @@ fn release_0_1_16_supersedes_0_1_15_with_rebalance_0_8_17() {
         bg_engine::cli::recipe_release_version(&curated)
             .unwrap()
             .as_deref(),
-        Some("0.1.16" | "0.1.17" | "0.1.18" | "0.1.19" | "0.1.20" | "0.1.21" | "0.1.22" | "0.1.23" | "0.1.24")
+        Some(
+            "0.1.16"
+                | "0.1.17"
+                | "0.1.18"
+                | "0.1.19"
+                | "0.1.20"
+                | "0.1.21"
+                | "0.1.22"
+                | "0.1.23"
+                | "0.1.24"
+        )
     ));
     assert_eq!(ledger.supersedes.as_deref(), Some("0.1.15"));
     assert_eq!(ledger.minimum_app_version, "0.1.2");
