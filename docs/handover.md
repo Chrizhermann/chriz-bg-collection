@@ -2,6 +2,23 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 28 — Chriz Item Randomiser `v1.1.2` (Package 1 Integration, Auto-Setup & Launcher Button), `Chriz Easy BG 0.1.28` (`0.1.25`) released
+
+Published from [main at 50eb6e2e](https://github.com/Chrizhermann/chriz-bg-collection/commit/50eb6e2eff3920baed3fe1f86980d886c0f71b88)
+after [PR #239](https://github.com/Chrizhermann/chriz-bg-collection/pull/239) (`eab5c0e4` + `796e190b`), alongside
+[`Chrizhermann/chriz-item-randomiser` `v1.1.2`](https://github.com/Chrizhermann/chriz-item-randomiser/releases/tag/v1.1.2).
+Installer release [`Chrizhermann/chriz-easy-bg` `v0.1.28`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.28)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json)),
+distribution `README.md` update
+([`adf1f91`](https://github.com/Chrizhermann/chriz-easy-bg/commit/adf1f91188f53a137218846a7734ae90f2c56e10)),
+and website [PR #160](https://github.com/Chrizhermann/twitch-setup-chriz/pull/160) (`7e6113c7`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on both binary and setup). Chriz Easy IWD does not ship Item Randomiser and stays on `0.1.41` (`0.1.49`).
+
+- **`Chriz Item Randomiser v1.1.2` (Package 1):** Replaces legacy Item Randomiser `v8.1.1` with `cir/cir.tp2` (`[0, 9000, 10200, 10210]` default under recommended SCS `8040`; `10300` available when `8040` is off), runs headless `cir_setup` automatically at install completion (disabling cursed-item disguises when Modpack `630` is selected), adds the **Configure Item Randomiser** launcher button (`cir\cir-configurator.exe`), and clears the `item-randomiser` hold (`17/17` own mods newest). Reviewed and re-reviewed by Codex Astra 6.3 (`max`); verified offline (`600/600` Python, full Rust/IWD/frontend CI) and live in Quiet Lab (`38.12s` apply, `0` orphans, seeds `615618902` vs. `587735464`, `0.0` audio peak, `0x00000000` exits).
+- **Next work:** Packages 2 & 3 from [`docs/plans/2026-12-28-run-modes-randomiser-and-certificates.md`](plans/2026-12-28-run-modes-randomiser-and-certificates.md) (in-game New Game run modes — *Chriz Challenge* vs. *Adventurer's Run*, *Uncharted* vs. *Classic*, *Custom Run* — and positive run certificates / Honestman guardrails).
+- **Chriz Easy BG 0.1.28** bundles collection **0.1.25** (supersedes `0.1.24`, `490 default components across 73 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.28_x64-setup.exe` (`7,377,865` bytes, SHA-256 `c7941cf5708dabf4acfd9c3981e806851ced348529fe9a453bb755c7915cb54f`), `latest.json` (`1,240` bytes, SHA-256 `95193ebd12151a4d00f448320d18ed88c922a5607a0d194daf821630796fb113`).
+  See [package acceptance](package-acceptance-0.1.28-2026-12-28.md) and [release notes](release-notes-0.1.28.md).
+
 ## December 28 — SoD Remix `v0.6.19` (Direct Ducal Palace Start, Post-War-Council Korlasz & Native Pre-SoD 3-Choice Skip Menu), `Chriz Easy BG 0.1.27` (`0.1.24`) released
 
 Published from [main at 33144359](https://github.com/Chrizhermann/chriz-bg-collection/commit/331443590db45f9cf6f56cad2536e8fcafe1ef42)
