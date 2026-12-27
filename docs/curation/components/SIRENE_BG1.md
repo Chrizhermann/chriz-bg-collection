@@ -62,7 +62,7 @@ candidate. It ran on a hidden desktop through the quiet lab runner. The EEex rem
 console started dialogues, moved the party between areas and set the plot variables
 listed below; everything else ran natively.
 
-The current collection pin is SoD Remix v0.6.18 (unchanged component selection and order
+The current collection pin is SoD Remix v0.6.19 (unchanged component selection and order
 since v0.6.17). Its source verification did not repeat this combined Sirene lab, and its
 changed other-mod resource variants remain untested.
 

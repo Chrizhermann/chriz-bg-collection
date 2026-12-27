@@ -92,6 +92,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - **Wand Rebalance (`225`) double-cast & ability fixes** (BG Rebalance v0.8.19; Default in Chriz Easy BG `0.1.25` / `0.1.22`; synchronized pin in Chriz Easy IWD `0.1.40` / `0.1.48` with unchanged IWD components). Clears stale ITM ability projectiles (`+0x2A` -> `1` None) across all 16 `op146`/`op148` combat wands so wands no longer fire their old instant projectile before casting their timed spell, zeroes delivery wrapper power/resist for clean *Spell Deflection* and *Spell Turning* handling, fixes *Wand of Frost* (`WAND06`) cone targeting and damage, resolves *Monster Summoning I–IV* dynamically via `SPELL.IDS`, fixes *Lesser Wand of Paralyzation* humanoid targeting, wraps bespoke direct-effect wands (`WAND18`, `IRENBRCH`, `IRENPRCE`, `BDWAND01`, `OHNWAND1`) into real timed spells, and restores helper spell visuals and icons while preserving fixed per-wand caster levels (CL 5–9).
 - **Live Challenge Mode menu (15 switches), Wave-1 EEex toggles & Modpack companion sync** (BG Rebalance v0.8.20, Chriz BG Modpack v0.2.0-alpha.37, Chriz IWD Party Dialog v0.2.0; Chriz Easy BG `0.1.26` / `0.1.23` and Chriz Easy IWD `0.1.41` / `0.1.49`, unchanged components and defaults). Expands `Options -> EEex Options -> Challenge Mode` (`370`) to 15 live switches with a bilingual purity confirmation modal (`CBRCHM_TAINT_CONFIRM`) and live companion sync across `310` Party Physical DR Cap, `650`/`652` Campaign XP Caps, `696` No Quick Loot During Combat, `701` Store Vigilance, and `710` Once-per-Spell Scribing XP; adds Wave-1 live EEex toggles for `310` Physical DR Cap (pause-safe immediate restore/re-cap in `Gameplay`), `360` True Time Stop (`Gameplay`), `361` Personal Round Clock (`Chriz QoL`, BG & IWD), and Chriz IWD Party Dialog (`Chriz QoL`, IWD); and packs `Chriz QoL` and `Gameplay` vertically into a clean single column with zero horizontal clipping.
 - **Artisan's Kitpack: Eldritch Knight clone spellcasting in armour & Arcane Trickster sorcerer backstab multiplier** (The Artisan's Kitpack fork `v4.81a-dev.85928f9-chriz.9`, Chriz Easy BG `0.1.26` / `0.1.23`, unchanged components and defaults). Preserves *Eldritch Knight* armoured spellcasting cleanly on *Simulacrum* / *Project Image* clones and restores the intended sorcerer-multiclass backstab multiplier for *Arcane Trickster* (`8004`).
+- **SoD Remix: direct Ducal Palace opening, post-War-Council Korlasz & native pre-SoD Skip menu** (SoD Remix v0.6.19, Chriz Easy BG `0.1.27` / `0.1.24`, unchanged components and defaults). Replaces the old Korlasz dungeon bounce and repeated XP chimes with a direct silent `BD0103` Ducal Palace start across both BG1->SoD transitions and standalone SoD starts (while keeping standalone SoA starts intact), moves the Korlasz cellar jailbreak behind the Ducal War Council (`BD0102`) with explicit journal guidance so players can recruit companions before fighting her, respects Branwen's BG1 petrification state (`198`), and replaces the bedroom skip dialog (`910`) with an engine-native pre-SoD modal menu offering *Play SoD*, *Skip to BG2 (Keep current XP)*, or *Skip to BG2 (+250,000 XP)*.
 
 ### Mod versions
 
@@ -103,7 +104,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz IWD Party Dialog v0.2.0 (was v0.1.0; adds live `Options -> EEex Options -> Chriz QoL` toggle with clean single-column layout), Chriz Easy IWD.
 - Chriz BG Modpack v0.2.0-alpha.37 (was v0.2.0-alpha.36; wires live `CBRCHM` Challenge Mode menu sync into `650`/`652` Campaign XP Caps, `696` No Quick Loot During Combat, `701` Store Vigilance, and `710` Once-per-Spell Scribing XP while keeping components, order, and defaults unchanged), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.49`.
-- SoD Remix v0.6.18 (was v0.6.17; carried companion continuity fixes, Bridgefort Wardstone/Spellstone fixes, Boareskyr Bridge exit/rest lockdown and assault journal entry, and guaranteed collapse timer `GameOver`), both Chriz Easy BG recipes (unchanged components, order and defaults).
+- SoD Remix v0.6.19 (was v0.6.18; direct `BD0103` Ducal Palace start with silent lump-sum XP, post-War-Council Korlasz cellar jailbreak, BG1-consistent Branwen state, and engine-native 3-choice pre-SoD Skip modal menu `910`), both Chriz Easy BG recipes (unchanged components, order and defaults).
 
 ### Notes for the release integrator
 
@@ -379,6 +380,14 @@ These changes apply to new installations; existing games and saves are unchanged
   audio is unchanged. Fourteen generated packs are 1.0.2, Ajantis is 2.0.1, Viconia BG1/BG2
   are 1.0.1 and Garithos is 1.1.1. Their intake record separates fresh-download/artifact-verify
   and owner fixture evidence from a combined collection install or gameplay acceptance.
+- **SoD Remix v0.6.19** (pinned 2026-12-28 in both Chriz Easy BG recipes, tag commit `a8b165f`;
+  `manifest/evidence/release-intake-20261228-chriz-sod-remix-chriz-easy-bg.toml`) keeps all 49
+  native declarations, component order and Recommended selections unchanged from `v0.6.18`.
+  Replaces the `BD0120` dungeon detour with a direct `BD0103` palace opening and silent lump-sum
+  XP, gates the Korlasz cellar jailbreak (`BD0116`) behind the Ducal War Council (`CSR_COUNCIL_DONE`),
+  preserves Branwen's BG1 petrification state (`198`), and upgrades `910` to an engine-native
+  pre-SoD 3-choice modal menu (verified in 598 offline checks and 5/5 live EET `2.7.3.0` + EEex
+  `v1.3.1` + LeUI-SoD quiet-lab scenarios).
 - **SoD Remix v0.6.18** (pinned 2026-12-09 in both Chriz Easy BG recipes, tag commit `b74828e`;
   `manifest/evidence/release-intake-20261209-chriz-sod-remix-chriz-easy-bg.toml`) keeps all 49
   native declarations, component order and Recommended selections unchanged from `v0.6.17`.

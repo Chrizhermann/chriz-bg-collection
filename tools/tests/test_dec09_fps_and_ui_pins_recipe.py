@@ -168,7 +168,7 @@ class Dec09FpsAndUiPinsTests(unittest.TestCase):
 
     def test_bg_0_1_12_and_iwd_0_1_37_ledgers_and_hotpatch_base(self) -> None:
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23"))
+        self.assertIn(bg_release["version"], ("0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.12/ledger.toml")
         self.assertEqual((bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]), ("chriz-bg-collection", "0.1.12", "0.1.11"))
         self.assertEqual(

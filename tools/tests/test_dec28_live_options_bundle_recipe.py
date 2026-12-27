@@ -239,15 +239,15 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.49"]["content_sha256"], DIGEST_IWD_0149)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.23")
+        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
             ("chriz-bg-collection", "0.1.23", "0.1.22"),
         )
-        self.assertEqual(
+        self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.26",
+            ("0.1.26", "0.1.27"),
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
