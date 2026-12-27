@@ -1,5 +1,5 @@
 id = "chriz-iwd-party-dialog"
-artifact_id = "chriz-iwd-party-dialog-0.1.0"
+artifact_id = "chriz-iwd-party-dialog-0.2.0"
 name = "Chriz IWD Party Dialog"
 tp2 = "chriz-iwd-party-dialog/setup-chriz-iwd-party-dialog.tp2"
 language = 0

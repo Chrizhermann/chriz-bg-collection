@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = "manifest/evidence/release-intake-20261117-chriz-iwd-party-dialog-chriz-easy-iwd.toml"
 MOD = "chriz-iwd-party-dialog"
 PIN = "chriz-iwd-party-dialog-0.1.0"
+SUCCESSOR = "chriz-iwd-party-dialog-0.2.0"
 TAG = "v0.1.0"
 FILENAME = "chriz-iwd-party-dialog-v0.1.0.zip"
 SHA256 = "d801101ca396b88b39995185bf4d784777a8f24a23bdb7e4746cda08a3bbe8e2"
@@ -58,19 +59,20 @@ class Nov17ChrizIwdPartyDialogIntakeTests(unittest.TestCase):
 
     def test_iwd_recipe_freezes_the_new_artifact_and_default_run(self) -> None:
         mod = load(self.recipe / f"mods/{MOD}.toml")
-        artifact = load(self.recipe / f"artifacts/{PIN}.toml")
-        self.assertEqual(mod["artifact_id"], PIN)
+        self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR))
         self.assertEqual(mod["tp2"], "chriz-iwd-party-dialog/setup-chriz-iwd-party-dialog.tp2")
-        self.assertEqual(artifact["version"], TAG.removeprefix("v"))
-        self.assertEqual(artifact["source"]["reference"], TAG)
-        self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
-        self.assertEqual(artifact["archive"]["publish_roots"], ["chriz-iwd-party-dialog"])
-        for key, evidence_key in (
-            ("url", "immutable_source_url"),
-            ("expected_length", "actual_length"),
-            ("sha256", "actual_sha256"),
-        ):
-            self.assertEqual(artifact["source"][key], self.record[evidence_key], key)
+        if mod["artifact_id"] == PIN:
+            artifact = load(self.recipe / f"artifacts/{PIN}.toml")
+            self.assertEqual(artifact["version"], TAG.removeprefix("v"))
+            self.assertEqual(artifact["source"]["reference"], TAG)
+            self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
+            self.assertEqual(artifact["archive"]["publish_roots"], ["chriz-iwd-party-dialog"])
+            for key, evidence_key in (
+                ("url", "immutable_source_url"),
+                ("expected_length", "actual_length"),
+                ("sha256", "actual_sha256"),
+            ):
+                self.assertEqual(artifact["source"][key], self.record[evidence_key], key)
 
         collection = load(self.recipe / "collection.toml")
         runs = collection["runs"]
@@ -107,7 +109,7 @@ class Nov17ChrizIwdPartyDialogIntakeTests(unittest.TestCase):
         worksheet = (ROOT / "docs/curation/iwdee/WORKSHEET.md").read_text(encoding="utf-8")
         self.assertIn("Chriz IWD Party Dialog 0.1.0", worksheet)
         inventory = (ROOT / "docs/curation/iwdee/INVENTORY.md").read_text(encoding="utf-8")
-        self.assertIn(PIN, inventory)
+        self.assertTrue(any(p in inventory for p in (PIN, SUCCESSOR)))
 
         iwd_catalog = load(ROOT / "hotpatches/iwd/catalog.toml")
         self.assertIn("chriz_iwd_party_dialog.log", iwd_catalog["runtime_files"])
@@ -116,7 +118,9 @@ class Nov17ChrizIwdPartyDialogIntakeTests(unittest.TestCase):
         record = next(
             row for row in acceptance["evidence"] if row["subject_id"] == "chriz-iwd-party-dialog-main"
         )
-        self.assertEqual(record["commit"], "583bf937288674b95bc25815c54674a33a97c42b")
+        self.assertEqual(record["status"], "accepted")
+        if record["test_artifact"] == "engine/tests/production_recipe_iwd.rs":
+            self.assertEqual(record["commit"], "583bf937288674b95bc25815c54674a33a97c42b")
 
         iwd_ledger = load(self.recipe / "releases/v0.1.14/ledger.toml")
         self.assertEqual(iwd_ledger["supersedes"], "0.1.13")

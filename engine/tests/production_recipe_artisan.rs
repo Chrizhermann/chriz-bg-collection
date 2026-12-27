@@ -24,9 +24,11 @@ use bg_engine::Manifest;
 // rest. The three installers retain the same components and declaration order.
 // chriz.8 (November 29 intake) fixes Berserker Enrage's self-replacing immunity marker
 // C0BER#I1.SPL so C0BER#H2 re-applies cleanly across consecutive rages.
-const ARTIFACT_ID: &str = "artisans-kitpack-4.81a-dev.85928f9-chriz.8";
-const ARTIFACT_SHA256: &str = "e588ecf83afa92b49426038140a995ff1d593e82714cd7e34ff6b5b78df43a14";
-const RELEASE_TAG: &str = "v4.81a-dev.85928f9-chriz.8";
+// chriz.9 (December 28 intake) fixes Eldritch Knight clone spellcasting in armour and
+// restores Arcane Trickster's sorcerer multiclass backstab multiplier (8004).
+const ARTIFACT_ID: &str = "artisans-kitpack-4.81a-dev.85928f9-chriz.9";
+const ARTIFACT_SHA256: &str = "0760892ea6b61db0df48ed44c814c27ba591257d1ff628d6c9dc0633944f1a52";
+const RELEASE_TAG: &str = "v4.81a-dev.85928f9-chriz.9";
 
 // The main TP2's declaration order (issue 77): 10001 before 10002, and 1100 right after
 // 10004. WeiDU installs a batch in this order whatever order the run requests, and the
@@ -76,7 +78,7 @@ fn freezes_the_upstream_based_release_identity_for_all_three_installers() {
             "https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/download/{RELEASE_TAG}/ArtisansKitpack-Chriz-Balance-Patch-{RELEASE_TAG}.zip"
         )
     );
-    assert_eq!(artifact.source.expected_length, Some(89_794_591));
+    assert_eq!(artifact.source.expected_length, Some(89_808_679));
     assert_eq!(artifact.source.sha256, ARTIFACT_SHA256);
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(

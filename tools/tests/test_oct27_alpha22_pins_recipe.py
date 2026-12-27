@@ -42,7 +42,7 @@ TAG_COMMIT = "afa3316cdcf0d9dd8c0678c5e578b2621a3373ee"
 # The October 29 Kitpack intake replaces chriz.4 with chriz.5 for all three installers; its
 # tweak TP2 declares 7205 between 7203 and 8204 (checked against its own record). The
 # November 2 and November 18 intakes move to chriz.6 and chriz.7 without changing components.
-KITPACK_SUCCESSOR = "artisans-kitpack-4.81a-dev.85928f9-chriz.8"
+KITPACK_SUCCESSOR = "artisans-kitpack-4.81a-dev.85928f9-chriz.9"
 KITPACK_SUCCESSOR_TAG = "v4.81a-dev.85928f9-chriz.8"
 KITPACK_LATER = {"artisanskitpack-tweak": {7205}}
 KITPACK_LATER_ROWS = {"ARTISANSKITPACK_TWEAK": {7205}}
@@ -281,7 +281,7 @@ REBALANCE_COMMIT = "43b8811abe04ad71575c89d5589866919801bdff"
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371);
 # December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304;
 # December 15 (v0.8.18) adds Challenge Mode combat exit locks & dungeon pursuit 372.
-REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.19"
+REBALANCE_SUCCESSOR = "chriz-bg-rebalance-0.8.20"
 REBALANCE_LATER = {102, 221, 225, 226, 227, 228, 229, 303, 304, 410, 411, 361, 370, 371, 372}
 CLOCKS_TITLE = "True Time Stop – fair Haste & Slow"
 REBALANCE_RUN = "chriz-bg-rebalance-bg2"

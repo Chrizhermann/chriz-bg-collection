@@ -1,0 +1,19 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.23"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-28T00:00:00Z"
+minimum_app_version = "0.1.2"
+supersedes = "0.1.22"
+
+[[changes]]
+id = "dec28-live-options-challenge-menu-and-kitpack"
+title = "Live Challenge Mode menu (15 switches), Wave-1 EEex toggles, Modpack companion sync & Kitpack fixes"
+summary = "Pins BG Rebalance v0.8.20, Chriz BG Modpack v0.2.0-alpha.37, and Artisan's Kitpack (Chriz fork) v4.81a-dev.85928f9-chriz.9 (no component or selection changes). Expands Options -> EEex Options -> Challenge Mode to 15 live switches with a bilingual purity confirmation modal and live companion sync across Store Vigilance (701), Combat Quick Loot (696), Once-per-Spell Scribing XP (710), Campaign XP Caps (650/652), and Party Physical DR Cap (310); adds Wave-1 live EEex toggles for Physical DR Cap (310, pause-safe instant restore/re-cap), True Time Stop (360), and Personal Round Clock (361, compact single-column Chriz QoL tab); and fixes Eldritch Knight clone casting in armour plus Arcane Trickster sorcerer backstab multiplier (8004)."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:artisans-kitpack-4.81a-dev.85928f9-chriz.9",
+  "artifact:chriz-bg-modpack-0.2.0-alpha.37",
+  "artifact:chriz-bg-rebalance-0.8.20",
+]

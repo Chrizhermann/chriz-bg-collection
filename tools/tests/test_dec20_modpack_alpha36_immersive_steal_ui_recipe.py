@@ -25,6 +25,7 @@ PIN_COMMIT = "39482300b1b2295df4679b477768a9850b94040c"
 EVIDENCE = "manifest/evidence/release-intake-20261220-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.36"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.37"
 TAG = "v0.2.0-alpha.36"
 SOURCE_COMMIT = "6dcc985686285efd4f2ced738adebd4f6d3fdcc9"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.36.zip"
@@ -72,10 +73,11 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
     def test_all_profiles_pin_alpha36_and_keep_708_710_excluded(self) -> None:
         for directory in (ROOT / "manifest", ROOT / "recipes/curated-full-current", self.generated, ROOT / IWD_PROFILE):
             mod = _load(directory / "mods" / f"{MOD}.toml")
-            self.assertEqual(mod["artifact_id"], PIN, str(directory))
-            art = _load(directory / "artifacts" / f"{PIN}.toml")
-            self.assertEqual(art["source"]["expected_length"], LENGTH)
-            self.assertEqual(art["source"]["sha256"], SHA256)
+            self.assertIn(mod["artifact_id"], (PIN, SUCCESSOR), str(directory))
+            if directory != ROOT / IWD_PROFILE or mod["artifact_id"] == PIN:
+                art = _load(directory / "artifacts" / f"{PIN}.toml")
+                self.assertEqual(art["source"]["expected_length"], LENGTH)
+                self.assertEqual(art["source"]["sha256"], SHA256)
 
         for curated_dir in (ROOT / "recipes/curated-full-current", self.generated):
             curated = _load(curated_dir / "collection.toml")
@@ -87,7 +89,7 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48"))
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}
@@ -113,6 +115,7 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
                 (
                     "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
                     "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
+                    "tools/tests/test_dec28_live_options_bundle_recipe.py",
                 ),
                 rel,
             )

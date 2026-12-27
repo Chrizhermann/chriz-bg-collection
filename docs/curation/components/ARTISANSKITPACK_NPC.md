@@ -2,15 +2,16 @@
 
 Refreshed for the selected Artisan fork release **chriz-v1.3.1**
 (`ac718614991e34b4f720807bec5edc96266c6c5e`). Both Chriz Easy BG recipes pin
-**v4.81a-dev.85928f9-chriz.8** (tag commit `84d915f`, 2026-11-29), replacing
+**v4.81a-dev.85928f9-chriz.9** (tag commit `f2b1ded`, 2026-12-28), replacing
+**v4.81a-dev.85928f9-chriz.8** (tag commit `84d915f`, 2026-11-29) and
 **v4.81a-dev.85928f9-chriz.7** (tag commit `b806532`, 2026-11-18). The NPC TP2 declares the same 18 components in the same order as chriz.1 (the sorcerer, kit and
 class weapon fixes are in the main installer's libraries, see
 [ARTISANSKITPACK](ARTISANSKITPACK.md)). Besides its version, chriz.4's NPC TP2 only ends
 the two components that add kits, Rashemi Berserker Minsc `2001` and Red Wizard Edwin
 `5102`, with the pass that gives every class and kit ability table "apply `C0PR#CL`" at
 every level. In chriz.7 the NPC TP2 advances its version and the library used by `5102`
-refreshes the canonical `C0INAREL.PRO` when WeiDU has already registered it; in chriz.8 only VERSION updates. The NPC
-selection and native order carry forward. [chriz.8 release](https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/tag/v4.81a-dev.85928f9-chriz.8)
+refreshes the canonical `C0INAREL.PRO` when WeiDU has already registered it; in chriz.8–chriz.9 only VERSION updates. The NPC
+selection and native order carry forward. [chriz.9 release](https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/tag/v4.81a-dev.85928f9-chriz.9)
 18 entries, 6 reference-installed. ✓ = installed in the reference. Subgroup = choose one.
 
 ## UI/dependency notes

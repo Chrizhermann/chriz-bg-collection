@@ -1,15 +1,15 @@
-id = "chriz-iwd-party-dialog-0.1.0"
+id = "chriz-iwd-party-dialog-0.2.0"
 name = "Chriz IWD Party Dialog"
-version = "0.1.0"
+version = "0.2.0"
 acquisition = "fetch-only"
 
 [source]
 kind = "github-release"
-url = "https://github.com/Chrizhermann/chriz-iwd-party-dialog/releases/download/v0.1.0/chriz-iwd-party-dialog-v0.1.0.zip"
-reference = "v0.1.0"
-expected_filename = "chriz-iwd-party-dialog-v0.1.0.zip"
-expected_length = 1282596
-sha256 = "d801101ca396b88b39995185bf4d784777a8f24a23bdb7e4746cda08a3bbe8e2"
+url = "https://github.com/Chrizhermann/chriz-iwd-party-dialog/releases/download/v0.2.0/chriz-iwd-party-dialog-v0.2.0.zip"
+reference = "v0.2.0"
+expected_filename = "chriz-iwd-party-dialog-v0.2.0.zip"
+expected_length = 1286148
+sha256 = "3598c295383567ab8d01622bc36ec1559a1ad1dfbfcb9effabe1b4bff23b4c0e"
 redirect_hosts = ["release-assets.githubusercontent.com"]
 
 [archive]
@@ -28,5 +28,5 @@ max_compression_ratio = 100
 [provenance]
 homepage = "https://github.com/Chrizhermann/chriz-iwd-party-dialog"
 license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
-url = "https://github.com/Chrizhermann/chriz-iwd-party-dialog/releases/tag/v0.1.0"
-reviewed_on = "2026-11-17"
+url = "https://github.com/Chrizhermann/chriz-iwd-party-dialog/releases/tag/v0.2.0"
+reviewed_on = "2026-12-28"

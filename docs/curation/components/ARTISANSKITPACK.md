@@ -2,12 +2,13 @@
 
 Listed at reference version **6.0**; refreshed for the selected fork release
 **chriz-v1.3.1** (`ac718614991e34b4f720807bec5edc96266c6c5e`). Both Chriz Easy BG
-recipes pin **v4.81a-dev.85928f9-chriz.8** (tag commit `84d915f`, 2026-11-29), replacing
+recipes pin **v4.81a-dev.85928f9-chriz.9** (tag commit `f2b1ded`, 2026-12-28), replacing
+**v4.81a-dev.85928f9-chriz.8** (tag commit `84d915f`, 2026-11-29),
 **v4.81a-dev.85928f9-chriz.7** (tag commit `b806532`, 2026-11-18) and
 **v4.81a-dev.85928f9-chriz.6** (tag commit `d70d213`, pinned 2026-11-02), which replaced
 chriz.5 (tag commit `10a4a29`, pinned 2026-10-29). The main TP2 declares the same 59 components
-in the same order. Changes since chriz.1 follow; chriz.8 fixes Berserker Enrage's self-replacing immunity marker (`C0BER#I1.SPL`) so `C0BER#H2` re-applies cleanly across consecutive rages. The first three apply when EEex weapon
-usability is installed. [chriz.8 release](https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/tag/v4.81a-dev.85928f9-chriz.8)
+in the same order. Changes since chriz.1 follow; chriz.9 fixes Eldritch Knight image spellcasting in armour (PR #22) and Arcane Trickster sorcerer backstab multiplier (`8004`, PR #23, restoring x2/x3/x4 progression in either install order); chriz.8 fixes Berserker Enrage's self-replacing immunity marker (`C0BER#I1.SPL`) so `C0BER#H2` re-applies cleanly across consecutive rages. The first three apply when EEex weapon
+usability is installed. [chriz.9 release](https://github.com/Chrizhermann/The-Artisan-s-Kitpack-Chriz-Balance-Patch/releases/tag/v4.81a-dev.85928f9-chriz.9)
 
 - chriz.2: every sorcerer kit, the Dragon Disciple included, can equip daggers,
   quarterstaves, darts and slings without proficiency pips again, like mages. Since
