@@ -103,7 +103,7 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # November 27: alpha.19 adds default BG1 early-party XP boost 695.
         # November 27: alpha.21 adds optional Challenge Mode 696 and defaults 697, 698;
         # alpha.22 adds optional mutually exclusive unpaused inventory 699 and 700 (both off).
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.37")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.38")
         artifact = tomllib.loads((self.output / "artifacts/chriz-bg-modpack-0.2.0-alpha.36.toml").read_text())
         self.assertEqual(artifact["source"]["reference"], "v0.2.0-alpha.36")
         self.assertEqual(artifact["source"]["expected_length"], 10328371)
@@ -170,13 +170,13 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 12: BG Rebalance v0.8.17 adds default 304 after 303.
         # December 19: Modpack alpha.34 adds default 226 and 709.
         # December 21: Chriz Summon Formations v0.1.0 adds default component 0 in its own run.
-        self.assertEqual(len(without_controls), 489)
-        self.assertEqual(len(selected), 490)
-        self.assertNotIn(("chriz-bg-modpack-bg2", 680), selected)
-        self.assertNotIn(("chriz-bg-modpack-bg2", 696), selected)
+        self.assertEqual(len(without_controls), 500)
+        self.assertEqual(len(selected), 501)
+        self.assertIn(("chriz-bg-modpack-bg2", 680), selected)
+        self.assertIn(("chriz-bg-modpack-bg2", 696), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 699), selected)
         self.assertNotIn(("chriz-bg-modpack-bg2", 700), selected)
-        self.assertEqual(len({run for run, _ in selected}), 73)
+        self.assertEqual(len({run for run, _ in selected}), 75)
         self.assertIn(("cdtweaks-bg2", 3354), selected)
         controls_ledger = tomllib.loads((self.output / "releases/v0.1.0-alpha.17/ledger.toml").read_text())
         controls_change = next(change for change in controls_ledger["changes"]
@@ -225,8 +225,8 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         selected = self.selected()
         for component in (115, 135, 256, 265, 266):
             self.assertIn(("chriz-sod-remix-bg2", component), selected)
-        self.assertNotIn(("chriz-sod-remix-bg2", 257), selected)
-        self.assertIn(("chriz-sod-remix-bg2", 257), self.selected({"feature:chriz-sod-remix:component-257": "on"}))
+        self.assertIn(("chriz-sod-remix-bg2", 257), selected)
+        self.assertNotIn(("chriz-sod-remix-bg2", 257), self.selected({"feature:chriz-sod-remix:component-257": "off"}))
         self.assertFalse(any(run == "chriz-sod-remix-bg2" for run, _ in self.selected({"mod:chriz-sod-remix": "off"})))
         self.assertFalse({176, 235, 291, 901} & set(self.runs["chriz-sod-remix-bg2"]["components"]))
         self.assertLess(self.runs["chriz-sod-remix-bg2"]["components"].index(256), self.runs["chriz-sod-remix-bg2"]["components"].index(257))
@@ -243,10 +243,10 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         opted_out = self.selected({wing_buffet: "off"})
         self.assertEqual(selected - opted_out, {(run_id, 111)})
         self.assertEqual(opted_out - selected, set())
-        self.assertEqual(self.features[lethal_melee]["decision"], "optional")
-        self.assertEqual(self.preset.get(lethal_melee, "off"), "off")
-        self.assertNotIn((run_id, 110), selected)
-        self.assertIn((run_id, 110), self.selected({lethal_melee: "on"}))
+        self.assertEqual(self.features[lethal_melee]["decision"], "default")
+        self.assertEqual(self.preset.get(lethal_melee), "on")
+        self.assertIn((run_id, 110), selected)
+        self.assertNotIn((run_id, 110), self.selected({lethal_melee: "off"}))
         self.assertEqual(self.features[wing_buffet]["requires"], ["feature:stratagems:mandatory-components"])
         self.assertIn("feature:stratagems:mandatory-components", self.features[lethal_melee]["requires"])
         self.assertNotIn((run_id, 111), self.selected({"mod:stratagems": "off"}))
@@ -259,19 +259,19 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         feature_id = "feature:chriz-bg-rebalance:component-301"
         run_id = "chriz-bg-rebalance-bg2"
         feature = self.features[feature_id]
-        self.assertEqual(feature["decision"], "optional")
+        self.assertEqual(feature["decision"], "default")
         self.assertEqual(feature["readiness"], "ready")
         self.assertEqual(feature["parent"], "mod:chriz-bg-rebalance")
         self.assertEqual(feature.get("requires", []), [])
         self.assertEqual(feature.get("requires_any", []), [])
         self.assertEqual(feature["components"], [{"run_id": run_id, "component": 301}])
-        self.assertEqual(self.preset[feature_id], "off")
+        self.assertEqual(self.preset[feature_id], "on")
 
         baseline = self.selected()
-        self.assertNotIn((run_id, 301), baseline)
-        opted_in = self.selected({feature_id: "on"})
-        self.assertEqual(opted_in - baseline, {(run_id, 301)})
-        self.assertEqual(baseline - opted_in, set())
+        self.assertIn((run_id, 301), baseline)
+        opted_out = self.selected({feature_id: "off"})
+        self.assertEqual(baseline - opted_out, {(run_id, 301)})
+        self.assertEqual(opted_out - baseline, set())
         # October 27: Tweaks 2292 is no longer selected by default.
         # October 28: Rebalance 360 is selected by default.
         # October 29: so are Artisan tweak 1010000, Sirene NPC for BG:EE 0, 3 and 6,
@@ -295,12 +295,12 @@ class ExpandedReleaseRecipeTests(unittest.TestCase):
         # December 12: BG Rebalance v0.8.17 default 304 is selected by default.
         # December 19: Modpack alpha.34 adds default 226 and 709.
         # December 21: Chriz Summon Formations v0.1.0 adds default component 0.
-        self.assertEqual(len(baseline), 490)
-        self.assertEqual(self.selected({feature_id: "off"}), baseline)
+        self.assertEqual(len(baseline), 501)
+        self.assertEqual(self.selected({feature_id: "on"}), baseline)
         baeloth = "feature:chriz-bg-modpack:component-235"
-        self.assertEqual(self.features[baeloth]["decision"], "optional")
-        self.assertEqual(self.preset.get(baeloth, "off"), "off")
-        self.assertNotIn(("chriz-bg-modpack-baeloth-bg2", 235), baseline)
+        self.assertEqual(self.features[baeloth]["decision"], "default")
+        self.assertEqual(self.preset.get(baeloth), "on")
+        self.assertIn(("chriz-bg-modpack-baeloth-bg2", 235), baseline)
         for component in (111, 130, 200, 210, 211, 220, 302, 310, 320):
             self.assertIn((run_id, component), baseline)
         parent_off = self.selected({"mod:chriz-bg-rebalance": "off"})

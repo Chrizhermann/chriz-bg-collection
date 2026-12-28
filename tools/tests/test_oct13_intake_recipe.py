@@ -172,17 +172,18 @@ class Oct13IntakeTests(unittest.TestCase):
             features = {f["id"]: f for f in collection["features"]}
             self.assertEqual(features[cap]["title"], "Campaign XP caps with banked XP (experimental)")
             self.assertEqual(features[soa]["title"], "Also cap Shadows of Amn at 2,950,000 XP (experimental)")
-            for feature_id in (cap, soa):
-                self.assertEqual((features[feature_id]["category"], features[feature_id]["decision"], features[feature_id]["readiness"]), ("rules", "optional", "experimental"))
-                self.assertNotEqual(preset.get(feature_id, "off"), "on")
+            self.assertEqual((features[cap]["category"], features[cap]["decision"], features[cap]["readiness"]), ("rules", "default", "experimental"))
+            self.assertEqual(preset.get(cap), "on")
+            self.assertEqual((features[soa]["category"], features[soa]["decision"], features[soa]["readiness"]), ("rules", "optional", "experimental"))
+            self.assertNotEqual(preset.get(soa, "off"), "on")
             self.assertEqual(features[cap]["requires"], [EEEX])
             self.assertEqual(features[soa]["requires"], [cap])
             baseline = self._selected(collection, preset)
-            self.assertFalse({(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 651)} & baseline)
-            self.assertEqual(self._selected(collection, preset, **{cap: "on"}) - baseline, {(CAMPAIGN_RUN, 650)})
-            self.assertEqual(self._selected(collection, preset, **{soa: "on"}), baseline)
-            self.assertEqual(self._selected(collection, preset, **{cap: "on", soa: "on"}) - baseline, {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 651)})
-            self.assertEqual(self._selected(collection, preset, **{cap: "on", soa: "on", "mod:eeex": "off"}) & {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 651)}, set())
+            self.assertIn((CAMPAIGN_RUN, 650), baseline)
+            self.assertNotIn((CAMPAIGN_RUN, 651), baseline)
+            self.assertEqual(baseline - self._selected(collection, preset, **{cap: "off"}), {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 652)})
+            self.assertEqual(self._selected(collection, preset, **{cap: "off", soa: "on"}) - self._selected(collection, preset, **{cap: "off"}), set())
+            self.assertEqual(self._selected(collection, preset, **{soa: "on", "mod:eeex": "off"}) & {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 651)}, set())
 
     def test_degrodel_choice_is_a_default_quest_change(self):
         for _, _, collection, preset in self._each_profile():
@@ -212,10 +213,10 @@ class Oct13IntakeTests(unittest.TestCase):
             bridge = features["feature:chriz-sod-remix:component-257"]
             self.assertEqual(
                 bridge["description"],
-                "Add the implemented harder sequencer behaviour to the revised SoD bridge encounter on Insane. "
-                "Optional and unchecked; the normal revised bridge is already included.",
+                "Adds the Insane bridge sequencers to the revised SoD bridge encounter; "
+                "dormant-safe and live-toggleable under EEex (CBRCHM) by run mode.",
             )
-            self.assertEqual(bridge["decision"], "optional")
+            self.assertEqual(bridge["decision"], "default")
             group = next(g for g in collection["feature_groups"] if g["id"] == "challenge-mode")
             # October 14 adds Tweaks 2760 where Tweaks Anthology exists (curated only), always last;
             # November 10 adds campaign XP caps with chapter caps (Modpack 650 + 652);
@@ -238,7 +239,7 @@ class Oct13IntakeTests(unittest.TestCase):
                 "feature:chriz-bg-rebalance:component-372",
                 "feature:chriz-bg-modpack:component-710",
             ])
-            self.assertEqual(group["members"][11:], ["feature:cdtweaks:component-2760"] if name == "curated" else [])
+            self.assertEqual(group["members"][11:], [])
 
     def test_release_gate_records_cover_only_what_the_default_selection_installs(self):
         for name, directory, collection, preset in self._each_profile():
@@ -247,8 +248,9 @@ class Oct13IntakeTests(unittest.TestCase):
             approved = limitations["approved_tail_runs"]
             self.assertIn(SCROLLS_RUN, approved)
             self.assertEqual(len(approved), len(set(approved)))
-            # Optional campaign caps are not selected by default, so the gate needs nothing for them.
-            self.assertNotIn(CAMPAIGN_RUN, {run for run, _ in self._selected(collection, preset)})
+            # Default-on campaign caps are selected and covered by acceptance + approved_tail_runs.
+            self.assertIn(CAMPAIGN_RUN, {run for run, _ in self._selected(collection, preset)})
+            self.assertIn(CAMPAIGN_RUN, approved)
             omitted = {omission["feature_id"] for omission in limitations.get("omissions", [])}
             self.assertNotIn(MODPACK.format(430), omitted)
             self.assertNotIn(MODPACK.format(238), omitted)
@@ -259,7 +261,7 @@ class Oct13IntakeTests(unittest.TestCase):
             RowKey("CHRIZ-BG-MODPACK", 237): Decision.DEFAULT,
             RowKey("CHRIZ-BG-MODPACK", 238): Decision.DEFAULT,
             RowKey("CHRIZ-BG-MODPACK", 430): Decision.DEFAULT,
-            RowKey("CHRIZ-BG-MODPACK", 650): Decision.OPTIONAL,
+            RowKey("CHRIZ-BG-MODPACK", 650): Decision.DEFAULT,
             RowKey("CHRIZ-BG-MODPACK", 651): Decision.OPTIONAL,
             RowKey("CHRIZ-BG-MODPACK", 660): Decision.DEFAULT,
             RowKey("CHRIZ-SOD-REMIX", 177): Decision.MANDATORY,
@@ -276,13 +278,13 @@ class Oct13IntakeTests(unittest.TestCase):
         # (test_oct14_intake_recipe), alpha.13 (test_oct20_intake_recipe), alpha.14
         # (test_oct26_alpha22_pins_recipe) and alpha.15
         # (test_nov03_modpack_alpha15_marek_dagger_recipe) supersede alpha.11 and keep these rows.
-        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.37")
+        self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.38")
         sod = tomllib.loads((self.output / "mods/chriz-sod-remix.toml").read_text(encoding="utf-8"))
         # SoD Remix v0.6.15 (test_oct23_sod_remix_recipe), v0.6.16
         # (test_oct29_sod_remix_pin_recipe), v0.6.17 (test_nov08_sod_remix_pin_recipe),
         # v0.6.18 (test_dec09_sod_remix_pin_recipe) and v0.6.19
         # (test_dec28_sod_remix_0619_pin_recipe) supersede v0.6.13 and keep these rows.
-        self.assertEqual(sod["artifact_id"], "chriz-sod-remix-0.6.19")
+        self.assertEqual(sod["artifact_id"], "chriz-sod-remix-0.6.20")
         self.assertTrue({177, 198, 285} <= {component["id"] for component in sod["components"]})
 
     def test_alpha20_ledger_covers_the_intake_for_new_installations(self):

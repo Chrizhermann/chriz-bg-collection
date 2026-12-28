@@ -107,7 +107,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
                 mod = _load(directory / f"mods/{MOD}.toml")
                 artifact = _load(directory / f"artifacts/{PIN}.toml")
                 previous = _load(directory / f"artifacts/{PREVIOUS}.toml")
-                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.20")
+                self.assertEqual(mod["artifact_id"], "chriz-bg-rebalance-0.8.21")
                 self.assertEqual(artifact["id"], PIN)
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["acquisition"], "fetch-only")
@@ -147,7 +147,7 @@ class Nov08RebalanceV0811PinTests(unittest.TestCase):
             self.assertEqual([run["run_id"] for run in runs], [RUN])
             self.assertEqual(runs[0]["components"], expected_run)
             selected = _selected(collection, preset)
-            self.assertEqual({component for run_id, component in selected if run_id == RUN}, RECOMMENDED | {102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 371})
+            self.assertEqual({component for run_id, component in selected if run_id == RUN}, RECOMMENDED | {102, 110, 221, 225, 226, 227, 228, 229, 301, 303, 304, 361, 370, 371, 372})
 
     def test_static_acceptance_records_name_the_pin_commit(self):
         # The November 8 pin (5de5d4b) was superseded by v0.8.12 (Round Clock 361) and

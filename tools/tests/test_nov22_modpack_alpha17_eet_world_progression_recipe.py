@@ -24,7 +24,7 @@ PREVIOUS_EVIDENCE = "manifest/evidence/release-intake-20261108-chriz-bg-modpack-
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.17"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.16"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.37"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.38"
 TAG = "v0.2.0-alpha.17"
 SOURCE_COMMIT = "5d93338aff1b85a2bc1ebc602084e255a8c11cea"
 PIN_COMMIT = "41e1ac82d45e93402707aaafc25337784fd11477"
@@ -141,13 +141,13 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
 
                 feature = features[FEATURE]
                 # Christopher, 2026-11-22: on only with Challenge Mode, off by default.
-                self.assertEqual(feature["decision"], "optional")
+                self.assertEqual(feature["decision"], "default")
                 self.assertEqual(feature["readiness"], "ready")
                 self.assertEqual(feature["category"], "rules")
                 self.assertEqual(feature["parent"], f"mod:{MOD}")
                 self.assertEqual(feature["requires"], ["feature:eet:mandatory-components", "mod:eet-end"])
                 self.assertEqual(feature["components"], [{"run_id": RUN, "component": COMPONENT}])
-                self.assertNotIn(FEATURE, preset)
+                self.assertEqual(preset.get(FEATURE), "on")
                 (group,) = [group for group in collection["feature_groups"] if group["id"] == GROUP]
                 self.assertIn(FEATURE, group["members"])
                 self.assertNotIn(GROUP, preset)
@@ -160,10 +160,10 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
                 self.assertEqual(list(names).index(COMPONENT), list(names).index(670) + 1)
 
                 baseline = _selected(collection, preset)
-                self.assertNotIn((RUN, COMPONENT), baseline)
+                self.assertIn((RUN, COMPONENT), baseline)
                 challenge = {**preset, **{member: "on" for member in group["members"]}}
                 self.assertIn((RUN, COMPONENT), _selected(collection, challenge))
-                self.assertIn((RUN, COMPONENT), _selected(collection, {**preset, FEATURE: "on"}))
+                self.assertNotIn((RUN, COMPONENT), _selected(collection, {**preset, FEATURE: "off"}))
                 self.assertNotIn((RUN, COMPONENT), _selected(collection, {**challenge, f"mod:{MOD}": "off"}))
                 for optional_mod in ("mod:eeex", "mod:spell-rev", "mod:stratagems"):
                     self.assertIn(
@@ -194,7 +194,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             "5d93338",
             "Modpack PRs #20 and #21",
             EVIDENCE,
-            f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
+            f"| {COMPONENT} | {LABEL} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             "Christopher's decision, 2026-11-22: on only with Challenge Mode, off by default.",
             "85 current or historical entries; the collection exposes 67.",
         ):
@@ -211,7 +211,7 @@ class Nov22ModpackAlpha17EETWorldProgressionTests(unittest.TestCase):
             "  Modpack component 680)",
             behavior,
         )
-        self.assertIn("v0.2.0-alpha.36", versions)
+        self.assertIn("v0.2.0-alpha.38", versions)
         self.assertIn(EVIDENCE, notes)
         self.assertIn(f"feature:{FEATURE}", notes)
         old_draft = historical.split("\n## Installer changelog\n", 1)[0]

@@ -1,0 +1,30 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.26"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-29T00:00:00Z"
+minimum_app_version = "0.1.29"
+supersedes = "0.1.25"
+
+[[changes]]
+id = "dec29-run-modes-ironman-and-certificates"
+title = "Unified Run Modes (Gold/Silver/Custom), dormant-safe Challenge Mode defaults, Ironman backups & Run Certificates"
+summary = "Pins SoD Remix v0.6.20, BG Rebalance v0.8.21, and Chriz BG Modpack v0.2.0-alpha.38. Enables all 11 Challenge Mode members by default in both Chriz Easy BG profiles (dormant-safe and live-toggleable under EEex CBRCHM) while keeping live-toggleable Potion uniqueness 331 selected (dropping the static 330 override). Ships the crash-safe Ironman backup journal (CBRIRN.lua), the in-game Choose Your Run New Game flow and Run Certificates (CBRRUN.lua), and writes randomiser-campaigns/cebg-official-default.json during CIR setup so official vs. custom randomiser defaults are verified explicitly. Tweaks Anthology 2760 stays optional outside challenge-mode because Modpack 701 + CBRCHM block fence stealing dynamically per run."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.38",
+  "artifact:chriz-bg-rebalance-0.8.21",
+  "artifact:chriz-sod-remix-0.6.20",
+  "feature:feature:chriz-bg-modpack:component-235",
+  "feature:feature:chriz-bg-modpack:component-650",
+  "feature:feature:chriz-bg-modpack:component-652",
+  "feature:feature:chriz-bg-modpack:component-680",
+  "feature:feature:chriz-bg-modpack:component-696",
+  "feature:feature:chriz-bg-modpack:component-710",
+  "feature:feature:chriz-bg-rebalance:component-110",
+  "feature:feature:chriz-bg-rebalance:component-301",
+  "feature:feature:chriz-bg-rebalance:component-370",
+  "feature:feature:chriz-bg-rebalance:component-372",
+  "feature:feature:chriz-sod-remix:component-257",
+]

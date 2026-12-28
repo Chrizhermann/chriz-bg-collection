@@ -29,7 +29,7 @@ MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.21"
 ALPHA20 = "chriz-bg-modpack-0.2.0-alpha.20"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.19"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.37"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.38"
 TAG = "v0.2.0-alpha.21"
 SOURCE_COMMIT = "4e143894a8db7aef0ff4827dae096ba56aab2299"
 PIN_COMMIT = "5b178fb6ea390d52799bac5e6d00af7eeb6a8d4a"
@@ -211,11 +211,11 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                     self.assertNotIn(GROUP, preset)
 
                     ql = features[QUICKLOOT_FEATURE]
-                    self.assertEqual((ql["category"], ql["decision"], ql["readiness"]), ("rules", "optional", "ready"))
+                    self.assertEqual((ql["category"], ql["decision"], ql["readiness"]), ("rules", "default", "ready"))
                     self.assertEqual(ql["parent"], f"mod:{MOD}")
                     self.assertEqual(ql["requires"], ["feature:eeex:mandatory-components"])
                     self.assertEqual(ql["components"], [{"run_id": BG_RUN, "component": QUICKLOOT}])
-                    self.assertNotIn(QUICKLOOT_FEATURE, preset)
+                    self.assertEqual(preset.get(QUICKLOOT_FEATURE), "on")
 
                     tp = features[TELEPORTERS_FEATURE]
                     self.assertEqual((tp["category"], tp["decision"], tp["readiness"]), ("convenience", "default", "ready"))
@@ -232,7 +232,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
                     self.assertEqual(preset[AREA_CLEANUP_FEATURE], "on")
 
                     baseline = _selected(collection, preset)
-                    self.assertNotIn((BG_RUN, QUICKLOOT), baseline)
+                    self.assertIn((BG_RUN, QUICKLOOT), baseline)
                     self.assertIn((BG_RUN, TELEPORTERS), baseline)
                     self.assertIn((BG_RUN, AREA_CLEANUP), baseline)
 
@@ -266,7 +266,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
 
     def test_iwd_0_1_21_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49"))
+        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.21/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -305,7 +305,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
             "4e14389",
             "Modpack PR #29",
             EVIDENCE,
-            f"| {QUICKLOOT} | {LABELS[QUICKLOOT]} | chriz-bg-modpack: Gameplay tweaks | | | optional |",
+            f"| {QUICKLOOT} | {LABELS[QUICKLOOT]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             f"| {TELEPORTERS} | {LABELS[TELEPORTERS]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             f"| {AREA_CLEANUP} | {LABELS[AREA_CLEANUP]} | chriz-bg-modpack: Gameplay tweaks | | | default |",
             "85 current or historical entries; the collection exposes 67.",

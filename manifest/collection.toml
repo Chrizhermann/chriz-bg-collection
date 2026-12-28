@@ -24,11 +24,8 @@ members = [
   # Christopher, 2026-12-20: Challenge Mode prevents earning spell-learning XP more than once per character and spell (Modpack 710).
   "feature:chriz-bg-modpack:component-710",
 ]
-# Christopher, 2026-10-14: Challenge Mode picks strict potion uniqueness (Rebalance 330);
-# switching the group off restores the recommended 331.
-variants = [
-  { choice_group = "potion-uniqueness", option = "feature:chriz-bg-rebalance:component-330", label = "Potions: strict (Potions of Genius don't stack either)" },
-]
+# Component 331 (Potions of Genius live-toggleable via EEex M_CBRPGU.lua) stays installed by default
+# so Gold/Silver/Custom runs switch StrictPotions at New Game without reinstalling.
 
 [[feature_groups]]
 id = "item-randomiser"
@@ -4634,7 +4631,7 @@ id = "feature:chriz-bg-rebalance:component-301"
 title = "Emotion, Courage and Hope don't stack"
 description = "Casting either Emotion removes the other from each target; the latest wins and recasting refreshes."
 category = "spells"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 components = [{ run_id = "chriz-bg-rebalance-bg2", component = 301 }]
@@ -4905,7 +4902,7 @@ id = "feature:chriz-bg-rebalance:component-370"
 title = "Challenge Mode runtime rules"
 description = "Installs the live-toggleable EEex Options -> Challenge Mode tab with run-purity tracking, enforcing rogue trap limits, Skull Trap caps, Wish and Time Stop chain limits, an optional 2e RAW Time Stop toggle, in-combat party reform locks, and Ascension Balthazar persuasion gating. Requires EEex."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:eeex:mandatory-components"]
@@ -4926,7 +4923,7 @@ id = "feature:chriz-bg-rebalance:component-372"
 title = "Challenge Mode combat exit locks & dungeon pursuit"
 description = "Seals verified BG1, SoD, BG2, and ToB boss arenas (including script portals) until combat ends, locks core dungeon transitions for 1 round during active contact without softlocking unseen wings, holds open wilderness and building exits for 1 round after offensive actions or until incoming hostile projectiles land without resetting combat, and enables curated native door pursuit while keeping peaceful towns and dragon lairs blocked. Requires EEex."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:eeex:mandatory-components"]
@@ -4972,9 +4969,9 @@ components = [
 [[features]]
 id = "feature:chriz-bg-modpack:component-235"
 title = "Baeloth: normal Sorcerer spells known"
-description = "Limit Baeloth to a legal Sorcerer spell selection for his level, with or without Spell Revisions. An optional challenge choice."
+description = "Limits Baeloth to a legal Sorcerer spell selection for his level, with or without Spell Revisions; dormant-safe and live-toggleable under EEex (CBRCHM) by run mode."
 category = "npcs"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-baeloth-bg2", component = 235 }]
@@ -5361,7 +5358,7 @@ id = "feature:chriz-bg-modpack:component-680"
 title = "No travel back into an earlier campaign"
 description = "Once you move on to the next campaign (Baldur's Gate, then Siege of Dragonspear, Shadows of Amn and Throne of Bhaal), you can no longer travel back to the earlier campaign's areas. Watcher's Keep stays open in Shadows of Amn and Throne of Bhaal. Also fixes several Siege of Dragonspear camp problems (companions stranded in an abandoned camp, the storage chest, leftover sentries, a duplicate Jegg). Not yet tested in a full playthrough."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eet:mandatory-components", "mod:eet-end"]
@@ -5394,7 +5391,7 @@ id = "feature:chriz-bg-modpack:component-696"
 title = "Disable Quick Loot during combat"
 description = "Closes and blocks the Quick Loot bar while in combat so items must be looted directly from bodies, ground piles, or containers during fights, and automatically restores Quick Loot once combat ends if it was open beforehand. Requires EEex."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
@@ -5528,7 +5525,7 @@ id = "feature:chriz-bg-modpack:component-710"
 title = "Once-per-spell scribing XP"
 description = "Prevents a single character from earning spell-learning XP (opcode 147) more than once for the same spell — blocking learn, erase, and re-learn XP loops, erasing starting/NPC spells to re-scribe them, and duplicate grants — while still allowing spells to be re-learned into the spellbook and letting other party members earn their own first-time XP. Persists across saves, dismissing and re-recruiting companions, and respawned companion copies sharing the same script name. Requires EEex."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
@@ -5801,7 +5798,7 @@ id = "feature:chriz-bg-modpack:component-650"
 title = "Campaign XP caps with banked XP (experimental)"
 description = "BG1 stops usable XP at 161,000 and SoD at 500,000; XP earned above the cap is banked and becomes usable when a later campaign allows it. Banked XP shows on the character record. Not yet tested in a full playthrough; don't remove it from a run that has banked XP."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "experimental"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
@@ -5824,7 +5821,7 @@ id = "feature:chriz-bg-modpack:component-652"
 title = "Chapter-by-chapter XP caps (experimental)"
 description = "With campaign XP caps on, usable XP is capped chapter by chapter instead: in BG1 from 16,000 (Chapters 1-2) up to 161,000 (Chapter 7), in SoD up to 500,000, in SoA from 500,000 up to 3,500,000 and in ToB from 5,000,000 up to 8,900,000. XP above the current cap stays banked until a later chapter raises it. Baeloth's Larswood scene waits for Chapter 5, so his starting XP fits under the cap. Use it instead of the Shadows of Amn cap. Not yet tested in a full playthrough."
 category = "rules"
-decision = "optional"
+decision = "default"
 readiness = "experimental"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:chriz-bg-modpack:component-650"]
@@ -5834,9 +5831,9 @@ components = [{ run_id = "chriz-bg-modpack-campaign-xp-bg2", component = 652 }]
 [[features]]
 id = "feature:chriz-sod-remix:component-257"
 title = "Extra Challenge: Insane bridge sequencers"
-description = "Add the implemented harder sequencer behaviour to the revised SoD bridge encounter on Insane. Optional and unchecked; the normal revised bridge is already included."
+description = "Adds the Insane bridge sequencers to the revised SoD bridge encounter; dormant-safe and live-toggleable under EEex (CBRCHM) by run mode."
 category = "difficulty"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-sod-remix"
 requires = ["feature:chriz-sod-remix:mandatory-components"]
@@ -5887,9 +5884,9 @@ components = [{ run_id = "chriz-sod-remix-bg2", component = 294 }]
 [[features]]
 id = "feature:chriz-bg-rebalance:component-110"
 title = "Extra Challenge: lethal dragon melee"
-description = "Strengthen SCS dragon melee at the supported high difficulty settings, including the intended death-protection interactions. Requires Smarter Dragons and EEex. Optional; not part of the normal default setup."
+description = "Strengthens SCS dragon melee at the supported high difficulty settings, including the intended death-protection interactions; dormant-safe and live-toggleable under EEex (CBRCHM) by run mode. Requires Smarter Dragons and EEex."
 category = "difficulty"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:stratagems:mandatory-components", "feature:eeex:mandatory-components"]

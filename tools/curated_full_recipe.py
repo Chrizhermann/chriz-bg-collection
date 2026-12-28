@@ -23,7 +23,7 @@ from tools.curation_audit import Decision, RowKey, load_catalogs, load_curation_
 from tools.recipe_presentation import apply_feature_presentations, build_feature_presentations
 
 
-RECIPE_VERSION = "0.1.25"
+RECIPE_VERSION = "0.1.26"
 RECIPE_LABEL = "CEBG curated full setup"
 ADDED_CATALOGS = {
     "BARDICWONDERS",
@@ -769,16 +769,16 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "date": "2026-09-16",
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
-_DEC28_LIVE_OPTIONS_EVIDENCE = {
-    "commit": "0de2a792cc59b88bba4ffffefe26025fff3a1cbf",
-    "test_artifact": "tools/tests/test_dec28_live_options_bundle_recipe.py",
-    "date": "2026-12-28",
-    "scope": "Static Dec 28 pin (Chriz BG Modpack v0.2.0-alpha.37 live CBRCHM Challenge Mode companion sync across 650/652, 696, 701, and 710 across Chriz Easy BG 0.1.26 / 0.1.23 and Chriz Easy IWD 0.1.41 / 0.1.49; unchanged components and defaults), source, and order assertions only; fresh source/package verification is in release-intake-20261228-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
+_DEC29_RUN_MODES_EVIDENCE = {
+    "commit": "dfec275aa82e78e1b61d675b699235cf0ebea62f",
+    "test_artifact": "tools/tests/test_dec29_run_modes_and_certificates_recipe.py",
+    "date": "2026-12-29",
+    "scope": "Static Dec 29 pin (Chriz BG Modpack v0.2.0-alpha.38 dormant-safe live-toggleable 235/652/680 inside default-ON challenge-mode across Chriz Easy BG 0.1.29 / 0.1.26 and Chriz Easy IWD 0.1.42 / 0.1.50), source, and order assertions only; fresh source/package verification is in release-intake-20261229-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",
 }
 CURATED_SCOPED_RUN_EVIDENCE = {
-    "chriz-bg-modpack-pre-continuity-bg2": _DEC28_LIVE_OPTIONS_EVIDENCE,
-    "chriz-bg-modpack-continuity-bg2": _DEC28_LIVE_OPTIONS_EVIDENCE,
-    "chriz-bg-modpack-late-companions-bg2": _DEC28_LIVE_OPTIONS_EVIDENCE,
+    "chriz-bg-modpack-pre-continuity-bg2": _DEC29_RUN_MODES_EVIDENCE,
+    "chriz-bg-modpack-continuity-bg2": _DEC29_RUN_MODES_EVIDENCE,
+    "chriz-bg-modpack-late-companions-bg2": _DEC29_RUN_MODES_EVIDENCE,
 }
 
 
@@ -1060,10 +1060,11 @@ def _validate_game_interface_order(collection: str) -> None:
 
 # Feature-group members that exist only in this curated profile. The fallback
 # recipe has no Tweaks Anthology run, so manifest/collection.toml cannot name them.
-CURATED_GROUP_MEMBERS = {
-    # Christopher, 2026-10-14: Challenge Mode disables stealing from fences (Tweaks 2760).
-    "challenge-mode": ["feature:cdtweaks:component-2760"],
-}
+# Since BG 0.1.29 (0.1.26), Modpack 701 (CZSTL.lua) + CBRCHM StoreVigilance block fence stealing
+# dynamically per run, while Tweaks 2760 remains an individual optional Tweaks Anthology choice so
+# Silver/Custom runs are not statically patched at WeiDU install time. Both BG profiles therefore
+# share the exact same 11 default-ON Challenge Mode members.
+CURATED_GROUP_MEMBERS: dict[str, list[str]] = {}
 
 
 def _curated_feature_groups(base: dict) -> list[dict]:

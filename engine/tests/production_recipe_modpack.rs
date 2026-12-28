@@ -60,7 +60,7 @@ const RECOMMENDED_PRE_CONTINUITY_COMPONENTS: &[u32] = &[
 // November 29: alpha.23 adds Rasaad BG1 quest-area guard 136 (default) and enables Fast
 // Traps 690 (default with EEex); alpha.24 adds Store Vigilance & Fence 701 (default with EEex).
 const RECOMMENDED_COMPONENTS: &[u32] = &[
-    135, 136, 410, 440, 450, 460, 470, 611, 660, 670, 690, 695, 697, 698, 701,
+    135, 136, 410, 440, 450, 460, 470, 611, 660, 670, 680, 690, 695, 696, 697, 698, 701,
 ];
 
 fn recipe_root() -> PathBuf {
@@ -85,7 +85,11 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     // December 10: alpha.31 upgrades 701 to engraved STORE_CHOOSER HUD + wide native GUIERR6 CZSTL_CAUGHT dialog; alpha.30 stays as history.
     // December 10: alpha.32 adds default EEex component 706 Default UI: Purist Inventory, Container/Bag & Shop Search; alpha.31 stays as history.
     // December 28: alpha.37 adds live CBRCHM Challenge Mode companion sync across 650/652, 696, 701, and 710; alpha.36 stays as history.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.37");
+    // December 29: alpha.38 makes 235, 652, and 680 dormant-safe and live-toggleable under CBRCHM; alpha.37 stays as history.
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.38");
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.37"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.36"));
@@ -141,22 +145,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.37");
+    assert_eq!(artifact.version, "0.2.0-alpha.38");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.37");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.38");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.37/chriz-bg-modpack-v0.2.0-alpha.37.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.38/chriz-bg-modpack-v0.2.0-alpha.38.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.37.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.38.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(10_329_588));
+    assert_eq!(artifact.source.expected_length, Some(10_357_551));
     assert_eq!(
         artifact.source.sha256,
-        "3c4e0d5f3886533c2468425fc307e008178f35e28fd020fda6d6032cb97ef32e"
+        "a6fa919bf8c9f0e030fbce6295bc71d316cd05b12bf12e58e985516f3a4cd200"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -240,7 +244,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.37");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.38");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");
@@ -304,7 +308,8 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     // November 23: RAW specialist spell-scroll learning fix 470 (alpha.18 pin).
     for component in [
         110, 135, 136, 190, 192, 193, 194, 195, 196, 197, 198, 220, 221, 230, 231, 232, 233, 234,
-        236, 237, 239, 430, 460, 470, 611, 660, 670, 690, 701, 702, 703, 704, 706, 709,
+        235, 236, 237, 239, 430, 460, 470, 611, 660, 670, 680, 690, 696, 701, 702, 703, 704, 706,
+        709, 710,
     ] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
@@ -353,7 +358,7 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
         .unwrap()
         .contains(&130));
 
-    for component in [222, 223, 235, 610, 699, 700] {
+    for component in [222, 223, 610, 699, 700] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
             .view
@@ -388,25 +393,31 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
     assert!(!inv_run.contains(&699));
     assert!(!inv_run.contains(&700));
 
-    // Campaign XP caps 650/651 and chapter caps 652 ship experimental, optional and unchecked.
-    for component in [650, 651, 652] {
+    // Campaign XP caps 650/652 are default-ON experimental Challenge Mode members; 651 stays optional.
+    for component in [650, 652] {
         let id = format!("feature:chriz-bg-modpack:component-{component}");
         let control = evaluation
             .view
             .control(&id)
             .unwrap_or_else(|| panic!("missing control {id}"));
-        assert_eq!(control.decision, Decision::Optional, "{id}");
+        assert_eq!(control.decision, Decision::Default, "{id}");
         assert_eq!(control.readiness, Readiness::Experimental, "{id}");
-        assert!(!control.selected, "{id}");
+        assert!(control.selected, "{id}");
     }
+    let soa_cap = evaluation
+        .view
+        .control("feature:chriz-bg-modpack:component-651")
+        .expect("651 control");
+    assert_eq!(soa_cap.decision, Decision::Optional);
+    assert_eq!(soa_cap.readiness, Readiness::Experimental);
+    assert!(!soa_cap.selected);
 
-    // November 22: EET world progression and SoD backtracking 680 (alpha.17 pin) is on only
-    // with Challenge Mode (Christopher, 2026-11-22): optional, unchecked, a group member.
+    // Since BG 0.1.29 (0.1.26), EET world progression 680 is a default-ON Challenge Mode member.
     let world_progression = "feature:chriz-bg-modpack:component-680";
     let control = evaluation.view.control(world_progression).unwrap();
-    assert_eq!(control.decision, Decision::Optional);
+    assert_eq!(control.decision, Decision::Default);
     assert_eq!(control.readiness, Readiness::Ready);
-    assert!(!control.selected);
+    assert!(control.selected);
     let challenge_mode = manifest
         .collection
         .feature_groups
@@ -421,13 +432,13 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
         evaluation
             .plan
             .components_for("chriz-bg-modpack-scrolls-bg2"),
-        Some(&[430, 702, 703, 704, 706, 709][..])
+        Some(&[430, 702, 703, 704, 706, 709, 710][..])
     );
     assert_eq!(
         evaluation
             .plan
             .components_for("chriz-bg-modpack-campaign-xp-bg2"),
-        None
+        Some(&[650, 652][..])
     );
 
     let utility_xp = manifest
@@ -534,7 +545,8 @@ fn recommended_preset_selects_ready_defaults_and_keeps_missing_prerequisites_vis
             .iter()
             .map(|run| run.components.len())
             .sum::<usize>(),
-        394
+        // December 29: Unified Run Modes enables all 11 Challenge Mode members by default (+11 -> 405).
+        405
     );
     let combat_qol = manifest
         .collection
@@ -553,7 +565,11 @@ fn chapter_caps_652_and_the_soa_cap_651_are_alternatives_on_top_of_650() {
     for directory in ["manifest", "recipes/curated-full-current"] {
         let manifest = Manifest::load(&recipe_root().join("..").join(directory)).unwrap();
         let baseline = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
-        assert_eq!(baseline.plan.components_for(run), None, "{directory}");
+        assert_eq!(
+            baseline.plan.components_for(run),
+            Some(&[650, 652][..]),
+            "{directory}"
+        );
         for component in [651, 652] {
             let id = format!("feature:chriz-bg-modpack:component-{component}");
             let other = format!(
@@ -596,6 +612,7 @@ fn chapter_caps_652_and_the_soa_cap_651_are_alternatives_on_top_of_650() {
         }
         // Without 650 neither cap policy installs.
         let mut selection = baseline.normalized_selection.to_selection();
+        selection.set_feature("feature:chriz-bg-modpack:component-650", false);
         selection.set_feature("feature:chriz-bg-modpack:component-652", true);
         let result = evaluate(&manifest, &selection).unwrap();
         assert_eq!(result.plan.components_for(run), None, "{directory}");
@@ -865,12 +882,12 @@ fn edwin_follows_the_selected_conversion_and_baeloth_remains_an_optional_late_ch
         let edwin_run = "chriz-bg-modpack-edwin-bg2";
         let baeloth_run = "chriz-bg-modpack-baeloth-bg2";
         assert_eq!(baseline.plan.components_for(edwin_run), Some(&[236][..]));
-        assert_eq!(baseline.plan.components_for(baeloth_run), None);
+        assert_eq!(baseline.plan.components_for(baeloth_run), Some(&[235][..]));
 
-        let mut challenge = baseline.normalized_selection.to_selection();
-        challenge.set_feature("feature:chriz-bg-modpack:component-235", true);
-        let challenge = evaluate(&manifest, &challenge).unwrap();
-        assert_eq!(challenge.plan.components_for(baeloth_run), Some(&[235][..]));
+        let mut without_baeloth = baseline.normalized_selection.to_selection();
+        without_baeloth.set_feature("feature:chriz-bg-modpack:component-235", false);
+        let without_baeloth = evaluate(&manifest, &without_baeloth).unwrap();
+        assert_eq!(without_baeloth.plan.components_for(baeloth_run), None);
 
         for disabled in [
             "feature:artisanskitpack-npc:component-5102",

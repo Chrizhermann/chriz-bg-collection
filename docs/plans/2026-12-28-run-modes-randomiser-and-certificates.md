@@ -1,7 +1,7 @@
 # Run Modes, Item Randomiser Integration, and Run Certificates
 
-**Status:** Approved design direction, 2026-12-28 (Christopher).
-**Scope:** Package 1 (Chriz Item Randomiser `v1.1.2` integration) ships in this PR; Packages 2 and 3 follow in separate PRs.
+**Status:** Shipped across Package 1 (BG `0.1.28` / `0.1.25`), Package 2 & Package 3 (BG `0.1.29` / `0.1.26`, `SoD Remix v0.6.20`, `BG Rebalance v0.8.21`, `Chriz BG Modpack v0.2.0-alpha.38`).
+**Scope:** Single standard *Chriz Easy BG* installation with all 11 Challenge Mode members default-ON and dormant-safe under EEex (`CBRCHM`), live-toggleable `331`, Ironman protected backup journal (`CBRIRN.lua`), official-default CIR receipt (`cebg-official-default.json`), New Game *Choose Your Run* flow (`CBRRUN.lua`), and Run Certificates.
 
 ## 1. Shared Experience Principle
 

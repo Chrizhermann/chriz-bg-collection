@@ -621,11 +621,27 @@ pub fn feature_group_changes(
                 .map(|feature| (feature.id.as_str(), feature))
                 .collect::<BTreeMap<_, _>>();
             for member in &group.members {
-                if features
-                    .get(member.as_str())
-                    .is_some_and(|feature| feature.decision == Decision::Default)
-                {
-                    changes.insert(member.clone(), true);
+                if let Some(feature) = features.get(member.as_str()) {
+                    if feature.decision == Decision::Default {
+                        let has_reciprocal_conflict = feature.conflicts.iter().any(|conflict| {
+                            let other_id = conflict.feature_id.as_str();
+                            evaluation
+                                .normalized_selection
+                                .features
+                                .get(other_id)
+                                .copied()
+                                .unwrap_or(false)
+                                && features.get(other_id).is_some_and(|other| {
+                                    other
+                                        .conflicts
+                                        .iter()
+                                        .any(|back| back.feature_id == feature.id)
+                                })
+                        });
+                        if !has_reciprocal_conflict {
+                            changes.insert(member.clone(), true);
+                        }
+                    }
                 }
             }
             for variant in state.variants.iter().filter(|variant| variant.available) {

@@ -1236,7 +1236,7 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
         .position(|group| group.id == "challenge-mode")
         .expect("challenge-mode group");
     let serialized = serde_json::to_value(&recommended).expect("serialize evaluation");
-    assert_eq!(serialized["groups"][cm_idx]["state"], "off");
+    assert_eq!(serialized["groups"][cm_idx]["state"], "on");
     assert_eq!(
         serialized["groups"][cm_idx]["available_members"],
         serde_json::json!(members)
@@ -1251,12 +1251,17 @@ fn evaluate_build_projects_the_challenge_mode_group_and_its_derived_state() {
         .features
         .contains_key("challenge-mode"));
 
-    let mixed = evaluate(&[(members[3], true)]);
+    let mixed = evaluate(&[(members[3], false)]);
     let serialized = serde_json::to_value(&mixed).expect("serialize evaluation");
     assert_eq!(serialized["groups"][cm_idx]["state"], "mixed");
+    let expected_selected: Vec<&str> = members
+        .iter()
+        .copied()
+        .filter(|member| *member != members[3])
+        .collect();
     assert_eq!(
-        serialized["groups"][0]["selected_members"],
-        serde_json::json!([members[3]])
+        serialized["groups"][cm_idx]["selected_members"],
+        serde_json::json!(expected_selected)
     );
 }
 

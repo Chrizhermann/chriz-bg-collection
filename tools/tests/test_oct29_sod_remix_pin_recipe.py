@@ -27,7 +27,7 @@ PROFILES = ["manifest", "recipes/curated-full-current"]
 MOD = "chriz-sod-remix"
 PIN = "chriz-sod-remix-0.6.16"
 PREVIOUS = "chriz-sod-remix-0.6.15"
-SUCCESSOR = "chriz-sod-remix-0.6.19"
+SUCCESSOR = "chriz-sod-remix-0.6.20"
 TAG = "v0.6.16"
 FILENAME = "chriz-sod-remix-v0.6.16.zip"
 SHA256 = "7da50d206e4f0d50dd94d5e60fd985290a245d2dc3bed32068e1eaad0219c2e6"
@@ -181,7 +181,7 @@ class Oct29SodRemixV0616PinTests(unittest.TestCase):
             features = {feature["id"]: feature for feature in collection["features"]}
             self.assertEqual([ref["component"] for ref in features[BUNDLE]["components"]], MANDATORY_BUNDLE)
             selected = self._selected(collection, preset)
-            self.assertEqual(sorted(c for run_id, c in selected if run_id == RUN), sorted([*MANDATORY_BUNDLE, 292]))
+            self.assertEqual(sorted(c for run_id, c in selected if run_id == RUN), sorted([*MANDATORY_BUNDLE, 257, 292]))
             self.assertEqual({c for run_id, c in self._selected(collection, preset, **{"mod:chriz-sod-remix": "off"})
                               if run_id == RUN}, set())
 

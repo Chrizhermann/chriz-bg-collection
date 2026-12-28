@@ -46,7 +46,7 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
     // The November 16 intake adds the default Chriz Overhead Text run.
     // The November 22 intake adds the default Chriz Multiplayer Fix run.
     // The December 21 intake adds the default Chriz Summon Formations run.
-    assert_eq!(result.plan.runs.len(), 73);
+    assert_eq!(result.plan.runs.len(), 75);
     assert_eq!(
         result
             .plan
@@ -101,14 +101,15 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
         // December 12: BG Rebalance v0.8.17 adds default AoE/Scorcher on-hit rider fix 304.
         // December 19: Modpack alpha.34 adds default 226 Safana: Bard - Abettor of Mask and default 709 Container QoL (EEex).
         // December 21: Chriz Summon Formations v0.1.0 adds default Smart Summon Formations 0 (EEex).
-        490
+        // December 29: Unified Run Modes (BG 0.1.29 / 0.1.26) enables all 11 Challenge Mode members by default.
+        501
     );
     // Scroll policy 430 hashes the final scrolls and spells, 702 remaps proficiencies after
     // all item/kit/companion/randomizer mods, 703 applies leveled spell audio, 704 installs
     // Combat & Targeting Quality of Life hooks, 706 adds Purist Default UI Search Bars, and 709 adds Container QoL after BuffBot.
     let (tail, rest) = result.plan.runs.split_last().unwrap();
     assert_eq!(tail.run_id, "chriz-bg-modpack-scrolls-bg2");
-    assert_eq!(tail.components, vec![430, 702, 703, 704, 706, 709]);
+    assert_eq!(tail.components, vec![430, 702, 703, 704, 706, 709, 710]);
     let buffbot = rest.last().unwrap();
     assert_eq!(buffbot.mod_id, "buffbot");
     assert_eq!(buffbot.components, vec![1, 0]);
@@ -125,20 +126,20 @@ fn clarity_keeps_the_accepted_default_install_and_buffbot_tail() {
 }
 
 #[test]
-fn emotion_exclusivity_is_a_ready_optional_choice_with_an_independent_opt_in() {
+fn emotion_exclusivity_is_a_ready_default_choice_with_an_independent_opt_out() {
     let manifest = recipe();
     let baseline = evaluate_preset(&manifest, "chris-recommended", "windows").unwrap();
     let feature_id = "feature:chriz-bg-rebalance:component-301";
     let control = baseline.view.control(feature_id).unwrap();
-    assert_eq!(control.decision, Decision::Optional);
+    assert_eq!(control.decision, Decision::Default);
     assert_eq!(control.readiness, Readiness::Ready);
-    assert!(!control.selected && control.interactive);
+    assert!(control.selected && control.interactive);
     let baeloth = baseline
         .view
         .control("feature:chriz-bg-modpack:component-235")
         .unwrap();
-    assert_eq!(baeloth.decision, Decision::Optional);
-    assert!(!baeloth.selected && baeloth.interactive);
+    assert_eq!(baeloth.decision, Decision::Default);
+    assert!(baeloth.selected && baeloth.interactive);
     let feature = manifest
         .collection
         .features
@@ -148,22 +149,22 @@ fn emotion_exclusivity_is_a_ready_optional_choice_with_an_independent_opt_in() {
     assert_eq!(feature.parent.as_deref(), Some("mod:chriz-bg-rebalance"));
     assert_eq!(
         manifest.mods["chriz-bg-rebalance"].artifact_id,
-        "chriz-bg-rebalance-0.8.20"
+        "chriz-bg-rebalance-0.8.21"
     );
     assert_eq!(
         baseline.plan.components_for("chriz-bg-rebalance-bg2"),
         Some(
             &[
-                100, 101, 102, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302,
-                410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320,
-                331, 332, 340, 360, 361, 371,
+                100, 101, 102, 110, 111, 120, 121, 200, 210, 211, 301, 400, 401, 404, 405, 407,
+                408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228,
+                229, 320, 331, 332, 340, 360, 361, 370, 371, 372,
             ][..]
         )
     );
 
     let mut selection = baseline.normalized_selection.to_selection();
-    selection.set_feature(feature_id, true);
-    let enabled = evaluate(&manifest, &selection).unwrap();
+    selection.set_feature(feature_id, false);
+    let disabled = evaluate(&manifest, &selection).unwrap();
     let mut expected = baseline.plan.clone();
     expected
         .runs
@@ -171,10 +172,10 @@ fn emotion_exclusivity_is_a_ready_optional_choice_with_an_independent_opt_in() {
         .find(|run| run.run_id == "chriz-bg-rebalance-bg2")
         .unwrap()
         .components
-        .insert(9, 301);
-    assert_eq!(enabled.plan, expected);
+        .retain(|component| *component != 301);
+    assert_eq!(disabled.plan, expected);
 
-    let mut selection = enabled.normalized_selection.to_selection();
+    let mut selection = baseline.normalized_selection.to_selection();
     selection.set_feature("mod:chriz-bg-rebalance", false);
     let parent_disabled = evaluate(&manifest, &selection).unwrap();
     assert!(parent_disabled.normalized_selection.features[feature_id]);

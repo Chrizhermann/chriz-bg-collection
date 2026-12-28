@@ -46,7 +46,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertEqual(controls_feature["components"], [{"run_id": "hiddengameplayoptions-bg2", "component": 38}])
         self.assertEqual(actual["hiddengameplayoptions-bg2"].count(38), 1)
         self.assertIn(3354, actual["cdtweaks-bg2"])
-        self.assertNotIn(301, actual["chriz-bg-rebalance-bg2"])
+        self.assertIn(301, actual["chriz-bg-rebalance-bg2"])
         # October 13 default bard ceilings add Rebalance 420/421 and Bardic 3010's late run.
         self.assertTrue({420, 421} <= set(actual["chriz-bg-rebalance-bg2"]))
         self.assertEqual(actual["bardicwonders-progression-bg2"], [3010])
@@ -59,7 +59,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         # December 2 intake (Modpack alpha.28) adds Combat & Targeting Quality of Life 704 after 703.
         # December 10 intake (Modpack alpha.32) adds Default UI Search Bars 706 after 705.
         # December 19 release (Modpack alpha.34) adds Container QoL 709 after 706.
-        self.assertEqual(actual["chriz-bg-modpack-scrolls-bg2"], [430, 702, 703, 704, 706, 709])
+        self.assertEqual(actual["chriz-bg-modpack-scrolls-bg2"], [430, 702, 703, 704, 706, 709, 710])
         # The October 14 intake adds default Modpack 230-234, Rebalance 331/332,
         # SCS 3021 and Tweaks 3220/3500/3510; October 16 makes all UB rows optional.
         # The October 20 intake (Modpack alpha.13) adds default EET join XP 239.
@@ -72,7 +72,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(340, actual["chriz-bg-rebalance-bg2"])
         self.assertNotIn(9, actual["eeex-bg2"])
         self.assertTrue({135, 460} <= set(actual["chriz-bg-modpack-bg2"]))
-        self.assertNotIn("chriz-bg-modpack-campaign-xp-bg2", actual)
+        self.assertEqual(actual["chriz-bg-modpack-campaign-xp-bg2"], [650, 652])
+        self.assertEqual(actual["chriz-bg-modpack-baeloth-bg2"], [235])
         # October 27: Tweaks 2292 (druids level on the cleric XP table) leaves the defaults.
         self.assertNotIn(2292, actual["cdtweaks-bg2"])
         # October 28: the Rebalance v0.8.6 pin adds default 360.
@@ -94,11 +95,11 @@ class PublicComponentCreditsTests(unittest.TestCase):
         # November 27: Modpack alpha.19 adds component 695 after 680 in the main post-EET_end run.
         # November 27: Modpack alpha.21 keeps optional 696 off and adds defaults 697, 698 after 695.
         # November 29: Modpack alpha.24 adds default Store Vigilance & Fence 701 after 698 (699/700 off).
-        self.assertEqual(actual["chriz-bg-modpack-bg2"][-8:], [611, 660, 670, 690, 695, 697, 698, 701])
+        self.assertEqual(actual["chriz-bg-modpack-bg2"][-10:], [611, 660, 670, 680, 690, 695, 696, 697, 698, 701])
         self.assertIn(136, actual["chriz-bg-modpack-bg2"])
         self.assertIn(102, actual["chriz-bg-rebalance-bg2"])
-        self.assertNotIn(680, actual["chriz-bg-modpack-bg2"])
-        self.assertNotIn(696, actual["chriz-bg-modpack-bg2"])
+        self.assertIn(680, actual["chriz-bg-modpack-bg2"])
+        self.assertIn(696, actual["chriz-bg-modpack-bg2"])
         # November 4: Tweaks 3000 (maximum HP on level-up) and 3010 (Maximum HP Creatures)
         # leave the defaults; 2999 (Max HP at Level One) stays.
         self.assertTrue({3000, 3010}.isdisjoint(actual["cdtweaks-bg2"]))
@@ -121,8 +122,8 @@ class PublicComponentCreditsTests(unittest.TestCase):
         self.assertIn(703, actual["chriz-bg-modpack-scrolls-bg2"])
         self.assertIn(704, actual["chriz-bg-modpack-scrolls-bg2"])
         self.assertEqual(actual["chriz-summon-formations-bg2"], [0])
-        self.assertEqual(self.result["componentCount"], 490)
-        self.assertEqual(len(actual), 73)
+        self.assertEqual(self.result["componentCount"], 501)
+        self.assertEqual(len(actual), 75)
 
     def test_contains_only_public_credit_fields_and_distinct_versions(self) -> None:
         # The app and bundled collection are versioned independently; each field must come from its own source.
@@ -130,7 +131,7 @@ class PublicComponentCreditsTests(unittest.TestCase):
         recipe_version = json.loads((self.recipe / "release.json").read_text(encoding="utf-8"))["version"]
         self.assertEqual(self.result["applicationVersion"], app_version)
         self.assertEqual(self.result["recipeVersion"], recipe_version)
-        self.assertEqual(recipe_version, "0.1.25")
+        self.assertEqual(recipe_version, "0.1.26")
         encoded = json.dumps(self.result).lower()
         for forbidden in ("artifact_id", "source_reference", "expected_filename", ".zip", ".iemod", "c:\\\\", "creator-full"):
             self.assertNotIn(forbidden, encoded)

@@ -16,8 +16,8 @@ use bg_engine::Manifest;
 /// pre-SoD Skip menu with identical order.
 const SOD_REMIX_COMPONENTS: &[u32] = &[
     100, 110, 115, 120, 130, 135, 140, 150, 145, 160, 170, 180, 175, 177, 185, 190, 195, 210, 197,
-    198, 187, 200, 215, 220, 225, 245, 230, 240, 250, 255, 256, 260, 265, 266, 270, 280, 285, 290,
-    900, 910, 292,
+    198, 187, 200, 215, 220, 225, 245, 230, 240, 250, 255, 256, 257, 260, 265, 266, 270, 280, 285,
+    290, 900, 910, 292,
 ];
 const SOD_REMIX_RUN_COMPONENTS: &[u32] = &[
     100, 110, 115, 120, 130, 135, 140, 150, 145, 160, 170, 180, 175, 177, 185, 190, 195, 210, 197,
@@ -47,8 +47,9 @@ const IMOEN_SOD_LEVEL_DUAL: &str = "feature:chriz-sod-remix:component-294";
 // v0.8.17 adds default non-EEex component 304 (AoE & Scorcher ranged on-hit rider fix) right after 303.
 // v0.8.18 adds optional Challenge Mode EEex member 372 (combat exit locks & dungeon pursuit) after 371.
 const BG_REBALANCE_COMPONENTS: &[u32] = &[
-    100, 101, 102, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302, 410, 411, 420,
-    421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360, 361, 371,
+    100, 101, 102, 110, 111, 120, 121, 200, 210, 211, 301, 400, 401, 404, 405, 407, 408, 302, 410,
+    411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360,
+    361, 370, 371, 372,
 ];
 const BG_REBALANCE_RUN_COMPONENTS: &[u32] = &[
     100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 404, 405, 407, 408,
@@ -70,25 +71,25 @@ fn freezes_the_reviewed_sod_remix_release() {
     let manifest = recipe();
     assert_eq!(
         manifest.mods["chriz-sod-remix"].artifact_id,
-        "chriz-sod-remix-0.6.19"
+        "chriz-sod-remix-0.6.20"
     );
-    let artifact = &manifest.artifacts["chriz-sod-remix-0.6.19"];
-    assert_eq!(artifact.version, "0.6.19");
+    let artifact = &manifest.artifacts["chriz-sod-remix-0.6.20"];
+    assert_eq!(artifact.version, "0.6.20");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.19/chriz-sod-remix-v0.6.19.zip"
+        "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.20/chriz-sod-remix-v0.6.20.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.6.19");
+    assert_eq!(artifact.source.reference, "v0.6.20");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-sod-remix-v0.6.19.zip")
+        Some("chriz-sod-remix-v0.6.20.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(3_119_081));
+    assert_eq!(artifact.source.expected_length, Some(3_114_883));
     assert_eq!(
         artifact.source.sha256,
-        "6de6a34b679842769c060bffce008366318f2de325b2921f4c7f7ed4838043be"
+        "fcccdf248a182a42f115f4328c9429ab95c0bd98c3463b1ac4fdb1032e75d8ef"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -162,10 +163,10 @@ fn authors_sod_remix_as_one_ready_default_post_eet_bundle_before_buffbot() {
     let extra_challenge = evaluation
         .view
         .control("feature:chriz-sod-remix:component-257")
-        .expect("SoD Remix optional Extra Challenge");
-    assert_eq!(extra_challenge.decision, Decision::Optional);
+        .expect("SoD Remix Extra Challenge");
+    assert_eq!(extra_challenge.decision, Decision::Default);
     assert_eq!(extra_challenge.readiness, Readiness::Ready);
-    assert!(!extra_challenge.selected);
+    assert!(extra_challenge.selected);
 
     let bundle = manifest
         .collection
@@ -252,24 +253,24 @@ fn offers_imoen_in_shadows_of_amn_as_one_choice_with_the_vanilla_dual_by_default
 fn freezes_the_reviewed_bg_rebalance_release() {
     let manifest = recipe();
     let artifact_id = &manifest.mods["chriz-bg-rebalance"].artifact_id;
-    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.20");
+    assert_eq!(artifact_id, "chriz-bg-rebalance-0.8.21");
     let artifact = &manifest.artifacts[artifact_id];
-    assert_eq!(artifact.version, "0.8.20");
+    assert_eq!(artifact.version, "0.8.21");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.20/chriz-bg-rebalance-v0.8.20-windows.zip"
+        "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.21/chriz-bg-rebalance-v0.8.21-windows.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.8.20");
+    assert_eq!(artifact.source.reference, "v0.8.21");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-rebalance-v0.8.20-windows.zip")
+        Some("chriz-bg-rebalance-v0.8.21-windows.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(1_909_157));
+    assert_eq!(artifact.source.expected_length, Some(2_026_277));
     assert_eq!(
         artifact.source.sha256,
-        "f21ad32f208bd588798610f5d795b369839ff7fa52f6479600206fd33e300b2b"
+        "cda054fdf310f80d06737d6ddef428628b69e4f571a1becb3608732d2aa9f379"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -362,7 +363,7 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
             ),
             (
                 "feature:chriz-bg-rebalance:component-301",
-                Decision::Optional,
+                Decision::Default,
                 1
             ),
             (
@@ -489,10 +490,10 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
                 Decision::Default,
                 1
             ),
-            // v0.8.15: Challenge Mode runtime 370 (optional, Challenge Mode member, EEex) and arrow scarcity 371 (default).
+            // v0.8.15 / v0.8.21: Challenge Mode runtime 370 (default, Challenge Mode member, EEex) and arrow scarcity 371 (default).
             (
                 "feature:chriz-bg-rebalance:component-370",
-                Decision::Optional,
+                Decision::Default,
                 1
             ),
             (
@@ -500,10 +501,10 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
                 Decision::Default,
                 1
             ),
-            // v0.8.18: Challenge Mode combat exit locks & dungeon pursuit 372 (optional, Challenge Mode member, EEex).
+            // v0.8.18 / v0.8.21: Challenge Mode combat exit locks & dungeon pursuit 372 (default, Challenge Mode member, EEex).
             (
                 "feature:chriz-bg-rebalance:component-372",
-                Decision::Optional,
+                Decision::Default,
                 1
             ),
             // v0.8.8: Druid weapons 410 and Alaghor of Clangeddin weapons 411 (Christopher,
@@ -530,7 +531,7 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
             ),
             (
                 "feature:chriz-bg-rebalance:component-110",
-                Decision::Optional,
+                Decision::Default,
                 1
             ),
             (
@@ -548,8 +549,9 @@ fn authors_bg_rebalance_as_late_independent_fixes_and_one_atomic_tempus_bundle()
         no_tempus.plan.components_for("chriz-bg-rebalance-bg2"),
         Some(
             &[
-                100, 101, 102, 111, 120, 121, 200, 210, 211, 302, 410, 411, 420, 421, 303, 304,
-                310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360, 361, 371,
+                100, 101, 102, 110, 111, 120, 121, 200, 210, 211, 301, 302, 410, 411, 420, 421,
+                303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331, 332, 340, 360,
+                361, 370, 371, 372,
             ][..]
         )
     );
@@ -594,8 +596,8 @@ fn defaults_wing_buffet_spacing_with_scs_and_an_independent_optout() {
         .view
         .control("feature:chriz-bg-rebalance:component-110")
         .unwrap();
-    assert_eq!(lethal_melee.decision, Decision::Optional);
-    assert!(!lethal_melee.selected);
+    assert_eq!(lethal_melee.decision, Decision::Default);
+    assert!(lethal_melee.selected);
 
     let mut selection = Selection::defaults("windows");
     let defaults = evaluate(&manifest, &selection).unwrap();
@@ -609,9 +611,9 @@ fn defaults_wing_buffet_spacing_with_scs_and_an_independent_optout() {
         opted_out.plan.components_for(run_id),
         Some(
             &[
-                100, 101, 102, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 408, 302, 410,
-                411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 331,
-                332, 340, 360, 361, 371
+                100, 101, 102, 110, 120, 121, 200, 210, 211, 301, 400, 401, 404, 405, 407, 408,
+                302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229,
+                320, 331, 332, 340, 360, 361, 370, 371, 372
             ][..]
         )
     );

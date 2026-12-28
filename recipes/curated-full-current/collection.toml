@@ -23,13 +23,9 @@ members = [
   "feature:chriz-bg-rebalance:component-372",
   # Christopher, 2026-12-20: Challenge Mode prevents earning spell-learning XP more than once per character and spell (Modpack 710).
   "feature:chriz-bg-modpack:component-710",
-  "feature:cdtweaks:component-2760",
 ]
-# Christopher, 2026-10-14: Challenge Mode picks strict potion uniqueness (Rebalance 330);
-# switching the group off restores the recommended 331.
-variants = [
-  { choice_group = "potion-uniqueness", option = "feature:chriz-bg-rebalance:component-330", label = "Potions: strict (Potions of Genius don't stack either)" },
-]
+# Component 331 (Potions of Genius live-toggleable via EEex M_CBRPGU.lua) stays installed by default
+# so Gold/Silver/Custom runs switch StrictPotions at New Game without reinstalling.
 
 [[feature_groups]]
 id = "item-randomiser"
@@ -5467,7 +5463,7 @@ description = "Casting either Emotion removes the other from each target; the la
 category = "spells"
 source_label = "BG Rebalance"
 group_label = "Cross-cutting audits"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 components = [{ run_id = "chriz-bg-rebalance-bg2", component = 301 }]
@@ -5786,7 +5782,7 @@ description = "Installs the live-toggleable EEex Options -> Challenge Mode tab w
 category = "rules"
 source_label = "BG Rebalance"
 group_label = "Challenge Mode"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:eeex:mandatory-components"]
@@ -5811,7 +5807,7 @@ description = "Seals verified BG1, SoD, BG2, and ToB boss arenas (including scri
 category = "rules"
 source_label = "BG Rebalance"
 group_label = "Challenge Mode"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:eeex:mandatory-components"]
@@ -5863,11 +5859,11 @@ components = [
 [[features]]
 id = "feature:chriz-bg-modpack:component-235"
 title = "Baeloth: normal Sorcerer spells known"
-description = "Limit Baeloth to a legal Sorcerer spell selection for his level, with or without Spell Revisions. An optional challenge choice."
+description = "Limits Baeloth to a legal Sorcerer spell selection for his level, with or without Spell Revisions; dormant-safe and live-toggleable under EEex (CBRCHM) by run mode."
 category = "npcs"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: NPC fixes"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 components = [{ run_id = "chriz-bg-modpack-baeloth-bg2", component = 235 }]
@@ -6325,7 +6321,7 @@ description = "Once you move on to the next campaign (Baldur's Gate, then Siege 
 category = "rules"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: Gameplay tweaks"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eet:mandatory-components", "mod:eet-end"]
@@ -6364,7 +6360,7 @@ description = "Closes and blocks the Quick Loot bar while in combat so items mus
 category = "rules"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: Gameplay tweaks"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
@@ -6522,7 +6518,7 @@ description = "Prevents a single character from earning spell-learning XP (opcod
 category = "rules"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: Gameplay tweaks"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
@@ -6841,7 +6837,7 @@ description = "BG1 stops usable XP at 161,000 and SoD at 500,000; XP earned abov
 category = "rules"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: Gameplay tweaks"
-decision = "optional"
+decision = "default"
 readiness = "experimental"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:eeex:mandatory-components"]
@@ -6868,7 +6864,7 @@ description = "With campaign XP caps on, usable XP is capped chapter by chapter 
 category = "rules"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: Gameplay tweaks"
-decision = "optional"
+decision = "default"
 readiness = "experimental"
 parent = "mod:chriz-bg-modpack"
 requires = ["feature:chriz-bg-modpack:component-650"]
@@ -6878,11 +6874,11 @@ components = [{ run_id = "chriz-bg-modpack-campaign-xp-bg2", component = 652 }]
 [[features]]
 id = "feature:chriz-sod-remix:component-257"
 title = "Extra Challenge: Insane bridge sequencers"
-description = "Add the implemented harder sequencer behaviour to the revised SoD bridge encounter on Insane. Optional and unchecked; the normal revised bridge is already included."
+description = "Adds the Insane bridge sequencers to the revised SoD bridge encounter; dormant-safe and live-toggleable under EEex (CBRCHM) by run mode."
 category = "difficulty"
 source_label = "Include CHRIZ-SOD-REMIX"
 group_label = "Chapter pass - the road north"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-sod-remix"
 requires = ["feature:chriz-sod-remix:mandatory-components"]
@@ -6936,11 +6932,11 @@ components = [{ run_id = "chriz-sod-remix-bg2", component = 294 }]
 [[features]]
 id = "feature:chriz-bg-rebalance:component-110"
 title = "Extra Challenge: lethal dragon melee"
-description = "Strengthen SCS dragon melee at the supported high difficulty settings, including the intended death-protection interactions. Requires Smarter Dragons and EEex. Optional; not part of the normal default setup."
+description = "Strengthens SCS dragon melee at the supported high difficulty settings, including the intended death-protection interactions; dormant-safe and live-toggleable under EEex (CBRCHM) by run mode. Requires Smarter Dragons and EEex."
 category = "difficulty"
 source_label = "BG Rebalance"
 group_label = "SCS adjustments"
-decision = "optional"
+decision = "default"
 readiness = "ready"
 parent = "mod:chriz-bg-rebalance"
 requires = ["feature:stratagems:mandatory-components", "feature:eeex:mandatory-components"]
