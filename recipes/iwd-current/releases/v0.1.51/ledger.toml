@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.51"
+published_at = "2026-12-29T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.50"
+
+[[changes]]
+id = "dec29-iwd-sync-rebalance-0822-modpack-alpha39"
+title = "Synchronized pins for BG Rebalance v0.8.22 and Chriz BG Modpack v0.2.0-alpha.39"
+summary = "Pins BG Rebalance v0.8.22 and Chriz BG Modpack v0.2.0-alpha.39 across Chriz Easy IWD with unchanged component selections, order, and defaults."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.39",
+  "artifact:chriz-bg-rebalance-0.8.22",
+]

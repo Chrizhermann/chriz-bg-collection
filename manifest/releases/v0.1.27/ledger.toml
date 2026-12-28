@@ -1,0 +1,18 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.27"
+# The planned publication date (UTC), fixed before packaging because the setup bundles this ledger.
+published_at = "2026-12-29T00:00:00Z"
+minimum_app_version = "0.1.30"
+supersedes = "0.1.26"
+
+[[changes]]
+id = "dec29-rebalance-0822-and-modpack-alpha39"
+title = "Run Modes & Certificate UI hotfix (BG Rebalance v0.8.22) and Banked XP record display (Modpack v0.2.0-alpha.39)"
+summary = "Pins BG Rebalance v0.8.22 and Chriz BG Modpack v0.2.0-alpha.39 across Chriz Easy BG with unchanged component selections, order, and defaults (501 default components). Rebuilds Choose Your Run and Custom Run on BG2:EE's native GUICREDT (1024x768) frame with rectangle 0 cards, exact native button sizes (GUIOSTCL 300x44, GUIOSTUL 232x44, GUIOSTUR 238x44), and native ROUNDBUT checkboxes; rebuilds CBRCRT_MENU with an opaque dark panel, rectangle 4 outer border, inner rectangle 0 frame, and nil-safe body; replaces unsupported U+00B7 middle-dots with ASCII |; and pops CBRRUN_MENU behind Custom Run so text never bleeds through. Also fixes Campaign XP Banking (650/652) Character Record display on normal startup with Information and Class tab readouts plus LeUI, Infinity UI++, and Dragonspear UI++ adapters."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.39",
+  "artifact:chriz-bg-rebalance-0.8.22",
+]

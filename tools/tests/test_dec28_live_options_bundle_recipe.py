@@ -174,8 +174,8 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
             for spec in (REBALANCE, MODPACK):
                 with self.subTest(profile=str(directory), mod=spec["mod"]):
                     successor = {
-                        "chriz-bg-rebalance": "chriz-bg-rebalance-0.8.21",
-                        "chriz-bg-modpack": "chriz-bg-modpack-0.2.0-alpha.38",
+                        "chriz-bg-rebalance": "chriz-bg-rebalance-0.8.22",
+                        "chriz-bg-modpack": "chriz-bg-modpack-0.2.0-alpha.39",
                     }[spec["mod"]]
                     mod = _load(directory / f"mods/{spec['mod']}.toml")
                     self.assertIn(mod["artifact_id"], (spec["pin"], successor))
@@ -218,11 +218,11 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
 
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         self.assertEqual(
-            pin_list.count("| CHRIZ-BG-REBALANCE | 0.8.21 | `chriz-bg-rebalance` | `cda054fdf310…` |"),
+            pin_list.count("| CHRIZ-BG-REBALANCE | 0.8.22 | `chriz-bg-rebalance` | `537da5eaa38d…` |"),
             2,
         )
         self.assertEqual(
-            pin_list.count("| chriz-bg-modpack | 0.2.0-alpha.38 | `chriz-bg-modpack` | `a6fa919bf8c9…` |"),
+            pin_list.count("| chriz-bg-modpack | 0.2.0-alpha.39 | `chriz-bg-modpack` | `269751329c2d…` |"),
             2,
         )
         self.assertEqual(
@@ -233,7 +233,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.49", "0.1.50"))
+        self.assertIn(iwd_release["version"], ("0.1.49", "0.1.50", "0.1.51"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.49/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -245,7 +245,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.49"]["content_sha256"], DIGEST_IWD_0149)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26"))
+        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -253,11 +253,11 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.26", "0.1.27", "0.1.28", "0.1.29"),
+            ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.41", "0.1.42"),
+            ("0.1.41", "0.1.42", "0.1.43"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

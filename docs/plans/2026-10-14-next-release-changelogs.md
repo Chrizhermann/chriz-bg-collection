@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **Run Modes & Certificate UI Hotfix + Banked XP Record Display** (BG Rebalance `v0.8.22`, Chriz BG Modpack `v0.2.0-alpha.39`; Chriz Easy BG `0.1.30` / `0.1.27`, Chriz Easy IWD `0.1.43` / `0.1.51`). Rebuilds `CBRRUN_MENU` and `CBRRUN_CUSTOM_MENU` on native `GUICREDT` (`1024×768`) with `ROUNDBUT` checkboxes and ASCII `|` separators, rebuilds `CBRCRT_MENU` with `rectangle 4` + `rectangle 0` frames and nil-safe body, pops `CBRRUN_MENU` behind *Custom Run*, and fixes Campaign XP Banking (`650`/`652`) Character Record display on normal startup (Information & Class tabs plus LeUI, Infinity UI++, and Dragonspear UI++ adapters). Unchanged component sets and defaults in both installers.
 - **Unified Run Modes (Gold / Silver / Custom), Ironman Backups & Run Certificates** (SoD Remix `v0.6.20`, BG Rebalance `v0.8.21`, Chriz BG Modpack `v0.2.0-alpha.38`; Chriz Easy BG `0.1.29` / `0.1.26`, Chriz Easy IWD `0.1.42` / `0.1.50`). Makes every remaining static Challenge Mode component (`sod 257`, `reb 110/301/370/372`, `modpack 235/650/652/680/696/710`) dormant-safe and live-toggleable under EEex (`CBRCHM`), enables all 11 members by default in *Chriz Easy BG* while keeping live-toggleable Potion Uniqueness `331` selected (dropping the static `330` override and leaving Tweaks `2760` optional outside `challenge-mode`), adds the crash-safe Ironman backup journal (`CBRIRN.lua`) and New Game *Choose Your Run* + Run Certificate runtime (`CBRRUN.lua`), and writes `randomiser-campaigns/cebg-official-default.json` during CIR setup. *Chriz Easy IWD* syncs `BG Rebalance v0.8.21` and `Chriz BG Modpack v0.2.0-alpha.38` with unchanged selections and defaults (`696` and `710` stay optional and off).
 - **Chriz Item Randomiser v1.1.2 replaces legacy Item Randomiser v8.1.1** (Default, new
   Main Choice switch `Chriz Item Randomiser`, requires EEex with LuaJIT). Every new game
@@ -107,12 +108,12 @@ candidate on 2026-11-01. The player-facing notes are in
 
 - The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.9 (was chriz.8; fixes Eldritch Knight clone spellcasting in armour and Arcane Trickster sorcerer backstab multiplier `8004`), main, NPC and tweak installers in both Chriz Easy BG recipes.
 - Bardic Wonders v2.9c-balance.9 (was balance.8), curated Chriz Easy BG.
-- BG Rebalance v0.8.21 (was v0.8.20; dormant-safe live-toggleable `110`/`301`/`331`/`370`/`372`, Ironman backup journal `CBRIRN.lua`, and New Game Run Modes / Run Certificates `CBRRUN.lua`), both Chriz Easy BG recipes (all Challenge Mode members default-ON, `331` kept selected without static `330` override) and Chriz Easy IWD (keeps `303`, `304`, and `361`).
+- BG Rebalance v0.8.22 (was v0.8.21; UI layout hotfix rebuilding `CBRRUN_MENU`/`CBRRUN_CUSTOM_MENU` on native `GUICREDT` `1024×768`, `CBRCRT_MENU` dark beveled panel, `ROUNDBUT` checkboxes, ASCII `|` separators, and menu-stack pop/restore), both Chriz Easy BG recipes and Chriz Easy IWD (`303`, `304`, and `361` unchanged).
 - BuffBot v1.18.0 (was v1.17.1; temporarily suppresses Auto-Pause: Spell Cast during active buff runs while preserving all other auto-pauses and restoring the player's setting automatically on finish, stop, timeout, or recovery), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz IWD Party Dialog v0.2.0 (was v0.1.0; adds live `Options -> EEex Options -> Chriz QoL` toggle with clean single-column layout), Chriz Easy IWD.
-- Chriz BG Modpack v0.2.0-alpha.38 (was v0.2.0-alpha.37; dormant-safe live-toggleable `235` Baeloth spellbook, `652` Baeloth Chapter 5+ gate & standalone cap toggle, and `680` EET world progression), both Chriz Easy BG recipes (`challenge-mode` members default-ON) and Chriz Easy IWD `0.1.50` (`696` and `710` stay optional and off).
+- Chriz BG Modpack v0.2.0-alpha.39 (was v0.2.0-alpha.38; Character Record Banked XP readout on Information & Class tabs on normal startup plus LeUI, Infinity UI++, and Dragonspear UI++ adapters for `650`/`652`), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.51` (unchanged selections and defaults).
 - SoD Remix v0.6.20 (was v0.6.19; dormant-safe live-toggleable Insane bridge sequencers `257`), both Chriz Easy BG recipes (`257` default-ON inside `challenge-mode`).
 
 ### Notes for the release integrator
