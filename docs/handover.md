@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 29 — Run Modes & Certificate UI Hotfix (`BG Rebalance v0.8.22`) & Banked XP Record Display (`Modpack v0.2.0-alpha.39`), `Chriz Easy BG 0.1.30` (`0.1.27`) & `Chriz Easy IWD 0.1.43` (`0.1.51`) released
+
+Published from [main at bb3b3d95](https://github.com/Chrizhermann/chriz-bg-collection/commit/bb3b3d9557b44fe965607705ed8e1a06c9d6147e)
+after [PR #247](https://github.com/Chrizhermann/chriz-bg-collection/pull/247) (`8b581fb6` + `4e1c8aa4`), alongside
+[`Chrizhermann/chriz-bg-rebalance` `v0.8.22`](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.22) (`6c4df52`)
+and [`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.39`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.39) (`996e4f8`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.30`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.30)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.43`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.43)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`4b7e1b2`](https://github.com/Chrizhermann/chriz-easy-bg/commit/4b7e1b2cd88979040aa07f8006816c354a8fab39) and
+[`9a399ae`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/9a399ae7f27c115a424e09927ad0998ff5bd92f2)),
+and website [PR #162](https://github.com/Chrizhermann/twitch-setup-chriz/pull/162) (`c404cd35`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on all binaries and setups).
+
+- **Run Modes & Certificate Modal UI Hotfix (`BG Rebalance v0.8.22`):** Rebuilds *Choose Your Run* (`CBRRUN_MENU`) and *Custom Run* (`CBRRUN_CUSTOM_MENU`) on BG2:EE's native `GUICREDT` (`1024×768`) stone frame with beveled `rectangle 0` cards, exact native button sizes, and native `ROUNDBUT` checkboxes; rebuilds `CBRCRT_MENU` with an opaque dark panel, `rectangle 4` outer border, inner `rectangle 0` frame, `GUIOSTCL` (`300×44`) Close button, and nil-safe body rendering; replaces `U+00B7` middle-dots with ASCII `|`; and pops `CBRRUN_MENU` behind *Custom Run* (restored via *Back*). Visually audited in Quiet Lab (`1920×1080`, `01`–`05`, zero clipping/glyph/bleed-through issues). Permanent pre-release `.menu` screenshot audit rule added to `bg-modding` (`bg-labs.md` & `SKILL.md`).
+- **Banked XP Display on Character Record (`Chriz BG Modpack v0.2.0-alpha.39`):** Fixes Campaign XP Banking (`650`/`652`) Character Record attachment ordering and `nil` scrollbar detection on EEex `v1.3.1`, adding `Banked XP` on the **Information** tab plus full cap/pause explanation on **Class** (incl. **LeUI**, **Infinity UI++**, and **Dragonspear UI++** adapters).
+- **Chriz Easy BG 0.1.30** bundles collection **0.1.27** (`501 default components across 75 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.30_x64-setup.exe` (`7,383,917` bytes, SHA-256 `5bd4c0623f4536d3e1c23ff9ccd0212e4c4edc2ed4af027efc5fbf98ee77ed04`), `latest.json` (`1,058` bytes, SHA-256 `cc806e33dbafb0d86e05c8b507737f42fd45578a68e3c53d22eb61930618b731`).
+  See [package acceptance](package-acceptance-0.1.30-2026-12-29.md) and [release notes](release-notes-0.1.30.md).
+- **Chriz Easy IWD 0.1.43** bundles collection **0.1.51** (`iwd-0.1.51` hotpatch base `fa5496604c4d65eb6c4b1795f8ccb9f0f61abff9816fafb10530853f64e9b666`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`; `696`/`710` stay optional and off):
+  `Chriz.Easy.IWD_0.1.43_x64-setup.exe` (`7,287,805` bytes, SHA-256 `0c031fec798ceb2df72c5127717a0e8f918bb66eed7191326683f5a2922fd737`), `latest.json` (`926` bytes, SHA-256 `69074410c822da74d741ad610a08b12ef574cae65ee8c3277198093ada60d669`).
+  See [package acceptance](package-acceptance-iwd-0.1.43-2026-12-29.md) and [release notes](release-notes-iwd-0.1.43.md).
+
 ## December 29 — Unified Run Modes (*Gold / Silver / Custom*), Ironman Backups & Run Certificates (`SoD Remix v0.6.20`, `BG Rebalance v0.8.21`, `Modpack v0.2.0-alpha.38`), `Chriz Easy BG 0.1.29` (`0.1.26`) & `Chriz Easy IWD 0.1.42` (`0.1.50`) released
 
 Published from [main at db212ebf](https://github.com/Chrizhermann/chriz-bg-collection/commit/db212ebf56a9e70ca9591c3ad1d4322850f92738)
