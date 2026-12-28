@@ -20,6 +20,7 @@ pub mod loader;
 pub mod lock;
 pub mod manifest;
 pub mod manual_checkpoint;
+pub mod mod_choices;
 pub mod mod_upgrades;
 pub mod operation_progress;
 #[cfg(test)]

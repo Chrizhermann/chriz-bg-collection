@@ -32,6 +32,8 @@ import type {
   ManualCheckpointOption,
   ManualCheckpointStatus,
   ManagedInstallation,
+  ModChoicesExportResult,
+  ModChoicesImportResult,
   DecisionAnswer,
   PendingDecision,
   ModUpdatePreview,
@@ -91,6 +93,14 @@ export interface Backend {
   advanceBuild(): Promise<BuildSnapshot>;
   retryBuild(): Promise<BuildSnapshot>;
   exportDiagnostics(installId: string): Promise<{ readonly path: string } | null>;
+  exportModChoices?(
+    selection: NormalizedSelection,
+    manualBreakpoints?: readonly ManualBreakpoint[],
+    label?: string,
+  ): Promise<ModChoicesExportResult | null>;
+  importModChoices?(): Promise<ModChoicesImportResult | null>;
+  exportInstallationChoices?(installId: string): Promise<ModChoicesExportResult | null>;
+  loadInstallationChoices?(installId: string): Promise<ModChoicesImportResult>;
   listInstallationSaves?(installId: string): Promise<readonly SaveSlot[]>;
   exportSaveDebug?(installId: string, selection: SaveSelection): Promise<{ readonly path: string } | null>;
   /** Opens the folder of the diagnostics ZIP that this session exported last. */
@@ -684,6 +694,62 @@ export class NativeBackend implements Backend {
     return this.#command("export_diagnostics", { installId });
   }
 
+  exportModChoices(
+    selection: NormalizedSelection,
+    manualBreakpoints?: readonly ManualBreakpoint[],
+    label?: string,
+  ): Promise<ModChoicesExportResult | null> {
+    return this.#command("export_mod_choices", {
+      selection,
+      ...(manualBreakpoints?.length ? { manualBreakpoints } : {}),
+      ...(label?.trim() ? { label: label.trim() } : {}),
+    });
+  }
+
+  async importModChoices(): Promise<ModChoicesImportResult | null> {
+    interface ImportWire {
+      readonly evaluation: SelectionEvaluationWire;
+      readonly manualBreakpoints: readonly ManualBreakpoint[];
+      readonly sourceLabel: string;
+      readonly sourceRecipeVersion: string;
+      readonly customizedCount: number;
+      readonly notes: readonly string[];
+    }
+    const result = await this.#command<ImportWire | null>("import_mod_choices");
+    return result === null ? null : {
+      evaluation: projectEvaluation(result.evaluation),
+      manualBreakpoints: result.manualBreakpoints,
+      sourceLabel: result.sourceLabel,
+      sourceRecipeVersion: result.sourceRecipeVersion,
+      customizedCount: result.customizedCount,
+      notes: result.notes,
+    };
+  }
+
+  exportInstallationChoices(installId: string): Promise<ModChoicesExportResult | null> {
+    return this.#command("export_installation_choices", { installId });
+  }
+
+  async loadInstallationChoices(installId: string): Promise<ModChoicesImportResult> {
+    interface ImportWire {
+      readonly evaluation: SelectionEvaluationWire;
+      readonly manualBreakpoints: readonly ManualBreakpoint[];
+      readonly sourceLabel: string;
+      readonly sourceRecipeVersion: string;
+      readonly customizedCount: number;
+      readonly notes: readonly string[];
+    }
+    const result = await this.#command<ImportWire>("load_installation_choices", { installId });
+    return {
+      evaluation: projectEvaluation(result.evaluation),
+      manualBreakpoints: result.manualBreakpoints,
+      sourceLabel: result.sourceLabel,
+      sourceRecipeVersion: result.sourceRecipeVersion,
+      customizedCount: result.customizedCount,
+      notes: result.notes,
+    };
+  }
+
   async listInstallationSaves(installId: string): Promise<readonly SaveSlot[]> {
     interface SaveSlotWire {
       readonly mode: SaveSlot["mode"];
@@ -1033,6 +1099,12 @@ export class FixtureBackend implements Backend {
   readonly #removedInstallations = new Set<string>();
   readonly #removalTokens = new Map<string, string>();
   readonly #options: FixtureOptions;
+  #savedChoices: {
+    selection: NormalizedSelection;
+    manualBreakpoints: readonly ManualBreakpoint[];
+    sourceLabel: string;
+    sourceRecipeVersion: string;
+  } | null = null;
   #evaluationCall = 0;
   #buildIndex = 0;
 
@@ -1536,6 +1608,68 @@ export class FixtureBackend implements Backend {
     if (!undo || !preview?.canUndo) throw new Error("No fixture hotpatch can be undone or restored.");
     this.#hotpatches.delete(installId);
     return this.inspectHotpatch(installId);
+  }
+
+  async exportModChoices(
+    selection: NormalizedSelection,
+    manualBreakpoints: readonly ManualBreakpoint[] = [],
+    label?: string,
+  ): Promise<ModChoicesExportResult | null> {
+    const evaluation = await this.evaluateBuild(selection);
+    const defaults = await this.evaluateBuild({ platform: selection.platform, features: {}, inputs: {} });
+    const customizedCount = evaluation.view.controls.filter((control, idx) =>
+      control.selected !== defaults.view.controls[idx]?.selected
+    ).length + manualBreakpoints.length;
+    this.#savedChoices = {
+      selection: structuredClone(evaluation.normalizedSelection),
+      manualBreakpoints: manualBreakpoints.map(({ runId, component }) => ({ runId, component })),
+      sourceLabel: label?.trim() || `${flavor.productName} - Mod Choices`,
+      sourceRecipeVersion: "2026.09-fixture",
+    };
+    const fileLabel = label?.trim() || flavor.productName;
+    return {
+      path: `C:\\Users\\Player\\Documents\\${fileLabel} - Mod Choices.json`,
+      selectedChoiceCount: evaluation.selectedChoiceCount,
+      customizedCount,
+    };
+  }
+
+  async importModChoices(): Promise<ModChoicesImportResult | null> {
+    if (this.#savedChoices === null) return null;
+    const evaluation = await this.evaluateBuild(this.#savedChoices.selection);
+    const defaults = await this.evaluateBuild({ platform: this.#savedChoices.selection.platform, features: {}, inputs: {} });
+    const customizedCount = evaluation.view.controls.filter((control, idx) =>
+      control.selected !== defaults.view.controls[idx]?.selected
+    ).length + this.#savedChoices.manualBreakpoints.length;
+    return {
+      evaluation,
+      manualBreakpoints: this.#savedChoices.manualBreakpoints,
+      sourceLabel: this.#savedChoices.sourceLabel,
+      sourceRecipeVersion: this.#savedChoices.sourceRecipeVersion,
+      customizedCount,
+      notes: [],
+    };
+  }
+
+  async exportInstallationChoices(installId: string): Promise<ModChoicesExportResult | null> {
+    const install = (await this.listManagedInstallations()).find(entry => entry.id === installId);
+    if (install === undefined) throw new Error("Unknown fixture installation.");
+    return this.exportModChoices({ platform: "windows", features: {}, inputs: {} }, [], install.name);
+  }
+
+  async loadInstallationChoices(installId: string): Promise<ModChoicesImportResult> {
+    const install = (await this.listManagedInstallations()).find(entry => entry.id === installId);
+    if (install === undefined) throw new Error("Unknown fixture installation.");
+    const selection = this.#savedChoices?.selection ?? { platform: "windows", features: {}, inputs: {} };
+    const evaluation = await this.evaluateBuild(selection);
+    return {
+      evaluation,
+      manualBreakpoints: this.#savedChoices?.manualBreakpoints ?? [],
+      sourceLabel: install.name,
+      sourceRecipeVersion: install.recipeVersion ?? "2026.09-fixture",
+      customizedCount: 0,
+      notes: [],
+    };
   }
 
   async inspectModUpdate(installId: string, modId: string): Promise<ModUpdatePreview> {

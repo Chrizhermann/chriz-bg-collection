@@ -6,12 +6,12 @@ import { buildScreen } from "./screens/build";
 import { updateBuildPhase } from "./build-progress";
 import { destinationScreen } from "./screens/destination";
 import { gamesScreen } from "./screens/games";
-import { homeScreen, type AddonFeedback, type ShortcutFeedback } from "./screens/home";
+import { homeScreen, type AddonFeedback, type HomeChoicesFeedback, type ShortcutFeedback } from "./screens/home";
 import { reviewScreen } from "./screens/review";
 import { featureGroupControlId } from "./components/feature-group-card";
 import { installScreen } from "./screens/install";
 import { loadingScreen, startupFailureScreen } from "./screens/loading";
-import { setupScreen, type SetupViewState } from "./screens/setup";
+import { setupScreen, type SavedChoicesFeedback, type SetupViewState } from "./screens/setup";
 import { selectedUpdateCopy, updatesScreen } from "./screens/updates";
 import { updateUpdatesControl } from "./components/update-notification";
 import { appendPatchAvailability } from "./components/install-patches";
@@ -169,6 +169,10 @@ class AppController implements AppHandle {
   #operationFeedback: OperationFeedback | null = null;
   #operationRevision = 0;
   #setupView: SetupViewState = { search: "", category: "" };
+  #setupChoicesBusy = false;
+  #setupChoicesFeedback: SavedChoicesFeedback | null = null;
+  #homeChoicesFeedback: HomeChoicesFeedback | null = null;
+  #selectedCopyInstallId = "";
   #changingProfile = false;
   #radarAttempts = new Set<string>();
   #addonFeedback: AddonFeedback | null = null;
@@ -438,7 +442,122 @@ class AppController implements AppHandle {
     if (!this.#beginIdentityEdit()) return;
     this.#dispatch({ type: "reset-selection" });
     this.#setupView.adjustedChoices = [];
+    this.#setupChoicesFeedback = null;
     await this.#evaluate();
+  }
+
+  #copyableInstallations(): { readonly id: string; readonly name: string }[] {
+    return this.#installations
+      .filter(installation => installation.available || installation.resumable)
+      .map(installation => ({ id: installation.id, name: installation.name }));
+  }
+
+  #choicesCountText(selectedCount: number, customizedCount: number): string {
+    return customizedCount === 0
+      ? `${selectedCount} choices included · Matches recommended defaults.`
+      : `${selectedCount} choices included · ${customizedCount} customized from default.`;
+  }
+
+  async #exportCurrentChoices(): Promise<void> {
+    if (this.#setupChoicesBusy || !this.backend.exportModChoices) return;
+    this.#setupChoicesBusy = true;
+    this.#render("export-mod-choices");
+    try {
+      const result = await this.backend.exportModChoices(
+        this.#state.selection,
+        this.#state.manualBreakpoints,
+        this.#state.installationName,
+      );
+      if (result !== null) {
+        this.#setupChoicesFeedback = {
+          tone: "ok",
+          title: "Saved mod choices",
+          detail: this.#choicesCountText(result.selectedChoiceCount, result.customizedCount),
+          path: result.path,
+        };
+      }
+    } catch (error: unknown) {
+      const failure = error instanceof BackendCommandError ? error : null;
+      this.#setupChoicesFeedback = {
+        tone: "warning",
+        title: failure?.message ?? "Your mod choices could not be saved.",
+        detail: failure?.recoveryAction ?? "Choose a folder outside your game installation and try again.",
+        technicalDetail: failure?.technicalDetail ?? (error instanceof Error ? error.message : String(error)),
+      };
+    } finally {
+      this.#setupChoicesBusy = false;
+      this.#render("export-mod-choices");
+    }
+  }
+
+  async #exportInstalledChoices(installId: string): Promise<void> {
+    if (this.#setupChoicesBusy || !this.backend.exportInstallationChoices) return;
+    this.#setupChoicesBusy = true;
+    try {
+      const result = await this.backend.exportInstallationChoices(installId);
+      if (result !== null) {
+        this.#homeChoicesFeedback = {
+          installId,
+          tone: "ok",
+          title: "Saved mod choices",
+          detail: this.#choicesCountText(result.selectedChoiceCount, result.customizedCount),
+          path: result.path,
+        };
+      }
+    } catch (error: unknown) {
+      const failure = error instanceof BackendCommandError ? error : null;
+      this.#homeChoicesFeedback = {
+        installId,
+        tone: "warning",
+        title: failure?.message ?? "This installation's mod choices could not be exported.",
+        detail: failure?.recoveryAction ?? "Check that the installation folder is accessible and try again.",
+        technicalDetail: failure?.technicalDetail ?? (error instanceof Error ? error.message : String(error)),
+      };
+    } finally {
+      this.#setupChoicesBusy = false;
+      this.#render("export-installed-choices");
+    }
+  }
+
+  async #applyImportedChoices(
+    load: () => Promise<import("./contracts").ModChoicesImportResult | null>,
+    focusId: string,
+  ): Promise<void> {
+    if (this.#setupChoicesBusy || !this.#beginIdentityEdit()) return;
+    this.#setupChoicesBusy = true;
+    this.#render(focusId);
+    try {
+      const imported = await load();
+      if (imported === null) return;
+      const revision = ++this.#revision;
+      this.#dispatch({ type: "restore-selection", selection: imported.evaluation.normalizedSelection });
+      this.#dispatch({ type: "set-manual-breakpoints", breakpoints: imported.manualBreakpoints });
+      this.#dispatch({ type: "evaluation-requested", revision });
+      this.#dispatch({ type: "evaluation-resolved", revision, evaluation: imported.evaluation });
+      this.#setupView.bundleMemory = {};
+      this.#setupView.adjustedChoices = [];
+      const version = this.#status.recipeVersion ?? "current";
+      this.#setupChoicesFeedback = {
+        tone: "ok",
+        title: `Loaded choices from “${imported.sourceLabel}”`,
+        detail: this.#choicesCountText(imported.evaluation.selectedChoiceCount, imported.customizedCount),
+        notes: imported.notes,
+        notesHeading: imported.notes.length > 0
+          ? `${imported.notes.length} ${imported.notes.length === 1 ? "note" : "notes"} for Collection ${version}`
+          : undefined,
+      };
+    } catch (error: unknown) {
+      const failure = error instanceof BackendCommandError ? error : null;
+      this.#setupChoicesFeedback = {
+        tone: "warning",
+        title: failure?.message ?? "The mod choices could not be loaded.",
+        detail: failure?.recoveryAction ?? "Choose a mod choices JSON file exported from Customize and try again.",
+        technicalDetail: failure?.technicalDetail ?? (error instanceof Error ? error.message : String(error)),
+      };
+    } finally {
+      this.#setupChoicesBusy = false;
+      this.#render(focusId);
+    }
   }
 
   async #selectProfile(profileId: string): Promise<void> {
@@ -2067,6 +2186,7 @@ class AppController implements AppHandle {
     this.#createDesktopShortcutAfterInstall = true;
     this.#shortcutFeedback = null;
     this.#addonFeedback = null;
+    this.#setupChoicesFeedback = null;
     await this.#prepareInstallFlow();
     const samePath = (a: string, b: string) => a.replaceAll("\\", "/").replace(/\/+$/, "").toLowerCase() === b.replaceAll("\\", "/").replace(/\/+$/, "").toLowerCase();
     if (this.#installations.some(copy => samePath(copy.path, this.#state.destinationPath))) {
@@ -2502,6 +2622,9 @@ class AppController implements AppHandle {
         select: (installId) => this.#selectManagedInstallation(installId),
         createShortcut: (installId) => this.#createDesktopShortcut(installId),
         diagnostics: (installId) => safely(() => this.#exportDiagnostics(installId)),
+        exportChoices: this.backend.exportInstallationChoices
+          ? (installId) => safely(() => this.#exportInstalledChoices(installId))
+          : undefined,
         saveDebug: this.backend.exportSaveDebug
           ? (installId) => safely(() => this.#openSaveDebugDialog(installId, "export-save-debug"))
           : undefined,
@@ -2526,6 +2649,7 @@ class AppController implements AppHandle {
         feedback: this.#installId === null ? undefined : this.#launchFeedback.get(this.#installId),
       },
       this.#gameLogView(this.#installations.find((installation) => installation.id === this.#installId)),
+      this.#homeChoicesFeedback,
     );
     let content: HTMLElement;
     switch (this.#state.route) {
@@ -2683,6 +2807,22 @@ class AppController implements AppHandle {
           manualBreakpoints: flavor.features.manualPauses && (evaluation.manualCheckpointOptions || this.#state.manualBreakpoints.length) ? {
             options: evaluation.manualCheckpointOptions ?? [], selected: this.#state.manualBreakpoints,
             disabled: this.#state.evaluationPending, onChange: anchors => this.#changeManualBreakpoints(anchors),
+          } : undefined,
+          savedChoices: (this.backend.exportModChoices || this.backend.importModChoices || this.backend.loadInstallationChoices) ? {
+            installations: this.#copyableInstallations(),
+            selectedInstallId: this.#selectedCopyInstallId,
+            onSelectInstall: (id) => { this.#selectedCopyInstallId = id; },
+            onCopyFromInstall: this.backend.loadInstallationChoices
+              ? (id) => safely(() => this.#applyImportedChoices(() => this.backend.loadInstallationChoices!(id), "copy-installed-choices"))
+              : undefined,
+            onImport: this.backend.importModChoices
+              ? () => safely(() => this.#applyImportedChoices(() => this.backend.importModChoices!(), "import-mod-choices"))
+              : undefined,
+            onExport: this.backend.exportModChoices
+              ? () => safely(() => this.#exportCurrentChoices())
+              : undefined,
+            busy: this.#setupChoicesBusy || this.#state.evaluationPending,
+            feedback: this.#setupChoicesFeedback,
           } : undefined,
         });
         break;

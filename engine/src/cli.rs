@@ -554,6 +554,76 @@ pub fn recipe_release_version(root: &Path) -> Result<Option<String>, CliError> {
     Ok(Some(release.version))
 }
 
+/// Reads the frozen mod choices and manual-mod pauses recorded inside a managed installation's
+/// session ledger, without rejecting player-added mods, left-out downloads, or paused installs.
+pub fn read_managed_install_choices(
+    managed_root: &Path,
+    expected_install_id: &str,
+    expected_recipe_sha256: Option<&str>,
+    display_name: &str,
+    flavor: &str,
+    product_name: &str,
+    exported_at: &str,
+) -> Result<crate::mod_choices::ModChoicesFile, CliError> {
+    let root = canonical_direct_directory(managed_root, "managed installation")?;
+    let meta = fs::symlink_metadata(managed_root)
+        .map_err(|error| CliError::new("mod_choices_unavailable", error.to_string()))?;
+    if crate::reparse::metadata_is_link(managed_root, &meta)
+        || !crate::reparse::same_normalized_windows_path(&root, managed_root)
+    {
+        return Err(CliError::new(
+            "mod_choices_unavailable",
+            "Linked or moved installation folders cannot be read.",
+        ));
+    }
+    let store = SessionStore::open(&root)
+        .map_err(|error| CliError::new("mod_choices_unavailable", error.to_string()))?;
+    let replay = store
+        .replay()
+        .map_err(|error| CliError::new("mod_choices_unavailable", error.to_string()))?;
+    let created = replay.created();
+    if created.install_id != expected_install_id
+        || !crate::reparse::same_normalized_windows_path(&created.managed_root, &root)
+        || expected_recipe_sha256
+            .is_some_and(|sha| !created.recipe_payload_sha256.eq_ignore_ascii_case(sha))
+    {
+        return Err(CliError::new(
+            "mod_choices_unavailable",
+            "The saved choices belong to a different installation.",
+        ));
+    }
+    let frozen: FrozenCliRecipe = serde_json::from_slice(&created.recipe_payload)
+        .map_err(|error| CliError::new("mod_choices_unavailable", error.to_string()))?;
+    validate_frozen_cli_recipe(created, &frozen)?;
+    let frozen_manifest = Manifest {
+        root: root.clone(),
+        collection: frozen.collection.clone(),
+        artifacts: frozen.artifacts.clone(),
+        mods: frozen.mods.clone(),
+        presets: frozen.presets.clone(),
+    };
+    let breakpoints = frozen
+        .manual_checkpoints
+        .iter()
+        .map(|checkpoint| crate::manual_checkpoint::ManualBreakpoint {
+            run_id: checkpoint.after.run_id.clone(),
+            component: checkpoint.after.component,
+        })
+        .collect::<Vec<_>>();
+    let recipe_version = frozen.recipe_version(&created.recipe_payload_sha256);
+    crate::mod_choices::build_mod_choices_file(
+        &frozen_manifest,
+        flavor,
+        product_name,
+        &recipe_version,
+        exported_at,
+        Some(display_name),
+        &frozen.normalized_selection,
+        &breakpoints,
+    )
+    .map_err(|error| CliError::new("mod_choices_unavailable", error.to_string()))
+}
+
 /// Reads the stable recipe-family id from the release ledger of `version`, when the recipe
 /// ships release metadata. A recipe without `release.json` has no recipe id.
 fn recipe_release_id(root: &Path, version: Option<&str>) -> Result<Option<String>, CliError> {
@@ -10300,5 +10370,57 @@ mod tests {
             .join(&contract);
         assert!(extracted.join("mod/setup-mod.tp2").is_file());
         assert!(!root.join("cache/damaged").exists());
+    }
+
+    #[test]
+    fn read_managed_install_choices_reads_frozen_ledger_and_rejects_mismatch() {
+        let temp = tempfile::tempdir().unwrap();
+        let managed = crate::reparse::canonicalize_flexible(temp.path()).unwrap();
+        let mut frozen = frozen_recipe_fixture();
+        frozen.release_version = Some("0.1.27".to_owned());
+        let payload = serde_json::to_vec(&frozen).unwrap();
+        let mut created = created_for_frozen_recipe(&frozen, payload.clone());
+        let cache = managed.join("cache");
+        std::fs::create_dir_all(&cache).unwrap();
+        created.managed_root = managed.clone();
+        created.cache_root = cache;
+        created.staged_bg1 = Some(managed.join("bg1"));
+        created.staged_bg2 = managed.join("game");
+        let expected_sha = created.recipe_payload_sha256.clone();
+        let _store = crate::session::SessionStore::create(
+            &managed,
+            crate::session::SessionEvent::Created(Box::new(created)),
+        )
+        .unwrap();
+
+        let exported = crate::cli::read_managed_install_choices(
+            &managed,
+            "install-legacy",
+            Some(&expected_sha),
+            r"C:\Users\Alice\My Run",
+            "bg",
+            "Chriz Easy BG",
+            "2026-12-29T00:00:00Z",
+        )
+        .expect("read choices from ledger");
+        assert_eq!(exported.flavor, "bg");
+        assert_eq!(exported.recipe_version, "0.1.27");
+        assert_eq!(
+            exported.source_name.as_deref(),
+            Some("C Users Alice My Run")
+        );
+        assert_eq!(exported.selection, frozen.normalized_selection);
+
+        let err = crate::cli::read_managed_install_choices(
+            &managed,
+            "other-install",
+            Some(&expected_sha),
+            "My Run",
+            "bg",
+            "Chriz Easy BG",
+            "2026-12-29T00:00:00Z",
+        )
+        .unwrap_err();
+        assert_eq!(err.code, "mod_choices_unavailable");
     }
 }

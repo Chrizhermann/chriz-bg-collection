@@ -697,3 +697,18 @@ export type SaveSelection =
       readonly expectedCreatedSecs?: number | null;
     }
   | { readonly kind: "none" };
+
+export interface ModChoicesExportResult {
+  readonly path: string;
+  readonly selectedChoiceCount: number;
+  readonly customizedCount: number;
+}
+
+export interface ModChoicesImportResult {
+  readonly evaluation: SelectionEvaluation;
+  readonly manualBreakpoints: readonly ManualBreakpoint[];
+  readonly sourceLabel: string;
+  readonly sourceRecipeVersion: string;
+  readonly customizedCount: number;
+  readonly notes: readonly string[];
+}
