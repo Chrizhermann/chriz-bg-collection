@@ -792,5 +792,14 @@
       "feature:feature:chriz-bg-rebalance:component-372",
       "feature:feature:chriz-sod-remix:component-257"
     ]
+  },
+  {
+    "version": "0.1.27",
+    "from_commit": "e85a8b9",
+    "to_commit": "PENDING",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.39",
+      "artifact:chriz-bg-rebalance-0.8.22"
+    ]
   }
 ]

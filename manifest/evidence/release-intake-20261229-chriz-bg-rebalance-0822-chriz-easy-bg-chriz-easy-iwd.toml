@@ -1,0 +1,23 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2026-12-29"
+generator = "manual (release-intake-0822; prepare_own_mod_pin.py refused same-day filename collision with v0.8.21)"
+command = "chriz-bg-author artifact inspect <release asset URL> --cache-root <fresh cache> --expected-tp2 <TP2 path>; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id <mod> --archive <fresh downloaded ZIP>"
+scope = "BG Rebalance v0.8.22 (published 2026-12-28 22:46 UTC, a normal GitHub release, tag commit 6c4df52) replaces chriz-bg-rebalance-0.8.21 in manifest, recipes/curated-full-current, recipes/iwd-current. Fixes Run Modes & Certificate modal UI frames, native button sizes, ROUNDBUT checkboxes, U+00B7 bitmap font separators, and Custom Run stacked-menu bleed-through. Each archive was downloaded anonymously into a fresh cache and passed the production acquisition and extraction contracts. This is automated source/package verification plus isolated BuffBot-Dev Quiet Lab UI verification, not a full collection WeiDU install."
+
+# 95 entries, 3,697,133 bytes uncompressed, largest entry 1,364,992 bytes, depth 4, compression ratio at most 16.3.
+[[artifacts]]
+mod_id = "chriz-bg-rebalance"
+artifact_id = "chriz-bg-rebalance-0.8.22"
+recipe_profiles = ["manifest", "recipes/curated-full-current", "recipes/iwd-current"]
+source_reference = "v0.8.22"
+source_commit = "6c4df52"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.22/chriz-bg-rebalance-v0.8.22-windows.zip"
+actual_length = 2027652
+actual_sha256 = "537da5eaa38d682795362e7ce5ebcd1dfa270b47908613a602ac8ecf7a8635c8"
+tp2_sha256 = "cf7115cd7c6e4d89a00ed1be5a24bbf763defa977a5746a7d628baf3cfdc10fa"
+native_components = [100, 101, 102, 110, 111, 120, 121, 200, 201, 202, 210, 211, 301, 400, 401, 402, 403, 404, 405, 406, 407, 409, 408, 302, 410, 411, 420, 421, 303, 304, 310, 130, 220, 221, 225, 226, 227, 228, 229, 320, 330, 331, 332, 340, 360, 361, 370, 371, 372]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true
