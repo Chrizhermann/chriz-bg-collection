@@ -2,6 +2,30 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 29 — Unified Run Modes (*Gold / Silver / Custom*), Ironman Backups & Run Certificates (`SoD Remix v0.6.20`, `BG Rebalance v0.8.21`, `Modpack v0.2.0-alpha.38`), `Chriz Easy BG 0.1.29` (`0.1.26`) & `Chriz Easy IWD 0.1.42` (`0.1.50`) released
+
+Published from [main at db212ebf](https://github.com/Chrizhermann/chriz-bg-collection/commit/db212ebf56a9e70ca9591c3ad1d4322850f92738)
+after [PR #245](https://github.com/Chrizhermann/chriz-bg-collection/pull/245) (`e85a8b9b` + `4048f0f4`), alongside
+[`Chrizhermann/chriz-sod-rebalance` `v0.6.20`](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/tag/v0.6.20) (`b85c610`),
+[`Chrizhermann/chriz-bg-rebalance` `v0.8.21`](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.21) (`26e93f2`),
+and [`Chrizhermann/chriz-bg-modpack` `v0.2.0-alpha.38`](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.38) (`7fa7889`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.29`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.29)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.42`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.42)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`541bb34`](https://github.com/Chrizhermann/chriz-easy-bg/commit/541bb34e007ce1e90a979bfc81428e7c033020b4) and
+[`d7170a3`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/d7170a3a8d3835a7fe1414b55817d7aff03336fd)),
+and website [PR #161](https://github.com/Chrizhermann/twitch-setup-chriz/pull/161) (`0d4aeb90`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on all binaries and setups).
+
+- **Unified Run Modes, Ironman Backups & Run Certificates:** Flips all 11 Challenge Mode members (`sod 257`, `reb 110/301/370/372`, `modpack 235/650/652/680/696/710`) default-ON, dormant-safe, and live-toggleable under EEex (`CBRCHM`) so **Gold (*Chriz Challenge*)**, **Silver (*Adventurer's Run*)**, and **Custom Run** switch cleanly at New Game without reinstalling; drops the static `330` override so live-toggleable `331` stays selected; leaves Tweaks `2760` optional outside `challenge-mode`; atomically writes `randomiser-campaigns/cebg-official-default.json` during CIR setup (`engine/src/cir_setup.rs`); and preserves explicit mutually exclusive `651` choices when toggling `challenge-mode` on (`engine/src/recipe_view.rs`).
+- **Chriz Easy BG 0.1.29** bundles collection **0.1.26** (`501 default components across 75 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.29_x64-setup.exe` (`7,378,482` bytes, SHA-256 `16f3a73aea902b4b6b21a477a4930c83b80d456ce7b06a1d97c5f5d28387f4fc`), `latest.json` (`1,136` bytes, SHA-256 `721833a7b2f3daad15de560385bf718f5c3b2093286214c654075920834ed8ad`).
+  See [package acceptance](package-acceptance-0.1.29-2026-12-29.md) and [release notes](release-notes-0.1.29.md).
+- **Chriz Easy IWD 0.1.42** bundles collection **0.1.50** (`iwd-0.1.50` hotpatch base `ca23106aa8f00888d4561bdc25f12ff686470f97065afa56a8180bb829550f23`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`; `696`/`710` stay optional and off):
+  `Chriz.Easy.IWD_0.1.42_x64-setup.exe` (`7,291,142` bytes, SHA-256 `9150a82916e3e4a43c942bbdd440c4d352bf2ca027b1b3275d385d935934f3e3`), `latest.json` (`1,000` bytes, SHA-256 `8b82fe9fa3b900280934156d6d061cbabfa650002492c23b27bdd6cb6b7b52e3`).
+  See [package acceptance](package-acceptance-iwd-0.1.42-2026-12-29.md) and [release notes](release-notes-iwd-0.1.42.md).
+
 ## December 28 — Chriz Item Randomiser `v1.1.2` (Package 1 Integration, Auto-Setup & Launcher Button), `Chriz Easy BG 0.1.28` (`0.1.25`) released
 
 Published from [main at 50eb6e2e](https://github.com/Chrizhermann/chriz-bg-collection/commit/50eb6e2eff3920baed3fe1f86980d886c0f71b88)
