@@ -770,7 +770,7 @@ _EXPANDED_RELEASE_EVIDENCE = {
     "scope": "Passed focused selection, dependencies, native component ordering and source intake checks; Christopher performs the installation and gameplay acceptance separately.",
 }
 _DEC29_RUN_MODES_EVIDENCE = {
-    "commit": "dfec275aa82e78e1b61d675b699235cf0ebea62f",
+    "commit": "e85a8b9b9d1ec7f477d70d6269f02768a8456208",
     "test_artifact": "tools/tests/test_dec29_run_modes_and_certificates_recipe.py",
     "date": "2026-12-29",
     "scope": "Static Dec 29 pin (Chriz BG Modpack v0.2.0-alpha.38 dormant-safe live-toggleable 235/652/680 inside default-ON challenge-mode across Chriz Easy BG 0.1.29 / 0.1.26 and Chriz Easy IWD 0.1.42 / 0.1.50), source, and order assertions only; fresh source/package verification is in release-intake-20261229-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml; not a full collection WeiDU install.",

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PIN_COMMIT = "dfec275aa82e78e1b61d675b699235cf0ebea62f"
+PIN_COMMIT = "e85a8b9b9d1ec7f477d70d6269f02768a8456208"
 CHALLENGE_MEMBERS = [
     "feature:chriz-bg-rebalance:component-301",
     "feature:chriz-bg-modpack:component-235",

@@ -775,7 +775,7 @@
   {
     "version": "0.1.26",
     "from_commit": "eab5c0e",
-    "to_commit": "dfec275",
+    "to_commit": "e85a8b9",
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.38",
       "artifact:chriz-bg-rebalance-0.8.21",
