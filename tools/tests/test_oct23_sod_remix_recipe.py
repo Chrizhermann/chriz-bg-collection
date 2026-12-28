@@ -21,7 +21,7 @@ MOD_ID = "chriz-sod-remix"
 ARTIFACT_ID = "chriz-sod-remix-0.6.15"
 PREVIOUS_ARTIFACT_ID = "chriz-sod-remix-0.6.13"
 # The December 28 intake replaces v0.6.18 with v0.6.19, which keeps every component and the order.
-SUCCESSOR_ARTIFACT_ID = "chriz-sod-remix-0.6.19"
+SUCCESSOR_ARTIFACT_ID = "chriz-sod-remix-0.6.20"
 SOD_RUN = "chriz-sod-remix-bg2"
 SOD = "feature:chriz-sod-remix:component-{}"
 BUNDLE = "feature:chriz-sod-remix:mandatory-components"
@@ -149,7 +149,7 @@ class Oct23SodRemixIntakeTests(unittest.TestCase):
             features = {feature["id"]: feature for feature in collection["features"]}
             self.assertEqual([ref["component"] for ref in features[BUNDLE]["components"]], MANDATORY_BUNDLE)
             selected = self._selected(collection, preset)
-            self.assertEqual(sorted(c for run_id, c in selected if run_id == SOD_RUN), sorted([*MANDATORY_BUNDLE, 292]))
+            self.assertEqual(sorted(c for run_id, c in selected if run_id == SOD_RUN), sorted([*MANDATORY_BUNDLE, 257, 292]))
 
     def test_bridge_finale_and_summon_fog_tweak_install_together(self):
         # v0.6.15 fixes chriz-sod-rebalance#31; the static plan records no blocker between them.
@@ -169,7 +169,7 @@ class Oct23SodRemixIntakeTests(unittest.TestCase):
     def test_catalog_rows_and_curation_map_record_the_decision(self):
         rows = {RowKey(row.catalog, row.component_id): row for row in load_catalogs(ROOT / "docs/curation/components")}
         expected = {292: Decision.DEFAULT, 293: Decision.OPTIONAL, 294: Decision.OPTIONAL,
-                    256: Decision.MANDATORY, 257: Decision.OPTIONAL, 291: Decision.EXCLUDED, 901: Decision.EXCLUDED}
+                    256: Decision.MANDATORY, 257: Decision.DEFAULT, 291: Decision.EXCLUDED, 901: Decision.EXCLUDED}
         for component, decision in expected.items():
             self.assertEqual(rows[RowKey("CHRIZ-SOD-REMIX", component)].decision, decision, component)
         for component in IMOEN:

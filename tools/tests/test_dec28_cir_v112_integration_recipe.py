@@ -92,7 +92,7 @@ class Dec28CirV112IntegrationRecipeTests(unittest.TestCase):
         release = json.loads(
             (ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(release["version"], "0.1.25")
+        self.assertIn(release["version"], ("0.1.25", "0.1.26"))
         ledger = _load(ROOT / "manifest/releases/v0.1.25/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.24")
         self.assertEqual(ledger["minimum_app_version"], "0.1.28")

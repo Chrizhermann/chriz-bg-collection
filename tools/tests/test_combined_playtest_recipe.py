@@ -147,7 +147,7 @@ class CombinedPlaytestRecipeTests(unittest.TestCase):
             # stays exactly as curated: optional 110 (Challenge Mode) is not forced on.
             base_preset = tomllib.loads((base / "presets/chris-recommended.toml").read_text(encoding="utf-8"))["selections"]
             self.assertEqual(preset, base_preset)
-            self.assertNotEqual(preset.get("feature:chriz-bg-rebalance:component-110"), "on")
+            self.assertEqual(preset.get("feature:chriz-bg-rebalance:component-110"), "on")
             self.assertFalse(any("bristlelick" in key or "aura" in key for key, value in preset.items() if value == "on"))
             self.assertIn("LOCAL", (output / "LOCAL-ONLY.md").read_text(encoding="utf-8"))
             self.assertFalse((output / "release.json").exists())

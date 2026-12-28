@@ -191,8 +191,8 @@ class Oct14IntakeTests(unittest.TestCase):
             self.assertNotIn(TWEAKS.format(component), features)
             self.assertNotIn(component, components)
         group = next(g for g in curated["feature_groups"] if g["id"] == "challenge-mode")
-        self.assertEqual(group["members"][-1], fences)
-        self.assertEqual(CURATED_GROUP_MEMBERS, {"challenge-mode": [fences]})
+        self.assertNotIn(fences, group["members"])
+        self.assertEqual(CURATED_GROUP_MEMBERS, {})
         self.assertEqual(self._selected(curated, preset, **{fences: "on"}) - baseline, {(TWEAKS_RUN, 2760)})
         _, fallback, _ = self.profiles["fallback"]
         self.assertFalse(any(run["mod_id"] == "cdtweaks" for run in fallback["runs"]))
@@ -289,15 +289,15 @@ class Oct14IntakeTests(unittest.TestCase):
         for name, _, collection, preset in self._each_profile():
             group = next(g for g in collection["feature_groups"] if g["id"] == "challenge-mode")
             baseline = self._selected(collection, preset)
-            challenge = self._selected(collection, preset, **{member: "on" for member in group["members"]})
-            added = {
+            off = self._selected(collection, preset, **{member: "off" for member in group["members"]})
+            removed = {
                 (ref["run_id"], ref["component"])
                 for feature in collection["features"] if feature["id"] in group["members"]
                 for ref in feature["components"]
             }
-            self.assertEqual(challenge - baseline, added)
-            self.assertEqual(baseline - challenge, set())
-            self.assertEqual((TWEAKS_RUN, 2760) in added, name == "curated")
+            self.assertEqual(baseline - off, removed)
+            self.assertEqual(off - baseline, set())
+            self.assertNotIn((TWEAKS_RUN, 2760), removed)
 
 
 if __name__ == "__main__":

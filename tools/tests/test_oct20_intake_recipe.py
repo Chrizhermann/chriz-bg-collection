@@ -23,7 +23,7 @@ PREVIOUS_ARTIFACT_ID = "chriz-bg-modpack-0.2.0-alpha.12"
 # The October 26 alpha.22 pin batch replaced this pin with alpha.14, and the November 3
 # intake (test_nov03_modpack_alpha15_marek_dagger_recipe) with alpha.15, then the November 8
 # alpha.16 pin (test_nov08_modpack_alpha16_pin_recipe), alpha.17 (680), alpha.18 (470), and alpha.19 (695).
-SUCCESSOR_ARTIFACT_ID = "chriz-bg-modpack-0.2.0-alpha.37"
+SUCCESSOR_ARTIFACT_ID = "chriz-bg-modpack-0.2.0-alpha.38"
 LATE_RUN = "chriz-bg-modpack-late-companions-bg2"
 CAMPAIGN_RUN = "chriz-bg-modpack-campaign-xp-bg2"
 MODPACK = "feature:chriz-bg-modpack:component-{}"
@@ -129,16 +129,19 @@ class Oct20IntakeTests(unittest.TestCase):
         for _, _, collection, preset in self._each_profile():
             features = {feature["id"]: feature for feature in collection["features"]}
             baseline = self._selected(collection, preset)
-            for component in (650, 651):
-                feature = features[MODPACK.format(component)]
-                self.assertEqual((feature["decision"], feature["readiness"]), ("optional", "experimental"))
-                self.assertNotEqual(preset.get(feature["id"]), "on")
-                self.assertNotIn((CAMPAIGN_RUN, component), baseline)
+            f650 = features[MODPACK.format(650)]
+            self.assertEqual((f650["decision"], f650["readiness"]), ("default", "experimental"))
+            self.assertEqual(preset.get(f650["id"]), "on")
+            self.assertIn((CAMPAIGN_RUN, 650), baseline)
+            f651 = features[MODPACK.format(651)]
+            self.assertEqual((f651["decision"], f651["readiness"]), ("optional", "experimental"))
+            self.assertNotEqual(preset.get(f651["id"]), "on")
+            self.assertNotIn((CAMPAIGN_RUN, 651), baseline)
             self.assertEqual(features[MODPACK.format(430)]["decision"], "default")
             self.assertIn(("chriz-bg-modpack-scrolls-bg2", 430), baseline)
             # With 650 opted in, it follows 239 in the next run.
-            banking = self._selected(collection, preset, **{MODPACK.format(650): "on"})
-            self.assertEqual(banking - baseline, {(CAMPAIGN_RUN, 650)})
+            no_banking = self._selected(collection, preset, **{MODPACK.format(650): "off"})
+            self.assertEqual(baseline - no_banking, {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 652)})
 
     def test_alpha13_components_left_open_here_are_offered_since_alpha14(self):
         # They stayed out of every run until Christopher decided (2026-10-25); the
@@ -163,9 +166,9 @@ class Oct20IntakeTests(unittest.TestCase):
             239: Decision.DEFAULT,
             # Unchanged by this intake.
             237: Decision.DEFAULT, 238: Decision.DEFAULT, 430: Decision.DEFAULT,
-            650: Decision.OPTIONAL, 651: Decision.OPTIONAL,
+            650: Decision.DEFAULT, 651: Decision.OPTIONAL,
             # Open here; decided on 2026-10-25 and recorded with the alpha.14 pin.
-            135: Decision.DEFAULT, 460: Decision.DEFAULT, 652: Decision.OPTIONAL,
+            135: Decision.DEFAULT, 460: Decision.DEFAULT, 652: Decision.DEFAULT,
         }
         for component, decision in expected.items():
             self.assertEqual(rows[RowKey("CHRIZ-BG-MODPACK", component)].decision, decision, component)

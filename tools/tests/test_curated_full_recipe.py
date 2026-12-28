@@ -321,7 +321,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 9: alpha.30 adds mandatory Infinity UI++ frame throttle 705 (EEex + Infinity UI++).
             # December 10: alpha.31 upgrades component 701 HUD and wide GUIERR6 caught modal.
             # December 10: alpha.32 adds default EEex 706 Default UI Search Bars (conflicts with custom UIs).
-            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.37")
+            self.assertEqual(modpack["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.38")
             collection = tomllib.loads((output / "collection.toml").read_text(encoding="utf-8"))
             preset = tomllib.loads((output / "presets/chris-recommended.toml").read_text(encoding="utf-8"))
             mods = {path.stem for path in (output / "mods").glob("*.toml")}
@@ -515,7 +515,9 @@ class CuratedFullRecipeTests(unittest.TestCase):
             # December 21: Chriz Summon Formations v0.1.0 adds default EEex component 0 after Chriz Object Pool.
             # December 28: Chriz Item Randomiser v1.1.2 replaces Wisp v8.1.1, moves randomiser-bg2 to post-eet-end,
             # and adds the default-on item-randomiser feature group.
-            "2219f3f2ceac6257e5146ebe32cfef8503f9e77e6ba36a476bccaee7520c6cc6",
+            # December 29: Run Modes, Ironman Backups & Certificates make all 11 challenge-mode members
+            # default-ON (dormant-safe under EEex CBRCHM), drop the static 330 variant, and move Tweaks 2760 out.
+            "fc0bbddff77d39a4a0db8e433cb06cc9f62c34ea29c01bddac2a43f8f504345e",
             )
 
             legacy_bg1npc_groups = {
@@ -633,7 +635,7 @@ class CuratedFullRecipeTests(unittest.TestCase):
             for component in randomiser["components"]:
                 self.assertEqual(component.get("prompts", []), [])
             sod_mod = tomllib.loads((output / "mods/chriz-sod-remix.toml").read_text(encoding="utf-8"))
-            self.assertEqual(sod_mod["artifact_id"], "chriz-sod-remix-0.6.19")
+            self.assertEqual(sod_mod["artifact_id"], "chriz-sod-remix-0.6.20")
             # Setup-name WeiDU resolves the nested copy when both identical TP2s
             # are shipped. The frozen expected log identity must use that path.
             self.assertEqual(sod_mod["tp2"], "chriz-sod-remix/setup-chriz-sod-remix.tp2")
@@ -834,24 +836,24 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertEqual(preset["selections"]["feature:evandra:component-1"], "on")
             bg_mod = tomllib.loads((output / "mods/chriz-bg-rebalance.toml").read_text(encoding="utf-8"))
             # Challenge Mode Wave 1 arrives in v0.8.15; v0.8.16 removes idle scans; v0.8.17 adds 304 and rebalances AROW06 in 371; v0.8.18 adds optional Challenge Mode member 372; v0.8.19 fixes Wand Rebalance (225) double-cast and ability bugs; v0.8.20 expands Challenge Mode (370) to 15 live switches and adds Wave-1 live EEex toggles for 310/360/361. Earlier BG artifacts remain as pin history.
-            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.20")
+            self.assertEqual(bg_mod["artifact_id"], "chriz-bg-rebalance-0.8.21")
             bg_artifact = tomllib.loads(
-                (output / "artifacts/chriz-bg-rebalance-0.8.20.toml").read_text(encoding="utf-8")
+                (output / "artifacts/chriz-bg-rebalance-0.8.21.toml").read_text(encoding="utf-8")
             )
-            for previous in ("0.8.19", "0.8.18", "0.8.17", "0.8.16", "0.8.15", "0.8.14", "0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
+            for previous in ("0.8.20", "0.8.19", "0.8.18", "0.8.17", "0.8.16", "0.8.15", "0.8.14", "0.8.13", "0.8.12", "0.8.11", "0.8.10", "0.8.9"):
                 self.assertTrue((output / f"artifacts/chriz-bg-rebalance-{previous}.toml").exists())
             self.assertTrue((output / "artifacts/chriz-bg-rebalance-0.8.8.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.3.1.toml").exists())
             self.assertFalse((output / "artifacts/chriz-bg-rebalance-0.4.0.toml").exists())
-            self.assertEqual(bg_artifact["version"], "0.8.20")
-            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.20")
-            self.assertEqual(bg_artifact["source"]["expected_length"], 1909157)
+            self.assertEqual(bg_artifact["version"], "0.8.21")
+            self.assertEqual(bg_artifact["source"]["reference"], "v0.8.21")
+            self.assertEqual(bg_artifact["source"]["expected_length"], 2026277)
             self.assertEqual(
                 bg_artifact["source"]["sha256"],
-                "f21ad32f208bd588798610f5d795b369839ff7fa52f6479600206fd33e300b2b",
+                "cda054fdf310f80d06737d6ddef428628b69e4f571a1becb3608732d2aa9f379",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.25")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.26")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(
@@ -1205,9 +1207,9 @@ class CuratedFullRecipeTests(unittest.TestCase):
         self.assertEqual(features[id_].get("requires", []), [])
         defaults = _effective_features(collection, preset)
         self.assertTrue(defaults[id_])
-        self.assertFalse(defaults["feature:chriz-bg-rebalance:component-301"])
+        self.assertTrue(defaults["feature:chriz-bg-rebalance:component-301"])
         self.assertTrue(_effective_features(collection, {
-            **preset, "feature:chriz-bg-rebalance:component-301": "on",
+            **preset, "feature:chriz-bg-rebalance:component-301": "off",
         })[id_])
         self.assertTrue(_effective_features(collection, {**preset, "mod:eeex": "off"})[id_])
         self.assertFalse(_effective_features(collection, {**preset, id_: "off"})[id_])
@@ -1319,38 +1321,45 @@ class CuratedFullRecipeTests(unittest.TestCase):
         group = next(g for g in collection["feature_groups"] if g["id"] == "challenge-mode")
         self.assertEqual({key: value for key, value in group.items() if key != "members"},
                          {key: value for key, value in authored.items() if key != "members"})
-        # Tweaks Anthology exists only in this profile (Christopher, 2026-10-14).
-        self.assertEqual(group["members"], [*fallback_members, "feature:cdtweaks:component-2760"])
+        # Tweaks 2760 stays curated-only optional outside challenge-mode (Dec 29).
+        self.assertEqual(CURATED_GROUP_MEMBERS, {})
+        self.assertEqual(group["members"], fallback_members)
         features = {feature["id"]: feature for feature in collection["features"]}
         for member in group["members"]:
-            self.assertEqual(features[member]["decision"], "optional", member)
+            self.assertEqual(features[member]["decision"], "default", member)
             self.assertNotIn("choice_group", features[member], member)
-            self.assertIn(preset.get(member, "off"), {"off"}, member)
+            self.assertEqual(preset.get(member), "on", member)
         self.assertNotIn("challenge-mode", preset)
 
     def test_feature_group_guard_rejects_dropped_or_altered_groups(self) -> None:
-        base = {"feature_groups": [{"id": "challenge-mode", "title": "Challenge Mode", "description": "Harder.", "members": ["a"]}]}
-        curated = _curated_feature_groups(base)
-        self.assertEqual(curated[0]["members"], ["a", *CURATED_GROUP_MEMBERS["challenge-mode"]])
-        self.assertEqual(base["feature_groups"][0]["members"], ["a"])
-        features = [{"id": "a"}, *({"id": member} for member in CURATED_GROUP_MEMBERS["challenge-mode"])]
-        _validate_feature_groups(base, {"features": features, "feature_groups": curated})
-        with self.assertRaisesRegex(ValueError, "carried from manifest"):
-            _validate_feature_groups(base, {"features": features})
-        with self.assertRaisesRegex(ValueError, "carried from manifest"):
-            # The authored group alone drops the curated-only members.
-            _validate_feature_groups(base, {"features": features, **base})
-        with self.assertRaisesRegex(ValueError, "absent from the curated recipe"):
-            _validate_feature_groups(base, {"features": [{"id": "a"}], "feature_groups": curated})
+        from unittest.mock import patch
+        extra = {"challenge-mode": ["feature:cdtweaks:component-2760"]}
+        with patch.dict("tools.curated_full_recipe.CURATED_GROUP_MEMBERS", extra, clear=True):
+            base = {"feature_groups": [{"id": "challenge-mode", "title": "Challenge Mode", "description": "Harder.", "members": ["a"]}]}
+            curated = _curated_feature_groups(base)
+            self.assertEqual(curated[0]["members"], ["a", *extra["challenge-mode"]])
+            self.assertEqual(base["feature_groups"][0]["members"], ["a"])
+            features = [{"id": "a"}, *({"id": member} for member in extra["challenge-mode"])]
+            _validate_feature_groups(base, {"features": features, "feature_groups": curated})
+            with self.assertRaisesRegex(ValueError, "carried from manifest"):
+                _validate_feature_groups(base, {"features": features})
+            with self.assertRaisesRegex(ValueError, "carried from manifest"):
+                # The authored group alone drops the curated-only members.
+                _validate_feature_groups(base, {"features": features, **base})
+            with self.assertRaisesRegex(ValueError, "absent from the curated recipe"):
+                _validate_feature_groups(base, {"features": [{"id": "a"}], "feature_groups": curated})
 
     def test_curated_group_members_are_appended_once_to_the_authored_block(self) -> None:
-        base_text = (self.root / "manifest/collection.toml").read_text(encoding="utf-8").replace("\r\n", "\n")
-        base = tomllib.loads(base_text)
-        added = _add_curated_group_members(base_text, base)
-        self.assertEqual(tomllib.loads(added)["feature_groups"], _curated_feature_groups(base))
-        self.assertEqual(added.replace('  "feature:cdtweaks:component-2760",\n', "", 1), base_text)
-        with self.assertRaisesRegex(ValueError, "exactly once"):
-            _add_curated_group_members(added, base)
+        from unittest.mock import patch
+        extra = {"challenge-mode": ["feature:cdtweaks:component-2760"]}
+        with patch.dict("tools.curated_full_recipe.CURATED_GROUP_MEMBERS", extra, clear=True):
+            base_text = (self.root / "manifest/collection.toml").read_text(encoding="utf-8").replace("\r\n", "\n")
+            base = tomllib.loads(base_text)
+            added = _add_curated_group_members(base_text, base)
+            self.assertEqual(tomllib.loads(added)["feature_groups"], _curated_feature_groups(base))
+            self.assertEqual(added.replace('  "feature:cdtweaks:component-2760",\n', "", 1), base_text)
+            with self.assertRaisesRegex(ValueError, "exactly once"):
+                _add_curated_group_members(added, base)
 
 
 if __name__ == "__main__":

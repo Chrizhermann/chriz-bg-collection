@@ -173,18 +173,24 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
             is_iwd = directory == iwd_root
             for spec in (REBALANCE, MODPACK):
                 with self.subTest(profile=str(directory), mod=spec["mod"]):
+                    successor = {
+                        "chriz-bg-rebalance": "chriz-bg-rebalance-0.8.21",
+                        "chriz-bg-modpack": "chriz-bg-modpack-0.2.0-alpha.38",
+                    }[spec["mod"]]
                     mod = _load(directory / f"mods/{spec['mod']}.toml")
-                    self.assertEqual(mod["artifact_id"], spec["pin"])
-                    art = _load(directory / f"artifacts/{spec['pin']}.toml")
+                    self.assertIn(mod["artifact_id"], (spec["pin"], successor))
+                    if is_iwd:
+                        self.assertTrue((directory / f"artifacts/{successor}.toml").is_file())
+                        self.assertFalse((directory / f"artifacts/{spec['previous']}.toml").exists())
+                        art = _load(ROOT / f"manifest/artifacts/{spec['pin']}.toml")
+                    else:
+                        art = _load(directory / f"artifacts/{spec['pin']}.toml")
+                        self.assertTrue((directory / f"artifacts/{spec['previous']}.toml").is_file())
                     self.assertEqual(art["version"], spec["version"])
                     self.assertEqual(art["source"]["reference"], spec["tag"])
                     self.assertEqual(art["source"]["expected_filename"], spec["filename"])
                     self.assertEqual(art["source"]["expected_length"], spec["length"])
                     self.assertEqual(art["source"]["sha256"], spec["sha256"])
-                    if is_iwd:
-                        self.assertFalse((directory / f"artifacts/{spec['previous']}.toml").exists())
-                    else:
-                        self.assertTrue((directory / f"artifacts/{spec['previous']}.toml").is_file())
 
         for directory in self.bg_directories:
             with self.subTest(profile=str(directory), mod="artisanskitpack"):
@@ -212,11 +218,11 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
 
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         self.assertEqual(
-            pin_list.count(f"| CHRIZ-BG-REBALANCE | 0.8.20 | `chriz-bg-rebalance` | `{REBALANCE['sha256'][:12]}…` |"),
+            pin_list.count("| CHRIZ-BG-REBALANCE | 0.8.21 | `chriz-bg-rebalance` | `cda054fdf310…` |"),
             2,
         )
         self.assertEqual(
-            pin_list.count(f"| chriz-bg-modpack | 0.2.0-alpha.37 | `chriz-bg-modpack` | `{MODPACK['sha256'][:12]}…` |"),
+            pin_list.count("| chriz-bg-modpack | 0.2.0-alpha.38 | `chriz-bg-modpack` | `a6fa919bf8c9…` |"),
             2,
         )
         self.assertEqual(
@@ -227,7 +233,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.49")
+        self.assertIn(iwd_release["version"], ("0.1.49", "0.1.50"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.49/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -239,7 +245,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.49"]["content_sha256"], DIGEST_IWD_0149)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24", "0.1.25"))
+        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -247,11 +253,11 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.26", "0.1.27", "0.1.28"),
+            ("0.1.26", "0.1.27", "0.1.28", "0.1.29"),
         )
-        self.assertEqual(
+        self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.41",
+            ("0.1.41", "0.1.42"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
@@ -270,10 +276,16 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
             }
             for run_id in run_ids:
                 entry = by_id[run_id]
-                self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
-                self.assertEqual(entry.get("test_artifact"), expected_artifact, f"{rel_path}:{run_id}")
-                self.assertEqual(entry.get("date"), "2026-12-28", f"{rel_path}:{run_id}")
                 self.assertEqual(entry.get("status"), "accepted", f"{rel_path}:{run_id}")
+                if entry.get("test_artifact") == expected_artifact:
+                    self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
+                    self.assertEqual(entry.get("date"), "2026-12-28", f"{rel_path}:{run_id}")
+                else:
+                    self.assertEqual(
+                        entry.get("test_artifact"),
+                        "tools/tests/test_dec29_run_modes_and_certificates_recipe.py",
+                        f"{rel_path}:{run_id}",
+                    )
 
 
 if __name__ == "__main__":

@@ -65,8 +65,8 @@ class OctoberReleaseRecipeTests(unittest.TestCase):
         positions = {r["run_id"]: i for i, r in enumerate(self.collection["runs"])}
         baeloth = "feature:chriz-bg-modpack:component-235"
         edwin = "feature:chriz-bg-modpack:component-236"
-        self.assertFalse(self.effective()[baeloth])
-        self.assertTrue(self.effective(**{baeloth: "on"})[baeloth])
+        self.assertTrue(self.effective()[baeloth])
+        self.assertFalse(self.effective(**{baeloth: "off"})[baeloth])
         self.assertTrue(self.effective()[edwin])
         self.assertFalse(self.effective(**{"feature:artisanskitpack-npc:component-5102": "off"})[edwin])
         self.assertLess(positions["artisanskitpack-npc-bg2"], positions["chriz-bg-modpack-edwin-bg2"])

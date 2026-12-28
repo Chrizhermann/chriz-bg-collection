@@ -771,5 +771,26 @@
       "input:feature:randomiser:component-510/chance-percent",
       "run:randomiser-bg2"
     ]
+  },
+  {
+    "version": "0.1.26",
+    "from_commit": "eab5c0e",
+    "to_commit": "e85a8b9",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.38",
+      "artifact:chriz-bg-rebalance-0.8.21",
+      "artifact:chriz-sod-remix-0.6.20",
+      "feature:feature:chriz-bg-modpack:component-235",
+      "feature:feature:chriz-bg-modpack:component-650",
+      "feature:feature:chriz-bg-modpack:component-652",
+      "feature:feature:chriz-bg-modpack:component-680",
+      "feature:feature:chriz-bg-modpack:component-696",
+      "feature:feature:chriz-bg-modpack:component-710",
+      "feature:feature:chriz-bg-rebalance:component-110",
+      "feature:feature:chriz-bg-rebalance:component-301",
+      "feature:feature:chriz-bg-rebalance:component-370",
+      "feature:feature:chriz-bg-rebalance:component-372",
+      "feature:feature:chriz-sod-remix:component-257"
+    ]
   }
 ]

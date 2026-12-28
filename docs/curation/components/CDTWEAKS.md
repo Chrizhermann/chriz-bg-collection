@@ -11,8 +11,10 @@ what changed since v18 and Christopher's decisions.
 
 - New defaults: `3500` (summons clear fog of war), `3510` (Ribald's special stock in his
   regular store) and `3220` (Sensible Entrance Points; the snapshot makes it available on EET).
-- `2760` (no stealing from fences, and reputation no longer changes their prices) is
-  optional and part of Challenge Mode.
+- `2760` (no stealing from fences, and reputation no longer changes their prices) stays
+  optional outside `challenge-mode` (since BG `0.1.29`, Modpack `701` `CZSTL.lua` +
+  `CBRCHM` `StoreVigilance` block fence stealing dynamically per run without static
+  WeiDU patching).
 - `2210` stays the grandmastery default. The snapshot's shared grandmastery table gives High
   Mastery +5 damage instead of +4; to-hit and the other levels are unchanged.
   With Spell Revisions, the snapshot's `2210` also gives SR's Black Blade of Disaster +3/2

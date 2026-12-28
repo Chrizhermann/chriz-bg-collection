@@ -206,7 +206,7 @@ class CatalogParserTests(unittest.TestCase):
                 # December 15: Rebalance 372 (Challenge Mode combat exit locks & dungeon pursuit) is optional.
                 # December 16: Tweaks Anthology 3340-3347 leave optional (replaced by in-game QoL).
                 # December 20: Modpack 710 (Once-per-spell scribing XP) joins optional Challenge Mode.
-                Decision.OPTIONAL: 335,
+                Decision.OPTIONAL: 324,
                 # Approved Rebalance 111/302 defaults; Artisan 51010 is optional.
                 # October 13: bard ceilings Rebalance 420/421 and Bardic 3010 are defaults;
                 # EET 100 (desktop shortcut) leaves the defaults.
@@ -251,7 +251,7 @@ class CatalogParserTests(unittest.TestCase):
                 # December 12: Rebalance 304 (AoE/Scorcher on-hit rider fix) is a default.
                 # December 19: Modpack 226 (Safana: Bard - Abettor of Mask) and 709 (Container QoL) are defaults.
                 # December 21: Chriz Summon Formations 0 (Smart Summon Formations) is a default.
-                Decision.DEFAULT: 358,
+                Decision.DEFAULT: 369,
                 # October 13 intake: SoD 177/198/285 join the mandatory bundle (430 left it).
                 # December 9: Modpack 705 (Infinity UI++ frame throttle) joins mandatory (needs EEex + Infinity UI++).
                 Decision.MANDATORY: 155,
@@ -538,8 +538,8 @@ default = "none"
         features = {feature["id"]: feature for feature in collection["features"]}
         approved = {
             "CHRIZ-BG-MODPACK": ("chriz-bg-modpack", {188: "mandatory", 189: "mandatory", 199: "default", 620: "default"}),
-            "CHRIZ-SOD-REMIX": ("chriz-sod-remix", {115: "mandatory", 135: "mandatory", 256: "mandatory", 257: "optional", 265: "mandatory", 266: "mandatory"}),
-            "CHRIZ-BG-REBALANCE": ("chriz-bg-rebalance", {110: "optional", 111: "default"}),
+            "CHRIZ-SOD-REMIX": ("chriz-sod-remix", {115: "mandatory", 135: "mandatory", 256: "mandatory", 257: "default", 265: "mandatory", 266: "mandatory"}),
+            "CHRIZ-BG-REBALANCE": ("chriz-bg-rebalance", {110: "default", 111: "default"}),
             "SPELL_REV": ("spell-rev", {80: "default", 81: "optional"}),
             "SRCB_RR_COMPAT": ("srcb-rr-compat", {0: "mandatory"}),
         }

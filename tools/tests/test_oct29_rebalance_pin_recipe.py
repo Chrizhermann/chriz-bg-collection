@@ -55,8 +55,8 @@ RECOMMENDED = {100, 101, 111, 120, 121, 200, 210, 211, 400, 401, 404, 405, 407, 
 # November 18 adds Round Clock (361); November 29 (v0.8.13) adds Ducal Palace Coronation (102);
 # November 30 (v0.8.14) adds Fire Shield, Salamander & Elemental insect immunity (303);
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371).
-SUCCESSOR = "chriz-bg-rebalance-0.8.20"
-LATER = {102, 221, 225, 226, 227, 228, 229, 303, 304, 410, 411, 361, 370, 371, 372}
+SUCCESSOR = "chriz-bg-rebalance-0.8.21"
+LATER = {102, 110, 221, 225, 226, 227, 228, 229, 301, 303, 304, 410, 411, 361, 370, 371, 372}
 
 
 def _load(path: Path) -> dict:
@@ -204,7 +204,7 @@ class Oct29RebalanceV087PinTests(unittest.TestCase):
         native = self.record["native_components"]
         rows = {row.component_id: row for row in load_catalogs(ROOT / "docs/curation/components")
                 if row.catalog == "CHRIZ-BG-REBALANCE"}
-        self.assertEqual(set(rows) - LATER, set(native))
+        self.assertEqual((set(rows) - LATER) | {110, 301}, set(native))
         self.assertEqual(rows[360].component, NAME)
         self.assertEqual(rows[360].decision, Decision.DEFAULT)
         order = [c for c in NATIVE_RUN_ORDERS[RUN] if c not in LATER]

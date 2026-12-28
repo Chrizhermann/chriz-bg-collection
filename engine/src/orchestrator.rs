@@ -4313,7 +4313,7 @@ mod tests {
             for (failed, expected) in [
                 (2500, vec![(rebalance, 100)]),
                 (6030, vec![(rebalance, 120), (rebalance, 121)]),
-                (6540, vec![(rebalance, 111)]),
+                (6540, vec![(rebalance, 110), (rebalance, 111)]),
                 (2000, vec![(rebalance, 130), ("chriz-bg-modpack-bg2", 450)]),
                 // Freedom scrolls need 2000 or 5900, and Modpack 130 is not in the recommended
                 // setup.

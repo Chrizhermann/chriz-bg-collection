@@ -85,7 +85,7 @@ SUCCESSORS.update({mod_id: "artisans-kitpack-4.81a-dev.85928f9-chriz.9"
 # December 4 (v0.8.15) adds Challenge Mode Wave 1 (221, 225-229, 370, 371);
 # December 12 (v0.8.17) adds AoE/Scorcher on-hit rider fix 304;
 # December 15 (v0.8.18) adds Challenge Mode combat exit locks & dungeon pursuit 372.
-SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.20"
+SUCCESSORS["chriz-bg-rebalance"] = "chriz-bg-rebalance-0.8.21"
 LATER_COMPONENTS["chriz-bg-rebalance"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
 LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303, 304, 361, 370, 371, 372})
 # The November 3 intake (test_nov03_modpack_alpha15_marek_dagger_recipe) replaces Modpack
@@ -94,7 +94,7 @@ LATER_ROWS["CHRIZ-BG-REBALANCE"].update({102, 221, 225, 226, 227, 228, 229, 303,
 # alpha.19 adds 695 after 680; alpha.20/alpha.21 add 696, 697, 698 after 695; alpha.22 adds 699, 700;
 # alpha.23 adds 136 after 135 and offers Fast Traps 690 after 680; alpha.24 adds 701 after 700;
 # alpha.25 adds 702 after 430.
-SUCCESSORS["chriz-bg-modpack"] = "chriz-bg-modpack-0.2.0-alpha.37"
+SUCCESSORS["chriz-bg-modpack"] = "chriz-bg-modpack-0.2.0-alpha.38"
 LATER_COMPONENTS["chriz-bg-modpack"] = {136, 226, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706, 708, 709, 710}
 LATER_ROWS["CHRIZ-BG-MODPACK"] = {136, 226, 470, 670, 680, 690, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706, 708, 709, 710}
 # Per mod: the new pin, the superseded pin (kept as history), its tag, the archive name and
@@ -289,10 +289,10 @@ class Oct26Alpha22PinBatchTests(unittest.TestCase):
         self.assertEqual(rows["EEEX"][9].decision, Decision.OPTIONAL)
         self.assertEqual(rows["CHRIZ-BG-MODPACK"][135].decision, Decision.DEFAULT)
         self.assertEqual(rows["CHRIZ-BG-MODPACK"][460].decision, Decision.DEFAULT)
-        self.assertEqual(rows["CHRIZ-BG-MODPACK"][652].decision, Decision.OPTIONAL)
+        self.assertEqual(rows["CHRIZ-BG-MODPACK"][652].decision, Decision.DEFAULT)
         # Unchanged by alpha.14.
         self.assertEqual(rows["CHRIZ-BG-MODPACK"][430].decision, Decision.DEFAULT)
-        self.assertEqual(rows["CHRIZ-BG-MODPACK"][650].decision, Decision.OPTIONAL)
+        self.assertEqual(rows["CHRIZ-BG-MODPACK"][650].decision, Decision.DEFAULT)
         self.assertEqual(rows["CHRIZ-BG-MODPACK"][651].decision, Decision.OPTIONAL)
         self.assertEqual(rows["BUFFBOT"][1].decision, Decision.MANDATORY)
         self.assertEqual(rows["BUFFBOT"][0].decision, Decision.MANDATORY)
@@ -425,7 +425,7 @@ class Oct26Alpha22PinBatchTests(unittest.TestCase):
             self.assertEqual(order.index(CAMPAIGN_RUN), order.index(LATE_RUN) + 1)
             feature = features[CHAPTER_CAPS]
             self.assertEqual((feature["category"], feature["decision"], feature["readiness"]),
-                             ("rules", "optional", "experimental"))
+                             ("rules", "default", "experimental"))
             self.assertEqual(feature["parent"], "mod:chriz-bg-modpack")
             self.assertEqual(feature["requires"], [CAMPAIGN_CAPS])
             self.assertEqual(feature["components"], [{"run_id": CAMPAIGN_RUN, "component": 652}])
@@ -435,16 +435,17 @@ class Oct26Alpha22PinBatchTests(unittest.TestCase):
             self.assertEqual([conflict["feature_id"] for conflict in feature["conflicts"]], [SOA_CAP])
             self.assertEqual([conflict["feature_id"] for conflict in features[SOA_CAP]["conflicts"]], [CHAPTER_CAPS])
             self.assertNotIn("choice_group", feature)
-            self.assertNotEqual(preset.get(CHAPTER_CAPS), "on")
-            self.assertNotEqual(preset.get(CAMPAIGN_CAPS), "on")
+            self.assertEqual(preset.get(CHAPTER_CAPS), "on")
+            self.assertEqual(preset.get(CAMPAIGN_CAPS), "on")
             baseline = self._selected(collection, preset)
-            self.assertFalse(any(run == CAMPAIGN_RUN for run, _ in baseline))
+            self.assertEqual({c for r, c in baseline if r == CAMPAIGN_RUN}, {650, 652})
             # Without 650 it stays out; with 650 it joins after it.
-            self.assertNotIn((CAMPAIGN_RUN, 652), self._selected(collection, preset, **{CHAPTER_CAPS: "on"}))
-            chapters = self._selected(collection, preset, **{CAMPAIGN_CAPS: "on", CHAPTER_CAPS: "on"})
-            self.assertEqual(chapters - baseline, {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 652)})
-            soa = self._selected(collection, preset, **{CAMPAIGN_CAPS: "on", SOA_CAP: "on"})
-            self.assertEqual(soa - baseline, {(CAMPAIGN_RUN, 650), (CAMPAIGN_RUN, 651)})
+            self.assertNotIn((CAMPAIGN_RUN, 652), self._selected(collection, preset, **{CAMPAIGN_CAPS: "off", CHAPTER_CAPS: "on"}))
+            no_chapters = self._selected(collection, preset, **{CHAPTER_CAPS: "off"})
+            self.assertEqual(baseline - no_chapters, {(CAMPAIGN_RUN, 652)})
+            soa = self._selected(collection, preset, **{CHAPTER_CAPS: "off", SOA_CAP: "on"})
+            self.assertEqual(soa - baseline, {(CAMPAIGN_RUN, 651)})
+            self.assertEqual(baseline - soa, {(CAMPAIGN_RUN, 652)})
             group = next(g for g in collection["feature_groups"] if g["id"] == "challenge-mode")
             # 652 joined Challenge Mode with 650 on 2026-11-10 (Christopher); the Shadows of Amn
             # cap 651 stays outside the group.

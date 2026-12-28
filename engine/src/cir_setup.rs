@@ -446,11 +446,134 @@ fn validate_cir_install_paths(
                     return Err(format!("inspect randomiser-campaigns/next.lua: {error}"));
                 }
             }
+            for receipt_name in [
+                "cebg-official-default.json",
+                "cebg-official-default.json.tmp",
+            ] {
+                let receipt_path = campaigns_dir.join(receipt_name);
+                match fs::symlink_metadata(&receipt_path) {
+                    Ok(meta) => {
+                        if !meta.is_file() || crate::reparse::metadata_is_link(&receipt_path, &meta)
+                        {
+                            return Err(format!(
+                                "randomiser-campaigns/{receipt_name} is not a regular file."
+                            ));
+                        }
+                    }
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => {
+                        return Err(format!(
+                            "inspect randomiser-campaigns/{receipt_name}: {error}"
+                        ));
+                    }
+                }
+            }
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
         Err(error) => return Err(format!("inspect randomiser-campaigns: {error}")),
     }
     Ok((cir_dir, exe))
+}
+
+fn write_official_default_receipt(
+    game_root: &Path,
+    template_id: &str,
+    template_body: &Value,
+    profile: &Value,
+    revision: &str,
+) -> Result<(), String> {
+    let campaigns_dir = game_root.join("randomiser-campaigns");
+    require_regular_dir(&campaigns_dir, "randomiser-campaigns")?;
+
+    let receipt_path = campaigns_dir.join("cebg-official-default.json");
+    match fs::symlink_metadata(&receipt_path) {
+        Ok(meta) => {
+            if !meta.is_file() || crate::reparse::metadata_is_link(&receipt_path, &meta) {
+                return Err(
+                    "randomiser-campaigns/cebg-official-default.json is not a regular file."
+                        .to_owned(),
+                );
+            }
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => {
+            return Err(format!(
+                "inspect randomiser-campaigns/cebg-official-default.json: {error}"
+            ));
+        }
+    }
+
+    let tmp_path = campaigns_dir.join("cebg-official-default.json.tmp");
+    match fs::symlink_metadata(&tmp_path) {
+        Ok(meta) => {
+            if !meta.is_file() || crate::reparse::metadata_is_link(&tmp_path, &meta) {
+                return Err(
+                    "randomiser-campaigns/cebg-official-default.json.tmp is not a regular file."
+                        .to_owned(),
+                );
+            }
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => {
+            return Err(format!(
+                "inspect randomiser-campaigns/cebg-official-default.json.tmp: {error}"
+            ));
+        }
+    }
+
+    let resolved_template = profile
+        .get("original_template_id")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty())
+        .unwrap_or(template_id);
+    let original_choices = profile.get("original_choices").cloned().unwrap_or_else(|| {
+        json!({
+            "items": template_body.get("items").cloned().unwrap_or(Value::Null),
+            "targets": template_body.get("targets").cloned().unwrap_or(Value::Null),
+        })
+    });
+    let original_options = profile
+        .get("original_options")
+        .cloned()
+        .or_else(|| profile.get("options").cloned())
+        .unwrap_or_else(|| {
+            template_body
+                .get("options")
+                .cloned()
+                .unwrap_or_else(|| json!({}))
+        });
+
+    let mut receipt = json!({
+        "template_id": resolved_template,
+        "original_choices": original_choices,
+        "original_options": original_options,
+        "revision": revision,
+    });
+    if let Some(fit_sha) = profile
+        .get("original_fit_sha256")
+        .and_then(Value::as_str)
+        .filter(|value| is_hex_64(value))
+    {
+        receipt["original_fit_sha256"] = Value::String(fit_sha.to_owned());
+    }
+
+    let bytes = serde_json::to_vec_pretty(&receipt)
+        .map_err(|error| format!("serialize cebg-official-default.json: {error}"))?;
+    {
+        let mut file = fs::File::create(&tmp_path)
+            .map_err(|error| format!("create cebg-official-default.json.tmp: {error}"))?;
+        file.write_all(&bytes)
+            .map_err(|error| format!("write cebg-official-default.json.tmp: {error}"))?;
+        file.write_all(b"\n")
+            .map_err(|error| format!("write trailing newline to receipt temp file: {error}"))?;
+        file.sync_all()
+            .map_err(|error| format!("sync cebg-official-default.json.tmp: {error}"))?;
+    }
+    fs::rename(&tmp_path, &receipt_path).map_err(|error| {
+        let _ = fs::remove_file(&tmp_path);
+        format!("commit cebg-official-default.json: {error}")
+    })?;
+    Ok(())
 }
 
 fn verify_next_lua_revision(game_root: &Path, expected_revision: &str) -> Result<(), String> {
@@ -603,6 +726,7 @@ pub fn apply_default_for_finished_game(
     let _ = stderr_rx.recv_timeout(STDERR_JOIN_TIMEOUT);
 
     verify_next_lua_revision(game_root, &revision)?;
+    write_official_default_receipt(game_root, &template_id, &template_body, &profile, &revision)?;
     Ok(Some(CirDefaultApplied {
         template_id,
         revision,
@@ -800,6 +924,92 @@ mod tests {
         )
         .unwrap();
         verify_next_lua_revision(dir.path(), rev).unwrap();
+    }
+
+    #[test]
+    fn writes_official_default_receipt_matching_cbrrun_schema() {
+        let dir = tempfile::tempdir().unwrap();
+        let campaigns = dir.path().join("randomiser-campaigns");
+        fs::create_dir_all(&campaigns).unwrap();
+        let rev = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let fit = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
+        let template_body = json!({
+            "id": "eet-original",
+            "items": "extended",
+            "targets": "extended",
+            "options": { "scrolls": true, "kangaxx": false }
+        });
+        let profile = json!({
+            "options": { "scrolls": true, "kangaxx": false, "loss_mode": "none" },
+            "original_fit_sha256": fit
+        });
+        write_official_default_receipt(dir.path(), "eet-original", &template_body, &profile, rev)
+            .unwrap();
+        assert!(!campaigns.join("cebg-official-default.json.tmp").exists());
+        let saved: Value = serde_json::from_slice(
+            &fs::read(campaigns.join("cebg-official-default.json")).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(saved["template_id"], json!("eet-original"));
+        assert_eq!(
+            saved["original_choices"],
+            json!({ "items": "extended", "targets": "extended" })
+        );
+        assert_eq!(
+            saved["original_options"],
+            json!({ "scrolls": true, "kangaxx": false, "loss_mode": "none" })
+        );
+        assert_eq!(saved["revision"], json!(rev));
+        assert_eq!(saved["original_fit_sha256"], json!(fit));
+
+        // Without original_fit_sha256, field is omitted cleanly.
+        write_official_default_receipt(dir.path(), "eet-original", &template_body, &json!({}), rev)
+            .unwrap();
+        let saved_no_fit: Value = serde_json::from_slice(
+            &fs::read(campaigns.join("cebg-official-default.json")).unwrap(),
+        )
+        .unwrap();
+        assert!(saved_no_fit.get("original_fit_sha256").is_none());
+        assert_eq!(saved_no_fit["original_options"], template_body["options"]);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn rejects_reparse_point_at_official_default_receipt_and_temp_file() {
+        let outer = tempfile::tempdir().unwrap();
+        let game = outer.path().join("game");
+        let campaigns = game.join("randomiser-campaigns");
+        let target_dir = outer.path().join("target-dir");
+        fs::create_dir_all(game.join("override")).unwrap();
+        fs::write(game.join("override/flrandomiser3.mrk"), b"").unwrap();
+        fs::create_dir_all(game.join("cir")).unwrap();
+        fs::write(game.join("cir/cir-configurator.exe"), b"fake").unwrap();
+        fs::create_dir_all(&campaigns).unwrap();
+        fs::create_dir_all(&target_dir).unwrap();
+
+        for name in [
+            "cebg-official-default.json",
+            "cebg-official-default.json.tmp",
+        ] {
+            let link = campaigns.join(name);
+            let status = Command::new("cmd")
+                .args([
+                    "/c",
+                    "mklink",
+                    "/J",
+                    &link.to_string_lossy(),
+                    &target_dir.to_string_lossy(),
+                ])
+                .output()
+                .unwrap();
+            assert!(status.status.success(), "{status:?}");
+            let err = validate_cir_install_paths(&game).unwrap_err();
+            assert!(
+                err.contains(name) && err.contains("not a regular file"),
+                "{err}"
+            );
+            fs::remove_dir(&link).unwrap();
+        }
     }
 
     #[test]

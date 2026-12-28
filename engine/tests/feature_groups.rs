@@ -522,17 +522,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
         (
             "../manifest",
             [
-                "85620f49c16f5b30b149bd532da81671bf3cf4103f42a61f42703a123e74027f",
-                "20371ef73f6f8ef00a0d15bfbf2dc32bb146723d35f3f68f0aa7c1ac25616e5d",
-                "e12d25857f5c03342345f3225f44b2a3da814f3c0611c158e6f76992a1274f82",
+                "dd01099d71c779106abefd7cf067290e5b1248621e44576aa47e3f83a74addb7",
+                "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
+                "a2ceea4bc3cf7abe57594a73de1e645f9d95d6041d62e3482cbe3ff8800c7ff3",
             ],
         ),
         (
             "../recipes/curated-full-current",
             [
-                "2febf4182dbf579ce78aea5ec04ea8bdb107d030bfa53a6dc5c40dd2117306e3",
-                "7705162b33f1e99b6acb43e5c841e347c9a215231174bfbcca489d74bc9220bf",
-                "f73cd4f9d31d3dbd549f4ebbf4d958456d477b6f01b73aa66cba6bde20ad71fb",
+                "1378838beba0b840ad2ff1d49ccd3fdee6837f334368f0686b81db61c577f9c0",
+                "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
+                "57cd5f0fd9e8ab48c6e69f20975f1a128d5e47e48e8f9032561b24dbb5d767c2",
             ],
         ),
     ] {

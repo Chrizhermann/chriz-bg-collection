@@ -1,8 +1,9 @@
 # CHRIZ-SOD-REMIX — components
 
-Pinned public release **v0.6.19** from `Chrizhermann/chriz-sod-rebalance` (published
+Pinned public release **v0.6.20** from `Chrizhermann/chriz-sod-rebalance` (published
 2026-12-28). This catalog has 46 current or historical entries; the recommended EET
-setup installs 41 components: the 40-row mandatory bundle plus Imoen choice `292`.
+setup installs 42 components: the 40-row mandatory bundle plus Imoen choice `292` and
+live-switchable Challenge Mode component `257`.
 Rows `177`, `198` and `285` arrived with v0.6.13 (October 13 intake, see
 [next batch intake](../../plans/2026-10-13-next-batch-intake.md)) and are mandatory
 bundle rows. v0.6.14 added the Imoen choice `292`/`293`/`294`, and v0.6.15 lets `256`
@@ -25,6 +26,9 @@ Korlasz cellar jailbreak behind the Ducal War Council (`BD0102`) with explicit j
 guidance and optional companion recruitment, and replaces the palace bedroom skip dialog
 with an engine-native pre-SoD modal menu (`910`, offering Play SoD, Skip to BG2 keeping
 XP, or Skip to BG2 with +250,000 XP); components, order and defaults stay the same.
+v0.6.20 makes Insane bridge sequencers (`257`) dormant-safe and live-toggleable under
+EEex (`CBRCHM`), so *Chriz Easy BG* installs `257` by default in `challenge-mode` (no
+reinstall needed to switch between Gold, Silver, and Custom runs).
 Existing-save repairs `176` and `291` and alternative `901` stay out of the recipe. The [September 16 candidate](../../alpha16-candidate-2026-09-16.md)
 approved normal components `115`, `135`, `256`, `265`, and `266` in the mandatory bundle,
 with `257` optional and unchecked. Component `901` remains the unselected alternative
@@ -67,6 +71,11 @@ The Dev marks below retain their historical scope and do not certify the new add
 
 ## Source/version and follow-up checks
 
+- The pinned `v0.6.20` release (2026-12-28, tag commit `b85c610`; evidence in
+  `manifest/evidence/release-intake-20261229-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
+  49 native declarations and component order unchanged from `v0.6.19` and makes `257`
+  live-toggleable under EEex (`CBRCHM`), enabling it as a `default` member of
+  `challenge-mode` for the single standard *Chriz Easy BG* installation.
 - The pinned `v0.6.19` release (2026-12-28, tag commit `a8b165f`; evidence in
   `manifest/evidence/release-intake-20261228-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
   49 native declarations, component order, and Chris's Recommended selections unchanged from
@@ -191,7 +200,7 @@ The Dev marks below retain their historical scope and do not certify the new add
 | 250 | SoD remix: Morentherene - a real dragon on Hard and Insane | Chapter pass - the road north |  | ✓ | mandatory |
 | 255 | SoD remix: Boareskyr battle - durable explosive barrels | Chapter pass - the road north |  | ✓ | mandatory |
 | 256 | SoD remix: bridge elemental finale | Chapter pass - the road north |  |  | mandatory |
-| 257 | SoD remix: optional Insane bridge sequencers | Chapter pass - the road north |  |  | optional |
+| 257 | SoD remix: optional Insane bridge sequencers | Chapter pass - the road north |  |  | default |
 | 260 | SoD remix: coalition camp arc - fewer, cleaner enemies on the scouting maps | Chapter pass - the coalition camp |  | ✓ | mandatory |
 | 265 | SoD remix: Mizhena amulet, filler cuts, and XP corrections | Chapter pass - the coalition camp |  |  | mandatory |
 | 266 | SoD remix: finite Shadow Aspect Mislead | Chapter pass - the coalition camp |  |  | mandatory |

@@ -77,34 +77,36 @@ class Nov10ChallengeModeXpBankingTests(unittest.TestCase):
                 self.assertEqual(features[CHAPTER_CAPS]["requires"], [CAMPAIGN_CAPS])
                 self.assertEqual([item["feature_id"] for item in features[SOA_CAP]["conflicts"]],
                                  [CHAPTER_CAPS])
-                for feature_id in (CAMPAIGN_CAPS, SOA_CAP, CHAPTER_CAPS):
-                    self.assertEqual(features[feature_id]["decision"], "optional", feature_id)
+                for feature_id in (CAMPAIGN_CAPS, CHAPTER_CAPS):
+                    self.assertEqual(features[feature_id]["decision"], "default", feature_id)
                     self.assertEqual(features[feature_id]["readiness"], "experimental", feature_id)
                     self.assertIn("(experimental)", features[feature_id]["title"], feature_id)
+                self.assertEqual(features[SOA_CAP]["decision"], "optional", SOA_CAP)
+                self.assertEqual(features[SOA_CAP]["readiness"], "experimental", SOA_CAP)
+                self.assertIn("(experimental)", features[SOA_CAP]["title"], SOA_CAP)
 
     def test_switching_the_group_on_installs_650_and_652(self):
         for directory, _, collection, preset, group in self._profiles():
             with self.subTest(profile=directory):
                 baseline = _selected(collection, preset)
-                on = _selected(collection, {**preset, **{member: "on" for member in group["members"]}})
-                self.assertEqual({item for item in on - baseline if item[0] == RUN},
+                off = _selected(collection, {**preset, **{member: "off" for member in group["members"]}})
+                self.assertEqual({item for item in baseline - off if item[0] == RUN},
                                  {(RUN, 650), (RUN, 652)})
-                self.assertNotIn((RUN, 651), on)
-                self.assertEqual(baseline - on, set())
-                self.assertIn((WORLD_PROGRESSION_RUN, 680), on - baseline)
+                self.assertNotIn((RUN, 651), baseline)
+                self.assertEqual(off - baseline, set())
+                self.assertIn((WORLD_PROGRESSION_RUN, 680), baseline - off)
 
     def test_recommended_keeps_challenge_mode_and_xp_caps_off(self):
         for directory, count, collection, preset, group in self._profiles():
             with self.subTest(profile=directory):
                 self.assertNotIn(GROUP, preset)
                 for member in group["members"]:
-                    self.assertNotEqual(preset.get(member, "off"), "on", member)
-                for feature_id in (CAMPAIGN_CAPS, SOA_CAP, CHAPTER_CAPS, WORLD_PROGRESSION):
-                    self.assertNotIn(feature_id, preset)
+                    self.assertEqual(preset.get(member), "on", member)
+                self.assertNotIn(SOA_CAP, preset)
                 selected = _selected(collection, preset)
-                self.assertFalse(any(run == RUN for run, _ in selected))
-                self.assertNotIn((WORLD_PROGRESSION_RUN, 680), selected)
-                self.assertEqual(len(selected), count)
+                self.assertEqual({c for r, c in selected if r == RUN}, {650, 652})
+                self.assertIn((WORLD_PROGRESSION_RUN, 680), selected)
+                self.assertEqual(len(selected), count + 11)
 
     def test_chriz_easy_iwd_has_no_challenge_mode_group(self):
         collection = _load(ROOT / "recipes/iwd-current/collection.toml")
