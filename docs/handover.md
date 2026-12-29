@@ -2,6 +2,27 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 29 — Save & Debug Windows Path Fix (`chriz-easy-bg #1`), `Chriz Easy BG 0.1.33` (`0.1.28`) & `Chriz Easy IWD 0.1.46` (`0.1.52`) released
+
+Published from [main at b806d96d](https://github.com/Chrizhermann/chriz-bg-collection/commit/b806d96d2fcd6ceefe1719966ae5d5a8fe2b4b3d)
+after [PR #253](https://github.com/Chrizhermann/chriz-bg-collection/pull/253) (`b31a9178` + `1ad652a5`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.33`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.33)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.46`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.46)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`098e036`](https://github.com/Chrizhermann/chriz-easy-bg/commit/098e03658188367e7bd89ccaf63d26df07aba38d) and
+[`75d37a0`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/75d37a0f50b3a9391ede9c5efe0bd7c1fa039d08)),
+and website [PR #165](https://github.com/Chrizhermann/twitch-setup-chriz/pull/165) (`0269bae6`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on all binaries and setups, `0` test markers).
+
+- **Save & Debug ZIP & saved-game listing fix (`engine/src/reparse.rs`):** Unifies `/` to `\` before stripping `\\?\` / `\\?\UNC\` in `normalized_key()` so `.chriz-managed-install.json` (`//?/...`) matches canonical Windows roots (`\\?\...`) while genuine foreign-owner save folders remain refused.
+- **Chriz Easy BG 0.1.33** bundles unchanged collection **0.1.28** (`501 default components across 75 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.33_x64-setup.exe` (`7,438,198` bytes, SHA-256 `1b0405cf3cff460016479cd4d44befb06d236bc1abdf9408d86f6d067f022339`), `latest.json` (`969` bytes, SHA-256 `67fd0bf717f8acf122c78470d822952667e39d6de76083c5f8ba07e83f3e448d`).
+  See [package acceptance](package-acceptance-0.1.33-2026-12-29.md) and [release notes](release-notes-0.1.33.md).
+- **Chriz Easy IWD 0.1.46** bundles unchanged collection **0.1.52** (`iwd-0.1.52`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.46_x64-setup.exe` (`7,351,825` bytes, SHA-256 `04977668700b5b37531e826e128755ae37b8c86f8b47e58de0ea6db3d6e5a8ee`), `latest.json` (`972` bytes, SHA-256 `c8843ac69bcdb6fecc21579ca6416c550e84a5036f2ff20bd914d31fe0834721`).
+  See [package acceptance](package-acceptance-iwd-0.1.46-2026-12-29.md) and [release notes](release-notes-iwd-0.1.46.md).
+
 ## December 29 — BuffBot `v1.18.1` (Memorized-Only Innates/Spells), `Chriz Easy BG 0.1.32` (`0.1.28`) & `Chriz Easy IWD 0.1.45` (`0.1.52`) released
 
 Published from [main at 2b22296f](https://github.com/Chrizhermann/chriz-bg-collection/commit/2b22296f1f009c0c27c965b2a918362f573432ab)
