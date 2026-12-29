@@ -524,7 +524,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "dd01099d71c779106abefd7cf067290e5b1248621e44576aa47e3f83a74addb7",
                 "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
-                "3dc312dc471aaf4928d915ba9a0a110f4f51112a6f6759fb09065f2aff42678b",
+                "93cfafe6af7ccf7393ac713830a46c1e1e82528b3eb792ad88bcd9187ce6b102",
             ],
         ),
         (
@@ -532,7 +532,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "1378838beba0b840ad2ff1d49ccd3fdee6837f334368f0686b81db61c577f9c0",
                 "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
-                "087bff587835c37048a812eb5192b7f4fe08afff89ff9fda149e0b18991c96aa",
+                "a60e4a0aacc5f921b6b429f4c3ea36ffd7167920fb7f14f0cd2a4d37d3e4d502",
             ],
         ),
     ] {

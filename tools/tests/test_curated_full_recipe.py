@@ -666,15 +666,15 @@ class CuratedFullRecipeTests(unittest.TestCase):
             self.assertNotIn(258, runs["chriz-sod-remix-bg2"]["components"])
             self.assertLess(runs["chriz-sod-remix-bg2"]["components"].index(210), runs["chriz-sod-remix-bg2"]["components"].index(197))
             buffbot = tomllib.loads((output / "mods/buffbot.toml").read_text(encoding="utf-8"))
-            self.assertEqual(buffbot["artifact_id"], "buffbot-1.18.0")
+            self.assertEqual(buffbot["artifact_id"], "buffbot-1.18.1")
             buffbot_artifact = tomllib.loads(
-                (output / "artifacts/buffbot-1.18.0.toml").read_text(encoding="utf-8")
+                (output / "artifacts/buffbot-1.18.1.toml").read_text(encoding="utf-8")
             )
-            self.assertEqual(buffbot_artifact["version"], "1.18.0")
-            self.assertEqual(buffbot_artifact["source"]["reference"], "v1.18.0")
-            self.assertEqual(buffbot_artifact["source"]["expected_filename"], "buffbot-v1.18.0.zip")
-            self.assertEqual(buffbot_artifact["source"]["expected_length"], 6171081)
-            self.assertEqual(buffbot_artifact["source"]["sha256"], "669c2d94f867622d8a819e5edc9fe20c7ec0f7b6d6b971865cf6375afbff58c0")
+            self.assertEqual(buffbot_artifact["version"], "1.18.1")
+            self.assertEqual(buffbot_artifact["source"]["reference"], "v1.18.1")
+            self.assertEqual(buffbot_artifact["source"]["expected_filename"], "buffbot-v1.18.1.zip")
+            self.assertEqual(buffbot_artifact["source"]["expected_length"], 6172017)
+            self.assertEqual(buffbot_artifact["source"]["sha256"], "f4c683335e6b0ef8faba46f1a7b35c663ecca596a1385fc6b70bc096a228619d")
             self.assertEqual(runs["buffbot-bg2"]["components"], [1, 0])
             self.assertEqual(runs["bardicwonders-garrick-bg2"]["components"], [1008])
             bardic = tomllib.loads((output / "mods/bardicwonders.toml").read_text(encoding="utf-8"))
@@ -852,8 +852,8 @@ class CuratedFullRecipeTests(unittest.TestCase):
                 bg_artifact["source"]["sha256"],
                 "537da5eaa38d682795362e7ce5ebcd1dfa270b47908613a602ac8ecf7a8635c8",
             )
-            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.27")
-            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27"):
+            self.assertEqual(json.loads((output / "release.json").read_text())["version"], "0.1.28")
+            for version in ("0.1.0-alpha.1", "0.1.0-alpha.12", "0.1.0-alpha.13", "0.1.0-alpha.14", "0.1.0-alpha.15", "0.1.0-alpha.16", "0.1.0-alpha.17", "0.1.0-alpha.18", "0.1.0-alpha.19", "0.1.0-alpha.20", "0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9", "0.1.10", "0.1.11", "0.1.12", "0.1.13", "0.1.14", "0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"):
                 generated_ledger = output / f"releases/v{version}/ledger.toml"
                 authored_ledger = self.root / f"manifest/releases/v{version}/ledger.toml"
                 self.assertEqual(

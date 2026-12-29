@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.18.0**, tag on commit `e16eab2` (pinned 2026-12-15 in both Chriz Easy
+Target release: **v1.18.1**, tag on commit `782b693` (pinned 2026-12-29 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -279,4 +279,20 @@ candidate.
   `Auto-Pause Suppression` 18/18 checks and an unattended 4-cast `SpellRES` run with option `31`
   enabled) in EET / BG2:EE 2.7.3.0 / EEex 1.3.1; standalone BG:EE/SoD/IWD:EE binaries were
   verified offline and via `UI.MENU` option-ID inspection.
+- v1.18.1 (released 2026-12-29, tag on commit `782b693`) extends `BfBot.Scan.GetCastableSpells`
+  (`BfBotScn.lua`) so CRE-baked innate abilities and spells stored directly in `m_memorizedSpells*`
+  without a matching `m_knownSpells*` entry (such as Dusk NPC's *Infused Valor* `P_SP1D` and
+  *Heroic Defense* `P_SP2D`) are discovered automatically, stay visible in BuffBot even when all
+  daily uses are spent (`count = 0`), and fall back to cataloging any remaining valid castable
+  `GetQuickButtons` SPL entry (case-insensitively deduplicated while preserving `BFBT*` filtering
+  and 5E wrapper handling). Against v1.18.0, TP2 changes only `VERSION` (`v1.18.0` -> `v1.18.1`);
+  component declarations (`1`, `0`), order, defaults (`v10` save schema), and UI++ compatibility
+  stay unchanged. Fresh-download evidence:
+  `manifest/evidence/release-intake-20261229-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`. Owner
+  verification covers 2,227 offline tests (including 4 new memorized-only / Dusk SPL regression
+  tests), `BfBot.Test.RunAll()` (all 31 phases, 0 failures), and a live BG2:EE 2.7.3.0 / EEex 1.3.1
+  lab probe using Dusk's `P_Dusk.cre` spell tables (`known = 0`, `P_SP1D` x3, `P_SP2D` x3)
+  verifying discovery, buff classification, preset auto-merge, `SpellRES` casting, and exhausted
+  (`count = 0`) retention; alternate engine builds (BG:EE, SoD, IWD:EE) and the full Dusk NPC mod
+  install were not run live.
 

@@ -801,5 +801,13 @@
       "artifact:chriz-bg-modpack-0.2.0-alpha.39",
       "artifact:chriz-bg-rebalance-0.8.22"
     ]
+  },
+  {
+    "version": "0.1.28",
+    "from_commit": "8b581fb",
+    "to_commit": "0000000",
+    "subjects": [
+      "artifact:buffbot-1.18.1"
+    ]
   }
 ]

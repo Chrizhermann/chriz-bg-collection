@@ -1,0 +1,16 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.52"
+published_at = "2026-12-29T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.51"
+
+[[changes]]
+id = "dec29-iwd-buffbot-1181"
+title = "BuffBot v1.18.1 — discover memorized-only innates and spells"
+summary = "Pins BuffBot v1.18.1 across Chriz Easy IWD with unchanged component selections [1, 0], order, defaults, and v10 save schema. Discovers memorized-only innates and spells stored directly in m_memorizedSpells* without a known-spell entry and keeps them visible at zero remaining uses."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.18.1",
+]
