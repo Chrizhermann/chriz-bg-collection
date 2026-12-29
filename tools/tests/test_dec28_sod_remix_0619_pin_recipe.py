@@ -123,7 +123,7 @@ class Dec28SodRemixV0619PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32"),
+            ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33"),
         )
 
     def test_static_acceptance_record_cites_pin_commit(self) -> None:
