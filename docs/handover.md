@@ -2,6 +2,28 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 29 — BuffBot `v1.18.1` (Memorized-Only Innates/Spells), `Chriz Easy BG 0.1.32` (`0.1.28`) & `Chriz Easy IWD 0.1.45` (`0.1.52`) released
+
+Published from [main at 2b22296f](https://github.com/Chrizhermann/chriz-bg-collection/commit/2b22296f1f009c0c27c965b2a918362f573432ab)
+after [PR #251](https://github.com/Chrizhermann/chriz-bg-collection/pull/251) (`ec4256db` + `a71f3efe`), alongside
+[`Chrizhermann/bg-eeex-buffbot` `v1.18.1`](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.18.1) (`782b6931`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.32`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.32)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.45`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.45)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`91d8704`](https://github.com/Chrizhermann/chriz-easy-bg/commit/91d8704b6bb18844090dc0be781b2e2f93aaf333) and
+[`5dc9fda`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/5dc9fda0f3059f2c2ee9edf3a1701e2a7560350a)),
+and website [PR #164](https://github.com/Chrizhermann/twitch-setup-chriz/pull/164) (`56f912c3`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on all binaries and setups, `0` test markers).
+
+- **BuffBot `v1.18.1` (`782b6931`, `buffbot-v1.18.1.zip`):** Discovers CRE-baked innate abilities and spells stored directly in `m_memorizedSpells*` without a matching `m_knownSpells*` entry (such as Dusk NPC's *Infused Valor* `P_SP1D` and *Heroic Defense* `P_SP2D`), keeps them visible even when exhausted (`count = 0`), and adds a castable `GetQuickButtons` SPL fallback. Components `[1, 0]`, run order, defaults, and `v10` save schema are unchanged. Verified offline (`2,227/2,227` pytest) and in Quiet Lab (`31/31` phases + live Dusk probe).
+- **Chriz Easy BG 0.1.32** bundles collection **0.1.28** (supersedes `0.1.27`, `501 default components across 75 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.32_x64-setup.exe` (`7,440,445` bytes, SHA-256 `a5b60ca88ef45da985da2d3dad7605f06adf0e1a1a99e50d5334af1843636658`), `latest.json` (`1,093` bytes, SHA-256 `2346bb0e491e051f6befe83bb2b151308d35f9016c8dd085914e6db225df71de`).
+  See [package acceptance](package-acceptance-0.1.32-2026-12-29.md) and [release notes](release-notes-0.1.32.md).
+- **Chriz Easy IWD 0.1.45** bundles collection **0.1.52** (supersedes `0.1.51`, hotpatch base `iwd-0.1.52`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.45_x64-setup.exe` (`7,355,401` bytes, SHA-256 `bf3ce13daeaa7b79a8b583140caeb01d400f8632742f1a07b506e9d5b28717b3`), `latest.json` (`1,046` bytes, SHA-256 `533731920504be9819587afb6aecaecb0f1e02dd97741876f3dbfaf0d40144f2`).
+  See [package acceptance](package-acceptance-iwd-0.1.45-2026-12-29.md) and [release notes](release-notes-iwd-0.1.45.md).
+
 ## December 29 — Saved Mod Choices (Export, Import & 1-Click Copy), `Chriz Easy BG 0.1.31` (`0.1.27`) & `Chriz Easy IWD 0.1.44` (`0.1.51`) released
 
 Published from [main at fa62b542](https://github.com/Chrizhermann/chriz-bg-collection/commit/fa62b542d4ee0db848e3f34c8b2bfeae04a6e096)
