@@ -2,6 +2,27 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 29 — Saved Mod Choices (Export, Import & 1-Click Copy), `Chriz Easy BG 0.1.31` (`0.1.27`) & `Chriz Easy IWD 0.1.44` (`0.1.51`) released
+
+Published from [main at fa62b542](https://github.com/Chrizhermann/chriz-bg-collection/commit/fa62b542d4ee0db848e3f34c8b2bfeae04a6e096)
+after [PR #248](https://github.com/Chrizhermann/chriz-bg-collection/pull/248) (`ec5290c5`).
+Installer releases [`Chrizhermann/chriz-easy-bg` `v0.1.31`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.31)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json))
+and [`Chrizhermann/chriz-easy-iwd` `v0.1.44`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.44)
+([`updates/latest.json`](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json)),
+distribution `README.md` updates
+([`ceb342a`](https://github.com/Chrizhermann/chriz-easy-bg/commit/ceb342aa6111996076fb2be1b1f3b36a58cf93e7) and
+[`01a9f13`](https://github.com/Chrizhermann/chriz-easy-iwd/commit/01a9f1326425f7bf44dcc917035d20b226b91742)),
+and website [PR #163](https://github.com/Chrizhermann/twitch-setup-chriz/pull/163) (`0d6fc22c`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats on all binaries and setups, `0` test markers).
+
+- **Saved Mod Choices (Export, Import & 1-Click Copy):** Keeps main install and launcher hero screens untouched. Adds **Customize -> Saved mod choices** (`Copy from “<Name>”` / selector + `Copy from installed game`, `Import choices…`, `Export choices…`) plus **Export mod choices…** inside the collapsed **Installed mods** drawer on existing installs. Uses portable `chriz-mod-choices` v1 JSON (zero local paths/usernames), snapshots `defaultsAtExport` so untouched options pick up newer defaults while explicit user changes stay preserved across versions (including conflict resolution against shifted defaults), accepts `install-receipt.json` as fallback, and reads existing `.chriz` session ledgers retroactively.
+- **Chriz Easy BG 0.1.31** bundles unchanged collection **0.1.27** (`501 default components across 75 install runs and 59 mods`):
+  `Chriz.Easy.BG_0.1.31_x64-setup.exe` (`7,437,249` bytes, SHA-256 `0dde483637b01fe8ce5895283bc4a50c82211b9bcff15ef9e17892a623679e6c`), `latest.json` (`945` bytes, SHA-256 `d825f0e287b8547b0d71e69bb291c917cf9413f6540d32c18dedbffe02938ab9`).
+  See [package acceptance](package-acceptance-0.1.31-2026-12-29.md) and [release notes](release-notes-0.1.31.md).
+- **Chriz Easy IWD 0.1.44** bundles unchanged collection **0.1.51** (`iwd-0.1.51`, `160 default components across 39 install runs and 38 mods`, `18 recruitable companions`):
+  `Chriz.Easy.IWD_0.1.44_x64-setup.exe` (`7,354,137` bytes, SHA-256 `fe987e0b96d7ab9a41ba5766bd174cbc644d697f16b6deca9b749d32aafceb47`), `latest.json` (`948` bytes, SHA-256 `c0d64073da347acb51a710b58e65e1352b7bbd28ade02e1b477fb992a282853e`).
+  See [package acceptance](package-acceptance-iwd-0.1.44-2026-12-29.md) and [release notes](release-notes-iwd-0.1.44.md).
+
 ## December 29 — Run Modes & Certificate UI Hotfix (`BG Rebalance v0.8.22`) & Banked XP Record Display (`Modpack v0.2.0-alpha.39`), `Chriz Easy BG 0.1.30` (`0.1.27`) & `Chriz Easy IWD 0.1.43` (`0.1.51`) released
 
 Published from [main at bb3b3d95](https://github.com/Chrizhermann/chriz-bg-collection/commit/bb3b3d9557b44fe965607705ed8e1a06c9d6147e)
