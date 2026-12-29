@@ -277,7 +277,13 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
             for run_id in run_ids:
                 entry = by_id[run_id]
                 self.assertEqual(entry.get("status"), "accepted", f"{rel_path}:{run_id}")
-                if entry.get("test_artifact") == expected_artifact:
+                if run_id in ("chriz-bg-rebalance-bg2", "chriz-bg-rebalance-main"):
+                    self.assertEqual(
+                        entry["test_artifact"],
+                        "tools/tests/test_dec30_rebalance_0823_pin_recipe.py",
+                        f"{rel_path}:{run_id}",
+                    )
+                elif entry.get("test_artifact") == expected_artifact:
                     self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
                     self.assertEqual(entry.get("date"), "2026-12-28", f"{rel_path}:{run_id}")
                 else:

@@ -14,6 +14,7 @@ MOD = "chriz-bg-rebalance"
 PIN = f"{MOD}-0.8.23"
 PREVIOUS = f"{MOD}-0.8.22"
 TAG = "v0.8.23"
+PIN_COMMIT = "572d12b870b9e07f2d207fc5761a14d38a111fa6"
 SOURCE_COMMIT = "efb8e2837e640a16662f7e36f741e05678e61572"
 FILENAME = f"{MOD}-{TAG}-windows.zip"
 URL = f"https://github.com/Chrizhermann/{MOD}/releases/download/{TAG}/{FILENAME}"
@@ -136,6 +137,20 @@ class Rebalance0823PinTests(unittest.TestCase):
             self.assertIn(value, source[9])
         pins = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         self.assertEqual(pins.count(f"| CHRIZ-BG-REBALANCE | 0.8.23 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
+
+    def test_static_run_records_and_recipe_difference_cite_the_pin(self):
+        for directory, run in (("manifest", f"{MOD}-bg2"), (BG, f"{MOD}-bg2"), (IWD, f"{MOD}-main")):
+            with self.subTest(recipe=directory):
+                entries = load(ROOT / directory / "releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
+                (entry,) = [e for e in entries if e["subject_kind"] == "run" and e["subject_id"] == run]
+                self.assertEqual((entry["kind"], entry["status"]), ("static-test", "accepted"))
+                self.assertEqual((entry["commit"], entry["date"]), (PIN_COMMIT, "2026-12-30"))
+                self.assertEqual(entry["test_artifact"], "tools/tests/test_dec30_rebalance_0823_pin_recipe.py")
+                self.assertIn(Path(EVIDENCE).name, entry["scope"])
+        path = ROOT / "engine/tests/fixtures/updates/released-recipe-differences.json"
+        (diff,) = [d for d in json.loads(path.read_text(encoding="utf-8")) if d["version"] == "0.1.29"]
+        self.assertEqual((diff["from_commit"], diff["to_commit"]), ("ec4256d", PIN_COMMIT[:7]))
+        self.assertEqual(diff["subjects"], [f"artifact:{PIN}"])
 
 
 if __name__ == "__main__":
