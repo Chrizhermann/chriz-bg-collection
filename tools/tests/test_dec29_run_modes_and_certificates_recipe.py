@@ -30,10 +30,10 @@ PINS = {
         "fcccdf248a182a42f115f4328c9429ab95c0bd98c3463b1ac4fdb1032e75d8ef",
     ),
     "chriz-bg-rebalance": (
-        "chriz-bg-rebalance-0.8.22",
-        "0.8.22",
-        2027652,
-        "537da5eaa38d682795362e7ce5ebcd1dfa270b47908613a602ac8ecf7a8635c8",
+        "chriz-bg-rebalance-0.8.23",
+        "0.8.23",
+        2029090,
+        "30d4e4035752877d9ed112ae0e86ca402d4c182803b524213233cf46b7433557",
     ),
     "chriz-bg-modpack": (
         "chriz-bg-modpack-0.2.0-alpha.39",
@@ -98,8 +98,8 @@ class Dec29RunModesAndCertificatesRecipeTests(unittest.TestCase):
         iwd_release = json.loads(
             (ROOT / "recipes/iwd-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(curated_release["version"], ("0.1.26", "0.1.27", "0.1.28"))
-        self.assertIn(iwd_release["version"], ("0.1.50", "0.1.51", "0.1.52"))
+        self.assertIn(curated_release["version"], ("0.1.26", "0.1.27", "0.1.28", "0.1.29"))
+        self.assertIn(iwd_release["version"], ("0.1.50", "0.1.51", "0.1.52", "0.1.53"))
         ledger = _load(ROOT / "manifest/releases/v0.1.26/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.25")
         self.assertEqual(ledger["minimum_app_version"], "0.1.29")

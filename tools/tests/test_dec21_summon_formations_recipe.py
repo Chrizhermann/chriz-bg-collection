@@ -184,9 +184,9 @@ class Dec21ChrizSummonFormationsIntakeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((iwd_dir / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52"))
+        self.assertIn(iwd_release["version"], ("0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53"))
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"))
+        self.assertIn(bg_release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
 
         iwd_ledger = load(iwd_dir / "releases/v0.1.47/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.47", "0.1.46"))

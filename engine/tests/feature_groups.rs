@@ -515,16 +515,17 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // removing Chriz Summon Formations reproduces `modpack710_digests`.
     // Pinned on December 23: BG Rebalance v0.8.19 (Wand Rebalance 225 fixes, unchanged components);
     // restoring v0.8.18 reproduces `summon_formations_digests`.
-    // Pinned on December 28: BG Rebalance v0.8.20, Chriz BG Modpack v0.2.0-alpha.37, and
     // Pinned on December 28: BG Rebalance v0.8.20, Chriz BG Modpack v0.2.0-alpha.37,
     // Artisan's Kitpack chriz.9, and SoD Remix v0.6.19 (unchanged components and defaults).
+    // On December 30, BG Rebalance v0.8.23 changes the artifact in each plan.
+    // Recommended selections stay identical to v0.8.22.
     for (dir, expected_digests) in [
         (
             "../manifest",
             [
                 "dd01099d71c779106abefd7cf067290e5b1248621e44576aa47e3f83a74addb7",
                 "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
-                "93cfafe6af7ccf7393ac713830a46c1e1e82528b3eb792ad88bcd9187ce6b102",
+                "86461d71db945e4d9c854b565e7756b2c48d76a445529c2e85f6abd6a559a2d4",
             ],
         ),
         (
@@ -532,7 +533,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "1378838beba0b840ad2ff1d49ccd3fdee6837f334368f0686b81db61c577f9c0",
                 "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
-                "a60e4a0aacc5f921b6b429f4c3ea36ffd7167920fb7f14f0cd2a4d37d3e4d502",
+                "e3818b6bcb4cf5849c709e5037599d4b4c07cc60e48703baf8e4fd42a6be5e1e",
             ],
         ),
     ] {

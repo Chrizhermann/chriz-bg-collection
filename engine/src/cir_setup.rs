@@ -589,7 +589,28 @@ fn verify_next_lua_revision(game_root: &Path, expected_revision: &str) -> Result
     require_regular_file(&next_lua, "randomiser-campaigns/next.lua")?;
     let content = fs::read_to_string(&next_lua)
         .map_err(|error| format!("read randomiser-campaigns/next.lua: {error}"))?;
-    if !content.contains(expected_revision) {
+    // CIR writes a single returned string or a table of campaign starts. Its
+    // exporter can quote every byte as a three-digit decimal Lua escape. Match
+    // the complete value in either representation without executing next.lua.
+    use std::fmt::Write as _;
+    let mut escaped = String::with_capacity(expected_revision.len() * 4);
+    for byte in expected_revision.bytes() {
+        write!(escaped, "\\{byte:03}").expect("writing to a String cannot fail");
+    }
+    let found = content.lines().any(|line| {
+        let code = line.split_once("--").map_or(line, |(code, _)| code);
+        code.split('=').any(|part| {
+            let part = part.trim_start();
+            let value = part.strip_prefix("return ").unwrap_or(part).trim_start();
+            ['"', '\''].into_iter().any(|quote| {
+                value
+                    .strip_prefix(quote)
+                    .and_then(|rest| rest.split_once(quote))
+                    .is_some_and(|(literal, _)| literal == expected_revision || literal == escaped)
+            })
+        })
+    });
+    if !found {
         return Err(format!(
             "randomiser-campaigns/next.lua does not contain the applied revision {expected_revision}."
         ));
@@ -924,6 +945,54 @@ mod tests {
         )
         .unwrap();
         verify_next_lua_revision(dir.path(), rev).unwrap();
+    }
+
+    #[test]
+    fn verifies_decimal_escaped_cir_campaign_and_single_start_revisions() {
+        let dir = tempfile::tempdir().unwrap();
+        let campaigns = dir.path().join("randomiser-campaigns");
+        fs::create_dir(&campaigns).unwrap();
+        let next = campaigns.join("next.lua");
+        let revision = "0aF9".repeat(16);
+        let encoded = r"\048\097\070\057".repeat(16);
+        let other = r"\102".repeat(64);
+        for pointer in [
+            format!(r#"return "{encoded}""#),
+            format!("return '{revision}'"),
+            format!(
+                r#"return {{
+  ["\115\116\097\114\116\115"] = {{
+    ["\066\071\049"] = "{encoded}",
+    ["\083\079\065"] = "{other}",
+  }},
+}}"#
+            ),
+        ] {
+            fs::write(&next, pointer).unwrap();
+            verify_next_lua_revision(dir.path(), &revision).unwrap();
+        }
+    }
+
+    #[test]
+    fn rejects_stale_or_partial_cir_revisions_in_both_encodings() {
+        let dir = tempfile::tempdir().unwrap();
+        let campaigns = dir.path().join("randomiser-campaigns");
+        fs::create_dir(&campaigns).unwrap();
+        let next = campaigns.join("next.lua");
+        let revision = "a".repeat(64);
+        for literal in [
+            r"\098".repeat(64),
+            r"\097".repeat(65),
+            format!("{revision}b"),
+            format!(r"{}\09", r"\097".repeat(63)),
+        ] {
+            fs::write(
+                &next,
+                format!("return {{ BG1 = \"{literal}\" }} -- \"{revision}\""),
+            )
+            .unwrap();
+            assert!(verify_next_lua_revision(dir.path(), &revision).is_err());
+        }
     }
 
     #[test]

@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.29"
+# Planned publication date in UTC, fixed before bundling.
+published_at = "2026-12-30T00:00:00Z"
+minimum_app_version = "0.1.34"
+supersedes = "0.1.28"
+
+[[changes]]
+id = "dec30-rebalance-0823"
+title = "Choose your run once at New Game"
+summary = "BG Rebalance v0.8.23 opens Choose Your Run from New Game or Import across the supported start screens. Character creation uses your chosen difficulty automatically. Loading a game, continuing, or creating a character file clears any unfinished choice."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-rebalance-0.8.23",
+]

@@ -241,7 +241,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-rebalance",
-        "chriz-bg-rebalance-0.8.22",
+        "chriz-bg-rebalance-0.8.23",
         "setup-chriz-bg-rebalance.tp2",
     ),
     (
@@ -442,14 +442,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "269751329c2d41d6aa1a8f095628b88a3d1eb0bc27c72a8cc8128fcd4769534e",
     },
     Pin {
-        id: "chriz-bg-rebalance-0.8.22",
-        version: "0.8.22",
+        id: "chriz-bg-rebalance-0.8.23",
+        version: "0.8.23",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.22/chriz-bg-rebalance-v0.8.22-windows.zip",
-        reference: "v0.8.22",
-        filename: "chriz-bg-rebalance-v0.8.22-windows.zip",
-        length: 2_027_652,
-        sha256: "537da5eaa38d682795362e7ce5ebcd1dfa270b47908613a602ac8ecf7a8635c8",
+        url: "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.23/chriz-bg-rebalance-v0.8.23-windows.zip",
+        reference: "v0.8.23",
+        filename: "chriz-bg-rebalance-v0.8.23-windows.zip",
+        length: 2_029_090,
+        sha256: "30d4e4035752877d9ed112ae0e86ca402d4c182803b524213233cf46b7433557",
     },
     Pin {
         id: "chriz-iwd-encounters-0.3.7",
