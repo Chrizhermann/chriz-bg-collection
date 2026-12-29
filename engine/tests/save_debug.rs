@@ -4,12 +4,13 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use bg_engine::games::GameRole;
 use bg_engine::ingame_debug;
 use bg_engine::save_debug::{
     export_save_debug_with, list_saves_with, parse_gam_area, SaveDebugError, SaveDebugRequest,
     SaveMode, SaveSelection,
 };
-use bg_engine::stage::DocumentsLocator;
+use bg_engine::stage::{reserve_save_identity, DocumentsLocator, ManagedLayout};
 use tempfile::TempDir;
 use zip::ZipArchive;
 
@@ -334,4 +335,86 @@ fn ingame_debug_sync_writes_resref_safe_files_when_eeex_is_present() {
     write_bytes(&no_eeex.join("game/override/something.txt"), b"x");
     assert!(!ingame_debug::sync_for_managed_install(&no_eeex, None, "CEBG").unwrap());
     assert!(!no_eeex.join("game/override/M_CZZDBG.lua").exists());
+}
+
+#[test]
+fn list_and_export_accept_real_reserved_save_ownership_marker_and_reject_foreign_owner() {
+    let temp = TempDir::new().unwrap();
+    let docs = temp.path().join("Documents");
+    fs::create_dir_all(&docs).unwrap();
+    let source = temp.path().join("source-game");
+    fs::create_dir_all(&source).unwrap();
+    let managed = temp.path().join("BG Original Saga InGame Install");
+
+    let layout = ManagedLayout::prepare_standalone(&managed, GameRole::Iwdee, &source).unwrap();
+    let locator = TestDocs(docs.clone());
+    let identity = reserve_save_identity(
+        &locator,
+        &layout,
+        "Frank Reynolds",
+        "install-ae70e601762e6e8fb410",
+    )
+    .unwrap();
+    assert!(identity.owner_marker().is_file());
+
+    write_bytes(
+        &managed.join("game/engine.lua"),
+        format!("engine_name = \"{}\"\n", identity.engine_name).as_bytes(),
+    );
+    write_bytes(
+        &managed.join("game/WeiDU.log"),
+        b"// WeiDU log\n~EEEX/EEEX.TP2~ #0 #1\n",
+    );
+    write_bytes(
+        &identity.save_root.join("Baldur.lua"),
+        b"SetPrivateProfileString('Program Options','Maximum Frame Rate','30')\n",
+    );
+    write_bytes(
+        &identity
+            .save_root
+            .join("save/000000001-Quick-Save/BALDUR.gam"),
+        &make_gam(Some("BG2600")),
+    );
+
+    // Listing saves and exporting a Save & Debug ZIP must accept the real `.chriz-managed-install.json`
+    // written by `reserve_save_identity` (which stores forward-slash `//?/...` on Windows).
+    let saves = list_saves_with(&managed, &locator).unwrap();
+    assert_eq!(saves.len(), 1);
+    assert_eq!(saves[0].folder_name, "000000001-Quick-Save");
+    assert_eq!(saves[0].area.as_deref(), Some("BG2600"));
+
+    let bundle = export_save_debug_with(
+        &SaveDebugRequest {
+            managed_root: managed.clone(),
+            output_path: temp.path().join("save-debug.zip"),
+            selection: SaveSelection::Latest,
+            trigger_source: "launcher".to_owned(),
+            live_state_path: None,
+            redact_roots: Vec::new(),
+            redact_user_names: Vec::new(),
+            redact_computer_names: Vec::new(),
+        },
+        &locator,
+    )
+    .unwrap();
+    let entries = zip_entries(&bundle.path);
+    assert!(entries.contains("profile/Baldur.lua"));
+    assert!(entries.contains("save/save/000000001-Quick-Save/BALDUR.gam"));
+
+    // A marker pointing to a genuinely different managed root must still be refused.
+    let foreign_marker = format!(
+        "{{\n  \"schema\": 1,\n  \"install_id\": \"install-other\",\n  \"managed_root\": \"//?/d:/some-other-install\",\n  \"engine_name\": \"{}\"\n}}\n",
+        identity.engine_name
+    );
+    fs::write(identity.owner_marker(), foreign_marker).unwrap();
+    let err = list_saves_with(&managed, &locator).unwrap_err();
+    match err {
+        SaveDebugError::UnsafePath { message, .. } => {
+            assert!(
+                message.contains("belongs to a different installation"),
+                "unexpected error message: {message}"
+            );
+        }
+        other => panic!("expected UnsafePath for foreign owner, got {other:?}"),
+    }
 }

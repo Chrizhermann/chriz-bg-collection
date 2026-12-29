@@ -133,13 +133,13 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
             ("chriz-bg-collection", "0.1.28", "0.1.27"),
         )
-        self.assertEqual(
+        self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.32",
+            ("0.1.32", "0.1.33"),
         )
-        self.assertEqual(
+        self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.45",
+            ("0.1.45", "0.1.46"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

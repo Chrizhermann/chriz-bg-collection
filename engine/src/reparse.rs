@@ -401,16 +401,20 @@ pub fn display_windows_path(path: &Path) -> PathBuf {
 }
 
 fn normalized_key(path: &Path) -> String {
-    let text = path.to_string_lossy();
-    let no_prefix = if let Some(unc) = text.strip_prefix(r"\\?\UNC\") {
-        format!(r"\\{unc}")
-    } else if let Some(local) = text.strip_prefix(r"\\?\") {
-        local.to_string()
+    let unified = path.to_string_lossy().replace('/', r"\");
+    let no_prefix = if let Some(rest) = unified.strip_prefix(r"\\?\") {
+        if rest
+            .get(..4)
+            .is_some_and(|head| head.eq_ignore_ascii_case(r"unc\"))
+        {
+            format!(r"\\{}", &rest[4..])
+        } else {
+            rest.to_owned()
+        }
     } else {
-        text.into_owned()
+        unified
     };
-    let unified = no_prefix.replace('/', r"\");
-    let mut trimmed = unified.as_str();
+    let mut trimmed = no_prefix.as_str();
     while trimmed.len() > 3 && trimmed.ends_with('\\') {
         trimmed = &trimmed[..trimmed.len() - 1];
     }
@@ -546,5 +550,53 @@ mod tests {
         let target = temp.path().join("new-parent").join("leaf");
         let resolved = canonicalize_prospective(&target).unwrap();
         assert!(resolved.ends_with(Path::new("new-parent").join("leaf")));
+    }
+
+    #[test]
+    fn normalized_windows_path_matches_forward_slash_verbatim_identity_paths() {
+        assert!(same_normalized_windows_path(
+            Path::new("//?/d:/bg original saga ingame install"),
+            Path::new(r"\\?\d:\bg original saga ingame install"),
+        ));
+        assert!(same_normalized_windows_path(
+            Path::new("//?/d:/bg original saga ingame install"),
+            Path::new(r"d:\bg original saga ingame install\"),
+        ));
+        assert!(same_normalized_windows_path(
+            Path::new("//?/unc/server/share/cebg"),
+            Path::new(r"\\?\UNC\server\share\cebg"),
+        ));
+        assert!(same_normalized_windows_path(
+            Path::new("//?/unc/server/share/cebg"),
+            Path::new(r"\\server\share\cebg\"),
+        ));
+        #[cfg(windows)]
+        {
+            assert!(same_normalized_windows_path(
+                Path::new("//?/d:/bg original saga ingame install"),
+                Path::new(r"\\?\D:\BG Original Saga InGame Install"),
+            ));
+            assert!(same_normalized_windows_path(
+                Path::new("//?/d:/bg original saga ingame install"),
+                Path::new(r"D:\BG Original Saga InGame Install\"),
+            ));
+            assert!(same_normalized_windows_path(
+                Path::new("//?/unc/server/share/cebg"),
+                Path::new(r"\\?\UNC\Server\Share\CEBG"),
+            ));
+            assert!(same_normalized_windows_path(
+                Path::new("//?/unc/server/share/cebg"),
+                Path::new(r"\\Server\Share\CEBG\"),
+            ));
+        }
+        assert!(!same_normalized_windows_path(
+            Path::new("//?/d:/install-a"),
+            Path::new(r"\\?\d:\install-b"),
+        ));
+        // Multi-byte UTF-8 immediately after the verbatim prefix must not panic.
+        assert!(same_normalized_windows_path(
+            Path::new("//?/äöü/game"),
+            Path::new(r"\\?\äöü\game"),
+        ));
     }
 }
