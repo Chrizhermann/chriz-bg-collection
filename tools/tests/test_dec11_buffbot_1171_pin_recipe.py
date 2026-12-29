@@ -24,7 +24,7 @@ PIN_COMMIT = "7e4f1d6adb41201249f6dc5b8661039399508c40"
 EVIDENCE = "manifest/evidence/release-intake-20261211-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.17.1"
-SUCCESSOR = "buffbot-1.18.0"
+SUCCESSOR = "buffbot-1.18.1"
 PREVIOUS = "buffbot-1.17.0"
 TAG = "v1.17.1"
 SOURCE_COMMIT = "062c8381051478979a3f3d722b58b63d8e04ef9a"
@@ -100,7 +100,9 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
     def test_catalog_changelog_sources_ledgers_and_pin_list_name_v1171(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
         self.assertTrue(
-            f"Target release: **{TAG}**" in catalog or "Target release: **v1.18.0**" in catalog
+            f"Target release: **{TAG}**" in catalog
+            or "Target release: **v1.18.0**" in catalog
+            or "Target release: **v1.18.1**" in catalog
         )
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
@@ -108,13 +110,14 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
         self.assertTrue(
             "BuffBot v1.17.1 (was v1.17.0" in changelog
             or "BuffBot v1.18.0 (was v1.17.1" in changelog
+            or "BuffBot v1.18.1 (was v1.18.0" in changelog
         )
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:
             self.assertEqual(pin_list.count(f"| BuffBot | 1.17.1 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51"))
+        self.assertIn(iwd_release["version"], ("0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.41/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -126,7 +129,7 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.41"]["content_sha256"], DIGEST_IWD_0141)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27"))
+        self.assertIn(bg_release["version"], ("0.1.15", "0.1.16", "0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.15/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -134,11 +137,11 @@ class Dec11BuffBot1171PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"),
+            ("0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44"),
+            ("0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

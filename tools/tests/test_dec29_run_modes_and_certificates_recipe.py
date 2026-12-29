@@ -98,8 +98,8 @@ class Dec29RunModesAndCertificatesRecipeTests(unittest.TestCase):
         iwd_release = json.loads(
             (ROOT / "recipes/iwd-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(curated_release["version"], ("0.1.26", "0.1.27"))
-        self.assertIn(iwd_release["version"], ("0.1.50", "0.1.51"))
+        self.assertIn(curated_release["version"], ("0.1.26", "0.1.27", "0.1.28"))
+        self.assertIn(iwd_release["version"], ("0.1.50", "0.1.51", "0.1.52"))
         ledger = _load(ROOT / "manifest/releases/v0.1.26/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.25")
         self.assertEqual(ledger["minimum_app_version"], "0.1.29")
