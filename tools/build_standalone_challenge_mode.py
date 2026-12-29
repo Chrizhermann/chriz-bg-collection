@@ -51,8 +51,13 @@ REB_LIBS = [
     "sr_bracers.tpa",
 ]
 
-REB_LUAS = [
+REB_RUNTIME_FILES = [
     "CBRCHM.lua",
+    "CBRIRN.lua",
+    "CBRRUN.lua",
+    "CBRRUN.menu",
+    "CBRCRT.lua",
+    "CBRCRT.menu",
     "M_CBRCHM.lua",
     "CBRARD.lua",
     "CBRARN.lua",
@@ -103,9 +108,9 @@ REB_TRA_IDS = [
     221, 225, 226, 227, 228, 229,
     301, 310, 330, 331, 370, 371, 372,
     1330,
-    3011, 3012, 3013, 3014, 3015, 3016,
+    3011, 3012, 3013, 3014, 3015, 3016, 3017, 3018,
     3031, 3032, 3033, 3034, 3035, 3036, 3037, 3038,
-    3302, 3304, 3307, 3310, 3710,
+    3302, 3304, 3307, 3308, 3310, 3710,
     9223, 9225, 9226, 9227, 9228, 9229, 9230, 9231, 9232, 9233, 9234,
     9300, 9315, 9316, 9318, 9330,
     9380, 9381, 9382, 9390, 9391, 9392, 9393, 9394,
@@ -242,6 +247,12 @@ def parse_tra_entries(text: str) -> dict[int, str]:
 
 
 def rewrite_paths(text: str) -> str:
+    # Keep the full-suite root TP2 probe and map its alternate location to the
+    # standalone strict-potion component. A TP2 identity is not a staged asset.
+    text = text.replace(
+        "MOD_IS_INSTALLED ~chriz-bg-rebalance/setup-chriz-bg-rebalance.tp2~ 330",
+        f"MOD_IS_INSTALLED ~{TP2_NAME}~ 250",
+    )
     text = text.replace("weidu_external/workspace/chriz-bg-rebalance", f"weidu_external/workspace/{MOD_ID}")
     text = text.replace("chriz-bg-rebalance/", f"{MOD_ID}/")
     text = text.replace("chriz-bg-modpack/", f"{MOD_ID}/")
@@ -597,7 +608,7 @@ def build_package(rebalance_dir: Path, modpack_dir: Path, out_dir: Path, version
     reb_root = rebalance_dir / "chriz-bg-rebalance"
     for name in REB_LIBS:
         copy_text_rewritten(reb_root / "lib" / name, mod_out / "lib" / name)
-    for name in REB_LUAS:
+    for name in REB_RUNTIME_FILES:
         copy_text_rewritten(reb_root / "lua" / name, mod_out / "lua" / name)
     emotion_src = reb_root / "resources" / "emotion_iwdee"
     for item in sorted(emotion_src.iterdir()):

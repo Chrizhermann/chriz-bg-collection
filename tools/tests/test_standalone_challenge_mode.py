@@ -15,6 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+RUN_FILES = ("CBRIRN.lua", "CBRRUN.lua", "CBRRUN.menu", "CBRCRT.lua", "CBRCRT.menu")
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_standalone_challenge_mode as builder  # noqa: E402
@@ -168,6 +169,13 @@ class TestStandaloneChallengeMode(unittest.TestCase):
             self.assertIn("chriz_challenge_mode/chriz_challenge_mode.ini", names)
             self.assertIn("chriz_challenge_mode/languages/english/setup.tra", names)
             self.assertIn("chriz_challenge_mode/campaign-xp/m_cbmbnk.lua", names)
+            for name in RUN_FILES:
+                self.assertIn(f"chriz_challenge_mode/lua/{name}", names)
+            runtime = (result["mod_dir"] / "lib" / "challenge_mode_runtime.tpa").read_text(encoding="utf-8")
+            self.assertIn("MOD_IS_INSTALLED ~setup-chriz-bg-rebalance.tp2~ 330", runtime)
+            self.assertIn("MOD_IS_INSTALLED ~setup-chriz_challenge_mode.tp2~ 250", runtime)
+            for asset in re.findall(r"~%source_dir%/([\w.]+)~", runtime):
+                self.assertIn(f"chriz_challenge_mode/lua/{asset}", names)
             self.assertTrue(all(not n.endswith("HANDOFF.md") for n in names))
 
     def test_weidu_249_list_and_install_uninstall(self) -> None:
@@ -213,7 +221,7 @@ class TestStandaloneChallengeMode(unittest.TestCase):
             inst_out = install_proc.stdout + "\n" + install_proc.stderr
             self.assertEqual(install_proc.returncode, 0, f"WeiDU install failed:\n{inst_out}")
             self.assertIn("SUCCESSFULLY INSTALLED", inst_out)
-            for expected_file in ["CBRCHM.lua", "M_CBRCHM.lua", "M_CZQL.lua", "M_CZSXP.lua", "CZSTL.lua", "M_CBRRES.lua"]:
+            for expected_file in [*RUN_FILES, "CBRCHM.lua", "M_CBRCHM.lua", "M_CZQL.lua", "M_CZSXP.lua", "CZSTL.lua", "M_CBRRES.lua"]:
                 self.assertTrue((game / "override" / expected_file).is_file(), f"Missing {expected_file}\n{inst_out}")
 
             uninst_proc = subprocess.run(
@@ -234,7 +242,7 @@ class TestStandaloneChallengeMode(unittest.TestCase):
             uninst_out = uninst_proc.stdout + "\n" + uninst_proc.stderr
             self.assertEqual(uninst_proc.returncode, 0, f"WeiDU uninstall failed:\n{uninst_out}")
             self.assertIn("SUCCESSFULLY REMOVED", uninst_out)
-            for removed_file in ["CBRCHM.lua", "M_CBRCHM.lua", "M_CZQL.lua", "M_CZSXP.lua", "CZSTL.lua", "M_CBRRES.lua"]:
+            for removed_file in [*RUN_FILES, "CBRCHM.lua", "M_CBRCHM.lua", "M_CZQL.lua", "M_CZSXP.lua", "CZSTL.lua", "M_CBRRES.lua"]:
                 self.assertFalse((game / "override" / removed_file).exists(), f"Leaked {removed_file}")
 
 
