@@ -2367,7 +2367,7 @@ fn release_0_1_28_supersedes_0_1_27_with_buffbot_1_18_1() {
 }
 
 #[test]
-fn release_0_1_29_supersedes_0_1_28_with_rebalance_0_8_23() {
+fn release_0_1_29_supersedes_0_1_28_with_rebalance_and_buffbot() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
     let curated = root.join("recipes/curated-full-current");
     let ledger = load_release(&curated.join("releases/v0.1.29/ledger.toml")).unwrap();
@@ -2390,7 +2390,7 @@ fn release_0_1_29_supersedes_0_1_28_with_rebalance_0_8_23() {
         UpdateDisposition::DeferredForNextPlaythrough
     );
     assert_eq!(current.changes, ledger.changes);
-    assert_eq!(ledger.changes.len(), 1);
+    assert_eq!(ledger.changes.len(), 2);
     assert!(ledger.changes.iter().all(|change| {
         change.save_applicability == SaveApplicability::NextPlaythrough
             && change.urgency == Urgency::Informational
@@ -2405,7 +2405,7 @@ fn release_0_1_29_supersedes_0_1_28_with_rebalance_0_8_23() {
         .find(|snapshot| snapshot["version"] == "0.1.29")
         .expect("the 0.1.29 differences are recorded");
     let differences = snapshot_differences(&snapshot);
-    assert_eq!(differences.len(), 1);
+    assert_eq!(differences.len(), 2);
     ensure_change_coverage(&differences, &ledger).unwrap();
     assert_eq!(
         ledger

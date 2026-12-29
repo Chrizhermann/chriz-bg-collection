@@ -5,8 +5,13 @@ Collection **0.1.53** replaces 0.1.52 and registers hotpatch base `iwd-0.1.53`.
 ## What changes for Icewind Dale
 
 - New installations download [BG Rebalance v0.8.23](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.23), the same archive used by Chriz Easy BG. Its start-screen fixes apply only to Baldur's Gate.
-- Icewind Dale keeps components 303, 304 and 361. Difficulty selection and gameplay stay the same.
+- Icewind Dale keeps components 303, 304 and 361. The Rebalance update leaves difficulty selection and gameplay unchanged.
 - The recommended setup still installs 160 components across 39 runs and 38 mods, with 18 recruitable companions.
+
+## BuffBot can use scrolls and wands
+
+- [BuffBot v1.19.0](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.19.0) can cast buffs from identified scrolls and wands in quick slots or backpacks. It shows remaining uses and never writes a scroll to your spellbook.
+- You can choose familiars and summons as recipients, even if they cannot cast spells. BuffBot remembers targets across reloads and skips them when unavailable.
 
 ## Installing and updating
 

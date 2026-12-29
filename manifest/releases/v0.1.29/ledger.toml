@@ -15,3 +15,13 @@ urgency = "informational"
 covers = [
   "artifact:chriz-bg-rebalance-0.8.23",
 ]
+
+[[changes]]
+id = "dec30-buffbot-1190"
+title = "Use scrolls and wands in BuffBot"
+summary = "BuffBot v1.19.0 can cast buffs from identified scrolls and wands in quick slots or backpacks. Familiars and summons can receive buffs. Saved targets return after a reload, and unavailable targets are skipped."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.19.0",
+]

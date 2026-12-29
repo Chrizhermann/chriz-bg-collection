@@ -21,7 +21,7 @@ URL = f"https://github.com/Chrizhermann/{MOD}/releases/download/{TAG}/{FILENAME}
 LENGTH = 2_029_090
 SHA256 = "30d4e4035752877d9ed112ae0e86ca402d4c182803b524213233cf46b7433557"
 TP2_SHA256 = "a2b2396859e0b0a27c1e5280a96ce1fc44effbadfdb79b8948223db5ebb7a280"
-IWD_DIGEST = "5e6f93709894bec6e22b6994d76c8302f36a34877f95f5e749ffc42a2fb1c57c"
+IWD_DIGEST = "184198ad24b86b2694ea2840f075a53624e2c68bf309c7a155c9381cdbc588cc"
 BG = "recipes/curated-full-current"
 IWD = "recipes/iwd-current"
 EVIDENCE = f"manifest/evidence/release-intake-20261230-{MOD}-chriz-easy-bg-chriz-easy-iwd.toml"
@@ -109,7 +109,7 @@ class Rebalance0823PinTests(unittest.TestCase):
                 self.assertEqual(version(f"{directory}/release.json"), recipe)
                 ledger = load(ROOT / directory / f"releases/v{recipe}/ledger.toml")
                 self.assertEqual((ledger["version"], ledger["supersedes"]), (recipe, prior))
-                (change,) = ledger["changes"]
+                (change,) = [item for item in ledger["changes"] if f"artifact:{PIN}" in item["covers"]]
                 self.assertEqual(change["covers"], [f"artifact:{PIN}"])
                 if directory == BG:
                     self.assertEqual(ledger, load(ROOT / f"manifest/releases/v{recipe}/ledger.toml"))
@@ -149,8 +149,8 @@ class Rebalance0823PinTests(unittest.TestCase):
                 self.assertIn(Path(EVIDENCE).name, entry["scope"])
         path = ROOT / "engine/tests/fixtures/updates/released-recipe-differences.json"
         (diff,) = [d for d in json.loads(path.read_text(encoding="utf-8")) if d["version"] == "0.1.29"]
-        self.assertEqual((diff["from_commit"], diff["to_commit"]), ("ec4256d", PIN_COMMIT[:7]))
-        self.assertEqual(diff["subjects"], [f"artifact:{PIN}"])
+        self.assertEqual(diff["from_commit"], "ec4256d")
+        self.assertEqual(diff["subjects"], ["artifact:buffbot-1.19.0", f"artifact:{PIN}"])
 
 
 if __name__ == "__main__":

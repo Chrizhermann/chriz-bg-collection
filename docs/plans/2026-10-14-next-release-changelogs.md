@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **BuffBot v1.19.0 (was v1.18.1)** in BG and IWD. BuffBot can cast from identified scrolls and wands and remember familiar and summon targets across reloads. Both installers keep `1` and `0` in order.
 - **Choose your run once** (Chriz Easy BG `0.1.34`, collection `0.1.29`). New Game and Import open the run menu across the supported interfaces. Finishing character creation uses the selected difficulty. Load, Continue, pre-generating a character and backing out clear abandoned selections.
 - **Item Randomiser setup** now verifies the revision written by Chriz Item Randomiser 1.1.2 and saves its default settings receipt, including when the configurator writes Lua decimal escapes.
 - **BuffBot v1.18.1 (was v1.18.0) — Discover memorized-only innates and spells** (Chriz Easy BG `0.1.32` / `0.1.28`, Chriz Easy IWD `0.1.45` / `0.1.52`). Discovers CRE-baked innate abilities and spells stored directly in `m_memorizedSpells*` without a matching `m_knownSpells*` entry (such as Dusk NPC's *Infused Valor* and *Heroic Defense*), keeps them visible even when all daily uses are spent (`count = 0`), and falls back to cataloging valid castable `GetQuickButtons` SPL entries. Unchanged components `[1, 0]`, order, defaults, and `v10` save schema in both installers.
@@ -122,6 +123,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Notes for the release integrator
 
+- `artifact:buffbot-1.19.0` updates both installers. See `manifest/evidence/release-intake-20261230-buffbot-chriz-easy-bg-chriz-easy-iwd.toml` for the archive and native order checks.
 - `artifact:chriz-bg-rebalance-0.8.23` changes only the shared archive pin. See `manifest/evidence/release-intake-20261230-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml` for source and native order checks.
 - Christopher approved this save/rest bug-fix exception to the two forks' freeze on
   2026-11-18. The pins carry forward the component selections and native order. Owner
@@ -266,6 +268,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Mod versions
 
+- BuffBot v1.19.0 (was v1.18.1) brings scroll and wand buffs and familiar targets to IWD.
 - BG Rebalance v0.8.23 (was v0.8.22) in Chriz Easy IWD `0.1.47`, collection `0.1.53`. IWD still uses `303`, `304` and `361`. The start-screen changes apply only to BG.
 - Chriz IWD Encounters v0.3.7 (was v0.3.6; same recipe components 100..420 and optional 500, plus hotpatch-only 125, 315, 425, and 426).
 - Chriz Multiplayer Fix v0.1.0 (new).

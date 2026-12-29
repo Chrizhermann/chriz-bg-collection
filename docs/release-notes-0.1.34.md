@@ -15,6 +15,11 @@ The start-screen fixes come with [BG Rebalance v0.8.23](https://github.com/Chriz
 
 Chriz Easy BG now recognizes the default settings written by Chriz Item Randomiser 1.1.2. This fixes an installation error that could stop setup even after the randomiser successfully prepared a new game.
 
+## BuffBot can use scrolls and wands
+
+- [BuffBot v1.19.0](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.19.0) can cast buffs from identified scrolls and wands in quick slots or backpacks. It shows remaining uses and never writes a scroll to your spellbook.
+- You can choose familiars and summons as recipients, even if they cannot cast spells. BuffBot remembers targets across reloads and skips them when unavailable.
+
 ## Installing and updating
 
 - On versions 0.1.0 through 0.1.33, choose **Updates → Update CEBG app**. Updating the app leaves existing games and saves untouched.

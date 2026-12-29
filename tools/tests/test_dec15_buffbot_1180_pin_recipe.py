@@ -24,7 +24,7 @@ PIN_COMMIT = "be89062a64a91a137df145c402cdef5948504c44"
 EVIDENCE = "manifest/evidence/release-intake-20261215-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.18.0"
-SUCCESSOR = "buffbot-1.18.1"
+SUCCESSOR = "buffbot-1.19.0"
 PREVIOUS = "buffbot-1.17.1"
 TAG = "v1.18.0"
 SOURCE_COMMIT = "e16eab29a22e1246da90e8fb6cbe557f8e412a97"
@@ -108,14 +108,14 @@ class Dec15BuffBot1180PinTests(unittest.TestCase):
     def test_catalog_changelog_ledgers_and_pin_list_name_v1180(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
         self.assertTrue(
-            f"Target release: **{TAG}**" in catalog or "Target release: **v1.18.1**" in catalog
+            f"Target release: **{TAG}**" in catalog or "Target release: **v1.19.0**" in catalog
         )
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertTrue(
             "BuffBot v1.18.0 (was v1.17.1" in changelog
-            or "BuffBot v1.18.1 (was v1.18.0" in changelog
+            or "BuffBot v1.19.0 (was v1.18.1" in changelog
         )
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:

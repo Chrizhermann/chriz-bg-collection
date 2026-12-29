@@ -22,7 +22,7 @@ PIN_COMMIT = "e5d45a769ca967c9efe88650fbf1fe4e50444920"
 EVIDENCE = "manifest/evidence/release-intake-20261210-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
 PIN = "buffbot-1.17.0"
-SUCCESSOR = "buffbot-1.18.1"
+SUCCESSOR = "buffbot-1.19.0"
 PREVIOUS = "buffbot-1.16.4"
 TAG = "v1.17.0"
 SOURCE_COMMIT = "0897bffd2951c40f377af1319fa1bb956c4153c4"
@@ -100,7 +100,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
             f"Target release: **{TAG}**" in catalog
             or "Target release: **v1.17.1**" in catalog
             or "Target release: **v1.18.0**" in catalog
-            or "Target release: **v1.18.1**" in catalog
+            or "Target release: **v1.19.0**" in catalog
         )
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
@@ -109,7 +109,7 @@ class Dec10BuffBot1170PinTests(unittest.TestCase):
             "BuffBot v1.17.0 (was v1.16.4" in changelog
             or "BuffBot v1.17.1 (was v1.17.0" in changelog
             or "BuffBot v1.18.0 (was v1.17.1" in changelog
-            or "BuffBot v1.18.1 (was v1.18.0" in changelog
+            or "BuffBot v1.19.0 (was v1.18.1" in changelog
         )
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         if _load(ROOT / f"manifest/mods/{MOD}.toml")["artifact_id"] == PIN:

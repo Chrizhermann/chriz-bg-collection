@@ -87,8 +87,11 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                art = _load(directory / f"artifacts/{PIN}.toml")
+                self.assertEqual(mod["artifact_id"], "buffbot-1.19.0")
+                if directory == iwd_root:
+                    self.assertFalse((directory / f"artifacts/{PIN}.toml").exists())
+                archive_dir = ROOT / "manifest" if directory == iwd_root else directory
+                art = _load(archive_dir / f"artifacts/{PIN}.toml")
                 self.assertEqual(art["version"], "1.18.1")
                 self.assertEqual(art["source"]["reference"], TAG)
                 self.assertEqual(art["source"]["expected_filename"], FILENAME)
@@ -106,13 +109,13 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
 
     def test_catalog_changelog_ledgers_and_pin_list_name_v1181(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
-        self.assertIn(f"Target release: **{TAG}**", catalog)
+        self.assertIn("Target release: **v1.19.0**", catalog)
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertIn("BuffBot v1.18.1 (was v1.18.0", changelog)
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(pin_list.count(f"| BuffBot | 1.18.1 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
+        self.assertEqual(pin_list.count(f"| BuffBot | 1.19.0 | `{MOD}` | `058d86ac3cf5…` |"), 2)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
         self.assertIn(iwd_release["version"], ("0.1.52", "0.1.53"))

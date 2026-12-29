@@ -8,9 +8,19 @@ supersedes = "0.1.52"
 [[changes]]
 id = "dec30-iwd-rebalance-0823"
 title = "Shared BG Rebalance download updated to v0.8.23"
-summary = "The new archive fixes the Baldur's Gate start screen. Icewind Dale still installs components 303, 304 and 361. The recommended setup, difficulty selection and gameplay are unchanged."
+summary = "The new archive fixes the Baldur's Gate start screen. Icewind Dale still installs components 303, 304 and 361. The Rebalance update leaves Icewind Dale's difficulty selection and gameplay unchanged."
 save_applicability = "new-game-only"
 urgency = "informational"
 covers = [
   "artifact:chriz-bg-rebalance-0.8.23",
+]
+
+[[changes]]
+id = "dec30-iwd-buffbot-1190"
+title = "Use scrolls and wands in BuffBot"
+summary = "BuffBot v1.19.0 can cast buffs from identified scrolls and wands in quick slots or backpacks. Familiars and summons can receive buffs. Saved targets return after a reload, and unavailable targets are skipped."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:buffbot-1.19.0",
 ]

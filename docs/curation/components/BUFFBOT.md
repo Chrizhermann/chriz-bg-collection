@@ -1,6 +1,6 @@
 # BUFFBOT — components
 
-Target release: **v1.18.1**, tag on commit `782b693` (pinned 2026-12-29 in both Chriz Easy
+Target release: **v1.19.0**, tag on commit `5fd1e9a` (pinned 2026-12-30 in both Chriz Easy
 installers). BuffBot is a default-on parent mod for the alpha experience. Its two implementation
 components are mandatory together and are not exposed as separate checkboxes.
 
@@ -295,4 +295,10 @@ candidate.
   verifying discovery, buff classification, preset auto-merge, `SpellRES` casting, and exhausted
   (`count = 0`) retention; alternate engine builds (BG:EE, SoD, IWD:EE) and the full Dusk NPC mod
   install were not run live.
-
+- v1.19.0 (2026-12-30, tag on commit `5fd1e9a`) adds identified buff scrolls and individual
+  wand powers from quick slots and backpacks. Write Magic stays unavailable. Familiars and
+  non-casting summons can receive buffs. The queue remembers recipients across reloads and
+  skips missing or dead targets. Both installers keep components `1` and `0` in that order
+  with the same defaults. The [release notes](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.19.0)
+  describe the upstream tests. Fresh package and native order checks for all three recipes
+  are recorded in `manifest/evidence/release-intake-20261230-buffbot-chriz-easy-bg-chriz-easy-iwd.toml`.
