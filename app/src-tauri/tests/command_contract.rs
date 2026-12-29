@@ -3749,3 +3749,80 @@ fn open_cir_configurator_checks_marker_exe_recovery_and_flavor() {
         .unwrap_err();
     assert_eq!(err.code, "patch_recovery_needed");
 }
+
+#[test]
+fn mod_choices_export_import_roundtrip_and_safety_checks() {
+    let fixture = RadarLaunchFixture::new();
+    let export_dir = tempfile::tempdir().unwrap();
+    let export_path = export_dir.path().join("my-choices");
+
+    let eval = fixture
+        .bridge
+        .evaluate_build(&NormalizedSelection {
+            platform: "windows".to_owned(),
+            features: BTreeMap::new(),
+            inputs: BTreeMap::new(),
+        })
+        .unwrap();
+
+    // Cancel returns Ok(None).
+    assert!(fixture
+        .bridge
+        .export_mod_choices(&eval.normalized_selection, &[], Some("My Run"), None)
+        .unwrap()
+        .is_none());
+    assert!(fixture.bridge.import_mod_choices(None).unwrap().is_none());
+
+    // Refuse writing inside the managed installation root.
+    let inside_install = fixture.managed.join("choices.json");
+    let err = fixture
+        .bridge
+        .export_mod_choices(
+            &eval.normalized_selection,
+            &[],
+            Some("My Run"),
+            Some(inside_install),
+        )
+        .unwrap_err();
+    assert_eq!(err.code, "mod_choices_unsafe_path");
+
+    // Export appends .json and writes outside managed root cleanly.
+    let exported = fixture
+        .bridge
+        .export_mod_choices(
+            &eval.normalized_selection,
+            &[],
+            Some(r"My Run\Test:1"),
+            Some(export_path.clone()),
+        )
+        .unwrap()
+        .expect("exported result");
+    let expected_path = export_path.with_extension("json");
+    assert!(expected_path.is_file());
+    assert_eq!(exported.customized_count, 0);
+
+    // Import roundtrips cleanly.
+    let imported = fixture
+        .bridge
+        .import_mod_choices(Some(expected_path.clone()))
+        .unwrap()
+        .expect("imported result");
+    assert_eq!(imported.source_label, "My Run Test 1");
+    assert_eq!(imported.customized_count, 0);
+    assert!(imported.notes.is_empty());
+
+    // Wrong flavor rejects cleanly.
+    let iwd_bridge = NativeBridge::with_engine_and_system(
+        fixture._temp.path().join("recipe"),
+        "recommended",
+        fixture._temp.path().join("cache"),
+        fixture._temp.path().join("app-data"),
+        fixture.engine.clone(),
+        fixture.system.clone(),
+    )
+    .with_flavor(&IWD);
+    let err = iwd_bridge
+        .import_mod_choices(Some(expected_path))
+        .unwrap_err();
+    assert_eq!(err.code, "mod_choices_wrong_flavor");
+}

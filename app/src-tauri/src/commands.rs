@@ -1346,3 +1346,96 @@ pub async fn pause_run(state: State<'_, BridgeState>, run_id: String) -> Result<
         .clone();
     background(move || bridge.pause_run(&run_id)).await
 }
+
+#[tauri::command]
+pub async fn export_mod_choices(
+    app: AppHandle,
+    state: State<'_, BridgeState>,
+    selection: NormalizedSelection,
+    manual_breakpoints: Option<Vec<bg_engine::manual_checkpoint::ManualBreakpoint>>,
+    label: Option<String>,
+) -> Result<Option<crate::bridge::ModChoicesExportResponse>, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || {
+        let selected = local_path(
+            app.dialog()
+                .file()
+                .set_title("Save mod choices")
+                .set_file_name(bridge.default_mod_choices_file_name(label.as_deref()))
+                .add_filter("Mod choices JSON", &["json"])
+                .blocking_save_file(),
+        )?;
+        bridge.export_mod_choices(
+            &selection,
+            &manual_breakpoints.unwrap_or_default(),
+            label.as_deref(),
+            selected,
+        )
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn export_installation_choices(
+    app: AppHandle,
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<Option<crate::bridge::ModChoicesExportResponse>, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || {
+        let selected = local_path(
+            app.dialog()
+                .file()
+                .set_title("Save mod choices")
+                .set_file_name(bridge.default_installation_choices_file_name(&install_id))
+                .add_filter("Mod choices JSON", &["json"])
+                .blocking_save_file(),
+        )?;
+        bridge.export_installation_choices(&install_id, selected)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn import_mod_choices(
+    app: AppHandle,
+    state: State<'_, BridgeState>,
+) -> Result<Option<crate::bridge::ModChoicesImportResponse>, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || {
+        let selected = local_path(
+            app.dialog()
+                .file()
+                .set_title("Load mod choices")
+                .add_filter("Mod choices JSON", &["json"])
+                .blocking_pick_file(),
+        )?;
+        bridge.import_mod_choices(selected)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn load_installation_choices(
+    state: State<'_, BridgeState>,
+    install_id: String,
+) -> Result<crate::bridge::ModChoicesImportResponse, CommandError> {
+    let bridge = state
+        .bridge
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    background(move || bridge.load_installation_choices(&install_id)).await
+}

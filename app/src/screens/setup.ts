@@ -18,11 +18,33 @@ export interface SetupViewState {
   manualModsOpen?: boolean;
 }
 
+export interface SavedChoicesFeedback {
+  readonly tone: "ok" | "warning";
+  readonly title: string;
+  readonly detail: string;
+  readonly path?: string;
+  readonly notes?: readonly string[];
+  readonly notesHeading?: string;
+  readonly technicalDetail?: string;
+}
+
+export interface SetupSavedChoicesActions {
+  readonly installations: readonly { readonly id: string; readonly name: string }[];
+  readonly selectedInstallId: string;
+  readonly onSelectInstall?: (id: string) => void;
+  readonly onCopyFromInstall?: (id: string) => void | Promise<void>;
+  readonly onImport?: () => void | Promise<void>;
+  readonly onExport?: () => void | Promise<void>;
+  readonly busy?: boolean;
+  readonly feedback?: SavedChoicesFeedback | null;
+}
+
 export interface SetupBatchActions {
   change(changes: Record<string, boolean>, focusId: string): void | Promise<void>;
   reset(): void | Promise<void>;
   input?: InputChange;
   manualBreakpoints?: Omit<ManualBreakpointEditorModel, "open" | "onOpen" | "phaseTitles">;
+  savedChoices?: SetupSavedChoicesActions;
 }
 
 const decisionLabels = { mandatory: "Always included", default: "Recommended", optional: "Optional", excluded: "Not included" } as const;
@@ -76,6 +98,83 @@ export function setupScreen(
     header.append(notice);
   }
   page.append(header);
+  if (batch?.savedChoices) {
+    const saved = batch.savedChoices;
+    const bar = element("section", "setup-choices-bar card");
+    bar.setAttribute("aria-label", "Saved mod choices");
+    const mainRow = element("div", "setup-choices-main");
+    const copy = element("div", "setup-choices-copy");
+    copy.append(
+      element("h2", undefined, "Saved mod choices"),
+      element("p", "muted", "Save your customized setup to a file, or load choices for a new installation."),
+    );
+    const actions = element("div", "setup-choices-actions");
+    const busy = saved.busy === true;
+    if (saved.onCopyFromInstall && saved.installations.length === 1) {
+      const only = saved.installations[0]!;
+      const copyButton = actionButton(`Copy from “${only.name}”`, () => saved.onCopyFromInstall!(only.id), "quiet");
+      copyButton.id = "copy-installed-choices";
+      copyButton.disabled = busy;
+      actions.append(copyButton);
+    } else if (saved.onCopyFromInstall && saved.installations.length > 1) {
+      const select = element("select", "setup-choices-select");
+      select.id = "copy-installed-select";
+      select.setAttribute("aria-label", "Installed game to copy choices from");
+      const activeId = saved.installations.some(item => item.id === saved.selectedInstallId)
+        ? saved.selectedInstallId
+        : saved.installations[0]!.id;
+      for (const install of saved.installations) {
+        const option = element("option", undefined, install.name);
+        option.value = install.id;
+        option.selected = install.id === activeId;
+        select.append(option);
+      }
+      select.disabled = busy;
+      select.addEventListener("change", () => saved.onSelectInstall?.(select.value));
+      const copyButton = actionButton("Copy from installed game", () => saved.onCopyFromInstall!(select.value), "quiet");
+      copyButton.id = "copy-installed-choices";
+      copyButton.disabled = busy;
+      actions.append(select, copyButton);
+    }
+    if (saved.onImport) {
+      const importButton = actionButton("Import choices…", saved.onImport, "quiet");
+      importButton.id = "import-mod-choices";
+      importButton.disabled = busy;
+      actions.append(importButton);
+    }
+    if (saved.onExport) {
+      const exportButton = actionButton("Export choices…", saved.onExport, "quiet");
+      exportButton.id = "export-mod-choices";
+      exportButton.disabled = busy;
+      actions.append(exportButton);
+    }
+    mainRow.append(copy, actions);
+    bar.append(mainRow);
+    if (saved.feedback) {
+      const feedback = element("div", `setup-choices-feedback ${saved.feedback.tone}`);
+      feedback.setAttribute("role", saved.feedback.tone === "warning" ? "alert" : "status");
+      feedback.append(element("strong", undefined, saved.feedback.title));
+      feedback.append(element("p", undefined, saved.feedback.detail));
+      if (saved.feedback.path !== undefined) {
+        feedback.append(element("p", "path", saved.feedback.path));
+      }
+      if (saved.feedback.notes && saved.feedback.notes.length > 0) {
+        const notes = element("details", "setup-choices-notes");
+        notes.append(element("summary", undefined, saved.feedback.notesHeading ?? `${saved.feedback.notes.length} compatibility ${saved.feedback.notes.length === 1 ? "note" : "notes"}`));
+        const list = element("ul");
+        for (const note of saved.feedback.notes) list.append(element("li", undefined, note));
+        notes.append(list);
+        feedback.append(notes);
+      }
+      if (saved.feedback.technicalDetail) {
+        const details = element("details", "error-details");
+        details.append(element("summary", undefined, "Technical details"), element("pre", undefined, saved.feedback.technicalDetail));
+        feedback.append(details);
+      }
+      bar.append(feedback);
+    }
+    page.append(bar);
+  }
   // Feature groups (Challenge Mode) are the first choice on the page, above common changes.
   if (batch) for (const group of evaluation.featureGroups ?? []) page.append(featureGroupCard(evaluation, group, batch.change));
   const groupByMember = featureGroupsByMember(evaluation);

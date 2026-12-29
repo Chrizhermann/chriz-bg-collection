@@ -18,6 +18,7 @@ export interface HomeActions {
   readonly select: (installId: string) => void | Promise<void>;
   readonly createShortcut: (installId: string) => void | Promise<void>;
   readonly diagnostics: (installId: string) => void | Promise<void>;
+  readonly exportChoices?: (installId: string) => void | Promise<void>;
   readonly saveDebug?: (installId: string) => void | Promise<void>;
   readonly remove?: (installId: string) => void | Promise<void>;
   readonly removalDisabled?: boolean;
@@ -42,6 +43,15 @@ export interface ShortcutFeedback {
 export interface AddonFeedback {
   readonly installId: string;
   readonly state: "installing" | "failed";
+}
+
+export interface HomeChoicesFeedback {
+  readonly installId: string;
+  readonly tone: "ok" | "warning";
+  readonly title: string;
+  readonly detail: string;
+  readonly path?: string;
+  readonly technicalDetail?: string;
 }
 
 export interface LaunchState {
@@ -101,11 +111,16 @@ function componentLabel(tp2: string): string {
   return file.replace(/^setup-/i, "").replace(/\.tp2$/i, "") || tp2;
 }
 
-function installedMods(installation: ManagedInstallation): HTMLDetailsElement | null {
+function installedMods(
+  installation: ManagedInstallation,
+  exportChoices?: (installId: string) => void | Promise<void>,
+  choicesFeedback: HomeChoicesFeedback | null = null,
+): HTMLDetailsElement | null {
   const consistency = installation.consistency;
   const components = consistency?.components;
   if (consistency === undefined || components === undefined || components.length === 0) return null;
   const details = element("details", "installation-details installed-mods");
+  if (choicesFeedback?.installId === installation.id) details.open = true;
   details.append(element("summary", undefined, `Installed mods (${consistency.modCount} mods, ${consistency.componentCount} components)`));
   const explanation = consistency.state === "matches"
     ? "The current WeiDU logs match the completed installation record. Titles and versions below are reported by those logs."
@@ -116,7 +131,23 @@ function installedMods(installation: ManagedInstallation): HTMLDetailsElement | 
   search.type = "search";
   search.placeholder = "Name, version, component, or TP2";
   searchLabel.append(search);
-  details.append(searchLabel);
+  if (exportChoices) {
+    const toolbar = element("div", "installed-mods-toolbar");
+    const exportBtn = actionButton("Export mod choices…", () => exportChoices(installation.id), "quiet compact");
+    exportBtn.id = "export-installed-choices";
+    toolbar.append(searchLabel, exportBtn);
+    details.append(toolbar);
+  } else {
+    details.append(searchLabel);
+  }
+  if (choicesFeedback?.installId === installation.id) {
+    const feedback = element("div", `setup-choices-feedback ${choicesFeedback.tone}`);
+    feedback.setAttribute("role", choicesFeedback.tone === "warning" ? "alert" : "status");
+    feedback.append(element("strong", undefined, choicesFeedback.title), element("p", undefined, choicesFeedback.detail));
+    if (choicesFeedback.path !== undefined) feedback.append(element("p", "path", choicesFeedback.path));
+    if (choicesFeedback.technicalDetail) feedback.append(errorDetails(choicesFeedback.technicalDetail));
+    details.append(feedback);
+  }
   const list = element("ul", "installed-mod-list");
   for (const component of components) {
     const item = element("li", `installed-mod ${component.status}`);
@@ -181,6 +212,7 @@ export function homeScreen(
   addonFeedback: AddonFeedback | null = null,
   launchState: LaunchState = { startRadar: false, pending: false },
   gameLog: GameLogView | null = null,
+  choicesFeedback: HomeChoicesFeedback | null = null,
 ): HTMLElement {
   const page = element("div", "screen-stack launcher-screen");
   if (selected === null) {
@@ -350,7 +382,7 @@ export function homeScreen(
   card.append(utilities);
 
   const drawers = element("div", "launcher-drawers");
-  const mods = installedMods(selected);
+  const mods = installedMods(selected, actions.exportChoices, choicesFeedback);
   if (mods !== null) drawers.append(mods);
   if (selected.available && !patchRecoveryNeeded) drawers.append(firstPlayGuide(selected));
   drawers.append(installationDetails(selected));

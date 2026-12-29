@@ -253,11 +253,11 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"),
+            ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.41", "0.1.42", "0.1.43"),
+            ("0.1.41", "0.1.42", "0.1.43", "0.1.44"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
