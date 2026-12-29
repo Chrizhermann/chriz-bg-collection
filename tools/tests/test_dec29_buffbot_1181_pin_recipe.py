@@ -20,7 +20,7 @@ from tools.curated_full_recipe import build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = "ec4256db250f47990215cbd8c27f29336ecdd602"
+SUCCESSOR_COMMIT = "bfffbd1436cfbe4f5e8f0b359fcaf6012144b1b8"
 
 EVIDENCE = "manifest/evidence/release-intake-20261229-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
@@ -146,9 +146,7 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
-            return
-        expected_artifact = "tools/tests/test_dec29_buffbot_1181_pin_recipe.py"
+        expected_artifact = "tools/tests/test_dec30_buffbot_1190_pin_recipe.py"
         for rel_path in (
             "manifest/releases/v0.1.0-alpha.1/acceptance.toml",
             "recipes/curated-full-current/releases/v0.1.0-alpha.1/acceptance.toml",
@@ -161,9 +159,9 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
             }
             run_id = "buffbot-main" if rel_path.startswith(IWD_PROFILE) else "buffbot-bg2"
             entry = by_id[run_id]
-            self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
+            self.assertEqual(entry.get("commit"), SUCCESSOR_COMMIT, f"{rel_path}:{run_id}")
             self.assertEqual(entry.get("test_artifact"), expected_artifact, f"{rel_path}:{run_id}")
-            self.assertEqual(entry.get("date"), "2026-12-29", f"{rel_path}:{run_id}")
+            self.assertEqual(entry.get("date"), "2026-12-30", f"{rel_path}:{run_id}")
             self.assertEqual(entry.get("status"), "accepted", f"{rel_path}:{run_id}")
 
 

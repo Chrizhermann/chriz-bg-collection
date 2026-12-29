@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BG = "recipes/curated-full-current"
 IWD = "recipes/iwd-current"
 PIN = "buffbot-1.19.0"
+PIN_COMMIT = "bfffbd1436cfbe4f5e8f0b359fcaf6012144b1b8"
 SOURCE = "5fd1e9a8486ca32431574b72f2b00fef7f3f7bbd"
 URL = "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.19.0/buffbot-v1.19.0.zip"
 LENGTH = 6_177_354
@@ -88,6 +89,20 @@ class BuffBot1190PinTests(unittest.TestCase):
         self.assertIn(EVIDENCE, catalog)
         pins = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         self.assertEqual(pins.count(f"| BuffBot | 1.19.0 | `buffbot` | `{SHA256[:12]}…` |"), 2)
+
+    def test_static_run_records_and_recipe_difference_cite_the_joint_pin(self):
+        for directory, run in (("manifest", "buffbot-bg2"), (BG, "buffbot-bg2"), (IWD, "buffbot-main")):
+            with self.subTest(recipe=directory):
+                entries = load(ROOT / directory / "releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
+                (entry,) = [e for e in entries if e["subject_kind"] == "run" and e["subject_id"] == run]
+                self.assertEqual((entry["kind"], entry["status"]), ("static-test", "accepted"))
+                self.assertEqual((entry["commit"], entry["date"]), (PIN_COMMIT, "2026-12-30"))
+                self.assertEqual(entry["test_artifact"], "tools/tests/test_dec30_buffbot_1190_pin_recipe.py")
+                self.assertIn(Path(EVIDENCE).name, entry["scope"])
+        path = ROOT / "engine/tests/fixtures/updates/released-recipe-differences.json"
+        (diff,) = [d for d in json.loads(path.read_text(encoding="utf-8")) if d["version"] == "0.1.29"]
+        self.assertEqual((diff["from_commit"], diff["to_commit"]), ("ec4256d", PIN_COMMIT[:7]))
+        self.assertEqual(diff["subjects"], SUBJECTS)
 
 
 if __name__ == "__main__":

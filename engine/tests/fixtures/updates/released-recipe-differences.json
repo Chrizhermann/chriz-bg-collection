@@ -813,7 +813,7 @@
   {
     "version": "0.1.29",
     "from_commit": "ec4256d",
-    "to_commit": null,
+    "to_commit": "bfffbd1",
     "subjects": [
       "artifact:buffbot-1.19.0",
       "artifact:chriz-bg-rebalance-0.8.23"
