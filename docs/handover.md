@@ -2,6 +2,15 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 30 — Chriz Easy BG 0.1.34 and Chriz Easy IWD 0.1.47
+
+Built both installers from [3815bfbd](https://github.com/Chrizhermann/chriz-bg-collection/commit/3815bfbdbd1cb1f34e4f7dd81903afd4b408aa76) after [PR #255](https://github.com/Chrizhermann/chriz-bg-collection/pull/255) passed all four checks. [Site PR #167](https://github.com/Chrizhermann/twitch-setup-chriz/pull/167) merged at [6773cb13](https://github.com/Chrizhermann/twitch-setup-chriz/commit/6773cb134485a85fb4a7da4dfe4c4716568964cf). Both releases are Latest. Their signed downloads and both updater feeds passed anonymous verification.
+
+BG Rebalance v0.8.23 moves the run choice to the correct launch buttons and applies difficulty automatically after character creation. The BG installer accepts the official Item Randomiser 1.1.2 configuration. IWD keeps Rebalance components 303, 304 and 361 and registers hotpatch base `iwd-0.1.53`. Both recipes include BuffBot v1.19.0 for scrolls, wands and familiar targets.
+
+- [Chriz Easy BG 0.1.34](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.34) bundles collection **0.1.29**. The setup has 7,457,223 bytes, SHA-256 `763e3779c5204a4cbf523b74eb61f4413bbeedec6db91cc1ff55032a2fb3fcad`. The [alpha feed](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json) has 1,176 bytes, SHA-256 `452ac49b14fe158c8df9ed5366c923d458b675f42716b79f29e11a476f8f1d51`. See [package acceptance](package-acceptance-0.1.34-2026-12-30.md), [release notes](release-notes-0.1.34.md) and [README update](https://github.com/Chrizhermann/chriz-easy-bg/commit/084475f24923fdda9b14a9c8f1e25d4771311a9d).
+- [Chriz Easy IWD 0.1.47](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.47) bundles collection **0.1.53**. The setup has 7,366,441 bytes, SHA-256 `b693a38159de2d5ab27ac83d56b94df03ce94cff045c44aef81ca6d429ee8c84`. The [updates feed](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json) has 1,024 bytes, SHA-256 `0aa2559561c01250be125f70e73b482e25dde6f5960d4268e88e41425520f3e3`. See [package acceptance](package-acceptance-iwd-0.1.47-2026-12-30.md), [release notes](release-notes-iwd-0.1.47.md) and [README update](https://github.com/Chrizhermann/chriz-easy-iwd/commit/7f4d9f99763a4f09983d7d9250bce150289a75f7).
+
 ## December 29 — Save & Debug Windows Path Fix (`chriz-easy-bg #1`), `Chriz Easy BG 0.1.33` (`0.1.28`) & `Chriz Easy IWD 0.1.46` (`0.1.52`) released
 
 Published from [main at b806d96d](https://github.com/Chrizhermann/chriz-bg-collection/commit/b806d96d2fcd6ceefe1719966ae5d5a8fe2b4b3d)
