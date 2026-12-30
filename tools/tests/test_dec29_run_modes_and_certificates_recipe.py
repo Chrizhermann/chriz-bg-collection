@@ -24,10 +24,10 @@ CHALLENGE_MEMBERS = [
 ]
 PINS = {
     "chriz-sod-remix": (
-        "chriz-sod-remix-0.6.20",
-        "0.6.20",
-        3114883,
-        "fcccdf248a182a42f115f4328c9429ab95c0bd98c3463b1ac4fdb1032e75d8ef",
+        "chriz-sod-remix-0.6.21",
+        "0.6.21",
+        3181467,
+        "d5446859082a85ad676e13fffcf3f20d4171b36f01f700d3a281cb37f1f82996",
     ),
     "chriz-bg-rebalance": (
         "chriz-bg-rebalance-0.8.23",
@@ -98,7 +98,7 @@ class Dec29RunModesAndCertificatesRecipeTests(unittest.TestCase):
         iwd_release = json.loads(
             (ROOT / "recipes/iwd-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(curated_release["version"], ("0.1.26", "0.1.27", "0.1.28", "0.1.29"))
+        self.assertIn(curated_release["version"], ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"))
         self.assertIn(iwd_release["version"], ("0.1.50", "0.1.51", "0.1.52", "0.1.53"))
         ledger = _load(ROOT / "manifest/releases/v0.1.26/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.25")

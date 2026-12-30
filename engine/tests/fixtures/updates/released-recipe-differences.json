@@ -818,5 +818,13 @@
       "artifact:buffbot-1.19.0",
       "artifact:chriz-bg-rebalance-0.8.23"
     ]
+  },
+  {
+    "version": "0.1.30",
+    "from_commit": "bfffbd1",
+    "to_commit": "04ddaa8",
+    "subjects": [
+      "artifact:chriz-sod-remix-0.6.21"
+    ]
   }
 ]

@@ -1,0 +1,32 @@
+id = "chriz-sod-remix-0.6.21"
+name = "CHRIZ-SOD-REMIX"
+version = "0.6.21"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.21/chriz-sod-remix-v0.6.21.zip"
+reference = "v0.6.21"
+expected_filename = "chriz-sod-remix-v0.6.21.zip"
+expected_length = 3181467
+sha256 = "d5446859082a85ad676e13fffcf3f20d4171b36f01f700d3a281cb37f1f82996"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz-sod-remix", "setup-chriz-sod-remix.tp2"]
+tp2_paths = ["chriz-sod-remix/setup-chriz-sod-remix.tp2", "setup-chriz-sod-remix.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 512
+max_entry_uncompressed_bytes = 2097152
+max_total_uncompressed_bytes = 8388608
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-sod-rebalance"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/tag/v0.6.21"
+reviewed_on = "2026-12-30"

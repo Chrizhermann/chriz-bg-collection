@@ -100,13 +100,13 @@ class Rebalance0823PinTests(unittest.TestCase):
                         self.assertEqual(preset["selections"][feature], "on")
 
     def test_release_ledgers_and_iwd_hotpatch_base(self):
-        for directory, config, app, recipe, prior in (
-            (BG, "tauri.conf.json", "0.1.34", "0.1.29", "0.1.28"),
-            (IWD, "tauri.iwd.conf.json", "0.1.47", "0.1.53", "0.1.52"),
+        for directory, config, app, apps, recipe, recipes, prior in (
+            (BG, "tauri.conf.json", "0.1.34", ("0.1.34", "0.1.35"), "0.1.29", ("0.1.29", "0.1.30"), "0.1.28"),
+            (IWD, "tauri.iwd.conf.json", "0.1.47", ("0.1.47",), "0.1.53", ("0.1.53",), "0.1.52"),
         ):
             with self.subTest(recipe=directory):
-                self.assertEqual(version(f"app/src-tauri/{config}"), app)
-                self.assertEqual(version(f"{directory}/release.json"), recipe)
+                self.assertIn(version(f"app/src-tauri/{config}"), apps)
+                self.assertIn(version(f"{directory}/release.json"), recipes)
                 ledger = load(ROOT / directory / f"releases/v{recipe}/ledger.toml")
                 self.assertEqual((ledger["version"], ledger["supersedes"]), (recipe, prior))
                 (change,) = [item for item in ledger["changes"] if f"artifact:{PIN}" in item["covers"]]

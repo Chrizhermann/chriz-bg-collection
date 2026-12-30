@@ -1,7 +1,7 @@
 # CHRIZ-SOD-REMIX — components
 
-Pinned public release **v0.6.20** from `Chrizhermann/chriz-sod-rebalance` (published
-2026-12-28). This catalog has 46 current or historical entries; the recommended EET
+Pinned public release **v0.6.21** from `Chrizhermann/chriz-sod-rebalance` (published
+2026-12-30). This catalog has 46 current or historical entries; the recommended EET
 setup installs 42 components: the 40-row mandatory bundle plus Imoen choice `292` and
 live-switchable Challenge Mode component `257`.
 Rows `177`, `198` and `285` arrived with v0.6.13 (October 13 intake, see
@@ -29,6 +29,11 @@ XP, or Skip to BG2 with +250,000 XP); components, order and defaults stay the sa
 v0.6.20 makes Insane bridge sequencers (`257`) dormant-safe and live-toggleable under
 EEex (`CBRCHM`), so *Chriz Easy BG* installs `257` by default in `challenge-mode` (no
 reinstall needed to switch between Gold, Silver, and Custom runs).
+v0.6.21 removes the leftover iron elevator grate, overhead chains, and orphaned wall
+occluders from the Avernus Basalt Tower platform (`BD4600`, component `285`), replaces
+them with a clean carved-basalt floor and glowing standing portal, and adds a spoiler-free
+one-way confirmation dialog (`CSR285PT.DLG`, pure WeiDU) on both the center portal and
+plinth; components, order and defaults stay the same.
 Existing-save repairs `176` and `291` and alternative `901` stay out of the recipe. The [September 16 candidate](../../alpha16-candidate-2026-09-16.md)
 approved normal components `115`, `135`, `256`, `265`, and `266` in the mandatory bundle,
 with `257` optional and unchecked. Component `901` remains the unselected alternative
@@ -71,6 +76,19 @@ The Dev marks below retain their historical scope and do not certify the new add
 
 ## Source/version and follow-up checks
 
+- The pinned `v0.6.21` release (2026-12-30, tag commit `beadbd6`; evidence in
+  `manifest/evidence/release-intake-20261230-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
+  49 native declarations, component order, and Chris's Recommended selections unchanged from
+  `v0.6.20`. Component `285` removes the leftover iron elevator grate, overhead chains,
+  and 7 orphaned wall polygons in `BD4600` (clean 2D-padded PVRZ basalt floor + stone
+  footstep searchmap), places a glowing *Dimension Door* portal, 12-rune summoning ring,
+  ether mist, and plinth rune, updates the map note to *"One-Way Portal to the Summit"*,
+  and opens a spoiler-free pure-WeiDU one-way confirmation dialog (`CSR285PT.DLG`) from
+  either the center portal or plinth (cancelling stays in `BD4600` with unlimited retries;
+  confirming teleports cleanly to `BD4700`). Source owner verification covers WeiDU 249
+  `--parse-check`, the full CI regression suite, and a live 1920×1080 EET `2.7.3.0`
+  quiet-lab run verifying floor rendering, chain/occluder removal, approach hint, cancel,
+  reopen, and summit arrival.
 - The pinned `v0.6.20` release (2026-12-28, tag commit `b85c610`; evidence in
   `manifest/evidence/release-intake-20261229-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
   49 native declarations and component order unchanged from `v0.6.19` and makes `257`

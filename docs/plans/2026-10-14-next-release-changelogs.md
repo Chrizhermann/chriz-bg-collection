@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **SoD Remix v0.6.21 (was v0.6.20) — Clear one-way Avernus portal** (Chriz Easy BG `0.1.35` / `0.1.30`, unchanged components and defaults). Removes the leftover iron elevator grate, overhead chains, and orphaned wall occluders from the Avernus Basalt Tower platform (`BD4600`, component `285`), replaces them with a seamless carved-basalt floor and glowing standing portal, and opens a spoiler-free pure-WeiDU confirmation dialog from either the center portal or plinth so players can buff and prepare before teleporting straight to the summit.
 - **BuffBot v1.19.0 (was v1.18.1)** in BG and IWD. BuffBot can cast from identified scrolls and wands and remember familiar and summon targets across reloads. Both installers keep `1` and `0` in order.
 - **Choose your run once** (Chriz Easy BG `0.1.34`, collection `0.1.29`). New Game and Import open the run menu across the supported interfaces. Finishing character creation uses the selected difficulty. Load, Continue, pre-generating a character and backing out clear abandoned selections.
 - **Item Randomiser setup** now verifies the revision written by Chriz Item Randomiser 1.1.2 and saves its default settings receipt, including when the configurator writes Lua decimal escapes.
@@ -119,10 +120,12 @@ candidate on 2026-11-01. The player-facing notes are in
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz IWD Party Dialog v0.2.0 (was v0.1.0; adds live `Options -> EEex Options -> Chriz QoL` toggle with clean single-column layout), Chriz Easy IWD.
 - Chriz BG Modpack v0.2.0-alpha.39 (was v0.2.0-alpha.38; Character Record Banked XP readout on Information & Class tabs on normal startup plus LeUI, Infinity UI++, and Dragonspear UI++ adapters for `650`/`652`), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.51` (unchanged selections and defaults).
+- SoD Remix v0.6.21 (was v0.6.20; removes the leftover Avernus elevator grate and chains in `BD4600` and adds a glowing one-way portal with a spoiler-free confirmation dialog on component `285`), both Chriz Easy BG recipes (`257` stays default-ON inside `challenge-mode`).
 - SoD Remix v0.6.20 (was v0.6.19; dormant-safe live-toggleable Insane bridge sequencers `257`), both Chriz Easy BG recipes (`257` default-ON inside `challenge-mode`).
 
 ### Notes for the release integrator
 
+- `artifact:chriz-sod-remix-0.6.21` updates Chriz Easy BG only (Chriz Easy IWD does not ship SoD Remix). See `manifest/evidence/release-intake-20261230-chriz-sod-remix-chriz-easy-bg.toml` for the archive and native order checks.
 - `artifact:buffbot-1.19.0` updates both installers. See `manifest/evidence/release-intake-20261230-buffbot-chriz-easy-bg-chriz-easy-iwd.toml` for the archive and native order checks.
 - `artifact:chriz-bg-rebalance-0.8.23` changes only the shared archive pin. See `manifest/evidence/release-intake-20261230-chriz-bg-rebalance-chriz-easy-bg-chriz-easy-iwd.toml` for source and native order checks.
 - Christopher approved this save/rest bug-fix exception to the two forks' freeze on
