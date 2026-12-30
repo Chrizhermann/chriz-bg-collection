@@ -17,7 +17,7 @@ from tools.curated_full_recipe import build_recipe
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PIN_COMMIT = ""
+PIN_COMMIT = "04ddaa886a141062494486bfc0cda53a344a57a3"
 EVIDENCE = "manifest/evidence/release-intake-20261230-chriz-sod-remix-chriz-easy-bg.toml"
 MOD = "chriz-sod-remix"
 PIN = "chriz-sod-remix-0.6.21"
