@@ -2,6 +2,21 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 30 — SoD Remix `v0.6.21` (Clean Avernus One-Way Portal) & `Chriz Easy BG 0.1.35` (`0.1.30`) released
+
+Published from [main at bf066175](https://github.com/Chrizhermann/chriz-bg-collection/commit/bf066175b3c02b5dfb6baa6c81e1e22cb8ab1a56)
+after [PR #258](https://github.com/Chrizhermann/chriz-bg-collection/pull/258) (`04ddaa88` + `9a6e1b9e`), alongside
+[`Chrizhermann/chriz-sod-rebalance` `v0.6.21`](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/tag/v0.6.21) (`beadbd6`).
+Installer release [`Chrizhermann/chriz-easy-bg` `v0.1.35`](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.35)
+([`alpha/latest.json`](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json)),
+distribution `README.md` update ([`6e904cb`](https://github.com/Chrizhermann/chriz-easy-bg/commit/6e904cb388d35c258ad4251d733a27bbb1f999d0)),
+and website [PR #169](https://github.com/Chrizhermann/twitch-setup-chriz/pull/169) (`13116d45`) went live (`bg.chrizfader.org`) and passed anonymous `SHA256SUMS` verification (`0` Defender threats, `0` test markers). Chriz Easy IWD does not ship SoD Remix and stays on `0.1.47` (`0.1.53`).
+
+- **SoD Remix `v0.6.21` (`285`):** Removes the leftover iron elevator grate, four overhead chains, and 7 orphaned wall polygons in Avernus (`BD4600`) with a seamless 2D-padded PVRZ carved-basalt floor and stone footsteps, places a glowing standing portal + 12-rune ring + plinth rune, updates the map note to *"One-Way Portal to the Summit"*, and adds a spoiler-free pure-WeiDU one-way confirmation dialog (`CSR285PT.DLG`) accessible from both the center portal and plinth.
+- **Chriz Easy BG 0.1.35** bundles collection **0.1.30** (supersedes `0.1.29`, `501` default components across `75` install runs and `59` mods):
+  `Chriz.Easy.BG_0.1.35_x64-setup.exe` (`7,456,099` bytes, SHA-256 `aa998e1535797c91aebb2f52f963310cc223e50825210b5f53ec28a022ce1929`), `latest.json` (`927` bytes, SHA-256 `e22c5e7b93f1a219fecb4e51a5b97d636a0278e5592967c928e7dd6f2adb3ad0`).
+  See [package acceptance](package-acceptance-0.1.35-2026-12-30.md) and [release notes](release-notes-0.1.35.md).
+
 ## December 30 — Chriz Easy BG 0.1.34 and Chriz Easy IWD 0.1.47
 
 Built both installers from [3815bfbd](https://github.com/Chrizhermann/chriz-bg-collection/commit/3815bfbdbd1cb1f34e4f7dd81903afd4b408aa76) after [PR #255](https://github.com/Chrizhermann/chriz-bg-collection/pull/255) passed all four checks. [Site PR #167](https://github.com/Chrizhermann/twitch-setup-chriz/pull/167) merged at [6773cb13](https://github.com/Chrizhermann/twitch-setup-chriz/commit/6773cb134485a85fb4a7da4dfe4c4716568964cf). Both releases are Latest. Their signed downloads and both updater feeds passed anonymous verification.
