@@ -6,11 +6,13 @@ Verified on 2026-12-30 from detached `origin/main` at [3815bfbd](https://github.
 - The [distribution README](https://github.com/Chrizhermann/chriz-easy-bg/commit/084475f24923fdda9b14a9c8f1e25d4771311a9d) lists the new version and setup checksum.
 - [Site PR #167](https://github.com/Chrizhermann/twitch-setup-chriz/pull/167) merged at [6773cb13](https://github.com/Chrizhermann/twitch-setup-chriz/commit/6773cb134485a85fb4a7da4dfe4c4716568964cf). The [download page](https://bg.chrizfader.org/collection) was checked after deployment. Its setup URL, file size label and SHA-256 matched the release. All 184 site tests and the static build passed. Both [BG site check 52648307926](https://github.com/Chrizhermann/twitch-setup-chriz/actions/runs/52648307926/job/162927028464) and [BG site check 52648314376](https://github.com/Chrizhermann/twitch-setup-chriz/actions/runs/52648314376/job/162927050052) passed.
 
+[Site PR #168](https://github.com/Chrizhermann/twitch-setup-chriz/pull/168) ([9958a6cd](https://github.com/Chrizhermann/twitch-setup-chriz/commit/9958a6cdfa0f89e0166077a526a58bb918b4fb57)) clarifies item use and companion targeting. All 185 site tests, the production build and both CI jobs passed. The deployed [BuffBot page](https://bg.chrizfader.org/buffbot) and both installer pages matched the tested content. Their download links and checksums matched the published packages.
+
 ## Scope
 
 The recommended BG installation keeps 501 components across 75 runs and 59 mods. BG Rebalance v0.8.23 opens Choose Your Run at New Game and carries the difficulty through character creation. The installer recognizes the decimal-escaped revision written by Item Randomiser 1.1.2.
 
-Both collections updated BuffBot to v1.19.0 for scrolls, wands and familiar targets. Both updated archives passed inspection, verification and native component-order checks for the manifest and both shipped recipes. The release check found all 17 own mods current with zero holds.
+[BuffBot v1.19.0](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/tag/v1.19.0) casts buffs from identified scrolls and individual wand powers. Familiars and seventh party members marked as `EA = FAMILIAR` can receive buffs without knowing spells. Those with a usable buff spell or item can also cast from the Summons tab. Both updated archives passed inspection, verification and native component-order checks for the manifest and both shipped recipes. The release check found all 17 own mods current with zero holds.
 
 ## Checks before publication
 
@@ -39,3 +41,46 @@ All 7 versioned files matched the staged bytes on anonymous download with `curl.
 | `component-inventory.json` | 80,377 | `18d7aa0d0fc0910d0b575a0dd92d8caddd297a7090197ca07d73bf4b5edc50e7` |
 | `LICENSE` | 1,097 | `554232c3c694355ec4d60fd6fd9d4a3cc30b9f03e280bfc5979d96b6d656db19` |
 | `THIRD_PARTY_NOTICES.md` | 892,416 | `1afb83200ab71d02daa3db4c59545ae4b3242c50bb281978a30a2b43abe62af3` |
+
+## Independent verification of the published setup
+
+The installer URL in the public feed returned HTTP 200 without credentials. A second download matched the versioned setup byte for byte. The feed signature matched the adjacent `.sig` file. The real Tauri updater accepted the signed download and rejected a copy with one byte changed. Defender found no threats in the downloaded setup or the extracted app. The extracted `chriz-bg-app.exe` had SHA-256 `cbc59839a1b55a1b021f65c1bad4cb8916185d420a72bb50cf6916e9b6abd184`.
+
+All 605 files in the manifest, the curated recipe and the BG hotpatch catalog matched the release source after line-ending normalization. The packaged BuffBot archive reference specifies 6,177,354 bytes and SHA-256 `058d86ac3cf58bc8cf0105e7a758fbba259ce607ccf7370673608610e5c096f0`. Its component order remains `1, 0`. The [pin](https://github.com/Chrizhermann/chriz-bg-collection/commit/bfffbd1436cfbe4f5e8f0b359fcaf6012144b1b8) and [static evidence](https://github.com/Chrizhermann/chriz-bg-collection/commit/dfbb5424453ef6de2c29fc1cc85a3f2997193fa2) are both ancestors of the release commit.
+
+## Own mod release check
+
+<details>
+<summary>All 17 mods were current, with no holds</summary>
+
+`python -I tools/own_mod_pins.py check --release`
+
+```text
+Our own mods (manifest/own-mods.toml); release check: every mod must be on its newest release or held
+
+Read Chriz Easy BG: manifest, recipes/curated-full-current from this working tree
+Read Chriz Easy IWD: recipes/iwd-current from this working tree
+
+Mod                           Chriz Easy BG               Chriz Easy IWD      Newest                      State
+BuffBot                       v1.19.0                     v1.19.0             v1.19.0                     newest
+Chriz BG Modpack              v0.2.0-alpha.39             v0.2.0-alpha.39     v0.2.0-alpha.39             newest
+BG Rebalance                  v0.8.23                     v0.8.23             v0.8.23                     newest
+SoD Remix                     v0.6.20                     -                   v0.6.20                     newest
+EEex Remote Console           v0.2.1 (3d9899076)          v0.2.1 (3d9899076)  v0.2.1                      newest
+Voicepacks                    v1.2.0                      -                   v1.2.0                      newest
+Chriz IWD Encounters          -                           v0.3.7              v0.3.7                      newest
+Chriz Overhead Text           v0.1.0                      v0.1.0              v0.1.0                      newest
+Chriz Multiplayer Fix         v0.1.0                      v0.1.0              v0.1.0                      newest
+Chriz Object Pool             v0.1.0                      v0.1.0              v0.1.0                      newest
+Chriz Summon Formations       v0.1.0                      v0.1.0              v0.1.0                      newest
+Chriz IWD Party Dialog        -                           v0.2.0              v0.2.0                      newest
+Chriz IWD Party AI            -                           v0.1.0              v0.1.0                      newest
+Artisan's Kitpack (our fork)  v4.81a-dev.85928f9-chriz.9  -                   v4.81a-dev.85928f9-chriz.9  newest
+Bardic Wonders (our fork)     v2.9c-balance.9             -                   v2.9c-balance.9             newest
+Spell Revisions (our fork)    v4.21-chriz.7               -                   v4.21-chriz.7               newest
+Item Randomiser (our fork)    v1.1.2                      -                   v1.1.2                      newest
+
+OK: no installer is out of step.
+```
+
+</details>
