@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.30"
+# Planned publication date in UTC, fixed before bundling.
+published_at = "2026-12-30T00:00:00Z"
+minimum_app_version = "0.1.35"
+supersedes = "0.1.29"
+
+[[changes]]
+id = "dec30-sod-remix-0621"
+title = "Clear one-way Avernus portal"
+summary = "SoD Remix v0.6.21 removes the leftover elevator grate and chains from the Avernus Basalt Tower platform, replaces them with a glowing carved-stone portal, and adds a one-way confirmation dialog so players can buff and prepare before teleporting straight to the summit."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-sod-remix-0.6.21",
+]

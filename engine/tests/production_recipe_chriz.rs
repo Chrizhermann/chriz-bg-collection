@@ -71,25 +71,25 @@ fn freezes_the_reviewed_sod_remix_release() {
     let manifest = recipe();
     assert_eq!(
         manifest.mods["chriz-sod-remix"].artifact_id,
-        "chriz-sod-remix-0.6.20"
+        "chriz-sod-remix-0.6.21"
     );
-    let artifact = &manifest.artifacts["chriz-sod-remix-0.6.20"];
-    assert_eq!(artifact.version, "0.6.20");
+    let artifact = &manifest.artifacts["chriz-sod-remix-0.6.21"];
+    assert_eq!(artifact.version, "0.6.21");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.20/chriz-sod-remix-v0.6.20.zip"
+        "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.21/chriz-sod-remix-v0.6.21.zip"
     );
-    assert_eq!(artifact.source.reference, "v0.6.20");
+    assert_eq!(artifact.source.reference, "v0.6.21");
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-sod-remix-v0.6.20.zip")
+        Some("chriz-sod-remix-v0.6.21.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(3_114_883));
+    assert_eq!(artifact.source.expected_length, Some(3_181_467));
     assert_eq!(
         artifact.source.sha256,
-        "fcccdf248a182a42f115f4328c9429ab95c0bd98c3463b1ac4fdb1032e75d8ef"
+        "d5446859082a85ad676e13fffcf3f20d4171b36f01f700d3a281cb37f1f82996"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(

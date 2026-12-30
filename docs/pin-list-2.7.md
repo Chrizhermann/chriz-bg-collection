@@ -35,7 +35,7 @@ no installer references, such as older versions, are not listed.
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
 | Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
-| CHRIZ-SOD-REMIX | 0.6.20 | `chriz-sod-remix` | `fcccdf248a18…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.20/chriz-sod-remix-v0.6.20.zip) |
+| CHRIZ-SOD-REMIX | 0.6.21 | `chriz-sod-remix` | `d5446859082a…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.21/chriz-sod-remix-v0.6.21.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
 | Chriz Item Randomiser | 1.1.2 | `randomiser` | `c59be752ae40…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
@@ -112,7 +112,7 @@ no installer references, such as older versions, are not listed.
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
 | Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
-| CHRIZ-SOD-REMIX | 0.6.20 | `chriz-sod-remix` | `fcccdf248a18…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.20/chriz-sod-remix-v0.6.20.zip) |
+| CHRIZ-SOD-REMIX | 0.6.21 | `chriz-sod-remix` | `d5446859082a…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.21/chriz-sod-remix-v0.6.21.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
 | Chriz Item Randomiser | 1.1.2 | `randomiser` | `c59be752ae40…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |

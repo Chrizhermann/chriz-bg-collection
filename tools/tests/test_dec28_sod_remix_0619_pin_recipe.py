@@ -77,7 +77,7 @@ class Dec28SodRemixV0619PinTests(unittest.TestCase):
             with self.subTest(profile=directory):
                 mod = load(directory / f"mods/{MOD}.toml")
                 artifact = load(directory / f"artifacts/{PIN}.toml")
-                self.assertIn(mod["artifact_id"], (PIN, "chriz-sod-remix-0.6.20"))
+                self.assertIn(mod["artifact_id"], (PIN, "chriz-sod-remix-0.6.20", "chriz-sod-remix-0.6.21"))
                 self.assertTrue((directory / f"artifacts/{PREVIOUS}.toml").is_file())
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["source"]["reference"], TAG)
@@ -97,25 +97,24 @@ class Dec28SodRemixV0619PinTests(unittest.TestCase):
 
     def test_catalog_draft_source_ledger_pin_list_and_app_version_match_pin(self) -> None:
         catalog = (ROOT / "docs/curation/components/CHRIZ-SOD-REMIX.md").read_text(encoding="utf-8")
-        self.assertIn("Pinned public release **v0.6.20**", catalog)
+        self.assertIn("Pinned public release **v0.6.21**", catalog)
         self.assertIn("`b85c610`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
+        self.assertIn("SoD Remix v0.6.21 (was v0.6.20", changelog)
         self.assertIn("SoD Remix v0.6.20 (was v0.6.19", changelog)
-        self.assertIn("**SoD Remix v0.6.19**", changelog)
         sources = (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8")
-        self.assertIn(f"\t{TAG}\t2026-12-28\t", sources)
-        self.assertIn(self.record["immutable_source_url"], sources)
+        self.assertIn("CHRIZ-SOD-REMIX\tchriz-repo\tv0.5.0\tv0.6.21\t2026-12-30\t", sources)
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
         self.assertEqual(
-            pin_list.count(f"| CHRIZ-SOD-REMIX | 0.6.20 | `{MOD}` | `fcccdf248a18…` |"),
+            pin_list.count(f"| CHRIZ-SOD-REMIX | 0.6.21 | `{MOD}` | `d5446859082a…` |"),
             2,
         )
 
         bg_release = json.loads(
             (ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(bg_release["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"))
+        self.assertIn(bg_release["version"], ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"))
         bg_ledger = load(ROOT / "manifest/releases/v0.1.24/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -123,7 +122,7 @@ class Dec28SodRemixV0619PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34"),
+            ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"),
         )
 
     def test_static_acceptance_record_cites_pin_commit(self) -> None:
@@ -145,9 +144,12 @@ class Dec28SodRemixV0619PinTests(unittest.TestCase):
                 self.assertEqual(entry.get("commit"), PIN_COMMIT, rel_path)
                 self.assertEqual(entry.get("date"), "2026-12-28", rel_path)
             else:
-                self.assertEqual(
+                self.assertIn(
                     entry.get("test_artifact"),
-                    "tools/tests/test_dec29_run_modes_and_certificates_recipe.py",
+                    (
+                        "tools/tests/test_dec29_run_modes_and_certificates_recipe.py",
+                        "tools/tests/test_dec30_sod_remix_0621_pin_recipe.py",
+                    ),
                     rel_path,
                 )
 
