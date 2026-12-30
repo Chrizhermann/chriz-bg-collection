@@ -1,0 +1,32 @@
+id = "chriz-bg-rebalance-0.8.23"
+name = "CHRIZ-BG-REBALANCE"
+version = "0.8.23"
+acquisition = "fetch-only"
+
+[source]
+kind = "github-release"
+url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.23/chriz-bg-rebalance-v0.8.23-windows.zip"
+reference = "v0.8.23"
+expected_filename = "chriz-bg-rebalance-v0.8.23-windows.zip"
+expected_length = 2029090
+sha256 = "30d4e4035752877d9ed112ae0e86ca402d4c182803b524213233cf46b7433557"
+redirect_hosts = ["release-assets.githubusercontent.com"]
+
+[archive]
+kind = "zip"
+root_rule = "direct"
+publish_roots = ["chriz-bg-rebalance", "setup-chriz-bg-rebalance.tp2"]
+tp2_paths = ["setup-chriz-bg-rebalance.tp2"]
+
+[archive.limits]
+max_depth = 8
+max_entries = 128
+max_entry_uncompressed_bytes = 4194304
+max_total_uncompressed_bytes = 8388608
+max_compression_ratio = 100
+
+[provenance]
+homepage = "https://github.com/Chrizhermann/chriz-bg-rebalance"
+license = "Fetch-only Christopher Hermann release; the collection does not redistribute it"
+url = "https://github.com/Chrizhermann/chriz-bg-rebalance/releases/tag/v0.8.23"
+reviewed_on = "2026-12-30"

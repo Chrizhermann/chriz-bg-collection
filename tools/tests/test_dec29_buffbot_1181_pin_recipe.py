@@ -20,7 +20,7 @@ from tools.curated_full_recipe import build_recipe
 
 ROOT = Path(__file__).resolve().parents[2]
 IWD_PROFILE = "recipes/iwd-current"
-PIN_COMMIT = "ec4256db250f47990215cbd8c27f29336ecdd602"
+SUCCESSOR_COMMIT = "bfffbd1436cfbe4f5e8f0b359fcaf6012144b1b8"
 
 EVIDENCE = "manifest/evidence/release-intake-20261229-buffbot-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "buffbot"
@@ -87,8 +87,11 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                art = _load(directory / f"artifacts/{PIN}.toml")
+                self.assertEqual(mod["artifact_id"], "buffbot-1.19.0")
+                if directory == iwd_root:
+                    self.assertFalse((directory / f"artifacts/{PIN}.toml").exists())
+                archive_dir = ROOT / "manifest" if directory == iwd_root else directory
+                art = _load(archive_dir / f"artifacts/{PIN}.toml")
                 self.assertEqual(art["version"], "1.18.1")
                 self.assertEqual(art["source"]["reference"], TAG)
                 self.assertEqual(art["source"]["expected_filename"], FILENAME)
@@ -106,16 +109,16 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
 
     def test_catalog_changelog_ledgers_and_pin_list_name_v1181(self) -> None:
         catalog = (ROOT / "docs/curation/components/BUFFBOT.md").read_text(encoding="utf-8")
-        self.assertIn(f"Target release: **{TAG}**", catalog)
+        self.assertIn("Target release: **v1.19.0**", catalog)
         self.assertIn(f"`{SOURCE_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertIn("BuffBot v1.18.1 (was v1.18.0", changelog)
         pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(pin_list.count(f"| BuffBot | 1.18.1 | `{MOD}` | `{SHA256[:12]}…` |"), 2)
+        self.assertEqual(pin_list.count(f"| BuffBot | 1.19.0 | `{MOD}` | `058d86ac3cf5…` |"), 2)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.52")
+        self.assertIn(iwd_release["version"], ("0.1.52", "0.1.53"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.52/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -127,7 +130,7 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.52"]["content_sha256"], DIGEST_IWD_0152)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.28")
+        self.assertIn(bg_release["version"], ("0.1.28", "0.1.29"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.28/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -135,17 +138,15 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.32", "0.1.33"),
+            ("0.1.32", "0.1.33", "0.1.34"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.45", "0.1.46"),
+            ("0.1.45", "0.1.46", "0.1.47"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
-            return
-        expected_artifact = "tools/tests/test_dec29_buffbot_1181_pin_recipe.py"
+        expected_artifact = "tools/tests/test_dec30_buffbot_1190_pin_recipe.py"
         for rel_path in (
             "manifest/releases/v0.1.0-alpha.1/acceptance.toml",
             "recipes/curated-full-current/releases/v0.1.0-alpha.1/acceptance.toml",
@@ -158,9 +159,9 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
             }
             run_id = "buffbot-main" if rel_path.startswith(IWD_PROFILE) else "buffbot-bg2"
             entry = by_id[run_id]
-            self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
+            self.assertEqual(entry.get("commit"), SUCCESSOR_COMMIT, f"{rel_path}:{run_id}")
             self.assertEqual(entry.get("test_artifact"), expected_artifact, f"{rel_path}:{run_id}")
-            self.assertEqual(entry.get("date"), "2026-12-29", f"{rel_path}:{run_id}")
+            self.assertEqual(entry.get("date"), "2026-12-30", f"{rel_path}:{run_id}")
             self.assertEqual(entry.get("status"), "accepted", f"{rel_path}:{run_id}")
 
 
