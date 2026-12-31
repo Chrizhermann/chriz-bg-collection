@@ -838,7 +838,7 @@
   {
     "version": "0.1.32",
     "from_commit": "8ca6a9a",
-    "to_commit": "pending",
+    "to_commit": "8fed8c8",
     "subjects": [
       "artifact:chriz-sod-remix-0.6.22"
     ]
