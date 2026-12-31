@@ -284,7 +284,7 @@ class Oct13IntakeTests(unittest.TestCase):
         # (test_oct29_sod_remix_pin_recipe), v0.6.17 (test_nov08_sod_remix_pin_recipe),
         # v0.6.18 (test_dec09_sod_remix_pin_recipe) and v0.6.19
         # (test_dec28_sod_remix_0619_pin_recipe) supersede v0.6.13 and keep these rows.
-        self.assertEqual(sod["artifact_id"], "chriz-sod-remix-0.6.21")
+        self.assertEqual(sod["artifact_id"], "chriz-sod-remix-0.6.22")
         self.assertTrue({177, 198, 285} <= {component["id"] for component in sod["components"]})
 
     def test_alpha20_ledger_covers_the_intake_for_new_installations(self):

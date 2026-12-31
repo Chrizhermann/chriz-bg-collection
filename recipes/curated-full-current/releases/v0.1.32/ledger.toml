@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.32"
+# Planned publication date in UTC, fixed before bundling.
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.37"
+supersedes = "0.1.31"
+
+[[changes]]
+id = "jan01-sod-remix-0622"
+title = "Update SoD Remix to v0.6.22"
+summary = "SoD Remix adds Simplified Chinese to the standalone installer and localizes the pre-SoD choice menu. Chriz Easy BG continues to install the English version with the same components and defaults."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-sod-remix-0.6.22",
+]

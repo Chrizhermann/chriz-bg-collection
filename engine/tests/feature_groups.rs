@@ -519,14 +519,15 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // Artisan's Kitpack chriz.9, and SoD Remix v0.6.19 (unchanged components and defaults).
     // On December 30, BG Rebalance v0.8.23, BuffBot v1.19.0, and SoD Remix v0.6.21
     // change only the artifact pins in each plan. On December 31, Chriz BG Modpack
-    // v0.2.0-alpha.40 updates only its artifact pin. Recommended selections stay identical.
+    // v0.2.0-alpha.40 updates only its artifact pin. On January 1, SoD Remix v0.6.22
+    // updates only its artifact pin. Recommended selections stay identical.
     for (dir, expected_digests) in [
         (
             "../manifest",
             [
                 "dd01099d71c779106abefd7cf067290e5b1248621e44576aa47e3f83a74addb7",
                 "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
-                "eb53b0654a919b09f77686dedb7de6c998a0b951754c0531085b489ab48558d5",
+                "cc331d70f52aa60d28a5e355533339cf82b29e57018422f37e65aab391b00dd8",
             ],
         ),
         (
@@ -534,7 +535,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "1378838beba0b840ad2ff1d49ccd3fdee6837f334368f0686b81db61c577f9c0",
                 "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
-                "70bf4b4bd2b7492ea4ab0c405916c1fb47f07097b86218d81e4ee8417455c025",
+                "a8fda001cbdb85ac940782431e54334287617d87087edf1f73aaca06c42c5476",
             ],
         ),
     ] {

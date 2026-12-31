@@ -120,7 +120,7 @@ class Dec31ModpackAlpha40DualClassPinTests(unittest.TestCase):
         )
 
         bg_release = json.loads((ROOT / BG / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.31")
+        self.assertEqual(bg_release["version"], "0.1.32")
         bg_ledger = load(ROOT / "manifest/releases/v0.1.31/ledger.toml")
         self.assertEqual(bg_ledger, load(ROOT / BG / "releases/v0.1.31/ledger.toml"))
         self.assertEqual(
@@ -146,11 +146,11 @@ class Dec31ModpackAlpha40DualClassPinTests(unittest.TestCase):
 
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.36",
+            "0.1.37",
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.48",
+            "0.1.49",
         )
 
         bases = {b["id"]: b for b in load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}

@@ -1,7 +1,7 @@
 # CHRIZ-SOD-REMIX — components
 
-Pinned public release **v0.6.21** from `Chrizhermann/chriz-sod-rebalance` (published
-2026-12-30). This catalog has 46 current or historical entries; the recommended EET
+Pinned public release **v0.6.22** from `Chrizhermann/chriz-sod-rebalance` (published
+2027-01-01). This catalog has 46 current or historical entries; the recommended EET
 setup installs 42 components: the 40-row mandatory bundle plus Imoen choice `292` and
 live-switchable Challenge Mode component `257`.
 Rows `177`, `198` and `285` arrived with v0.6.13 (October 13 intake, see
@@ -34,6 +34,8 @@ occluders from the Avernus Basalt Tower platform (`BD4600`, component `285`), re
 them with a clean carved-basalt floor and glowing standing portal, and adds a spoiler-free
 one-way confirmation dialog (`CSR285PT.DLG`, pure WeiDU) on both the center portal and
 plinth; components, order and defaults stay the same.
+v0.6.22 adds Simplified Chinese to the standalone installer and localizes the pre-SoD
+choice menu. Easy BG still installs the English translation.
 Existing-save repairs `176` and `291` and alternative `901` stay out of the recipe. The [September 16 candidate](../../alpha16-candidate-2026-09-16.md)
 approved normal components `115`, `135`, `256`, `265`, and `266` in the mandatory bundle,
 with `257` optional and unchecked. Component `901` remains the unselected alternative
@@ -76,6 +78,10 @@ The Dev marks below retain their historical scope and do not certify the new add
 
 ## Source/version and follow-up checks
 
+- The pinned `v0.6.22` release (2027-01-01, tag commit `f2d2f0f`, evidence in
+  `manifest/evidence/release-intake-20270101-chriz-sod-remix-chriz-easy-bg.toml`) retains the same 49 native
+  component declarations, selection and order. Thanks to MephistoSatanDevil for
+  the Simplified Chinese translation.
 - The pinned `v0.6.21` release (2026-12-30, tag commit `beadbd6`; evidence in
   `manifest/evidence/release-intake-20261230-chriz-sod-remix-chriz-easy-bg.toml`) keeps all
   49 native declarations, component order, and Chris's Recommended selections unchanged from
