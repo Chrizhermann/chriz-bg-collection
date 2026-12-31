@@ -6338,7 +6338,7 @@ impl<S: EventSink> InvocationBuilder for GuardedCliDependencies<'_, S> {
             )?;
         }
         // Run here, not only during materialization, so retrying an older frozen EET
-        // attempt receives the same narrowly hash-guarded Windows compatibility fix.
+        // attempt also receives the isolated Windows setup profile.
         let artifact = self.artifact(&run.artifact_id)?;
         // The staged files come from the archive this campaign acquired, which is the
         // reviewed one unless its official link served a different file.
@@ -6354,7 +6354,6 @@ impl<S: EventSink> InvocationBuilder for GuardedCliDependencies<'_, S> {
                     .map_or(artifact.source.sha256.as_str(), |receipt| {
                         receipt.sha256.as_str()
                     }),
-                archive_drifted: acquired.is_some(),
                 target: run.target,
                 tp2: &mod_file.tp2,
                 components,

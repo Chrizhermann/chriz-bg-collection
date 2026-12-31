@@ -23,8 +23,8 @@ warranty. The Rust `unrar_sys` binding is available under MIT OR Apache-2.0.
 
 ## EET compatibility excerpt
 
-CEBG's `engine/src/weidu/eet_compat.rs` includes a three-line (265-byte) match
-string from EET's `GET_USER_DIRECTORY` Windows helper and a short corrected
+CEBG's `engine/src/weidu/eet_compat.rs` includes a legacy test fixture with a three-line
+(265-byte) match string from EET's `GET_USER_DIRECTORY` Windows helper and a short corrected
 replacement. The helper was contributed by Argent77 in
 [upstream commit 38db44c2](https://github.com/Gibberlings3/EET/commit/38db44c2dffb3066e695c74b2c9992cf72fd246d).
 The marker is taken from
