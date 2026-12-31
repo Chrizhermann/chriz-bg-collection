@@ -1926,6 +1926,32 @@ mod tests {
 
     #[cfg(windows)]
     #[test]
+    fn disconnected_completed_drive_child_keeps_local_saves_and_unlists_both_records() {
+        let f = fixture();
+        let profile = reserve_profile(&f);
+        complete(&f, &profile);
+        let save = profile.join("save/000000001-Test/BALDUR.GAM");
+        fs::create_dir_all(save.parent().unwrap()).unwrap();
+        fs::write(&save, "player game").unwrap();
+        let root = disconnected_campaign(&f, "My BG Campaign");
+        let path = f.app.join("managed-installs/fixture-removal.json");
+        let mut record: crate::registry::ManagedInstallRecord =
+            serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        record.managed_root = root.clone();
+        record.launch_path = root.join("game").join("game.exe");
+        fs::write(&path, serde_json::to_vec(&record).unwrap()).unwrap();
+
+        let plan = preview(&f.app, "fixture-removal").unwrap();
+        assert_eq!(plan.action, RemovalAction::Unlist);
+        assert_kept(&plan, &profile);
+        run(&f, &plan).unwrap();
+        assert_eq!(registered_campaigns(&f), 0);
+        assert!(!path.exists());
+        assert_eq!(fs::read_to_string(save).unwrap(), "player game");
+    }
+
+    #[cfg(windows)]
+    #[test]
     fn recorded_canonical_path_uses_the_same_lock_as_the_mounted_drive() {
         let f = fixture();
         let _lock = f.locks.try_acquire(&f.root).unwrap();
