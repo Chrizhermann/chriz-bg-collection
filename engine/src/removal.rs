@@ -55,8 +55,8 @@ pub struct RemovalOutcome {
 pub enum RemovalAction {
     Delete,
     Forget,
-    /// The folder exists but cannot be proven to be this installation. Only its entry leaves
-    /// My installs; nothing in the folder is deleted.
+    /// The drive is offline or the folder cannot be proven to be this installation.
+    /// Remove only the entry from My installs. Leave all files and profiles in place.
     Unlist,
 }
 
@@ -121,6 +121,16 @@ fn preview_with(
         .map(|card| card.record.managed_save_root.as_path())
         .collect();
     reject_broad_root(root)?;
+    #[cfg(windows)]
+    if drive_offline(root) {
+        // A missing drive says nothing about its contents. Even an apparently unused profile
+        // on the system drive must survive this entry-only operation.
+        return Ok(unlisted(
+            plan,
+            None,
+            "The drive is disconnected. Reconnect it to delete the installation files.",
+        ));
+    }
     // Inspect the target path first: a missing root only forgets its entry, and a path that is
     // no longer a plain direct folder (including under a linked/non-dir ancestor) is only unlisted
     // without touching disk.
@@ -339,7 +349,7 @@ fn execute_with(
     host: &dyn PreflightHost,
     before_remove: &mut dyn FnMut(&Path) -> io::Result<()>,
 ) -> Result<RemovalOutcome, RemovalError> {
-    let _lock = locks.try_acquire(&expected.managed_root).map_err(failure)?;
+    let _lock = removal_lock(locks, expected)?;
     let current = preview_with(app_data, &expected.install_id, locator)?;
     if current != *expected {
         return Err(failure(
@@ -397,8 +407,20 @@ fn remove_journal_best_effort(path: &Path) {
     }
 }
 
-/// A plan that only removes the entry from My installs, because the folder exists but cannot be
-/// proven to be this installation: deleting it could destroy files that are not CEBG's.
+fn removal_lock(
+    locks: &TargetLockNamespace,
+    plan: &RemovalPlan,
+) -> Result<crate::lock::TargetLock, RemovalError> {
+    #[cfg(windows)]
+    if plan.action == RemovalAction::Unlist && drive_offline(&plan.managed_root) {
+        return locks
+            .lock_offline_entry(&plan.managed_root)
+            .map_err(failure);
+    }
+    locks.try_acquire(&plan.managed_root).map_err(failure)
+}
+
+/// Remove only the entry from My installs when the folder's ownership cannot be proven.
 fn unlisted(mut plan: RemovalPlan, directory_identity: Option<u64>, reason: &str) -> RemovalPlan {
     plan.action = RemovalAction::Unlist;
     plan.directory_identity = directory_identity;
@@ -617,12 +639,75 @@ fn direct_ancestors(path: &Path) -> Result<(), RemovalError> {
     })
 }
 
+#[cfg(windows)]
+fn drive_letter_path(root: &Path) -> bool {
+    use std::path::Prefix;
+    matches!(root.components().next(), Some(Component::Prefix(prefix))
+        if matches!(prefix.kind(), Prefix::Disk(_) | Prefix::VerbatimDisk(_)))
+}
+
+#[cfg(windows)]
+fn drive_offline(root: &Path) -> bool {
+    use windows_sys::Win32::Foundation::{
+        ERROR_DEVICE_NOT_CONNECTED, ERROR_INVALID_DRIVE, ERROR_NOT_READY,
+    };
+    drive_letter_path(root)
+        && root.ancestors().last().is_some_and(|drive| {
+            fs::symlink_metadata(drive).is_err_and(|error| {
+                error.kind() == io::ErrorKind::NotFound
+                    || matches!(
+                        error.raw_os_error().map(|code| code as u32),
+                        Some(ERROR_DEVICE_NOT_CONNECTED | ERROR_INVALID_DRIVE | ERROR_NOT_READY)
+                    )
+            })
+        })
+}
+
+/// The installer accepts D:\Campaign as a destination. Let a named child of a Windows
+/// drive proceed to the same ownership, overlap and held-folder checks as a nested copy.
+/// Keep share roots, system folders and other broad destinations out of that exception.
+fn allowed_drive_child(root: &Path) -> bool {
+    #[cfg(windows)]
+    {
+        drive_letter_path(root)
+            && root
+                .file_name()
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| {
+                    !name.ends_with([' ', '.'])
+                        && !name.contains([':', '/', '\\'])
+                        && !matches!(
+                            name.to_ascii_lowercase().as_str(),
+                            "windows"
+                                | "users"
+                                | "documents and settings"
+                                | "programdata"
+                                | "program files"
+                                | "program files (x86)"
+                                | "system volume information"
+                                | "$recycle.bin"
+                                | "recovery"
+                                | "boot"
+                                | "efi"
+                                | "perflogs"
+                                | "windowsapps"
+                                | "windows.old"
+                        )
+                })
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = root;
+        false
+    }
+}
+
 fn reject_broad_root(root: &Path) -> Result<(), RemovalError> {
     if !root.is_absolute()
         || root.parent().is_none()
         || root
             .parent()
-            .is_some_and(|parent| parent.parent().is_none())
+            .is_some_and(|parent| parent.parent().is_none() && !allowed_drive_child(root))
         || root
             .components()
             .any(|part| matches!(part, Component::ParentDir | Component::CurDir))
@@ -635,6 +720,8 @@ fn reject_broad_root(root: &Path) -> Result<(), RemovalError> {
         "SystemRoot",
         "ProgramFiles",
         "ProgramFiles(x86)",
+        "ProgramData",
+        "PUBLIC",
         "APPDATA",
         "LOCALAPPDATA",
     ] {
@@ -658,8 +745,9 @@ fn reject_broad_root(root: &Path) -> Result<(), RemovalError> {
     }
     #[cfg(windows)]
     {
-        let text = root.to_string_lossy().replace(r"\\?\", "").to_lowercase();
-        if text == r"c:\games" || crate::preflight::is_creator_protected_destination(root) {
+        if crate::reparse::same_normalized_windows_path(root, Path::new(r"C:\Games"))
+            || crate::preflight::is_creator_protected_destination(root)
+        {
             return Err(failure("Creator reference directories are read-only."));
         }
     }
@@ -1773,6 +1861,92 @@ mod tests {
         plan.protected_paths.push(f.root.join("game"));
         persist_journal(&f.app, &plan).unwrap();
         assert!(preview(&f.app, "fixture-removal").is_err());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_drive_child_can_reach_ownership_checks_but_broad_paths_cannot() {
+        for folder in [r"D:\My BG Campaign", r"\\?\D:\My BG Campaign"] {
+            reject_broad_root(Path::new(folder)).unwrap();
+        }
+        for broad in [
+            r"D:\",
+            r"\\?\D:\",
+            r"D:\..",
+            r"D:\Users",
+            r"D:\ProgramData",
+            r"D:\Windows",
+            r"C:\Games",
+            r"\\?\C:\Games\",
+            r"\\server\share",
+            r"\\server\share\folder",
+        ] {
+            assert!(reject_broad_root(Path::new(broad)).is_err(), "{broad}");
+        }
+    }
+
+    #[cfg(windows)]
+    fn disconnected_campaign(f: &Fixture, child: &str) -> PathBuf {
+        let drive = ('D'..='Z')
+            .rev()
+            .map(|letter| PathBuf::from(format!(r"\\?\{letter}:\")))
+            .find(|drive| !drive.exists())
+            .unwrap();
+        let root = drive.join(child);
+        let path = f.app.join("managed-campaigns/fixture-removal.json");
+        let mut record: crate::registry::ManagedCampaignRecord =
+            serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        record.managed_root = root.clone();
+        fs::write(path, serde_json::to_vec(&record).unwrap()).unwrap();
+        root
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn disconnected_drive_only_removes_the_confirmed_entry() {
+        for child in [r"My BG Campaign", r"Games\Another Campaign"] {
+            let f = fixture();
+            let profile = reserve_profile(&f);
+            let root = disconnected_campaign(&f, child);
+            let plan = preview(&f.app, "fixture-removal").unwrap();
+            assert_eq!(plan.managed_root, root);
+            assert_eq!(plan.action, RemovalAction::Unlist);
+            assert_eq!(plan.unused_save_path, None);
+            assert!(f.locks.try_acquire(&root).is_err());
+            let held = f.locks.lock_offline_entry(&root).unwrap();
+            assert!(run(&f, &plan).is_err());
+            assert_eq!(registered_campaigns(&f), 1);
+            drop(held);
+            run(&f, &plan).unwrap();
+            assert_eq!(registered_campaigns(&f), 0);
+            assert!(profile.join(SAVE_OWNER_MARKER).is_file());
+            assert!(f.root.join("game/game.exe").is_file());
+        }
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn recorded_canonical_path_uses_the_same_lock_as_the_mounted_drive() {
+        let f = fixture();
+        let _lock = f.locks.try_acquire(&f.root).unwrap();
+        assert!(matches!(
+            f.locks.lock_offline_entry(&f.root),
+            Err(crate::lock::LockError::Contended { .. })
+        ));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn disconnected_drive_confirmation_cannot_remove_a_changed_registration() {
+        let f = fixture();
+        let original = f.app.join("managed-campaigns/fixture-removal.json");
+        let registered = fs::read(&original).unwrap();
+        disconnected_campaign(&f, "My BG Campaign");
+        let plan = preview(&f.app, "fixture-removal").unwrap();
+        fs::write(original, registered).unwrap();
+        assert!(run(&f, &plan).is_err());
+        assert_eq!(registered_campaigns(&f), 1);
+        assert!(f.root.join("game/game.exe").is_file());
     }
     /// Once the root is held, removal stays in the confirmed tree, even when a link above it is
     /// pointed elsewhere midway.

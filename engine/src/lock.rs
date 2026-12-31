@@ -50,7 +50,11 @@ impl TargetLock {
         managed_root: impl AsRef<Path>,
     ) -> Result<Self, LockError> {
         let target = prospective_target_identity(managed_root.as_ref())?;
-        let locks = registry_root.as_ref().join("targets");
+        Self::lock_identity(registry_root.as_ref(), target)
+    }
+
+    fn lock_identity(registry_root: &Path, target: PathBuf) -> Result<Self, LockError> {
+        let locks = registry_root.join("targets");
         create_or_validate_direct_directory(&locks)?;
         let identity = target_identity_digest(&target);
         let path = locks.join(format!("{identity}.lock"));
@@ -175,6 +179,14 @@ impl TargetLockNamespace {
     /// Attempts to lock `managed_root` in this namespace without waiting.
     pub fn try_acquire(&self, managed_root: impl AsRef<Path>) -> Result<TargetLock, LockError> {
         TargetLock::try_acquire(&self.root, managed_root)
+    }
+
+    /// Only for removing a registry entry on a disconnected drive. Its recorded canonical
+    /// path still names the same lock, but there is no mounted ancestor to resolve. Never use
+    /// this for file operations. The caller must recheck the entry and drive under this lock.
+    #[cfg(windows)]
+    pub(crate) fn lock_offline_entry(&self, recorded: &Path) -> Result<TargetLock, LockError> {
+        TargetLock::lock_identity(&self.root, recorded.to_owned())
     }
 }
 
