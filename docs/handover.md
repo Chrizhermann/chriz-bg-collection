@@ -2,6 +2,14 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## January 1, 2027 | Easy BG 0.1.37, Easy IWD 0.1.49 and SoD Remix 0.6.22
+
+Built both installers from [6eca9a07](https://github.com/Chrizhermann/chriz-bg-collection/commit/6eca9a07b86600c77d35326401645a70d3ccc461) after [PR #262](https://github.com/Chrizhermann/chriz-bg-collection/pull/262). Both versioned downloads, updater feeds, distribution READMEs and the live site at [415ead8c](https://github.com/Chrizhermann/twitch-setup-chriz/commit/415ead8c724b5c5c2a75dee1bb6b079fba35b2d4) were verified. See the [BG record](package-acceptance-0.1.37-2027-01-01.md) and [IWD record](package-acceptance-iwd-0.1.49-2027-01-01.md) for checksums, CI and test scope.
+
+- [Easy BG #2](https://github.com/Chrizhermann/chriz-easy-bg/issues/2) covers external drives. Both apps can remove a verified folder under a drive root. Removing an offline entry preserves the files and profile.
+- [Easy BG #3](https://github.com/Chrizhermann/chriz-easy-bg/issues/3) moves EET setup into its own working folder. Both apps suggest an external diagnostics destination and show redacted export errors. [Isolated checks](audits/2027-01-01-easy-bg-installer.md) do not establish the exact cause on the reporting PC.
+- [SoD Remix 0.6.22](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/tag/v0.6.22) includes [Simplified Chinese](https://github.com/Chrizhermann/chriz-sod-rebalance/pull/39) in the standalone installer. BG collection 0.1.32 retains English. IWD collection 0.1.54 is unchanged.
+
 ## December 31 — Chriz Easy BG 0.1.36 (`0.1.31`) & Chriz Easy IWD 0.1.48 (`0.1.54`) — Modpack v0.2.0-alpha.40 Dual Class Fix
 
 Built both installers from [b537bbdd](https://github.com/Chrizhermann/chriz-bg-collection/commit/b537bbdd588de528906a37aaaade777b12c6a2c5) after [PR #260](https://github.com/Chrizhermann/chriz-bg-collection/pull/260) (`8ca6a9a1` + `74d92011`) passed all four CI checks. [Site PR #174](https://github.com/Chrizhermann/twitch-setup-chriz/pull/174) merged at [e5786170](https://github.com/Chrizhermann/twitch-setup-chriz/commit/e5786170e0cab6b05fc136777275cbfacfe54a68) and deployed live on `bg.chrizfader.org`. Both releases are Latest and passed anonymous `SHA256SUMS` + updater-feed verification (`0` Defender threats, `0` test markers).

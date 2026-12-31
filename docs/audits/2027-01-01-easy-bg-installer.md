@@ -1,7 +1,8 @@
 # Windows installer checks for Easy BG issues 2 and 3
 
-Source and isolated test results for an unreleased build. A packaged install
-and a playthrough on the reporting machine remain unverified.
+These isolated checks preceded [Easy BG 0.1.37](../package-acceptance-0.1.37-2027-01-01.md)
+and [Easy IWD 0.1.49](../package-acceptance-iwd-0.1.49-2027-01-01.md).
+The reporting machine has not been tested.
 
 ## [Removing an external installation](https://github.com/Chrizhermann/chriz-easy-bg/issues/2)
 
