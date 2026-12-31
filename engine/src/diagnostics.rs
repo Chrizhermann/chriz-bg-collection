@@ -1520,7 +1520,9 @@ fn portable_relative(path: &Path) -> Result<String, DiagnosticsError> {
     Ok(parts.join("/"))
 }
 
-pub(crate) fn resolve_new_output(
+/// Check a proposed diagnostics destination against the canonical managed root.
+/// The native picker uses the same rules as the writer, which rechecks on export.
+pub fn resolve_new_output(
     requested: &Path,
     managed_root: &Path,
 ) -> Result<PathBuf, DiagnosticsError> {
