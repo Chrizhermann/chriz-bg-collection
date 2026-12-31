@@ -1449,6 +1449,32 @@ fn a_log_locked_by_a_running_installation_is_named_instead_of_exported() {
 }
 
 #[test]
+fn interrupted_eet_import_can_retry_the_export_outside_the_campaign() {
+    let fixture = recorded_fixture();
+    let log =
+        ".chriz/attempts/attempt-002/steps/0002-fedcba9876543210/attempt-0001/weidu.debug.log";
+    write(&fixture.managed, log, br#"Sys_error("Documents\\Baldur's Gate - Enhanced Edition Trilogy: No such file or directory")"#);
+    for inside in [
+        "diagnostics.zip",
+        "game/diagnostics.zip",
+        ".chriz/diagnostics.zip",
+    ] {
+        let output = fixture.managed.join(inside);
+        let error =
+            bg_engine::cli::diagnostics_for_managed_install(&fixture.managed, &output).unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("outside the managed installation"));
+        assert!(!output.exists());
+    }
+    let bundle =
+        bg_engine::cli::diagnostics_for_managed_install(&fixture.managed, &fixture.output).unwrap();
+    let entries = zip_entries(&bundle.path);
+    let text = entry_text(&entries, &log.replace(".chriz/", "logs/"));
+    assert!(text.contains("Enhanced Edition Trilogy: No such file or directory"));
+}
+
+#[test]
 fn the_cli_export_falls_back_to_recorded_evidence_without_a_receipt() {
     let fixture = recorded_fixture();
 

@@ -302,6 +302,7 @@ struct RecordingBridgeSystem {
     folders: Mutex<Vec<PathBuf>>,
     urls: Mutex<Vec<String>>,
     diagnostics: Mutex<Vec<(PathBuf, PathBuf)>>,
+    diagnostics_error: Mutex<Option<String>>,
     shortcuts: Mutex<Vec<ShortcutRequest>>,
 }
 
@@ -344,6 +345,9 @@ impl BridgeSystem for RecordingBridgeSystem {
     }
 
     fn export_diagnostics(&self, managed_root: &Path, output: &Path) -> Result<PathBuf, String> {
+        if let Some(error) = self.diagnostics_error.lock().unwrap().take() {
+            return Err(error);
+        }
         self.diagnostics
             .lock()
             .unwrap()
@@ -3132,6 +3136,52 @@ fn diagnostics_and_manual_page_use_native_choices_plus_trusted_recipe_identity()
             .unwrap(),
         None
     );
+    let outside = output.parent().unwrap().to_path_buf();
+    let inside = incomplete.join("game");
+    fs::create_dir_all(&inside).unwrap();
+    let conflict = root.join("Downloads");
+    fs::create_dir_all(conflict.join("logs.zip")).unwrap();
+    assert_eq!(
+        bridge.diagnostics_start_folder(
+            "install-incomplete-diagnostics",
+            "logs.zip",
+            [
+                root.join("missing"),
+                incomplete.clone(),
+                inside.clone(),
+                conflict,
+                outside.clone(),
+            ]
+        ),
+        Some(outside)
+    );
+    assert_eq!(
+        bridge.diagnostics_start_folder(
+            "install-incomplete-diagnostics",
+            "logs.zip",
+            [inside.clone()]
+        ),
+        None
+    );
+    let blocked = bridge
+        .export_diagnostics(
+            "install-incomplete-diagnostics",
+            Some(inside.join("logs.zip")),
+        )
+        .unwrap_err();
+    assert_eq!(blocked.code, "diagnostics_destination_invalid");
+    assert!(blocked.recovery_action.contains("Downloads"));
+    assert!(system.diagnostics.lock().unwrap().is_empty());
+    *system.diagnostics_error.lock().unwrap() =
+        Some("Missing evidence.\nAuthorization: Bearer invented-recorded-secret".to_owned());
+    let missing = bridge
+        .export_diagnostics("install-task23", Some(output.clone()))
+        .unwrap_err();
+    assert_eq!(missing.code, "diagnostics_failed");
+    assert!(missing.message.contains("Missing evidence"));
+    assert!(missing.message.contains("<redacted-sensitive-line>"));
+    assert!(!missing.message.contains("invented-recorded-secret"));
+    assert!(!missing.recovery_action.contains("outside"));
     let exported = bridge
         .export_diagnostics("install-task23", Some(output.clone()))
         .unwrap()

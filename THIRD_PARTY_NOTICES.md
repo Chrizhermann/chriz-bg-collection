@@ -23,8 +23,8 @@ warranty. The Rust `unrar_sys` binding is available under MIT OR Apache-2.0.
 
 ## EET compatibility excerpt
 
-CEBG's `engine/src/weidu/eet_compat.rs` includes a three-line (265-byte) match
-string from EET's `GET_USER_DIRECTORY` Windows helper and a short corrected
+CEBG's `engine/src/weidu/eet_compat.rs` includes a legacy test fixture with a three-line
+(265-byte) match string from EET's `GET_USER_DIRECTORY` Windows helper and a short corrected
 replacement. The helper was contributed by Argent77 in
 [upstream commit 38db44c2](https://github.com/Gibberlings3/EET/commit/38db44c2dffb3066e695c74b2c9992cf72fd246d).
 The marker is taken from
@@ -156,8 +156,8 @@ For MPL components, the versioned source/archive links below identify the corres
 Supplemental files fill upstream package omissions and document embedded components; their exact sources
 and checksums are recorded in `LICENSES/supplemental.json`. Original copyright/NOTICE texts follow.
 
-- `Cargo.lock` SHA-256 (LF-normalized): `3782ad9aaf4fc72907a8b0173d7b81d08899d490a6ac8eef31f5c8e5f3bb4614`
-- `app/package-lock.json` SHA-256 (LF-normalized): `3430c69b3240a553ebbbe0af63680d8e78bf69e87a2bb068bfd0cde655049cd6`
+- `Cargo.lock` SHA-256 (LF-normalized): `7648d6bbbba0b13418be53f9e386ea529c29f9cec52beafbf495d101fc265195`
+- `app/package-lock.json` SHA-256 (LF-normalized): `4e16b864ecc85c2f6259e056d66716de3770d5a49988b4df571c2c9c59e2a526`
 
 ### Package inventory
 

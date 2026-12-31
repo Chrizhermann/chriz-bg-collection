@@ -1,8 +1,8 @@
 //! Seed only known, installed-component settings in the final isolated profile.
 //!
-//! EET changes engine_name while installing. CDTweaks and EET itself consequently
-//! write their settings into EET's shared profile, which CEBG intentionally does not
-//! use. Never copy that profile: it can contain another playthrough's preferences.
+//! EET changes engine_name while installing. Windows EET setup uses a staging
+//! profile, and other mods may write to EET's shared profile. Never copy either
+//! profile. It can contain setup-only settings or another playthrough's preferences.
 //! Instead, the few settings an installed component relies on are reproduced here.
 
 use super::*;

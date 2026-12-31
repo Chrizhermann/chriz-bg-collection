@@ -2112,6 +2112,20 @@ impl NativeBridge {
         })
     }
 
+    /// A previous native folder picker may have left Windows inside this installation.
+    /// Suggest an existing directory outside it without choosing a file for the player.
+    pub fn diagnostics_start_folder(
+        &self,
+        install_id: &str,
+        file_name: &str,
+        candidates: impl IntoIterator<Item = PathBuf>,
+    ) -> Option<PathBuf> {
+        let root = self.diagnostics_managed_root(install_id).ok()?;
+        candidates.into_iter().find(|folder| {
+            bg_engine::diagnostics::resolve_new_output(&folder.join(file_name), &root).is_ok()
+        })
+    }
+
     /// Exports diagnostics for an engine-known install to one native-selected output path.
     pub fn export_diagnostics(
         &self,
@@ -2122,14 +2136,23 @@ impl NativeBridge {
             return Ok(None);
         };
         let managed_root = self.diagnostics_managed_root(install_id)?;
+        bg_engine::diagnostics::resolve_new_output(&output, &managed_root).map_err(|error| {
+            CommandError::new(
+                "diagnostics_destination_invalid",
+                "The diagnostics ZIP cannot be saved here.",
+                "Choose a regular file in a folder outside this installation, such as Downloads.",
+                error.to_string(),
+            )
+        })?;
         let path = self
             .system
             .export_diagnostics(&managed_root, &output)
             .map_err(|error| {
+                let reason = self.redact_report_text(&error);
                 CommandError::new(
                     "diagnostics_failed",
-                    "The installer diagnostics could not be exported.",
-                    "Choose a new ZIP path outside the managed campaign and try again.",
+                    format!("The installer diagnostics could not be exported. {reason}"),
+                    "Check that the installation is accessible and the ZIP folder is writable, then retry.",
                     error,
                 )
             })?;

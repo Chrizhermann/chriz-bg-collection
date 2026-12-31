@@ -194,7 +194,7 @@ impl ManagedInstallRegistry {
         self.forget_entries(install_id, root)
     }
 
-    /// Forget an exact indexed identity whose folder still exists but can no longer be proven
+    /// Forget an exact indexed identity whose drive is offline or whose folder cannot be proven
     /// to be that installation, leaving the folder and everything in it untouched. Callers
     /// hold its target lock and have established that ownership cannot be proven.
     pub fn forget_unproven(&self, install_id: &str, root: &Path) -> Result<(), RegistryError> {

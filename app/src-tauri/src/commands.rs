@@ -635,17 +635,26 @@ pub async fn export_diagnostics(
         .unwrap_or_else(|poisoned| poisoned.into_inner())
         .clone();
     background(move || {
-        let selected = local_path(
-            app.dialog()
-                .file()
-                .set_title("Save installer diagnostics")
-                .set_file_name(crate::report::diagnostics_file_name(
-                    crate::flavor::CURRENT.product_name,
-                    time::OffsetDateTime::now_utc(),
-                ))
-                .add_filter("ZIP archive", &["zip"])
-                .blocking_save_file(),
-        )?;
+        let file_name = crate::report::diagnostics_file_name(
+            crate::flavor::CURRENT.product_name,
+            time::OffsetDateTime::now_utc(),
+        );
+        let mut dialog = app
+            .dialog()
+            .file()
+            .set_title("Save installer diagnostics")
+            .set_file_name(&file_name)
+            .add_filter("ZIP archive", &["zip"]);
+        if let Some(folder) = bridge.diagnostics_start_folder(
+            &install_id,
+            &file_name,
+            [app.path().download_dir(), app.path().desktop_dir()]
+                .into_iter()
+                .flatten(),
+        ) {
+            dialog = dialog.set_directory(folder);
+        }
+        let selected = local_path(dialog.blocking_save_file())?;
         bridge.export_diagnostics(&install_id, selected)
     })
     .await

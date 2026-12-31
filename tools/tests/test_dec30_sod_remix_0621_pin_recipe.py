@@ -79,7 +79,7 @@ class Dec30SodRemixV0621PinTests(unittest.TestCase):
             with self.subTest(profile=directory):
                 mod = load(directory / f"mods/{MOD}.toml")
                 artifact = load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
+                self.assertEqual(mod["artifact_id"], "chriz-sod-remix-0.6.22")
                 self.assertTrue((directory / f"artifacts/{PREVIOUS}.toml").is_file())
                 self.assertEqual(artifact["version"], TAG.removeprefix("v"))
                 self.assertEqual(artifact["source"]["reference"], TAG)
@@ -97,28 +97,17 @@ class Dec30SodRemixV0621PinTests(unittest.TestCase):
                 ]
                 self.assertEqual(run["components"], RUN_COMPONENTS)
 
-    def test_catalog_draft_source_ledger_pin_list_and_app_version_match_pin(self) -> None:
+    def test_historical_catalog_ledger_and_app_versions_match_pin(self) -> None:
         catalog = (ROOT / "docs/curation/components/CHRIZ-SOD-REMIX.md").read_text(encoding="utf-8")
-        self.assertIn(f"Pinned public release **{TAG}**", catalog)
+        self.assertIn(f"The pinned `{TAG}` release", catalog)
         self.assertIn(f"`{TAG_COMMIT[:7]}`", catalog)
         self.assertIn(EVIDENCE, catalog)
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertIn("SoD Remix v0.6.21 (was v0.6.20", changelog)
-        rows = (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
-        (source,) = [row.split("\t") for row in rows if row.startswith("CHRIZ-SOD-REMIX\t")]
-        self.assertEqual((source[3], source[4], source[7]), (TAG, "2026-12-30", URL))
-        for value in (TAG_COMMIT, str(LENGTH), SHA256):
-            self.assertIn(value, source[9])
-        pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(
-            pin_list.count(f"| CHRIZ-SOD-REMIX | 0.6.21 | `{MOD}` | `{SHA256[:12]}…` |"),
-            2,
-        )
-
         bg_release = json.loads(
             (ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(bg_release["version"], ("0.1.30", "0.1.31"))
+        self.assertIn(bg_release["version"], ("0.1.30", "0.1.31", "0.1.32"))
         bg_ledger = load(ROOT / "manifest/releases/v0.1.30/ledger.toml")
         self.assertEqual(bg_ledger, load(ROOT / "recipes/curated-full-current/releases/v0.1.30/ledger.toml"))
         self.assertEqual(
@@ -127,29 +116,13 @@ class Dec30SodRemixV0621PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.35", "0.1.36"),
+            ("0.1.35", "0.1.36", "0.1.37"),
         )
         diff_path = ROOT / "engine/tests/fixtures/updates/released-recipe-differences.json"
         (diff,) = [d for d in json.loads(diff_path.read_text(encoding="utf-8")) if d["version"] == "0.1.30"]
         self.assertEqual(diff["from_commit"], "bfffbd1")
         self.assertEqual(diff["subjects"], [f"artifact:{PIN}"])
-
-    def test_static_acceptance_record_cites_pin_commit(self) -> None:
-        if not PIN_COMMIT:
-            return
-        for rel_path in (
-            "manifest/releases/v0.1.0-alpha.1/acceptance.toml",
-            "recipes/curated-full-current/releases/v0.1.0-alpha.1/acceptance.toml",
-        ):
-            entries = load(ROOT / rel_path)["evidence"]
-            (entry,) = [
-                e for e in entries
-                if e.get("subject_kind") == "run" and e.get("subject_id") == "chriz-sod-remix-bg2"
-            ]
-            self.assertEqual((entry["kind"], entry["status"]), ("static-test", "accepted"), rel_path)
-            self.assertEqual((entry["commit"], entry["date"]), (PIN_COMMIT, "2026-12-30"), rel_path)
-            self.assertEqual(entry["test_artifact"], "tools/tests/test_dec30_sod_remix_0621_pin_recipe.py", rel_path)
-            self.assertIn(Path(EVIDENCE).name, entry["scope"], rel_path)
+        self.assertEqual(diff["to_commit"], PIN_COMMIT[:7])
 
 
 if __name__ == "__main__":

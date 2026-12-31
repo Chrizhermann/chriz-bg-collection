@@ -9,20 +9,11 @@ use crate::digest::sha256_bytes;
 use crate::held_folder::{EntryError, EntryErrorKind, HeldFolder};
 use crate::manifest::GameRoot;
 
-const ARTIFACT_ID: &str = "eet-official-74e91d72bca5d073fa11c1d088b90d7ff0c7105d";
-const ARCHIVE_SHA256: &str = "9834a53322b7fe9d8923bfde36c0e6bc8bef54d730d32ac29286b80d6f08287e";
-// Full upstream EET/lib/macros.tph, LF bytes, at the exact artifact commit above.
-const ORIGINAL_SHA256: &str = "f7c6fc721f05d7bb38149f8f935153f80f6f4b0040df5ea637a5d7b955287168";
-const CORRECTED_SHA256: &str = "1bd191c84ff6c890a5df5d8b556349ec54a996812d0d5f50998f9b86d524ef89";
-
 pub(crate) struct EetCompatibilityInput<'a> {
     pub mod_id: &'a str,
     pub artifact_id: &'a str,
     /// SHA-256 of the archive the staged EET files came from.
     pub artifact_sha256: &'a str,
-    /// The official link served a different archive than the reviewed pin, so the staged
-    /// files may be a newer EET release.
-    pub archive_drifted: bool,
     pub target: GameRoot,
     pub tp2: &'a str,
     pub components: &'a [u32],
@@ -36,183 +27,103 @@ pub(crate) struct EetCompatibilityEvidence {
     artifact_id: String,
     archive_sha256: String,
     relative_path: &'static str,
-    upstream_lf_sha256: &'static str,
-    corrected_lf_sha256: &'static str,
     observed_before_sha256: String,
     observed_after_sha256: String,
     changed: bool,
-    /// Present only for a changed download or newer EET release: the fix then matched the faulty
-    /// text alone, because the rest of the file may differ from the reviewed release.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    matched: Option<&'static str>,
 }
 
-/// Apply only to the Windows EET core, after source verification/materialization.
-/// Neither the original download nor extracted cache is rewritten.
-///
-/// For the reviewed archive the whole file must be the reviewed original or its correction.
-/// When the official link served a different archive, or when EET comes from another artifact ID,
-/// only the exact faulty batch text is replaced, once, and a file without it is left as it is:
-/// upstream may have fixed or changed it.
+// Both installers include this library, as do unrelated EET-aware mods. Only change the
+// two installers. Use a short game-relative path so neither WeiDU nor the EET_end shell
+// commands have to expand, encode or quote the player's actual Documents path.
+const PROFILE_OVERRIDE: &str = r#"
+// CEBG: keep EET setup files inside this staged game.
+ACTION_IF ~%MOD_FOLDER%~ STR_EQ ~EET~ BEGIN
+  DEFINE_ACTION_FUNCTION GET_USER_DIRECTORY
+    RET user_directory
+  BEGIN
+    OUTER_SPRINT user_directory ~EET\cebg-profile~
+  END
+END ELSE ACTION_IF ~%MOD_FOLDER%~ STR_EQ ~EET_end~ BEGIN
+  OUTER_SPRINT USER_DIRECTORY ~EET\cebg-profile~
+END
+"#;
+
+/// EET core normally locates stock BG2 in Documents and derives the shared EET profile
+/// from that name. EET_end uses WeiDU's USER_DIRECTORY instead. Both must see the same
+/// private scratch profile. CEBG seeds the final player profile separately from WeiDU.log.
 pub(crate) fn prepare(
     input: EetCompatibilityInput<'_>,
 ) -> Result<Option<EetCompatibilityEvidence>, String> {
+    let tp2 = input.tp2.replace('\\', "/");
+    let installer = match input.mod_id {
+        "eet" => "EET/EET.tp2",
+        "eet-end" => "EET_end/EET_end.tp2",
+        _ => return Ok(None),
+    };
     if !cfg!(windows)
-        || input.mod_id != "eet"
         || input.target != GameRoot::Bg2
         || !input.components.contains(&0)
-        || !input
-            .tp2
-            .replace('\\', "/")
-            .eq_ignore_ascii_case("eet/eet.tp2")
+        || !tp2.eq_ignore_ascii_case(installer)
     {
         return Ok(None);
     }
-    let use_exact_reviewed_patch = !input.archive_drifted
-        && input.artifact_id == ARTIFACT_ID
-        && input.artifact_sha256.eq_ignore_ascii_case(ARCHIVE_SHA256);
-    let matched = (!use_exact_reviewed_patch).then_some("faulty-text");
-    let Some((before, after)) = (if use_exact_reviewed_patch {
-        Some(patch_file(
-            input.target_root,
-            ORIGINAL_SHA256,
-            CORRECTED_SHA256,
-        )?)
-    } else {
-        patch_drifted_file(input.target_root)?
-    }) else {
-        return Ok(None);
-    };
+    let (before, after) = patch_file(input.target_root)?;
     Ok(Some(EetCompatibilityEvidence {
-        fix_id: "eet-windows-documents-path-v1",
+        fix_id: "eet-windows-staged-profile-v2",
         artifact_id: input.artifact_id.to_owned(),
         archive_sha256: input.artifact_sha256.to_ascii_lowercase(),
         relative_path: "EET/lib/macros.tph",
-        upstream_lf_sha256: ORIGINAL_SHA256,
-        corrected_lf_sha256: CORRECTED_SHA256,
         changed: before != after,
         observed_before_sha256: before,
         observed_after_sha256: after,
-        matched,
     }))
 }
 
-/// Replace the faulty batch text of a newer EET release, when it is there exactly once.
-/// Returns the before/after hashes, or `None` when the file is missing, already has the
-/// corrected text, or lacks the faulty text: then nothing is written.
-fn patch_drifted_file(target_root: &Path) -> Result<Option<(String, String)>, String> {
-    if !target_root.is_absolute() {
-        return Err("EET compatibility target must be absolute".into());
+fn corrected_bytes(input: &[u8]) -> Vec<u8> {
+    let mut bytes = input.to_vec();
+    // Idempotence for our own footer, including retries of older frozen campaigns.
+    // Keep all upstream bytes intact, even mixed endings and legacy encodings.
+    if !input.ends_with(PROFILE_OVERRIDE.as_bytes()) {
+        bytes.extend_from_slice(PROFILE_OVERRIDE.as_bytes());
     }
-    let folder = match HeldFolder::open(target_root, ["EET", "lib"]) {
-        Ok(folder) => folder,
-        Err(error) if matches!(error.kind, EntryErrorKind::Missing) => return Ok(None),
-        Err(error) => return Err(path_error(error)),
-    };
-    let path = folder.path().join(MACROS);
-    let before = match folder.open_file(MACROS) {
-        Ok((file, _)) => {
-            let mut bytes = Vec::new();
-            (&file).read_to_end(&mut bytes).map_err(|error| {
-                format!("Read EET compatibility path {}: {error}", path.display())
-            })?;
-            bytes
+    bytes
+}
+
+fn patch_file(target_root: &Path) -> Result<(String, String), String> {
+    let eet = HeldFolder::open(target_root, ["EET"]).map_err(path_error)?;
+    patch_in_folder(&eet)
+}
+
+fn prepare_profile(eet: &HeldFolder) -> Result<(), String> {
+    let profile = eet
+        .open_or_create_below(["cebg-profile"])
+        .map_err(path_error)?;
+    let saves = profile.open_or_create_below(["save"]).map_err(path_error)?;
+    // WeiDU may overwrite these on retry. Never point it at a link outside staging.
+    for (folder, name) in [
+        (&profile, "Baldur.lua"),
+        (&saves, "saves.tra"),
+        (&saves, "saves.txt"),
+    ] {
+        match folder.open_file(name) {
+            Ok((file, _)) => {
+                if crate::held_folder::link_count(&file).map_err(|e| e.to_string())? != 1 {
+                    return Err(format!(
+                        "EET setup file has multiple links: {}",
+                        folder.path().join(name).display()
+                    ));
+                }
+            }
+            Err(error) if matches!(error.kind, EntryErrorKind::Missing) => (),
+            Err(error) => return Err(path_error(error)),
         }
-        Err(error) if matches!(error.kind, EntryErrorKind::Missing) => return Ok(None),
-        Err(error) => return Err(path_error(error)),
-    };
-    let Ok(text) = std::str::from_utf8(&before) else {
-        return Ok(None);
-    };
-    let normalized = text.replace("\r\n", "\n");
-    let crlf = text.contains("\r\n");
-    if (crlf && normalized.replace('\n', "\r\n") != text)
-        || normalized.matches(ORIGINAL_BATCH).count() != 1
-    {
-        return Ok(None);
     }
-    let corrected = normalized.replacen(ORIGINAL_BATCH, CORRECTED_BATCH, 1);
-    let after = if crlf {
-        corrected.replace('\n', "\r\n").into_bytes()
-    } else {
-        corrected.into_bytes()
-    };
-    folder
-        .replace_file(MACROS, &after)
-        .map_err(|error| format!("Replace EET compatibility path {}: {error}", path.display()))?;
-    Ok(Some((sha256_bytes(&before), sha256_bytes(&after))))
+    Ok(())
 }
 
-// Upstream match text: EET/lib/macros.tph at 74e91d72bca5d073fa11c1d088b90d7ff0c7105d.
-// GET_USER_DIRECTORY was contributed by Argent77 in upstream commit 38db44c2 (2024).
-// See THIRD_PARTY_NOTICES.md and docs/audits/2026-09-07-eet-attribution.md for provenance
-// and the upstream GPLv3 statement. CEBG's MIT license does not relicense this excerpt.
-// CORRECTED_BATCH records CEBG's 2026-09-07 correction to the Windows path handling.
-const ORIGINAL_BATCH: &str = r#"@echo off
-for /f "tokens=3,*" %%a in ('reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Personal') do set DOC_DIR=%%a
-for /f "delims=" %%a in ('echo %DOC_DIR%') do echo %%a>"${temp_directory}\documents_path.txt""#;
-
-const CORRECTED_BATCH: &str = r#"@echo off
-setlocal DisableDelayedExpansion
-for /f "tokens=2,*" %%a in ('reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Personal') do set "DOC_DIR=%%b"
-for /f "delims=" %%a in ('echo "%DOC_DIR%"') do >"${temp_directory}\documents_path.txt" echo %%~a
-endlocal"#;
-
-fn corrected_bytes(
-    input: &[u8],
-    original_sha256: &str,
-    corrected_sha256: &str,
-) -> Result<Vec<u8>, String> {
-    let text = std::str::from_utf8(input)
-        .map_err(|error| format!("EET compatibility source is not UTF-8: {error}"))?;
-    let normalized = text.replace("\r\n", "\n");
-    let crlf = text.contains("\r\n");
-    if crlf && normalized.replace('\n', "\r\n") != text {
-        return Err(
-            "EET compatibility source has unrecognized mixed line endings; file left unchanged"
-                .into(),
-        );
-    }
-    let digest = sha256_bytes(normalized.as_bytes());
-    if digest == corrected_sha256 {
-        return Ok(input.to_vec());
-    }
-    if digest != original_sha256 || normalized.matches(ORIGINAL_BATCH).count() != 1 {
-        return Err(format!("EET Documents-path compatibility fix does not recognize macros.tph (SHA-256 {digest}); file left unchanged"));
-    }
-    let corrected = normalized.replacen(ORIGINAL_BATCH, CORRECTED_BATCH, 1);
-    if sha256_bytes(corrected.as_bytes()) != corrected_sha256 {
-        return Err("EET Documents-path compatibility result did not match its reviewed hash; file left unchanged".into());
-    }
-    Ok(if crlf {
-        corrected.replace('\n', "\r\n").into_bytes()
-    } else {
-        corrected.into_bytes()
-    })
-}
-
-fn patch_file(
-    target_root: &Path,
-    original_sha256: &str,
-    corrected_sha256: &str,
-) -> Result<(String, String), String> {
-    if !target_root.is_absolute() {
-        return Err("EET compatibility target must be absolute".into());
-    }
-    // EET and lib are opened from the target root down without following a link and held until
-    // the file is replaced, so neither a junction nor a folder swapped for one can redirect this
-    // scoped write. Nothing above the target root is inspected: once the root is held, a link
-    // above it can no longer redirect anything.
-    let folder = HeldFolder::open(target_root, ["EET", "lib"]).map_err(path_error)?;
-    patch_in_folder(&folder, original_sha256, corrected_sha256)
-}
-
-/// Rewrite `macros.tph` in the held `EET/lib` folder, replacing it in one step.
-fn patch_in_folder(
-    folder: &HeldFolder,
-    original_sha256: &str,
-    corrected_sha256: &str,
-) -> Result<(String, String), String> {
+/// Rewrite only the staged copy through its held parent, even if an ancestor is redirected.
+fn patch_in_folder(eet: &HeldFolder) -> Result<(String, String), String> {
+    let folder = eet.open_below(["lib"]).map_err(path_error)?;
     let path = folder.path().join(MACROS);
     // The file is closed again before it is replaced: Windows does not replace a file that is
     // open without delete sharing.
@@ -224,7 +135,8 @@ fn patch_in_folder(
             .map_err(|error| format!("Read EET compatibility path {}: {error}", path.display()))?;
         bytes
     };
-    let after = corrected_bytes(&before, original_sha256, corrected_sha256)?;
+    prepare_profile(eet)?;
+    let after = corrected_bytes(&before);
     if before != after {
         folder.replace_file(MACROS, &after).map_err(|error| {
             format!("Replace EET compatibility path {}: {error}", path.display())
@@ -253,13 +165,38 @@ mod tests {
     #[cfg(windows)]
     use crate::held_folder::tests::junction;
 
+    use std::fs;
+
+    const ARTIFACT_ID: &str = "eet-official-74e91d72bca5d073fa11c1d088b90d7ff0c7105d";
+    const ARCHIVE_SHA256: &str = "9834a53322b7fe9d8923bfde36c0e6bc8bef54d730d32ac29286b80d6f08287e";
+    // Full upstream EET/lib/macros.tph, LF bytes, at the exact artifact commit above.
+    #[cfg(windows)]
+    const ORIGINAL_SHA256: &str =
+        "f7c6fc721f05d7bb38149f8f935153f80f6f4b0040df5ea637a5d7b955287168";
+
+    // Upstream match text: EET/lib/macros.tph at 74e91d72bca5d073fa11c1d088b90d7ff0c7105d.
+    // GET_USER_DIRECTORY was contributed by Argent77 in upstream commit 38db44c2 (2024).
+    // See THIRD_PARTY_NOTICES.md and docs/audits/2026-09-07-eet-attribution.md for provenance
+    // and the upstream GPLv3 statement. CEBG's MIT license does not relicense this excerpt.
+    // CORRECTED_BATCH records CEBG's 2026-09-07 correction to the Windows path handling.
+    const ORIGINAL_BATCH: &str = r#"@echo off
+for /f "tokens=3,*" %%a in ('reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Personal') do set DOC_DIR=%%a
+for /f "delims=" %%a in ('echo %DOC_DIR%') do echo %%a>"${temp_directory}\documents_path.txt""#;
+
+    const CORRECTED_BATCH: &str = r#"@echo off
+setlocal DisableDelayedExpansion
+for /f "tokens=2,*" %%a in ('reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Personal') do set "DOC_DIR=%%b"
+for /f "delims=" %%a in ('echo "%DOC_DIR%"') do >"${temp_directory}\documents_path.txt" echo %%~a
+endlocal"#;
+
     fn fixture() -> (String, String) {
         let original = format!("unrelated prefix\n{ORIGINAL_BATCH}\nunrelated suffix\n");
-        let corrected = original.replace(ORIGINAL_BATCH, CORRECTED_BATCH);
+        let corrected = format!("{original}{PROFILE_OVERRIDE}");
         (original, corrected)
     }
 
     /// The fixture's original and corrected hashes.
+    #[cfg(windows)]
     fn fixture_hashes() -> (String, String) {
         let (original, corrected) = fixture();
         (
@@ -281,39 +218,29 @@ mod tests {
     }
 
     #[test]
-    fn eet_compat_changes_only_the_known_batch_and_is_idempotent() {
-        let (original, corrected) = fixture();
-        let old_hash = sha256_bytes(original.as_bytes());
-        let new_hash = sha256_bytes(corrected.as_bytes());
-        let first = corrected_bytes(original.as_bytes(), &old_hash, &new_hash).unwrap();
-        assert_eq!(first, corrected.as_bytes());
+    fn eet_compat_is_idempotent_on_original_v1_and_hand_edited_sources() {
+        let original = fixture().0;
+        let previous = original.replace(ORIGINAL_BATCH, CORRECTED_BATCH);
+        for input in [
+            original.as_bytes(),
+            previous.as_bytes(),
+            b"// hand edit with no final newline",
+            b"// mixed\r\n// legacy \xff\n",
+            b"",
+        ] {
+            let first = corrected_bytes(input);
+            assert_eq!(first, [input, PROFILE_OVERRIDE.as_bytes()].concat());
+            assert_eq!(corrected_bytes(&first), first);
+        }
+    }
+
+    #[test]
+    fn eet_compat_preserves_crlf_in_the_source() {
+        let original = fixture().0.replace('\n', "\r\n");
         assert_eq!(
-            corrected_bytes(&first, &old_hash, &new_hash).unwrap(),
-            first
+            corrected_bytes(original.as_bytes()),
+            format!("{original}{PROFILE_OVERRIDE}").as_bytes()
         );
-    }
-
-    #[test]
-    fn eet_compat_accepts_crlf_without_changing_other_line_endings() {
-        let (original, corrected) = fixture();
-        let result = corrected_bytes(
-            original.replace('\n', "\r\n").as_bytes(),
-            &sha256_bytes(original.as_bytes()),
-            &sha256_bytes(corrected.as_bytes()),
-        )
-        .unwrap();
-        assert_eq!(result, corrected.replace('\n', "\r\n").as_bytes());
-    }
-
-    #[test]
-    fn eet_compat_rejects_unknown_source_even_when_the_batch_matches() {
-        let (original, corrected) = fixture();
-        assert!(corrected_bytes(
-            format!("{original}extra edit").as_bytes(),
-            &sha256_bytes(original.as_bytes()),
-            &sha256_bytes(corrected.as_bytes())
-        )
-        .is_err());
     }
 
     #[test]
@@ -327,11 +254,8 @@ mod tests {
         std::fs::copy(&cache, target.join("EET/lib/macros.tph")).unwrap();
         let old = sha256_bytes(original.as_bytes());
         let new = sha256_bytes(corrected.as_bytes());
-        assert_eq!(
-            patch_file(&target, &old, &new).unwrap(),
-            (old.clone(), new.clone())
-        );
-        assert_eq!(patch_file(&target, &old, &new).unwrap(), (new.clone(), new));
+        assert_eq!(patch_file(&target).unwrap(), (old.clone(), new.clone()));
+        assert_eq!(patch_file(&target).unwrap(), (new.clone(), new));
         assert_eq!(std::fs::read_to_string(cache).unwrap(), original);
         // Replaced in place: the corrected file alone, with no temporary file left behind.
         assert_eq!(macros_text(&target), corrected);
@@ -346,12 +270,7 @@ mod tests {
         std::fs::create_dir_all(&lib).unwrap();
         std::fs::write(lib.join("macros.tph"), &original).unwrap();
 
-        patch_file(
-            temp.path(),
-            &sha256_bytes(original.as_bytes()),
-            &sha256_bytes(corrected.as_bytes()),
-        )
-        .unwrap();
+        patch_file(temp.path()).unwrap();
 
         assert_eq!(
             std::fs::read_to_string(lib.join("macros.tph")).unwrap(),
@@ -375,63 +294,20 @@ mod tests {
     }
 
     #[test]
-    fn eet_compat_other_mods_components_and_artifacts_do_not_touch_files() {
+    fn eet_compat_other_mods_components_and_targets_do_not_touch_files() {
         let temp = tempfile::tempdir().unwrap();
-        for (mod_id, artifact_id, hash, target, tp2, components) in [
-            (
-                "other",
-                ARTIFACT_ID,
-                ARCHIVE_SHA256,
-                GameRoot::Bg2,
-                "EET/EET.tp2",
-                &[0][..],
-            ),
-            (
-                "eet",
-                "other-version",
-                ARCHIVE_SHA256,
-                GameRoot::Bg2,
-                "EET/EET.tp2",
-                &[0][..],
-            ),
-            (
-                "eet",
-                ARTIFACT_ID,
-                "wrong-hash",
-                GameRoot::Bg2,
-                "EET/EET.tp2",
-                &[0][..],
-            ),
-            (
-                "eet",
-                ARTIFACT_ID,
-                ARCHIVE_SHA256,
-                GameRoot::Bg1,
-                "EET/EET.tp2",
-                &[0][..],
-            ),
-            (
-                "eet",
-                ARTIFACT_ID,
-                ARCHIVE_SHA256,
-                GameRoot::Bg2,
-                "other.tp2",
-                &[0][..],
-            ),
-            (
-                "eet",
-                ARTIFACT_ID,
-                ARCHIVE_SHA256,
-                GameRoot::Bg2,
-                "EET/EET.tp2",
-                &[100][..],
-            ),
+        for (mod_id, target, tp2, components) in [
+            ("other", GameRoot::Bg2, "EET/EET.tp2", &[0][..]),
+            ("eet", GameRoot::Bg1, "EET/EET.tp2", &[0][..]),
+            ("eet", GameRoot::Bg2, "other.tp2", &[0][..]),
+            ("eet", GameRoot::Bg2, "EET/EET.tp2", &[100][..]),
+            ("eet-end", GameRoot::Bg2, "EET/EET.tp2", &[0][..]),
+            ("eet-end", GameRoot::Bg2, "EET_end/EET_end.tp2", &[1][..]),
         ] {
             assert!(prepare(EetCompatibilityInput {
                 mod_id,
-                artifact_id,
-                artifact_sha256: hash,
-                archive_drifted: false,
+                artifact_id: ARTIFACT_ID,
+                artifact_sha256: ARCHIVE_SHA256,
                 target,
                 tp2,
                 components,
@@ -440,126 +316,105 @@ mod tests {
             .unwrap()
             .is_none());
         }
-        assert_eq!(std::fs::read_dir(temp.path()).unwrap().count(), 0);
+        assert_eq!(fs::read_dir(temp.path()).unwrap().count(), 0);
     }
 
     #[cfg(windows)]
     #[test]
-    fn eet_compat_patches_other_artifact_id_when_faulty_batch_present() {
-        let temp = tempfile::tempdir().unwrap();
-        let macros = temp.path().join("EET/lib/macros.tph");
-        std::fs::create_dir_all(macros.parent().unwrap()).unwrap();
-        let original = format!("// custom header\n{ORIGINAL_BATCH}// custom footer\n");
-        std::fs::write(&macros, original.as_bytes()).unwrap();
-
-        let evidence = prepare(EetCompatibilityInput {
-            mod_id: "eet",
-            artifact_id: "eet-v14-custom",
-            artifact_sha256: "cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34cd34",
-            archive_drifted: false,
-            target: GameRoot::Bg2,
-            tp2: "EET/EET.tp2",
-            components: &[0],
-            target_root: temp.path(),
-        })
-        .unwrap()
-        .expect("custom EET artifact with faulty batch should be patched");
-
-        assert_eq!(evidence.artifact_id, "eet-v14-custom");
-        assert!(evidence.changed);
-        assert_eq!(evidence.matched, Some("faulty-text"));
-        assert_eq!(
-            std::fs::read_to_string(&macros).unwrap(),
-            format!("// custom header\n{CORRECTED_BATCH}// custom footer\n")
-        );
+    fn eet_compat_core_and_end_share_one_profile_across_versions_and_retries() {
+        for (id, hash, bytes) in [
+            (ARTIFACT_ID, ARCHIVE_SHA256, fixture().0),
+            (
+                ARTIFACT_ID,
+                "changed-download",
+                format!("// changed\r\n{ORIGINAL_BATCH}\n"),
+            ),
+            (
+                "new-eet",
+                "new-hash",
+                "// different upstream helper".to_owned(),
+            ),
+        ] {
+            let temp = tempfile::tempdir().unwrap();
+            let game = staged_game(temp.path());
+            fs::write(game.join("EET/lib/macros.tph"), &bytes).unwrap();
+            for (mod_id, tp2, changed) in [
+                ("eet", r"eet\eet.tp2", true),
+                ("eet", "EET/EET.tp2", false),
+                ("eet-end", "EET_end/EET_end.tp2", false),
+            ] {
+                let e = prepare(EetCompatibilityInput {
+                    mod_id,
+                    artifact_id: id,
+                    artifact_sha256: hash,
+                    target: GameRoot::Bg2,
+                    tp2,
+                    components: &[0],
+                    target_root: &game,
+                })
+                .unwrap()
+                .unwrap();
+                assert_eq!(e.changed, changed);
+                assert_eq!(e.artifact_id, id);
+                assert_eq!(e.archive_sha256, hash);
+                assert_eq!(macros_text(&game), format!("{bytes}{PROFILE_OVERRIDE}"));
+                assert!(game.join("EET/cebg-profile/save").is_dir());
+                fs::write(game.join("EET/cebg-profile/Baldur.lua"), "state").unwrap();
+            }
+        }
     }
 
-    fn drifted_input(target_root: &Path) -> EetCompatibilityInput<'_> {
-        EetCompatibilityInput {
-            mod_id: "eet",
-            artifact_id: ARTIFACT_ID,
-            artifact_sha256: "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12",
-            archive_drifted: true,
-            target: GameRoot::Bg2,
-            tp2: "EET/EET.tp2",
-            components: &[0],
-            target_root,
+    #[test]
+    fn eet_compat_refuses_hardlinked_profile_outputs_on_retry() {
+        for name in ["Baldur.lua", "save/saves.txt", "save/saves.tra"] {
+            let temp = tempfile::tempdir().unwrap();
+            let game = staged_game(temp.path());
+            let outside = temp.path().join("outside");
+            fs::write(&outside, "untouched").unwrap();
+            fs::create_dir_all(game.join("EET/cebg-profile/save")).unwrap();
+            fs::hard_link(&outside, game.join("EET/cebg-profile").join(name)).unwrap();
+            assert!(patch_file(&game).unwrap_err().contains("multiple links"));
+            assert_eq!(fs::read_to_string(outside).unwrap(), "untouched");
+            assert_eq!(macros_text(&game), fixture().0);
         }
     }
 
     #[cfg(windows)]
     #[test]
-    fn eet_compat_corrects_only_the_faulty_text_of_a_newer_release() {
-        let temp = tempfile::tempdir().unwrap();
-        let target = std::fs::canonicalize(temp.path()).unwrap();
-        std::fs::create_dir_all(target.join("EET/lib")).unwrap();
-        let path = target.join("EET/lib/macros.tph");
-        // A newer release: the rest of the file changed, the faulty batch did not.
-        let newer = format!(
-            "newer prefix\r\n{}\r\nnewer suffix\r\n",
-            ORIGINAL_BATCH.replace('\n', "\r\n")
-        );
-        std::fs::write(&path, &newer).unwrap();
-        let evidence = prepare(drifted_input(&target)).unwrap().unwrap();
-        assert!(evidence.changed);
-        assert_eq!(evidence.matched, Some("faulty-text"));
-        assert_eq!(
-            evidence.archive_sha256,
-            "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12"
-        );
-        assert_eq!(
-            std::fs::read_to_string(&path).unwrap(),
-            newer.replace(
-                &ORIGINAL_BATCH.replace('\n', "\r\n"),
-                &CORRECTED_BATCH.replace('\n', "\r\n")
-            )
-        );
-        // Run again, as a retry does: nothing left to correct, nothing written.
-        assert!(prepare(drifted_input(&target)).unwrap().is_none());
-    }
-
-    #[cfg(windows)]
-    #[test]
-    fn eet_compat_leaves_a_newer_release_without_the_faulty_text_alone() {
-        let temp = tempfile::tempdir().unwrap();
-        let target = std::fs::canonicalize(temp.path()).unwrap();
-        // No EET folder at all: nothing is created.
-        assert!(prepare(drifted_input(&target)).unwrap().is_none());
-        assert_eq!(std::fs::read_dir(&target).unwrap().count(), 0);
-        std::fs::create_dir_all(target.join("EET/lib")).unwrap();
-        let path = target.join("EET/lib/macros.tph");
-        std::fs::write(&path, "upstream fixed this differently").unwrap();
-        assert!(prepare(drifted_input(&target)).unwrap().is_none());
-        assert_eq!(
-            std::fs::read_to_string(&path).unwrap(),
-            "upstream fixed this differently"
-        );
-    }
-
-    #[test]
-    fn eet_compat_unknown_file_is_not_modified() {
-        let temp = tempfile::tempdir().unwrap();
-        std::fs::create_dir_all(temp.path().join("EET/lib")).unwrap();
-        let path = temp.path().join("EET/lib/macros.tph");
-        std::fs::write(&path, "user changes").unwrap();
-        assert!(patch_file(temp.path(), ORIGINAL_SHA256, CORRECTED_SHA256).is_err());
-        assert_eq!(std::fs::read_to_string(path).unwrap(), "user changes");
+    fn eet_compat_never_follows_profile_junctions() {
+        for name in [
+            "cebg-profile",
+            "cebg-profile/save",
+            "cebg-profile/Baldur.lua",
+            "cebg-profile/save/saves.txt",
+            "cebg-profile/save/saves.tra",
+        ] {
+            let temp = tempfile::tempdir().unwrap();
+            let game = staged_game(temp.path());
+            let outside = temp.path().join("outside");
+            fs::create_dir(&outside).unwrap();
+            let p = game.join("EET").join(name.replace('/', "\\"));
+            fs::create_dir_all(p.parent().unwrap()).unwrap();
+            junction(&p, &outside);
+            assert!(patch_file(&game).unwrap_err().contains("not a direct"));
+            assert!(entries(&outside).is_empty());
+            assert_eq!(macros_text(&game), fixture().0);
+        }
     }
 
     #[test]
     fn eet_compat_requires_the_staged_folders_and_creates_none() {
         let temp = tempfile::tempdir().unwrap();
-        let (old, new) = fixture_hashes();
-
-        let error = patch_file(temp.path(), &old, &new).unwrap_err();
+        let error = patch_file(temp.path()).unwrap_err();
         assert!(error.contains("is missing"), "{error}");
         std::fs::create_dir_all(temp.path().join("EET/lib")).unwrap();
-        let error = patch_file(temp.path(), &old, &new).unwrap_err();
+        let error = patch_file(temp.path()).unwrap_err();
         assert!(error.contains("is missing"), "{error}");
         std::fs::create_dir(temp.path().join("EET/lib").join(MACROS)).unwrap();
-        let error = patch_file(temp.path(), &old, &new).unwrap_err();
+        let error = patch_file(temp.path()).unwrap_err();
         assert!(error.contains("not a direct file/directory"), "{error}");
 
+        assert_eq!(entries(&temp.path().join("EET")), ["lib"]);
         assert_eq!(entries(&temp.path().join("EET/lib")), [MACROS]);
         assert_eq!(
             entries(&temp.path().join("EET/lib").join(MACROS)),
@@ -573,7 +428,6 @@ mod tests {
     #[test]
     fn eet_compat_never_writes_through_a_junction_at_any_level() {
         let temp = tempfile::tempdir().unwrap();
-        let (old, new) = fixture_hashes();
         let outside = staged_game(&temp.path().join("outside"));
         let outside_lib = outside.join("EET").join("lib");
 
@@ -601,7 +455,7 @@ mod tests {
                 linked_file.join("EET").join("lib").join(MACROS),
             ),
         ] {
-            let error = patch_file(target, &old, &new).unwrap_err();
+            let error = patch_file(target).unwrap_err();
             assert!(
                 error.contains(&format!(
                     "not a direct file/directory: {}",
@@ -626,10 +480,7 @@ mod tests {
         let link = temp.path().join("link");
         junction(&link, &real);
 
-        assert_eq!(
-            patch_file(&link.join("game"), &old, &new).unwrap(),
-            (old, new)
-        );
+        assert_eq!(patch_file(&link.join("game")).unwrap(), (old, new));
 
         assert_eq!(macros_text(&game), fixture().1);
         assert_eq!(entries(&game.join("EET").join("lib")), [MACROS]);
@@ -643,21 +494,23 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let (old, new) = fixture_hashes();
         let checked = staged_game(&temp.path().join("checked"));
-        // Unrecognized bytes: reading through the redirected path would refuse the fix.
+        // Reading through the redirected path would patch the wrong source.
         let other = staged_game(&temp.path().join("other"));
         std::fs::write(other.join("EET").join("lib").join(MACROS), "user changes").unwrap();
         let link = temp.path().join("link");
         junction(&link, &temp.path().join("checked"));
 
-        let folder = HeldFolder::open(&link.join("game"), ["EET", "lib"]).unwrap();
+        let folder = HeldFolder::open(&link.join("game"), ["EET"]).unwrap();
         std::fs::remove_dir(&link).unwrap();
         junction(&link, &temp.path().join("other"));
-        assert_eq!(patch_in_folder(&folder, &old, &new).unwrap(), (old, new));
+        assert_eq!(patch_in_folder(&folder).unwrap(), (old, new));
         drop(folder);
 
         assert_eq!(macros_text(&checked), fixture().1);
         assert_eq!(entries(&checked.join("EET").join("lib")), [MACROS]);
         assert_eq!(macros_text(&other), "user changes");
+        assert!(checked.join("EET/cebg-profile/save").is_dir());
+        assert!(!other.join("EET/cebg-profile").exists());
         assert_eq!(entries(&other.join("EET").join("lib")), [MACROS]);
     }
 
@@ -686,7 +539,6 @@ mod tests {
                 mod_id: "eet",
                 artifact_id: ARTIFACT_ID,
                 artifact_sha256: ARCHIVE_SHA256,
-                archive_drifted: false,
                 target: GameRoot::Bg2,
                 tp2: "EET/EET.tp2",
                 components: &[0, 100],
@@ -695,69 +547,62 @@ mod tests {
             .unwrap()
             .unwrap();
             assert_eq!(evidence.changed, changed);
-            assert_eq!(evidence.observed_after_sha256, CORRECTED_SHA256);
+            assert_eq!(
+                evidence.observed_after_sha256,
+                sha256_bytes(&fs::read(&staged).unwrap())
+            );
         }
-        assert_eq!(
-            sha256_bytes(&std::fs::read(&source).unwrap()),
-            ORIGINAL_SHA256
-        );
-        let corrected = std::fs::read_to_string(staged).unwrap();
-        // Execute the actual first macro, replacing only its registry read with a
-        // synthetic output file. No registry keys or real Documents folders change.
-        let first_macro = corrected
-            .split("DEFINE_ACTION_FUNCTION GET_SYSTEM_ARCH")
-            .next()
-            .unwrap();
-        let query = "reg query \"HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\" /v Personal";
-        let fixture_macro = first_macro.replace(query, "type registry.txt");
-        std::fs::write(temp.path().join("macro-under-test.tph"), fixture_macro).unwrap();
-        std::fs::write(
-            temp.path().join("registry.txt"),
-            "\r\nHKEY_TEST\r\n    Personal    REG_EXPAND_SZ    %CEBG_TEST_PROFILE%\\Documents\r\n",
-        )
-        .unwrap();
-        std::fs::write(
-            temp.path().join("harness.tp2"),
-            r#"BACKUP ~backup~
-AUTHOR ~CEBG fixture~
-BEGIN ~EET Documents path fixture~
-INCLUDE ~macro-under-test.tph~
-LAF GET_USER_DIRECTORY STR_VAR temp_directory = ~scratch~ RET user_directory END
-PRINT ~CEBG_DOCUMENTS=%user_directory%~
-"#,
-        )
-        .unwrap();
-        let output = Command::new(weidu)
-            .current_dir(temp.path())
-            .args([
-                "harness.tp2",
-                "--nogame",
-                "--force-install-list",
-                "0",
-                "--no-exit-pause",
-                "--noautoupdate",
-                "--quick-log",
-            ])
-            .env("CEBG_TEST_PROFILE", r"C:\Users\Dan & Jane!")
-            .output()
-            .unwrap();
-        let stdout = String::from_utf8_lossy(&output.stdout);
-        assert!(
-            output.status.success(),
-            "stdout: {stdout}\nstderr: {}",
-            String::from_utf8_lossy(&output.stderr)
-        );
-        assert!(
-            stdout.contains(
-                r"CEBG_DOCUMENTS=C:\Users\Dan & Jane!\Documents\Baldur's Gate II - Enhanced Edition"
+        assert_eq!(sha256_bytes(&fs::read(&source).unwrap()), ORIGINAL_SHA256);
+        // Stand in for the registry even if the override regresses. Never use real profiles.
+        let query = r#"reg query "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v Personal"#;
+        let library = fs::read_to_string(&staged)
+            .unwrap()
+            .replace(query, "type registry.txt");
+        fs::write(&staged, library).unwrap();
+        fs::write(temp.path().join("registry.txt"), "unavailable").unwrap();
+        for (folder, action, expected) in [
+            (
+                "EET",
+                "LAF GET_USER_DIRECTORY RET user_directory END\nPRINT ~RESULT=%user_directory%~",
+                r"EET\cebg-profile",
             ),
-            "{stdout}"
-        );
+            (
+                "EET_end",
+                "PRINT ~RESULT=%USER_DIRECTORY%~",
+                r"EET\cebg-profile",
+            ),
+            ("Other", "PRINT ~RESULT=%USER_DIRECTORY%~", "standin"),
+        ] {
+            let tp2 = format!("{folder}/{folder}.tp2");
+            fs::create_dir_all(temp.path().join(folder)).unwrap();
+            fs::write(temp.path().join(&tp2), format!(
+                "BACKUP ~{folder}/backup~\nAUTHOR ~CEBG fixture~\nALWAYS\nOUTER_SPRINT USER_DIRECTORY ~standin~\nINCLUDE ~EET/lib/macros.tph~\n{action}\nEND\nBEGIN ~probe~\n"
+            )).unwrap();
+            let output = Command::new(&weidu)
+                .current_dir(temp.path())
+                .args([
+                    &tp2,
+                    "--nogame",
+                    "--force-install-list",
+                    "0",
+                    "--no-exit-pause",
+                    "--noautoupdate",
+                    "--quick-log",
+                ])
+                .output()
+                .unwrap();
+            let stdout = String::from_utf8_lossy(&output.stdout);
+            assert!(
+                output.status.success() && stdout.contains(&format!("RESULT={expected}")),
+                "stdout: {stdout}\nstderr: {}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
     }
 
     #[cfg(windows)]
     #[test]
-    fn eet_compat_batch_preserves_spaces_metacharacters_and_expanded_variables() {
+    fn eet_compat_legacy_fixture_preserves_spaces_metacharacters_and_expanded_variables() {
         use std::process::Command;
         let temp = tempfile::tempdir().unwrap();
         let registry_line = temp.path().join("registry.txt");
