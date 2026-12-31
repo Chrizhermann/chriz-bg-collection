@@ -2,6 +2,14 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## December 31 — Chriz Easy BG 0.1.36 (`0.1.31`) & Chriz Easy IWD 0.1.48 (`0.1.54`) — Modpack v0.2.0-alpha.40 Dual Class Fix
+
+Built both installers from [b537bbdd](https://github.com/Chrizhermann/chriz-bg-collection/commit/b537bbdd588de528906a37aaaade777b12c6a2c5) after [PR #260](https://github.com/Chrizhermann/chriz-bg-collection/pull/260) (`8ca6a9a1` + `74d92011`) passed all four CI checks. [Site PR #174](https://github.com/Chrizhermann/twitch-setup-chriz/pull/174) merged at [e5786170](https://github.com/Chrizhermann/twitch-setup-chriz/commit/e5786170e0cab6b05fc136777275cbfacfe54a68) and deployed live on `bg.chrizfader.org`. Both releases are Latest and passed anonymous `SHA256SUMS` + updater-feed verification (`0` Defender threats, `0` test markers).
+
+- **Chriz BG Modpack `v0.2.0-alpha.40` (`789ecf3`):** Fixes Campaign XP Banking (`650`/`652`, `dual_reward_receipts.lua`) aborting the Dual Class screen right after confirming **Yes** by reading `m_baseStats.m_proficiencies` via EEex's `:get(i)` userdata accessor instead of table indexing `[i]`. Live-verified in EET `2.7.3.0` + EEex `v1.3.1` quiet lab end-to-end.
+- [Chriz Easy BG 0.1.36](https://github.com/Chrizhermann/chriz-easy-bg/releases/tag/v0.1.36) bundles collection **0.1.31** (`501` components across `75` runs and `59` mods): `Chriz.Easy.BG_0.1.36_x64-setup.exe` (`7,453,660` bytes, SHA-256 `0344f3981544dd1faa79c253d4b438482e555fc7d133873a2c87d73fc19b5925`), [alpha feed](https://github.com/Chrizhermann/chriz-easy-bg/releases/download/alpha/latest.json) (`1,154` bytes, SHA-256 `085780107474dd0c040575f786f999a71280fc91a7a8286c3400b7a79a8c38fd`). See [package acceptance](package-acceptance-0.1.36-2026-12-31.md), [release notes](release-notes-0.1.36.md), and [README update](https://github.com/Chrizhermann/chriz-easy-bg/commit/749fbe57ed04d2cbff46b4e1d674e9d8862c26cf).
+- [Chriz Easy IWD 0.1.48](https://github.com/Chrizhermann/chriz-easy-iwd/releases/tag/v0.1.48) bundles collection **0.1.54** (`iwd-0.1.54`, `160` components across `39` runs and `38` mods): `Chriz.Easy.IWD_0.1.48_x64-setup.exe` (`7,365,382` bytes, SHA-256 `690e6de34944dfec8ee77ebecbed9886ab3105dbfb9a4f26a83e6b18d1c65aaa`), [updates feed](https://github.com/Chrizhermann/chriz-easy-iwd/releases/download/updates/latest.json) (`1,143` bytes, SHA-256 `6a519312ed671677e2ad4ac226bb83679b1986446ddaf8caf271b4d2315a4efc`). See [package acceptance](package-acceptance-iwd-0.1.48-2026-12-31.md), [release notes](release-notes-iwd-0.1.48.md), and [README update](https://github.com/Chrizhermann/chriz-easy-iwd/commit/48f1671719e252eca8c33edaddc5a6bb4511ec91).
+
 ## December 30 — SoD Remix `v0.6.21` (Clean Avernus One-Way Portal) & `Chriz Easy BG 0.1.35` (`0.1.30`) released
 
 Published from [main at bf066175](https://github.com/Chrizhermann/chriz-bg-collection/commit/bf066175b3c02b5dfb6baa6c81e1e22cb8ab1a56)
