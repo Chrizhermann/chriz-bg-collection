@@ -108,6 +108,7 @@ class Dec20EnableModpack710SpellLearnXpTests(unittest.TestCase):
                     "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
                     "tools/tests/test_dec28_live_options_bundle_recipe.py",
                     "tools/tests/test_dec29_run_modes_and_certificates_recipe.py",
+                    "tools/tests/test_dec31_modpack_alpha40_dualclass_recipe.py",
                 ),
                 rel,
             )

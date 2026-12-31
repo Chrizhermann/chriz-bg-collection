@@ -283,6 +283,12 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
                         "tools/tests/test_dec30_rebalance_0823_pin_recipe.py",
                         f"{rel_path}:{run_id}",
                     )
+                elif run_id == "chriz-bg-modpack-main":
+                    self.assertEqual(
+                        entry["test_artifact"],
+                        "tools/tests/test_dec31_modpack_alpha40_dualclass_recipe.py",
+                        f"{rel_path}:{run_id}",
+                    )
                 elif entry.get("test_artifact") == expected_artifact:
                     self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
                     self.assertEqual(entry.get("date"), "2026-12-28", f"{rel_path}:{run_id}")

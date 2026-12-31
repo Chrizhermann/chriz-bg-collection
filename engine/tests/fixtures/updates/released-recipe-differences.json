@@ -830,7 +830,7 @@
   {
     "version": "0.1.31",
     "from_commit": "04ddaa8",
-    "to_commit": "04ddaa8",
+    "to_commit": "8ca6a9a",
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.40"
     ]

@@ -129,10 +129,17 @@ class Dec29RunModesAndCertificatesRecipeTests(unittest.TestCase):
             }
             for run_id in run_ids:
                 entry = by_id[run_id]
-                self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
-                self.assertEqual(entry.get("test_artifact"), expected_artifact, f"{rel_path}:{run_id}")
-                self.assertEqual(entry.get("date"), "2026-12-29", f"{rel_path}:{run_id}")
                 self.assertEqual(entry.get("status"), "accepted", f"{rel_path}:{run_id}")
+                if run_id == "chriz-bg-modpack-campaign-xp-bg2":
+                    self.assertEqual(
+                        entry.get("test_artifact"),
+                        "tools/tests/test_dec31_modpack_alpha40_dualclass_recipe.py",
+                        f"{rel_path}:{run_id}",
+                    )
+                else:
+                    self.assertEqual(entry.get("commit"), PIN_COMMIT, f"{rel_path}:{run_id}")
+                    self.assertEqual(entry.get("test_artifact"), expected_artifact, f"{rel_path}:{run_id}")
+                    self.assertEqual(entry.get("date"), "2026-12-29", f"{rel_path}:{run_id}")
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ from tools.curated_full_recipe import build_recipe
 ROOT = Path(__file__).resolve().parents[2]
 BG = "recipes/curated-full-current"
 IWD = "recipes/iwd-current"
-PIN_COMMIT = ""
+PIN_COMMIT = "8ca6a9a18439811d5d7dc18837f05aa40feac6f3"
 EVIDENCE = "manifest/evidence/release-intake-20261231-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.40"

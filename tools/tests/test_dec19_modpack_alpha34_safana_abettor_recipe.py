@@ -139,6 +139,7 @@ class Dec19ModpackAlpha34SafanaAbettorTests(unittest.TestCase):
                     "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
                     "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
                     "tools/tests/test_dec28_live_options_bundle_recipe.py",
+                    "tools/tests/test_dec31_modpack_alpha40_dualclass_recipe.py",
                 ),
                 rel,
             )
