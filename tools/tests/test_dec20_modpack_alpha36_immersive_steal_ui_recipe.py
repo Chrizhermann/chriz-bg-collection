@@ -25,7 +25,7 @@ PIN_COMMIT = "39482300b1b2295df4679b477768a9850b94040c"
 EVIDENCE = "manifest/evidence/release-intake-20261220-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.36"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.39"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.40"
 TAG = "v0.2.0-alpha.36"
 SOURCE_COMMIT = "6dcc985686285efd4f2ced738adebd4f6d3fdcc9"
 FILENAME = "chriz-bg-modpack-v0.2.0-alpha.36.zip"
@@ -89,7 +89,7 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
 
     def test_iwd_release_0145_and_hotpatch_base(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53"))
+        self.assertIn(rel["version"], ("0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.45/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.44")
         covers = {c for ch in ledger["changes"] for c in ch["covers"]}
@@ -116,6 +116,7 @@ class Dec20ModpackAlpha36ImmersiveStealUiTests(unittest.TestCase):
                     "tools/tests/test_dec20_modpack_alpha36_immersive_steal_ui_recipe.py",
                     "tools/tests/test_dec20_enable_modpack_710_spell_learn_xp_recipe.py",
                     "tools/tests/test_dec28_live_options_bundle_recipe.py",
+                    "tools/tests/test_dec31_modpack_alpha40_dualclass_recipe.py",
                 ),
                 rel,
             )

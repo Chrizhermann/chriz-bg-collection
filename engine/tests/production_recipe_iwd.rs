@@ -236,7 +236,7 @@ const INSTALLERS: &[(&str, &str, &str)] = &[
     ),
     (
         "chriz-bg-modpack",
-        "chriz-bg-modpack-0.2.0-alpha.39",
+        "chriz-bg-modpack-0.2.0-alpha.40",
         "setup-chriz-bg-modpack.tp2",
     ),
     (
@@ -432,14 +432,14 @@ const ARTIFACTS: &[Pin] = &[
         sha256: "117cd79cb5187640a5efd6c1d19181b43bcfa7381161df2f88db055d3af075f7",
     },
     Pin {
-        id: "chriz-bg-modpack-0.2.0-alpha.39",
-        version: "0.2.0-alpha.39",
+        id: "chriz-bg-modpack-0.2.0-alpha.40",
+        version: "0.2.0-alpha.40",
         kind: SourceKind::GithubRelease,
-        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.39/chriz-bg-modpack-v0.2.0-alpha.39.zip",
-        reference: "v0.2.0-alpha.39",
-        filename: "chriz-bg-modpack-v0.2.0-alpha.39.zip",
-        length: 10_358_810,
-        sha256: "269751329c2d41d6aa1a8f095628b88a3d1eb0bc27c72a8cc8128fcd4769534e",
+        url: "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.40/chriz-bg-modpack-v0.2.0-alpha.40.zip",
+        reference: "v0.2.0-alpha.40",
+        filename: "chriz-bg-modpack-v0.2.0-alpha.40.zip",
+        length: 10_358_912,
+        sha256: "65e384109fad8d21db7d63006e4c3f9cdc6b7ad197c47c761a501b191feeb306",
     },
     Pin {
         id: "chriz-bg-rebalance-0.8.23",
