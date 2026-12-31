@@ -21,7 +21,7 @@ PIN_COMMIT = "ec58aedaa62dacb0f4b59f63cc226f92e64547ba"
 
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.36"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.39"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.40"
 FEATURE_710 = "feature:chriz-bg-modpack:component-710"
 DIGEST_IWD_0146 = "88aaaa75051f50f843e37511495f014d3bcc896f12ca7e8f38e77ccdf8175f7e"
 
@@ -67,7 +67,7 @@ class Dec20EnableModpack710SpellLearnXpTests(unittest.TestCase):
 
     def test_iwd_release_0146_exposes_710_optional_and_pins_digest(self) -> None:
         rel = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(rel["version"], ("0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53"))
+        self.assertIn(rel["version"], ("0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54"))
         ledger = _load(ROOT / IWD_PROFILE / "releases/v0.1.46/ledger.toml")
         self.assertEqual((ledger["recipe_id"], ledger["version"], ledger["supersedes"]), ("chriz-easy-iwd", "0.1.46", "0.1.45"))
 

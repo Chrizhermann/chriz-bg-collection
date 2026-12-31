@@ -1,0 +1,16 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.54"
+published_at = "2026-12-31T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.53"
+
+[[changes]]
+id = "dec31-iwd-modpack-alpha40"
+title = "Shared Chriz BG Modpack download updated to v0.2.0-alpha.40"
+summary = "New installations download Chriz BG Modpack v0.2.0-alpha.40, matching Chriz Easy BG. Its Campaign XP Banking dual-class fix applies only to Baldur's Gate; Icewind Dale keeps the same components and gameplay."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.40",
+]

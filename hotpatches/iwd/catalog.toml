@@ -375,6 +375,12 @@ label = "Chriz Easy IWD 0.1.47"
 recipe_version = "0.1.53"
 content_sha256 = "184198ad24b86b2694ea2840f075a53624e2c68bf309c7a155c9381cdbc588cc"
 
+[[bases]]
+id = "iwd-0.1.54"
+label = "Chriz Easy IWD 0.1.48"
+recipe_version = "0.1.54"
+content_sha256 = "793c0edad6cb90f3fc21c1b2400da248391090b20f9a807cd0a30eb19cdb62ea"
+
 # Christopher's twelve boss fights (Chriz IWD Encounters 0.2.0, 2026-11-04) for installations of
 # the releases before 0.1.6, which install them itself. Each fight takes effect where the party
 # has not been yet; the orog raid's changes also while the raid has not happened.

@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.31"
+# Planned publication date in UTC, fixed before bundling.
+published_at = "2026-12-31T00:00:00Z"
+minimum_app_version = "0.1.36"
+supersedes = "0.1.30"
+
+[[changes]]
+id = "dec31-modpack-alpha40-dualclass"
+title = "Fix Dual Class confirmation in Campaign XP Banking"
+summary = "Chriz BG Modpack v0.2.0-alpha.40 fixes an EEex array-read bug in Campaign XP Banking (650/652) that aborted the Dual Class screen right after confirming the prompt on Chriz Easy BG 0.1.29 through 0.1.35. Dual-classing now opens character creation normally, preserves active and banked XP, and completes cleanly."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.40",
+]
