@@ -842,5 +842,13 @@
     "subjects": [
       "artifact:chriz-sod-remix-0.6.22"
     ]
+  },
+  {
+    "version": "0.1.33",
+    "from_commit": "8fed8c8",
+    "to_commit": "747c278",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.41"
+    ]
   }
 ]

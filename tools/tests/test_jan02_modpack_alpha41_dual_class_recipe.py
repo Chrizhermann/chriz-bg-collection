@@ -16,7 +16,7 @@ from tools.curated_full_recipe import build_recipe
 ROOT = Path(__file__).resolve().parents[2]
 BG = "recipes/curated-full-current"
 IWD = "recipes/iwd-current"
-PIN_COMMIT = ""
+PIN_COMMIT = "747c278a5afa89643f1cda79b8db9322090500eb"
 EVIDENCE = "manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml"
 MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.41"
@@ -161,12 +161,9 @@ class Jan02ModpackAlpha41DualClassPinTests(unittest.TestCase):
         (diff,) = [d for d in json.loads(diff_path.read_text(encoding="utf-8")) if d["version"] == "0.1.33"]
         self.assertEqual(diff["from_commit"], "8fed8c8")
         self.assertEqual(diff["subjects"], SUBJECTS)
-        if PIN_COMMIT:
-            self.assertEqual(diff["to_commit"], PIN_COMMIT[:7])
+        self.assertEqual(diff["to_commit"], PIN_COMMIT[:7])
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        if not PIN_COMMIT:
-            return
         for directory, run in (
             ("manifest", "chriz-bg-modpack-campaign-xp-bg2"),
             (BG, "chriz-bg-modpack-campaign-xp-bg2"),

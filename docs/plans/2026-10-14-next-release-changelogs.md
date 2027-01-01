@@ -122,6 +122,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz IWD Party Dialog v0.2.0 (was v0.1.0; adds live `Options -> EEex Options -> Chriz QoL` toggle with clean single-column layout), Chriz Easy IWD.
+- Chriz BG Modpack v0.2.0-alpha.41 (was v0.2.0-alpha.40) fixes Level Up after dual-classing with Campaign XP Caps.
 - Chriz BG Modpack v0.2.0-alpha.40 (was v0.2.0-alpha.39; fixes Campaign XP Banking `650`/`652` Dual Class preview abort by reading `m_baseStats.m_proficiencies` via EEex's `:get(i)` accessor), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.54` (unchanged selections and defaults).
 - Chriz BG Modpack v0.2.0-alpha.39 (was v0.2.0-alpha.38; Character Record Banked XP readout on Information & Class tabs on normal startup plus LeUI, Infinity UI++, and Dragonspear UI++ adapters for `650`/`652`), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.51` (unchanged selections and defaults).
 - SoD Remix v0.6.22 (was v0.6.21) keeps both BG recipes on English. IWD does not include this mod.
@@ -130,6 +131,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Notes for the release integrator
 
+- [Modpack alpha.41 intake](../../manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml) verifies the shared archive for both installers. Existing BG games with alpha.40 and Campaign XP Caps can use the [separate update](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.41).
 - `artifact:chriz-bg-modpack-0.2.0-alpha.40` updates both installers (Chriz Easy BG `0.1.36` / `0.1.31` and Chriz Easy IWD `0.1.48` / `0.1.54`). See `manifest/evidence/release-intake-20261231-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml` for the archive and native order checks.
 - `artifact:chriz-sod-remix-0.6.22` updates both BG recipes. See `manifest/evidence/release-intake-20270101-chriz-sod-remix-chriz-easy-bg.toml` for the download and native order checks.
 - `artifact:chriz-sod-remix-0.6.21` updates Chriz Easy BG only (Chriz Easy IWD does not ship SoD Remix). See `manifest/evidence/release-intake-20261230-chriz-sod-remix-chriz-easy-bg.toml` for the archive and native order checks.
