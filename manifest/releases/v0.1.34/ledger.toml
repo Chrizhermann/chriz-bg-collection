@@ -8,7 +8,7 @@ supersedes = "0.1.33"
 [[changes]]
 id = "jan02-randomised-loot-identification"
 title = "Recognise the type of an unidentified item"
-summary = "Unidentified items use a plain picture for their type. A cursed belt looks like any other belt. Randomised drops, chests and ground loot start unidentified. Merchants sell identified items and bags keep each item's status. Updating the app leaves existing games unchanged."
+summary = "Unidentified items use a plain picture for their type. A cursed belt looks like any other belt. Randomised drops, chests and ground loot start unidentified. Merchants sell identified items and bags keep each item's status. In Updates, choose the separate game fixes to keep playing with the same shuffle. No new run or reinstall is needed."
 save_applicability = "next-playthrough"
 urgency = "informational"
 covers = [

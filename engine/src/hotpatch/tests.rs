@@ -1250,8 +1250,7 @@ impl Fixture {
             &dir,
             &plan,
             assessment.current.as_ref().unwrap(),
-            &self.tool,
-            files::hash(&self.tool).unwrap(),
+            Some((&self.tool, files::hash(&self.tool).unwrap())),
             history.head(),
         )
         .unwrap();
@@ -1729,4 +1728,94 @@ fn real_hotpatch_requirements_use_installed_components_including_player_addition
         .refusals
         .iter()
         .any(|reason| reason.contains("with component 1000")));
+}
+
+#[test]
+fn item_runtime_updates_keep_the_shuffle_and_unwind_in_order() {
+    let log = b"~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #630 // Art: v0.2.0-alpha.41\r\n~CIR/CIR.TP2~ #0 #0 // Randomiser: 1.1.2\r\n";
+    let f = Fixture::build(log, Vec::new(), &|game| {
+        write(
+            &game.join("override/CBMID.lua"),
+            b"player-edited picture code",
+        );
+        write(&game.join("override/M_FLPR.lua"), b"old campaign code");
+        write(
+            &game.join("randomiser-campaigns/next.lua"),
+            b"player's settings",
+        );
+        write(
+            &game.join("randomiser-campaigns/previous/revision.lua"),
+            b"old shuffle",
+        );
+    });
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let catalog = catalog::load(&root.join("hotpatches/bg")).unwrap();
+    let ctx = f.ctx();
+    let release = f.temp.path().join("release");
+    let mut states = vec![f.now()];
+    for (i, id) in ["chriz-bg-modpack", "randomiser"].iter().enumerate() {
+        let entry = catalog.update(id).unwrap();
+        let runtime = entry.runtime.unwrap();
+        assert!(!runtime.applies_to("legacy.tp2", &[0, 630]));
+        let mut baseline = f.baseline();
+        baseline.manifest =
+            crate::Manifest::load(&root.join("recipes/curated-full-current")).unwrap();
+        let found = update::assess_with(&ctx, entry, Ok(baseline));
+        let baseline = found.baseline.unwrap();
+        let pinned = &baseline.manifest.artifacts[&baseline.manifest.mods[*id].artifact_id];
+        let target = update::release(entry, pinned).unwrap();
+        assert_eq!(target.record.sha256, pinned.source.sha256);
+        for (src, dest) in runtime.scripts() {
+            write(&release.join(src), format!("verified {dest}").as_bytes());
+        }
+        let current = found.current.unwrap();
+        let plan = update::plan(
+            &ctx,
+            entry,
+            &baseline,
+            found.installed.as_ref().unwrap(),
+            &target,
+            &release,
+            "en_US".into(),
+        )
+        .unwrap();
+        let dir = ctx.state().join(format!("{:020}", i + 1));
+        files::create(&dir.join("identity"), f.record.install_id.as_bytes()).unwrap();
+        let p = update::prepare(
+            &ctx,
+            &catalog,
+            &dir,
+            &plan,
+            &current,
+            None,
+            f.history().head(),
+        )
+        .unwrap();
+        assert!(!p.saved.contains_key("weidu.log"));
+        assert!(p.saved.contains_key("override/cbmid.lua"));
+        update::execute(&ctx, &catalog, &dir, &p, None).unwrap();
+        for (_, dest) in runtime.scripts() {
+            assert_eq!(
+                fs::read(f.game().join("override").join(dest)).unwrap(),
+                format!("verified {dest}").as_bytes()
+            );
+        }
+        assert_eq!(fs::read(f.game().join("WeiDU.log")).unwrap(), log);
+        assert_eq!(
+            fs::read(f.game().join("randomiser-campaigns/next.lua")).unwrap(),
+            b"player's settings"
+        );
+        assert_eq!(
+            fs::read(f.game().join("randomiser-campaigns/previous/revision.lua")).unwrap(),
+            b"old shuffle"
+        );
+        assert!(update::applied(f.root()).unwrap().is_empty());
+        assert!(update::undo_offered(&ctx, id).unwrap());
+        states.push(f.now());
+    }
+    for expected in states[..2].iter().rev() {
+        restore(&ctx, &catalog, true).unwrap();
+        assert_eq!(&f.now(), expected);
+    }
+    f.assert_original();
 }

@@ -98,6 +98,8 @@ struct UpdateEntry {
     asset: Option<String>,
     #[serde(default)]
     artifact: Option<String>,
+    #[serde(default)]
+    runtime: Option<RuntimeUpdate>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -153,6 +155,14 @@ pub enum UpdateSource {
     Pinned(Box<Artifact>),
 }
 
+/// Only pinned release files with fixed destinations can be applied without WeiDU.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum RuntimeUpdate {
+    Randomiser,
+    ItemPictures,
+}
+
 /// A mod the app can update in finished installations (see [`super::update`]).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ModUpdate {
@@ -161,6 +171,7 @@ pub struct ModUpdate {
     pub title: String,
     pub summary: String,
     pub source: UpdateSource,
+    pub runtime: Option<RuntimeUpdate>,
 }
 
 /// Paths the game, its loader or installed mods write while the game runs. They never count as
@@ -325,7 +336,22 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
                 ))
             }
         };
+        if let Some(runtime) = entry.runtime {
+            let expected = match runtime {
+                RuntimeUpdate::Randomiser => ("randomiser", "cir"),
+                RuntimeUpdate::ItemPictures => ("chriz-bg-modpack", "chriz-bg-modpack"),
+            };
+            if entry.mod_id != expected.0
+                || !matches!(&source, UpdateSource::Pinned(a) if a.archive.publish_roots[0] == expected.1)
+            {
+                return Err(format!(
+                    "Invalid package for runtime update {:?}",
+                    entry.mod_id
+                ));
+            }
+        }
         updates.push(ModUpdate {
+            runtime: entry.runtime,
             mod_id: entry.mod_id,
             title: entry.title,
             summary: entry.summary,
