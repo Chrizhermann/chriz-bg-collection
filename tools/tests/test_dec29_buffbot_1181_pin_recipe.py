@@ -118,7 +118,7 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         self.assertEqual(pin_list.count(f"| BuffBot | 1.19.0 | `{MOD}` | `058d86ac3cf5…` |"), 2)
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.52", "0.1.53", "0.1.54"))
+        self.assertIn(iwd_release["version"], ("0.1.52", "0.1.53", "0.1.54", "0.1.55"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.52/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -130,7 +130,7 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.52"]["content_sha256"], DIGEST_IWD_0152)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32"))
+        self.assertIn(bg_release["version"], ("0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.28/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -138,11 +138,11 @@ class Dec29BuffBot1181PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37"),
+            ("0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49"),
+            ("0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

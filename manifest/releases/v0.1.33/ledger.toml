@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.33"
+# Planned publication date in UTC, fixed before bundling.
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.38"
+supersedes = "0.1.32"
+
+[[changes]]
+id = "jan02-modpack-alpha41-dual-class-level-up"
+title = "Level up your new class after dual-classing"
+summary = "Chriz BG Modpack v0.2.0-alpha.41 fixes a disabled Level Up button after dual-classing with Campaign XP Caps. The active class can advance once it earns enough XP within the current chapter limit. Updating the app leaves existing games untouched. For games with Modpack alpha.40, see the separate update on the Modpack alpha.41 release page."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.41",
+]

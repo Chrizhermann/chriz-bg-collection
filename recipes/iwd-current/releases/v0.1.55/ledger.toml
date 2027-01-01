@@ -1,0 +1,16 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.55"
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.54"
+
+[[changes]]
+id = "jan02-iwd-modpack-alpha41"
+title = "Shared Chriz BG Modpack download updated to v0.2.0-alpha.41"
+summary = "New installations download the same Chriz BG Modpack archive as Chriz Easy BG. The dual-class level-up fix applies only to Baldur's Gate. Icewind Dale keeps its existing components and defaults."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.41",
+]
