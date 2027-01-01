@@ -72,10 +72,12 @@ class Dec05ChrizIwdEncounters037RecipeTests(unittest.TestCase):
         self.assertEqual(hotpatch["mod"], PIN)
         self.assertEqual(hotpatch["components"], [125])
         self.assertEqual(hotpatch.get("requires_components", []), [])
-        self.assertEqual(
-            hotpatch["bases"],
-            [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39", "iwd-0.1.40", "iwd-0.1.41", "iwd-0.1.42", "iwd-0.1.43", "iwd-0.1.44", "iwd-0.1.45", "iwd-0.1.46", "iwd-0.1.47", "iwd-0.1.48", "iwd-0.1.49", "iwd-0.1.50", "iwd-0.1.51", "iwd-0.1.52", "iwd-0.1.53", "iwd-0.1.54", "iwd-0.1.55", "iwd-0.1.56")],
-        )
+        # From 0.1.35 onward the recipe already installs this fix.
+        earlier = [
+            base["id"] for base in catalog["bases"]
+            if tuple(map(int, base["recipe_version"].split("."))) < (0, 1, 35)
+        ]
+        self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(len(hotpatch["changes"]), 1)
         self.assertEqual(hotpatch["changes"][0]["save_applicability"], "current-save")
 

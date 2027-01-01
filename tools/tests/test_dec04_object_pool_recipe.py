@@ -194,7 +194,11 @@ class Dec04ChrizObjectPoolIntakeTests(unittest.TestCase):
         self.assertIn("chriz_object_pool.log", catalog["runtime_files"])
         self.assertIn("chriz_object_pool.log", load(ROOT / "hotpatches/bg/catalog.toml")["runtime_files"])
         (hotpatch,) = [row for row in catalog["hotpatches"] if row["id"] == HOTPATCH]
-        earlier = [row["id"] for row in catalog["bases"] if row["id"] not in ("iwd-0.1.33", "iwd-0.1.34", "iwd-0.1.35", "iwd-0.1.36", "iwd-0.1.37", "iwd-0.1.38", "iwd-0.1.39", "iwd-0.1.40", "iwd-0.1.41", "iwd-0.1.42", "iwd-0.1.43", "iwd-0.1.44", "iwd-0.1.45", "iwd-0.1.46", "iwd-0.1.47", "iwd-0.1.48", "iwd-0.1.49", "iwd-0.1.50", "iwd-0.1.51", "iwd-0.1.52", "iwd-0.1.53", "iwd-0.1.54", "iwd-0.1.55", "iwd-0.1.56")]
+        # From 0.1.33 onward the recipe already installs this fix.
+        earlier = [
+            base["id"] for base in catalog["bases"]
+            if tuple(map(int, base["recipe_version"].split("."))) < (0, 1, 33)
+        ]
         self.assertEqual(hotpatch["bases"], earlier)
         self.assertEqual(catalog["hotpatches"][-1]["id"], HOTPATCH)
 
