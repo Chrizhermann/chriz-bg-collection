@@ -2,6 +2,14 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## 2027-01-02 | Randomised loot and unidentified item pictures
+
+[Chriz Easy BG 0.1.39](package-acceptance-0.1.39-2027-01-02.md) (collection 0.1.34) and [Chriz Easy IWD 0.1.51](package-acceptance-iwd-0.1.51-2027-01-02.md) (collection 0.1.56) shipped from [1041d212](https://github.com/Chrizhermann/chriz-bg-collection/commit/1041d212210a5d24697acc456cfc83459d54d1e0) after [PR #265](https://github.com/Chrizhermann/chriz-bg-collection/pull/265). Both signed updater feeds, distribution READMEs and website downloads were verified.
+
+- [Chriz Item Randomiser 1.1.3](https://github.com/Chrizhermann/chriz-item-randomiser/releases/tag/v1.1.3) gives unknown gear plain pictures by type. Randomised drops, chests and ground loot start unidentified. Merchants sell identified items. Bags preserve item status.
+- [Chriz BG Modpack alpha.42](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.42) brings the same display to other campaigns using 630. IWD shares the archive with no change to components or loot rules.
+- Existing Easy BG players can choose the two script updates separately under Updates. Neither one edits saves or starts a new shuffle. The earlier dual-class update remains available for eligible games.
+
 ## January 2, 2027 | Easy BG 0.1.38 and Easy IWD 0.1.50
 
 [PR #264](https://github.com/Chrizhermann/chriz-bg-collection/pull/264) merged at [a9a2b7bf](https://github.com/Chrizhermann/chriz-bg-collection/commit/a9a2b7bf967927d59114131e7c4347642361e97b). Both signed installers are Latest. Their public downloads and updater feeds matched the staged bytes. The [website update](https://github.com/Chrizhermann/twitch-setup-chriz/pull/176) is live. The [BG record](package-acceptance-0.1.38-2027-01-02.md) and [IWD record](package-acceptance-iwd-0.1.50-2027-01-02.md) include the checksums and test scope.
