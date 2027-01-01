@@ -1,9 +1,13 @@
 # RANDOMISER (Chriz Item Randomiser) — components
 
 Replaced Wisp's Item Randomiser **v8.1.1** (26 WeiDU-time components) with **Chriz Item
-Randomiser (CIR) v1.1.2** (`cir-v1.1.2-windows.zip`, commit `20d8157`, TP2 `cir/cir.tp2`).
+Randomiser (CIR) v1.1.3** (`cir-v1.1.3-windows.zip`, commit `318e6c8`, TP2 `cir/cir.tp2`).
 6 entries, 4 installed by default (`10300` disabled while SCS `8040` is selected; `10100`
 excluded in favor of `10200`). Subgroup = choose one.
+
+## Recognising unidentified items
+
+Randomised enemy drops, chests and ground items start unidentified. Merchants sell identified goods. Bags preserve identification per item. Plain pictures distinguish item types without giving away a curse. Modpack component `630` extends the same display outside randomised campaigns. See the [Windows package checks](../../../manifest/evidence/release-intake-20270101-item-randomiser-chriz-easy-bg.toml).
 
 ## UI/dependency notes
 

@@ -220,10 +220,10 @@ fn freezes_the_reviewed_release_sources() {
         ),
         (
             "chriz-bg-modpack",
-            "chriz-bg-modpack-0.2.0-alpha.41",
-            "v0.2.0-alpha.41",
-            10_360_772,
-            "353e00dbc63145d832a48d674ee44e53bb795660af679335636028065994a30a",
+            "chriz-bg-modpack-0.2.0-alpha.42",
+            "v0.2.0-alpha.42",
+            10_358_701,
+            "7f5fbab033562fbd8b55a9243a0a4840ac6b0a22f7320731e7f65c5649147261",
         ),
         (
             "safana",

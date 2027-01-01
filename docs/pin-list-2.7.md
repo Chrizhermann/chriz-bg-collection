@@ -30,14 +30,14 @@ no installer references, such as older versions, are not listed.
 | Bubb's Spell Menu Extended | 5.2 | `bubb-spell-menu` | `ac5380e99a53…` | [tag archive](https://codeload.github.com/Bubb13/Bubbs-Spell-Menu-Extended/zip/refs/tags/v5.2) |
 | BuffBot | 1.19.0 | `buffbot` | `058d86ac3cf5…` | [release asset](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.19.0/buffbot-v1.19.0.zip) |
 | The Tweaks Anthology | 7649ced6cd25865874d787ec1a9abbc67b068729 | `cdtweaks` | `117cd79cb518…` | [commit archive](https://codeload.github.com/Gibberlings3/Tweaks-Anthology/zip/7649ced6cd25865874d787ec1a9abbc67b068729) |
-| chriz-bg-modpack | 0.2.0-alpha.41 | `chriz-bg-modpack` | `353e00dbc631…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.41/chriz-bg-modpack-v0.2.0-alpha.41.zip) |
+| chriz-bg-modpack | 0.2.0-alpha.42 | `chriz-bg-modpack` | `7f5fbab03356…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.42/chriz-bg-modpack-v0.2.0-alpha.42.zip) |
 | CHRIZ-BG-REBALANCE | 0.8.23 | `chriz-bg-rebalance` | `30d4e4035752…` | [release asset](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.23/chriz-bg-rebalance-v0.8.23-windows.zip) |
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
 | Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.22 | `chriz-sod-remix` | `7fe5bd1729d1…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.22/chriz-sod-remix-v0.6.22.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
-| Chriz Item Randomiser | 1.1.2 | `randomiser` | `c59be752ae40…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip) |
+| Chriz Item Randomiser | 1.1.3 | `randomiser` | `2ee747072546…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.3/cir-v1.1.3-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
 | DLC Merger | 2.1 | `dlcmerger` | `ea7584fd7285…` | [release asset](https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod) |
 | Dragonspear UI++ (anongit continuation) | 22.01.3 | `dragonspear-ui` | `81bf0403bc5f…` | [commit archive](https://codeload.github.com/anongit/DragonspearUI/zip/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0) |
@@ -107,14 +107,14 @@ no installer references, such as older versions, are not listed.
 | Black Hearts | 2.05 | `blackhearts` | `a1a6257a2c21…` | [release asset](https://github.com/A-Wizard-Did-It/Black-Hearts/releases/download/v2.05/BlackHearts-v2.05.iemod) |
 | Bubb's Spell Menu Extended | 5.2 | `bubb-spell-menu` | `ac5380e99a53…` | [tag archive](https://codeload.github.com/Bubb13/Bubbs-Spell-Menu-Extended/zip/refs/tags/v5.2) |
 | BuffBot | 1.19.0 | `buffbot` | `058d86ac3cf5…` | [release asset](https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.19.0/buffbot-v1.19.0.zip) |
-| chriz-bg-modpack | 0.2.0-alpha.41 | `chriz-bg-modpack` | `353e00dbc631…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.41/chriz-bg-modpack-v0.2.0-alpha.41.zip) |
+| chriz-bg-modpack | 0.2.0-alpha.42 | `chriz-bg-modpack` | `7f5fbab03356…` | [release asset](https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.42/chriz-bg-modpack-v0.2.0-alpha.42.zip) |
 | CHRIZ-BG-REBALANCE | 0.8.23 | `chriz-bg-rebalance` | `30d4e4035752…` | [release asset](https://github.com/Chrizhermann/chriz-bg-rebalance/releases/download/v0.8.23/chriz-bg-rebalance-v0.8.23-windows.zip) |
 | Chriz Multiplayer Fix | 0.1.0 | `chriz-multiplayer-fix` | `5b85b267d33a…` | [release asset](https://github.com/Chrizhermann/chriz-multiplayer-fix/releases/download/v0.1.0/chriz-multiplayer-fix-v0.1.0.zip) |
 | Chriz Object Pool | 0.1.0 | `chriz-object-pool` | `3a4cfc269c22…` | [release asset](https://github.com/Chrizhermann/chriz-object-pool/releases/download/v0.1.0/chriz-object-pool-v0.1.0.zip) |
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.22 | `chriz-sod-remix` | `7fe5bd1729d1…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.22/chriz-sod-remix-v0.6.22.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
-| Chriz Item Randomiser | 1.1.2 | `randomiser` | `c59be752ae40…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.2/cir-v1.1.2-windows.zip) |
+| Chriz Item Randomiser | 1.1.3 | `randomiser` | `2ee747072546…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.3/cir-v1.1.3-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
 | DLC Merger | 2.1 | `dlcmerger` | `ea7584fd7285…` | [release asset](https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod) |
 | Dragonspear UI++ (anongit continuation) | 22.01.3 | `dragonspear-ui` | `81bf0403bc5f…` | [commit archive](https://codeload.github.com/anongit/DragonspearUI/zip/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0) |
@@ -214,7 +214,7 @@ except AJANTISBG2 (language 1).
 | IEPBANTERS | v5.9 | v5.9 | unchanged (installed = latest) |
 | IWDIFICATION | v11 | v11 | unchanged (installed = latest) |
 | PAINA | — | v1.9 | upgrade ? -> v1.9 |
-| RANDOMISER | 7 | Chriz Item Randomiser v1.1.2 @ `20d8157` | Replaces legacy Randomiser v8.1.1 in Chriz Easy BG (`post-eet-end` before `buffbot-bg2`) with automatic default preset apply and launcher button. |
+| RANDOMISER | 7 | Chriz Item Randomiser v1.1.3 @ `318e6c8` | Replaces legacy Randomiser v8.1.1 in Chriz Easy BG (`post-eet-end` before `buffbot-bg2`) with automatic default preset apply and launcher button. |
 | RR | v4.92 | v4.92 | unchanged (installed = latest) |
 | SAFANA | v0.5 | v05 | unchanged (tag is spelled v05); SoD-items carryover fix component still to be built |
 | SARAHTOB | v8 | v8 | Official v8 IEMOD frozen; custom portraits remain a separate blocked/manual asset decision. |

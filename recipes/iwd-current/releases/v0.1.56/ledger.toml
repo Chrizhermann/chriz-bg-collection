@@ -1,0 +1,16 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.56"
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.55"
+
+[[changes]]
+id = "jan02-iwd-modpack-alpha42"
+title = "Shared Chriz BG Modpack download updated to v0.2.0-alpha.42"
+summary = "New installations download the same Chriz BG Modpack archive as Chriz Easy BG. The changes to unidentified item pictures apply only to Baldur's Gate. Icewind Dale keeps its existing components and defaults."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.42",
+]

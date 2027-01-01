@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.34"
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.39"
+supersedes = "0.1.33"
+
+[[changes]]
+id = "jan02-randomised-loot-identification"
+title = "Recognise the type of an unidentified item"
+summary = "Unidentified items use a plain picture for their type. A cursed belt looks like any other belt. Randomised drops, chests and ground loot start unidentified. Merchants sell identified items and bags keep each item's status. Updating the app leaves existing games unchanged."
+save_applicability = "next-playthrough"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.42",
+  "artifact:cir-1.1.3",
+]
