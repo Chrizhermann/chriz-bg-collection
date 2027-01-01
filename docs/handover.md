@@ -2,6 +2,13 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## January 2, 2027 | Easy BG 0.1.38 and Easy IWD 0.1.50
+
+[PR #264](https://github.com/Chrizhermann/chriz-bg-collection/pull/264) merged at [a9a2b7bf](https://github.com/Chrizhermann/chriz-bg-collection/commit/a9a2b7bf967927d59114131e7c4347642361e97b). Both signed installers are Latest. Their public downloads and updater feeds matched the staged bytes. The [website update](https://github.com/Chrizhermann/twitch-setup-chriz/pull/176) is live. The [BG record](package-acceptance-0.1.38-2027-01-02.md) and [IWD record](package-acceptance-iwd-0.1.50-2027-01-02.md) include the checksums and test scope.
+
+- Easy BG 0.1.38 (collection 0.1.33) fixes Level Up after dual-classing with Campaign XP Caps. For existing games on Modpack alpha.40 with Campaign XP Caps, use the [separate XP update](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.41). App updates alone leave existing game files unchanged.
+- Easy IWD 0.1.50 (collection 0.1.55) uses the shared Modpack alpha.41 archive. Icewind Dale does not install Campaign XP Caps. Selections and order are unchanged in both games.
+
 ## January 1, 2027 | Easy BG 0.1.37, Easy IWD 0.1.49 and SoD Remix 0.6.22
 
 Built both installers from [6eca9a07](https://github.com/Chrizhermann/chriz-bg-collection/commit/6eca9a07b86600c77d35326401645a70d3ccc461) after [PR #262](https://github.com/Chrizhermann/chriz-bg-collection/pull/262). Both versioned downloads, updater feeds, distribution READMEs and the live site at [415ead8c](https://github.com/Chrizhermann/twitch-setup-chriz/commit/415ead8c724b5c5c2a75dee1bb6b079fba35b2d4) were verified. See the [BG record](package-acceptance-0.1.37-2027-01-01.md) and [IWD record](package-acceptance-iwd-0.1.49-2027-01-01.md) for checksums, CI and test scope.
