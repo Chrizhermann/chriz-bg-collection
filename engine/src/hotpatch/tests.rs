@@ -1765,6 +1765,11 @@ fn item_runtime_updates_keep_the_shuffle_and_unwind_in_order() {
         let pinned = &baseline.manifest.artifacts[&baseline.manifest.mods[*id].artifact_id];
         let target = update::release(entry, pinned).unwrap();
         assert_eq!(target.record.sha256, pinned.source.sha256);
+        assert_eq!(
+            target.artifact.archive.publish_roots,
+            pinned.archive.publish_roots
+        );
+        assert_eq!(target.artifact.archive.tp2_paths, pinned.archive.tp2_paths);
         for (src, dest) in runtime.scripts() {
             write(&release.join(src), format!("verified {dest}").as_bytes());
         }

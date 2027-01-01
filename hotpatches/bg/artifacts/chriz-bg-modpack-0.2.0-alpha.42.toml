@@ -15,7 +15,7 @@ redirect_hosts = ["release-assets.githubusercontent.com"]
 [archive]
 kind = "zip"
 root_rule = "direct"
-publish_roots = ["chriz-bg-modpack"]
+publish_roots = ["chriz-bg-modpack", "setup-chriz-bg-modpack.tp2"]
 tp2_paths = ["setup-chriz-bg-modpack.tp2"]
 
 [archive.limits]

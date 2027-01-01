@@ -325,7 +325,7 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
                 identifier(&id)?;
                 let artifact: Artifact = toml::from_str(&read(&format!("artifacts/{id}.toml"))?)
                     .map_err(|error| format!("artifacts/{id}.toml: {error}"))?;
-                validate_release_artifact(&artifact, &id)
+                validate_release_artifact(&artifact, &id, entry.runtime)
                     .map_err(|what| format!("The update of {:?}: {what}", entry.mod_id))?;
                 UpdateSource::Pinned(Box::new(artifact))
             }
@@ -389,8 +389,24 @@ fn validate_release_names(repository: &str, asset: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// A pinned release ZIP of one mod folder, as a hotpatch package is.
-fn validate_release_artifact(artifact: &Artifact, id: &str) -> Result<(), String> {
+/// Only the Modpack ships a separate installer next to its folder. Verify the
+/// complete archive layout even though a runtime update copies only Lua files.
+fn validate_release_artifact(
+    artifact: &Artifact,
+    id: &str,
+    runtime: Option<RuntimeUpdate>,
+) -> Result<(), String> {
+    let archive = &artifact.archive;
+    let layout = match runtime {
+        Some(RuntimeUpdate::ItemPictures) => {
+            archive.publish_roots == ["chriz-bg-modpack", "setup-chriz-bg-modpack.tp2"]
+                && archive.tp2_paths == ["setup-chriz-bg-modpack.tp2"]
+        }
+        Some(RuntimeUpdate::Randomiser) => {
+            archive.publish_roots == ["cir"] && archive.tp2_paths == ["cir/cir.tp2"]
+        }
+        None => archive.publish_roots.len() == 1,
+    };
     if artifact.id != id
         || artifact.acquisition != AcquisitionPolicy::FetchOnly
         || artifact.source.kind != SourceKind::GithubRelease
@@ -399,9 +415,11 @@ fn validate_release_artifact(artifact: &Artifact, id: &str) -> Result<(), String
         || !hex64(&artifact.source.sha256)
         || artifact.archive.kind != ArchiveKind::Zip
         || artifact.tool.is_some()
-        || artifact.archive.publish_roots.len() != 1
+        || !layout
     {
-        return Err("its release must be a pinned GitHub release ZIP of one mod folder.".into());
+        return Err(
+            "its release must be a pinned GitHub release ZIP with the expected mod layout.".into(),
+        );
     }
     Ok(())
 }
