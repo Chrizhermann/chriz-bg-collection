@@ -126,7 +126,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_bg_and_iwd_expose_699_and_700_as_optional_mutually_exclusive_eeex_choices(self) -> None:
         iwd_root = ROOT / IWD_PROFILE
-        successor = "chriz-bg-modpack-0.2.0-alpha.41"
+        successor = "chriz-bg-modpack-0.2.0-alpha.42"
         for directory in [*self.bg_directories, iwd_root]:
             is_iwd = directory == iwd_root
             with self.subTest(profile=str(directory)):
@@ -219,7 +219,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
 
     def test_iwd_0_1_23_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55"))
+        self.assertIn(release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),
@@ -269,7 +269,7 @@ class Nov27ModpackAlpha22UnpausedInventoryTests(unittest.TestCase):
             line for line in (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
             if line.startswith("CHRIZ-BG-MODPACK\t")
         )
-        self.assertTrue("v0.2.0-alpha.29" in source or "v0.2.0-alpha.30" in source or "v0.2.0-alpha.31" in source or "v0.2.0-alpha.34" in source or "v0.2.0-alpha.36" in source or "v0.2.0-alpha.37" in source or "v0.2.0-alpha.41" in source)
+        self.assertTrue("v0.2.0-alpha.29" in source or "v0.2.0-alpha.30" in source or "v0.2.0-alpha.31" in source or "v0.2.0-alpha.34" in source or "v0.2.0-alpha.36" in source or "v0.2.0-alpha.37" in source or "v0.2.0-alpha.42" in source)
 
         for rel, fragment in (
             ("docs/curation/iwdee/INVENTORY.md", "v0.2.0-alpha."),
