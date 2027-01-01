@@ -2,6 +2,13 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## 2027-01-02 | Party XP in Shadows of Amn
+
+[Chriz Easy BG 0.1.40](package-acceptance-0.1.40-2027-01-02.md) (collection 0.1.35) and [Chriz Easy IWD 0.1.52](package-acceptance-iwd-0.1.52-2027-01-02.md) (collection 0.1.57) ship [Modpack alpha.43](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.43) from [a87a0458](https://github.com/Chrizhermann/chriz-bg-collection/commit/a87a04584413d3ef315ada9c376f274c87e538b9). Both feeds, READMEs and download pages are current.
+
+- Easy BG keeps 695 on by default. Players with 695 can close the game, choose **SoA party XP** in **Updates** and continue their save. Only future shared awards change. Undo restores the script. The item picture update remains separately available.
+- Icewind Dale shares the download without installing 695. Its choices and XP rules stay the same.
+
 ## 2027-01-02 | Randomised loot and unidentified item pictures
 
 [Chriz Easy BG 0.1.39](package-acceptance-0.1.39-2027-01-02.md) (collection 0.1.34) and [Chriz Easy IWD 0.1.51](package-acceptance-iwd-0.1.51-2027-01-02.md) (collection 0.1.56) shipped from [1041d212](https://github.com/Chrizhermann/chriz-bg-collection/commit/1041d212210a5d24697acc456cfc83459d54d1e0) after [PR #265](https://github.com/Chrizhermann/chriz-bg-collection/pull/265). Both signed updater feeds, distribution READMEs and website downloads were verified.
