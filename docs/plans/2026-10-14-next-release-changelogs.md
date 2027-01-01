@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **Chriz Item Randomiser v1.1.3 (was v1.1.2)** keeps randomised drops unidentified and merchant stock identified. **Chriz BG Modpack v0.2.0-alpha.42 (was v0.2.0-alpha.41)** extends plain pictures by item type to other campaigns with component 630. Easy BG 0.1.39 ships collection 0.1.34.
 - **Chriz BG Modpack v0.2.0-alpha.41 (was v0.2.0-alpha.40)** fixes a disabled Level Up button after dual-classing with Campaign XP Caps in Easy BG 0.1.38 (collection 0.1.33). The active class can advance within the chapter limit. Easy IWD 0.1.50 (collection 0.1.55) takes the shared archive with unchanged components and defaults.
 - **Chriz BG Modpack v0.2.0-alpha.40 (was v0.2.0-alpha.39) — Dual Class confirmation fix in Campaign XP Banking** (Chriz Easy BG `0.1.36` / `0.1.31` & Chriz Easy IWD `0.1.48` / `0.1.54`, unchanged components and defaults). Fixes an EEex userdata array-read bug (`m_proficiencies:get(i)` instead of `m_proficiencies[i]`) in Campaign XP Banking (`650`/`652`, `dual_reward_receipts.lua`) that aborted opening the Dual Class character-creation screen right after confirming **Yes** on Chriz Easy BG `0.1.29`–`0.1.35`. Dual-classing now opens character creation normally, preserves active and banked XP, and completes cleanly; Icewind Dale keeps the same components and gameplay.
 - **SoD Remix v0.6.22 (was v0.6.21)** adds Simplified Chinese to the standalone installer and translates the pre-SoD menu. Easy BG 0.1.37 (collection 0.1.32) keeps English and the existing component choices.
@@ -122,6 +123,7 @@ candidate on 2026-11-01. The player-facing notes are in
 - Chriz Multiplayer Fix v0.1.0 (new), both Chriz Easy BG recipes and Chriz Easy IWD.
 - Chriz IWD Party AI v0.1.0 (new, component 0 default), Chriz Easy IWD.
 - Chriz IWD Party Dialog v0.2.0 (was v0.1.0; adds live `Options -> EEex Options -> Chriz QoL` toggle with clean single-column layout), Chriz Easy IWD.
+- Chriz BG Modpack v0.2.0-alpha.42 (was v0.2.0-alpha.41) updates the shared download for Easy IWD 0.1.51, collection 0.1.56. Its item rules and defaults stay the same.
 - Chriz BG Modpack v0.2.0-alpha.41 (was v0.2.0-alpha.40) fixes Level Up after dual-classing with Campaign XP Caps.
 - Chriz BG Modpack v0.2.0-alpha.40 (was v0.2.0-alpha.39; fixes Campaign XP Banking `650`/`652` Dual Class preview abort by reading `m_baseStats.m_proficiencies` via EEex's `:get(i)` accessor), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.54` (unchanged selections and defaults).
 - Chriz BG Modpack v0.2.0-alpha.39 (was v0.2.0-alpha.38; Character Record Banked XP readout on Information & Class tabs on normal startup plus LeUI, Infinity UI++, and Dragonspear UI++ adapters for `650`/`652`), both Chriz Easy BG recipes and Chriz Easy IWD `0.1.51` (unchanged selections and defaults).
@@ -131,6 +133,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Notes for the release integrator
 
+- [Modpack alpha.42](../../manifest/evidence/release-intake-20270101-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml) and [Randomiser 1.1.3](../../manifest/evidence/release-intake-20270101-item-randomiser-chriz-easy-bg.toml) archive and component checks.
 - [Modpack alpha.41 intake](../../manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml) verifies the shared archive for both installers. Existing BG games with alpha.40 and Campaign XP Caps can use the [separate update](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.41).
 - `artifact:chriz-bg-modpack-0.2.0-alpha.40` updates both installers (Chriz Easy BG `0.1.36` / `0.1.31` and Chriz Easy IWD `0.1.48` / `0.1.54`). See `manifest/evidence/release-intake-20261231-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml` for the archive and native order checks.
 - `artifact:chriz-sod-remix-0.6.22` updates both BG recipes. See `manifest/evidence/release-intake-20270101-chriz-sod-remix-chriz-easy-bg.toml` for the download and native order checks.

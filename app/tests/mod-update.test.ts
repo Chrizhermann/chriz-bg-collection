@@ -2,6 +2,7 @@
 
 import { fireEvent, getByRole, queryByRole, waitFor } from "@testing-library/dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { FLAVORS } from "../src/flavors";
 import { mountApp } from "../src/app";
 import { FixtureBackend } from "../src/backend";
 import type { ManagedCopyUpdate, ModUpdatePreview } from "../src/contracts";
@@ -252,4 +253,16 @@ describe("BuffBot under Updates", () => {
     finish();
     await waitFor(() => expect(button("Check for a BuffBot update").disabled).toBe(false));
   });
+});
+
+it("offers the two script updates for existing BG saves only and explains Undo before applying", () => {
+  for (const modId of ["randomiser", "chriz-bg-modpack"]) {
+    const patch = FLAVORS.bg.modUpdates.find(item => item.modId === modId)!;
+    expect(patch).toBeDefined();
+    expect(FLAVORS.iwd.modUpdates.some(item => item.modId === modId)).toBe(false);
+    const card = modUpdateSection(copy, patch, actions({}));
+    expect(card.textContent).toContain("No new run or reinstall is needed");
+    expect(card.textContent).toContain("Undo restores the previous scripts");
+    expect(card.textContent).not.toContain("to its newest release");
+  }
 });

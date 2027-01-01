@@ -15,7 +15,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
-use super::catalog::{Catalog, ModUpdate, UpdateSource};
+use super::catalog::{Catalog, ModUpdate, RuntimeUpdate, UpdateSource};
 use super::transaction::{self, Applied, History, Package, Prepared};
 use super::{gate, Context};
 use crate::cli::{PlayerMods, VerifiedInstalledBaseline};
@@ -53,6 +53,9 @@ pub struct ReleaseRecord {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct UpdateRecord {
+    /// A script-only change leaves the installed WeiDU version and rows untouched.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub runtime: Option<RuntimeUpdate>,
     pub mod_id: String,
     pub name: String,
     /// The installed version, as the mod list named it.
@@ -101,6 +104,12 @@ pub struct ModUpdatePreview {
 /// it, `override/`, the game language's dialog files, WeiDU's own files and logs, and the LuaJIT
 /// files of BuffBot's loader helper.
 pub(super) fn writable(name: &str, p: &Prepared, update: &UpdateRecord) -> bool {
+    if let Some(runtime) = update.runtime {
+        return runtime
+            .scripts()
+            .iter()
+            .any(|(_, file)| name.eq_ignore_ascii_case(&format!("override/{file}")));
+    }
     let below = |folder: &str| name == folder || name.starts_with(&format!("{folder}/"));
     let language = p.language.to_ascii_lowercase();
     matches!(
@@ -126,6 +135,40 @@ pub(super) fn writable(name: &str, p: &Prepared, update: &UpdateRecord) -> bool 
         || name
             .strip_prefix("eeex_scripts/extra_pattern_dbs/")
             .is_some_and(|file| !file.contains('/') && file.ends_with(".db"))
+}
+
+impl RuntimeUpdate {
+    // Archive member and destination filename. Never replace the whole override or
+    // the mod folder, its installer, saved randomiser revisions or player settings.
+    pub(super) fn scripts(self) -> &'static [(&'static str, &'static str)] {
+        match self {
+            Self::Randomiser => &[
+                ("cir/prototype/CBMID.lua", "CBMID.lua"),
+                ("cir/prototype/FLPRCur.lua", "FLPRCur.lua"),
+                ("cir/prototype/FLPRGat.lua", "FLPRGat.lua"),
+                ("cir/prototype/FLPRId.lua", "FLPRId.lua"),
+                ("cir/prototype/FLPRNat.lua", "FLPRNat.lua"),
+                ("cir/prototype/FLPRSite.lua", "FLPRSite.lua"),
+                ("cir/prototype/M_FLPR.lua", "M_FLPR.lua"),
+            ],
+            Self::ItemPictures => &[
+                ("chriz-bg-modpack/unidentified-items/cbmid.lua", "CBMID.lua"),
+                (
+                    "chriz-bg-modpack/unidentified-items/m_cbmid.lua",
+                    "M_CBMID.lua",
+                ),
+            ],
+        }
+    }
+
+    pub(super) fn applies_to(self, tp2: &str, components: &[u32]) -> bool {
+        match self {
+            Self::Randomiser => tp2 == normalize_tp2_key("cir/cir.tp2") && components.contains(&0),
+            Self::ItemPictures => {
+                tp2 == normalize_tp2_key("setup-chriz-bg-modpack.tp2") && components.contains(&630)
+            }
+        }
+    }
 }
 
 /// The installed rows of one mod, from the current mod list.
@@ -228,6 +271,14 @@ fn version_key(version: &str) -> Option<(Vec<u64>, bool)> {
 
 /// Whether `target` is a newer release than `installed`.
 fn newer(target: &str, installed: &str) -> bool {
+    if let (Some((a, x)), Some((b, y))) = (
+        target.split_once("-alpha."),
+        installed.split_once("-alpha."),
+    ) {
+        if let (true, Ok(x), Ok(y)) = (a == b, x.parse::<u64>(), y.parse::<u64>()) {
+            return x > y;
+        }
+    }
     match (version_key(target), version_key(installed)) {
         (Some((mut a, a_pre)), Some((mut b, b_pre))) => {
             let length = a.len().max(b.len());
@@ -426,6 +477,14 @@ pub(super) fn assess_with(
     };
     let tp2_key = normalize_tp2_key(&installer.tp2);
     match installed(&ctx.game(), &tp2_key) {
+        Ok(Some(found))
+            if entry
+                .runtime
+                .is_some_and(|runtime| !runtime.applies_to(&tp2_key, &found.components())) =>
+        {
+            assessment.baseline = Some(baseline);
+            return assessment;
+        }
         Ok(Some(found)) => assessment.installed = Some(found),
         Ok(None) => {
             assessment.baseline = Some(baseline);
@@ -451,7 +510,11 @@ pub(super) fn assess_with(
         ));
     }
     let found = assessment.installed.as_ref().expect("set above");
-    for component in found.components() {
+    for component in found
+        .components()
+        .into_iter()
+        .filter(|_| entry.runtime.is_none())
+    {
         let asks = installer
             .components
             .iter()
@@ -554,6 +617,24 @@ pub(super) fn release(entry: &ModUpdate, installed: &Artifact) -> Result<Release
     }
 }
 
+fn current_version<'a>(
+    baseline: &'a VerifiedInstalledBaseline,
+    entry: &ModUpdate,
+    history: &'a History,
+) -> Option<&'a str> {
+    if entry.runtime.is_some() {
+        if let Some(previous) = history
+            .applied_updates()
+            .into_iter()
+            .rev()
+            .find(|u| u.mod_id == entry.mod_id && u.runtime == entry.runtime)
+        {
+            return Some(&previous.to_version);
+        }
+    }
+    recorded_version(baseline, &entry.mod_id)
+}
+
 /// The token a player confirms: it changes with the catalog, the release, the installation's
 /// records and every byte of its game folder.
 fn review_token(
@@ -649,7 +730,12 @@ pub fn inspect(
         );
         return Ok(preview);
     };
-    preview.installed_version = Some(found.version.clone());
+    preview.installed_version = Some(
+        current_version(baseline, entry, &history)
+            .filter(|_| entry.runtime.is_some())
+            .unwrap_or(&found.version)
+            .to_owned(),
+    );
     let installer = &baseline.manifest.mods[&entry.mod_id];
     let pinned = baseline
         .manifest
@@ -670,14 +756,14 @@ pub fn inspect(
     preview.target_version = Some(release.version.clone());
     preview.release_title = release.record.title.clone();
     preview.release_url = release.record.page.clone();
-    if recorded_version(baseline, &entry.mod_id)
+    if current_version(baseline, entry, &history)
         .is_some_and(|version| !newer(&release.version, version))
     {
         preview.state = "up-to-date".into();
         preview.detail = format!(
             "{} {} was installed through this app. No newer release is available.",
             entry.title,
-            recorded_version(baseline, &entry.mod_id).unwrap_or("unknown")
+            current_version(baseline, entry, &history).unwrap_or("unknown")
         );
         return Ok(preview);
     }
@@ -812,7 +898,7 @@ pub fn apply_with_progress(
         .get(&installer.artifact_id)
         .ok_or("The installation's recipe has no package for the mod.")?;
     let release = release(entry, pinned)?;
-    if recorded_version(&baseline, &entry.mod_id)
+    if current_version(&baseline, entry, &history)
         .is_some_and(|version| !newer(&release.version, version))
     {
         return Err(format!("{} is already up to date.", entry.title));
@@ -874,11 +960,15 @@ pub fn apply_with_progress(
     let plan = plan(
         ctx, entry, &baseline, &found, &release, &extracted, language,
     )?;
-    let (tool, tool_sha256) = transaction::weidu_tool(
-        ctx,
-        &baseline.manifest,
-        &baseline.manifest.mods[&entry.mod_id].weidu_artifact_id,
-    )?;
+    let tool = if entry.runtime.is_none() {
+        Some(transaction::weidu_tool(
+            ctx,
+            &baseline.manifest,
+            &baseline.manifest.mods[&entry.mod_id].weidu_artifact_id,
+        )?)
+    } else {
+        None
+    };
     let backup = ctx.backups().join(&id);
     files::create(&backup.join("identity"), ctx.record.install_id.as_bytes())?;
     if full_backup {
@@ -906,8 +996,8 @@ pub fn apply_with_progress(
         &dir,
         &plan,
         &current,
-        &tool,
-        tool_sha256,
+        tool.as_ref()
+            .map(|(path, hash)| (path.as_path(), hash.clone())),
         history.head(),
     )?;
     crate::operation_progress::stage(progress, "applying");
@@ -955,6 +1045,53 @@ pub(super) fn plan(
         .ok_or("The installation's recipe has no installer for the mod.")?;
     let tp2 = installer.tp2.replace('\\', "/");
     let mod_folder = tp2_folder(&tp2).ok_or("The mod's installer is not in a mod folder.")?;
+    if let Some(runtime) = entry.runtime {
+        let components = found.components();
+        let key = normalize_tp2_key(&tp2);
+        if !runtime.applies_to(&key, &components) {
+            return Err("The selected component is not installed.".into());
+        }
+        let mut payload = BTreeMap::new();
+        for (source, name) in runtime.scripts() {
+            let path = extracted.join(source);
+            files::direct(&path)?;
+            payload.insert(format!("override/{name}"), path);
+        }
+        return Ok(Plan {
+            package: Package {
+                artifact_id: release.artifact.id.clone(),
+                version: release.version.clone(),
+                sha256: release.record.sha256.clone(),
+                tp2,
+                language: found.language,
+                components,
+                mod_folder,
+            },
+            update: UpdateRecord {
+                runtime: Some(runtime),
+                mod_id: entry.mod_id.clone(),
+                name: entry.title.clone(),
+                from_version: found.version.clone(),
+                to_version: release.version.clone(),
+                release: release.record.clone(),
+                tp2: key,
+                language: found.language,
+                backup_folder: String::new(),
+                rows: found
+                    .all
+                    .iter()
+                    .map(|row| LogComponentReceipt {
+                        tp2: row.tp2_key.clone(),
+                        language: row.language,
+                        component: row.component,
+                    })
+                    .collect(),
+            },
+            language,
+            payload,
+            new_version: None,
+        });
+    }
     let [root] = release.artifact.archive.publish_roots.as_slice() else {
         return Err("The release does not publish exactly the mod's folder.".into());
     };
@@ -1030,6 +1167,7 @@ pub(super) fn plan(
             mod_folder: mod_folder.to_ascii_lowercase(),
         },
         update: UpdateRecord {
+            runtime: None,
             mod_id: entry.mod_id.clone(),
             name: entry.title.clone(),
             from_version: found.version.clone(),
@@ -1049,6 +1187,14 @@ pub(super) fn plan(
 /// Every existing file the run may replace or remove: WeiDU's own files, the mod's folder,
 /// WeiDU's records of it, and every file its uninstall lists name.
 fn saved_names(game: &Path, current: &GameFiles, p: &Plan) -> Result<BTreeSet<String>, String> {
+    if p.update.runtime.is_some() {
+        return Ok(p
+            .payload
+            .keys()
+            .map(|name| name.to_ascii_lowercase())
+            .filter(|name| current.files.contains_key(name))
+            .collect());
+    }
     let read = |name: &str| files::read(&game.join(name), LIST_LIMIT);
     let mut names = transaction::guarded(current, &p.language)
         .into_keys()
@@ -1090,8 +1236,7 @@ pub(super) fn prepare(
     dir: &Path,
     p: &Plan,
     current: &GameFiles,
-    tool: &Path,
-    tool_sha256: String,
+    tool: Option<(&Path, String)>,
     previous: Option<String>,
 ) -> Result<Prepared, String> {
     let saved_names = saved_names(&ctx.game(), current, p)?;
@@ -1101,11 +1246,18 @@ pub(super) fn prepare(
         files::create(&dir.join("payload").join(name), &bytes)?;
         payload.insert(name.clone(), sha256_bytes(&bytes));
     }
-    let copy = dir.join("weidu.exe");
-    files::create(&copy, &files::read(tool, 16 * 1024 * 1024)?)?;
-    if files::hash(&copy)? != tool_sha256 {
-        return Err("The WeiDU copy changed.".into());
-    }
+    let tool_sha256 = if let Some((tool, tool_sha256)) = tool {
+        let copy = dir.join("weidu.exe");
+        files::create(&copy, &files::read(tool, 16 * 1024 * 1024)?)?;
+        if files::hash(&copy)? != tool_sha256 {
+            return Err("The WeiDU copy changed.".into());
+        }
+        tool_sha256
+    } else if p.update.runtime.is_some() {
+        String::new()
+    } else {
+        return Err("No installer was supplied for the mod update.".into());
+    };
     let mut saved = BTreeMap::new();
     for name in &saved_names {
         let bytes = files::read(&ctx.game().join(name), COPY_LIMIT)?;
@@ -1144,7 +1296,7 @@ pub(super) fn prepare(
     Ok(prepared)
 }
 
-fn execute(
+pub(super) fn execute(
     ctx: &Context<'_>,
     catalog: &Catalog,
     dir: &Path,
@@ -1152,6 +1304,9 @@ fn execute(
     new_version: Option<&str>,
 ) -> Result<(), String> {
     place_release(ctx, dir, p)?;
+    if p.update.as_ref().is_some_and(|u| u.runtime.is_some()) {
+        return record_applied(ctx, catalog, dir, p);
+    }
     hide_later_rows(ctx, dir, p)?;
     let evidence = transaction::invoke_weidu(ctx, dir, p, false)?;
     reinstalled_as_planned(
@@ -1275,23 +1430,25 @@ fn receipt_identity(row: &LogComponentReceipt) -> (String, u32, u32) {
 /// written. Every replaced or removed file has a copy in the record.
 pub(super) fn place_release(ctx: &Context<'_>, dir: &Path, p: &Prepared) -> Result<(), String> {
     let held = files::hold(&ctx.record.managed_root, dir)?;
-    let shipped = p
-        .payload
-        .keys()
-        .map(|name| name.to_ascii_lowercase())
-        .collect::<BTreeSet<_>>();
-    let prefix = format!("{}/", p.package.mod_folder);
-    for (name, identity) in &p.before.files {
-        if name.starts_with(&prefix) && !shipped.contains(name) {
-            if p.saved.get(name) != Some(&identity.sha256) {
-                return Err(format!("{name} has no copy in the record."));
+    if p.update.as_ref().is_some_and(|u| u.runtime.is_none()) {
+        let shipped = p
+            .payload
+            .keys()
+            .map(|name| name.to_ascii_lowercase())
+            .collect::<BTreeSet<_>>();
+        let prefix = format!("{}/", p.package.mod_folder);
+        for (name, identity) in &p.before.files {
+            if name.starts_with(&prefix) && !shipped.contains(name) {
+                if p.saved.get(name) != Some(&identity.sha256) {
+                    return Err(format!("{name} has no copy in the record."));
+                }
+                files::remove_created(
+                    &held.game,
+                    name,
+                    Some(identity.sha256.as_str()),
+                    "A file of the old release changed during the update.",
+                )?;
             }
-            files::remove_created(
-                &held.game,
-                name,
-                Some(identity.sha256.as_str()),
-                "A file of the old release changed during the update.",
-            )?;
         }
     }
     for (name, hash) in &p.payload {
@@ -1441,31 +1598,44 @@ pub(super) fn record_applied(
             gate::summarize(&outside)
         ));
     }
-    // Files the updated mod wrote, before and after: they may change.
-    let mut own = owned_files(
-        &p.before,
-        |name| files::read(&dir.join("affected").join(name), LIST_LIMIT),
-        &update.backup_folder,
-        &p.package.components,
-    )?;
-    own.extend(owned_files(
-        &after,
-        |name| files::read(&ctx.game().join(name), LIST_LIMIT),
-        &update.backup_folder,
-        &p.package.components,
-    )?);
-    // Outside `override/` the area holds the mod's folder and WeiDU's records. In `override/` only
-    // the files the mod wrote may change: every other mod stays as it is.
-    let different = changed
-        .iter()
-        .filter(|(name, _)| name.starts_with("override/") && !own.contains(*name))
-        .map(|(name, difference)| (name.clone(), *difference))
-        .collect::<BTreeMap<_, _>>();
-    if !different.is_empty() {
-        return Err(format!(
-            "The update changed files of other mods: {}.",
-            gate::summarize(&different)
-        ));
+    if update.runtime.is_some() {
+        for (name, hash) in &p.payload {
+            if after
+                .files
+                .get(&name.to_ascii_lowercase())
+                .map(|f| &f.sha256)
+                != Some(hash)
+            {
+                return Err(format!("The runtime file {name} could not be verified."));
+            }
+        }
+    } else {
+        // Files the updated mod wrote, before and after: they may change.
+        let mut own = owned_files(
+            &p.before,
+            |name| files::read(&dir.join("affected").join(name), LIST_LIMIT),
+            &update.backup_folder,
+            &p.package.components,
+        )?;
+        own.extend(owned_files(
+            &after,
+            |name| files::read(&ctx.game().join(name), LIST_LIMIT),
+            &update.backup_folder,
+            &p.package.components,
+        )?);
+        // Outside `override/` the area holds the mod's folder and WeiDU's records. In `override/` only
+        // the files the mod wrote may change: every other mod stays as it is.
+        let different = changed
+            .iter()
+            .filter(|(name, _)| name.starts_with("override/") && !own.contains(*name))
+            .map(|(name, difference)| (name.clone(), *difference))
+            .collect::<BTreeMap<_, _>>();
+        if !different.is_empty() {
+            return Err(format!(
+                "The update changed files of other mods: {}.",
+                gate::summarize(&different)
+            ));
+        }
     }
     let preimages = transaction::keep_preimages(ctx, dir, p, &after, &changed)?;
     let log_sha256 = after
@@ -1507,7 +1677,13 @@ pub fn applied(root: &Path) -> Result<Vec<UpdateRecord>, String> {
     }
     let install_id = transaction::install_id_of(&root.join(".chriz/install-receipt.json"))?;
     let history = History::load(root, &install_id)?;
-    Ok(history.applied_updates().into_iter().cloned().collect())
+    // Script-only patches never replace a WeiDU run or change the installed release.
+    Ok(history
+        .applied_updates()
+        .into_iter()
+        .filter(|u| u.runtime.is_none())
+        .cloned()
+        .collect())
 }
 
 #[cfg(test)]
@@ -1561,6 +1737,8 @@ DESIGNATED 0
     fn versions_order_numerically_and_releases_after_pre_releases() {
         assert!(newer("1.16.0", "1.12.6"));
         assert!(newer("1.12.10", "1.12.9"));
+        assert!(newer("0.2.0-alpha.42", "0.2.0-alpha.41"));
+        assert!(!newer("0.2.0-alpha.42", "0.2.0-alpha.43"));
         assert!(newer("1.8.4", "1.8.4-alpha"));
         assert!(newer("1.9.0", "1.8.4-alpha"));
         assert!(newer("2", "1.99.99"));

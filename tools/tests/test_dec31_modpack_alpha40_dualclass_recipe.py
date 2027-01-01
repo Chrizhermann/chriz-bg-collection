@@ -79,7 +79,7 @@ class Dec31ModpackAlpha40DualClassPinTests(unittest.TestCase):
             with self.subTest(profile=directory):
                 is_iwd = directory == ROOT / IWD
                 mod = load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.41")
+                self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.42")
                 archive = directory / f"artifacts/{PIN}.toml"
                 if is_iwd:
                     self.assertFalse(archive.exists())
@@ -103,7 +103,7 @@ class Dec31ModpackAlpha40DualClassPinTests(unittest.TestCase):
         self.assertIn("Chriz BG Modpack v0.2.0-alpha.40 (was v0.2.0-alpha.39", changelog)
 
         bg_release = json.loads((ROOT / BG / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.33")
+        self.assertEqual(bg_release["version"], "0.1.34")
         bg_ledger = load(ROOT / "manifest/releases/v0.1.31/ledger.toml")
         self.assertEqual(bg_ledger, load(ROOT / BG / "releases/v0.1.31/ledger.toml"))
         self.assertEqual(
@@ -116,7 +116,7 @@ class Dec31ModpackAlpha40DualClassPinTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.55")
+        self.assertEqual(iwd_release["version"], "0.1.56")
         iwd_ledger = load(ROOT / IWD / "releases/v0.1.54/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -129,11 +129,11 @@ class Dec31ModpackAlpha40DualClassPinTests(unittest.TestCase):
 
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.38",
+            "0.1.39",
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.50",
+            "0.1.51",
         )
 
         bases = {b["id"]: b for b in load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}

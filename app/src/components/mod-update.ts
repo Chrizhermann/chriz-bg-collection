@@ -56,7 +56,7 @@ export function modUpdateSection(copy: ManagedCopyUpdate, offer: ModUpdateOffer,
   check.disabled = blocked || !actions.onCheckModUpdate || copy.state === "stale";
   headingRow.append(title, check);
   section.append(headingRow, element("p", "update-note",
-    `Brings ${offer.title} in this game to its newest release. Every file it changes keeps an exact copy, so Undo puts the game back.`));
+    offer.scope ?? `Brings ${offer.title} in this game to its newest release. Every file it changes keeps an exact copy, so Undo puts the game back.`));
 
   const checked = actions.modUpdates?.[offer.modId];
   const preview = checked?.installId === copy.installId && checked.modId === offer.modId ? checked : null;

@@ -850,5 +850,14 @@
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.41"
     ]
+  },
+  {
+    "version": "0.1.34",
+    "from_commit": "747c278",
+    "to_commit": "3a14a29",
+    "subjects": [
+      "artifact:chriz-bg-modpack-0.2.0-alpha.42",
+      "artifact:cir-1.1.3"
+    ]
   }
 ]

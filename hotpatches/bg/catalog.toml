@@ -80,3 +80,18 @@ title = "BuffBot"
 summary = "Brings BuffBot in this game to its newest release. Your saves, BuffBot settings and exported presets stay as they are, and so do mods you added."
 repository = "Chrizhermann/bg-eeex-buffbot"
 asset = "buffbot-{tag}.zip"
+
+# Only the listed runtime scripts change. No WeiDU reinstall or campaign regeneration.
+[[updates]]
+mod = "randomiser"
+title = "Chriz Item Randomiser loot"
+summary = "Continue your current save with the same shuffle. Unknown gear shows its basic shape. Newly randomised drops and chests start unidentified and shops sell identified items. Previously identified items stay known. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts."
+artifact = "cir-1.1.3"
+runtime = "randomiser"
+
+[[updates]]
+mod = "chriz-bg-modpack"
+title = "Unidentified item pictures"
+summary = "For games with Hide Unidentified Item Appearance enabled, unknown gear shows a plain picture for its type. Cursed items blend in. Your current save and identified items stay as they are. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts."
+artifact = "chriz-bg-modpack-0.2.0-alpha.42"
+runtime = "item-pictures"

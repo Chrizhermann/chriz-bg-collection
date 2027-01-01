@@ -98,6 +98,8 @@ struct UpdateEntry {
     asset: Option<String>,
     #[serde(default)]
     artifact: Option<String>,
+    #[serde(default)]
+    runtime: Option<RuntimeUpdate>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -153,6 +155,14 @@ pub enum UpdateSource {
     Pinned(Box<Artifact>),
 }
 
+/// Only pinned release files with fixed destinations can be applied without WeiDU.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum RuntimeUpdate {
+    Randomiser,
+    ItemPictures,
+}
+
 /// A mod the app can update in finished installations (see [`super::update`]).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ModUpdate {
@@ -161,6 +171,7 @@ pub struct ModUpdate {
     pub title: String,
     pub summary: String,
     pub source: UpdateSource,
+    pub runtime: Option<RuntimeUpdate>,
 }
 
 /// Paths the game, its loader or installed mods write while the game runs. They never count as
@@ -314,7 +325,7 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
                 identifier(&id)?;
                 let artifact: Artifact = toml::from_str(&read(&format!("artifacts/{id}.toml"))?)
                     .map_err(|error| format!("artifacts/{id}.toml: {error}"))?;
-                validate_release_artifact(&artifact, &id)
+                validate_release_artifact(&artifact, &id, entry.runtime)
                     .map_err(|what| format!("The update of {:?}: {what}", entry.mod_id))?;
                 UpdateSource::Pinned(Box::new(artifact))
             }
@@ -325,7 +336,22 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
                 ))
             }
         };
+        if let Some(runtime) = entry.runtime {
+            let expected = match runtime {
+                RuntimeUpdate::Randomiser => ("randomiser", "cir"),
+                RuntimeUpdate::ItemPictures => ("chriz-bg-modpack", "chriz-bg-modpack"),
+            };
+            if entry.mod_id != expected.0
+                || !matches!(&source, UpdateSource::Pinned(a) if a.archive.publish_roots[0] == expected.1)
+            {
+                return Err(format!(
+                    "Invalid package for runtime update {:?}",
+                    entry.mod_id
+                ));
+            }
+        }
         updates.push(ModUpdate {
+            runtime: entry.runtime,
             mod_id: entry.mod_id,
             title: entry.title,
             summary: entry.summary,
@@ -363,8 +389,24 @@ fn validate_release_names(repository: &str, asset: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// A pinned release ZIP of one mod folder, as a hotpatch package is.
-fn validate_release_artifact(artifact: &Artifact, id: &str) -> Result<(), String> {
+/// Only the Modpack ships a separate installer next to its folder. Verify the
+/// complete archive layout even though a runtime update copies only Lua files.
+fn validate_release_artifact(
+    artifact: &Artifact,
+    id: &str,
+    runtime: Option<RuntimeUpdate>,
+) -> Result<(), String> {
+    let archive = &artifact.archive;
+    let layout = match runtime {
+        Some(RuntimeUpdate::ItemPictures) => {
+            archive.publish_roots == ["chriz-bg-modpack", "setup-chriz-bg-modpack.tp2"]
+                && archive.tp2_paths == ["setup-chriz-bg-modpack.tp2"]
+        }
+        Some(RuntimeUpdate::Randomiser) => {
+            archive.publish_roots == ["cir"] && archive.tp2_paths == ["cir/cir.tp2"]
+        }
+        None => archive.publish_roots.len() == 1,
+    };
     if artifact.id != id
         || artifact.acquisition != AcquisitionPolicy::FetchOnly
         || artifact.source.kind != SourceKind::GithubRelease
@@ -373,9 +415,11 @@ fn validate_release_artifact(artifact: &Artifact, id: &str) -> Result<(), String
         || !hex64(&artifact.source.sha256)
         || artifact.archive.kind != ArchiveKind::Zip
         || artifact.tool.is_some()
-        || artifact.archive.publish_roots.len() != 1
+        || !layout
     {
-        return Err("its release must be a pinned GitHub release ZIP of one mod folder.".into());
+        return Err(
+            "its release must be a pinned GitHub release ZIP with the expected mod layout.".into(),
+        );
     }
     Ok(())
 }
@@ -656,6 +700,7 @@ mod tests {
                             | "iwd-0.1.53"
                             | "iwd-0.1.54"
                             | "iwd-0.1.55"
+                            | "iwd-0.1.56"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -698,6 +743,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.53").is_some());
         assert!(catalog.base("iwd-0.1.54").is_some());
         assert!(catalog.base("iwd-0.1.55").is_some());
+        assert!(catalog.base("iwd-0.1.56").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -774,6 +820,7 @@ mod tests {
                         | "iwd-0.1.53"
                         | "iwd-0.1.54"
                         | "iwd-0.1.55"
+                        | "iwd-0.1.56"
                 ))
                 .collect::<Vec<_>>()
         );
@@ -863,6 +910,7 @@ mod tests {
                             | "iwd-0.1.53"
                             | "iwd-0.1.54"
                             | "iwd-0.1.55"
+                            | "iwd-0.1.56"
                     )
                 })
                 .collect::<Vec<_>>()

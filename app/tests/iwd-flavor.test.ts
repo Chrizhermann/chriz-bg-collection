@@ -660,7 +660,17 @@ describe("Baldur's Gate flavor", () => {
         { slot: "bg2", role: "bg2ee", label: "Baldur's Gate II", name: "Baldur's Gate II", reviewLabel: "BG2 source" },
       ],
       features: { radar: true, installPatches: true, modUpgrades: true, hotpatches: false, manualPauses: true, appUpdates: true, buffBotTip: true, radarTip: true, randomiserConfigurator: true },
-      modUpdates: [{ modId: "buffbot", title: "BuffBot" }],
+      modUpdates: [
+        { modId: "buffbot", title: "BuffBot" },
+        {
+          modId: "randomiser", title: "Chriz Item Randomiser loot",
+          scope: "For games with Chriz Item Randomiser. Keep your current shuffle and save. New randomised loot starts unidentified, shops sell identified goods and unknown items use plain pictures. No new run or reinstall is needed. Undo restores the previous scripts.",
+        },
+        {
+          modId: "chriz-bg-modpack", title: "Unidentified item pictures",
+          scope: "For games with Hide Unidentified Item Appearance. Use plain pictures by type in your current save, including outside randomised campaigns. No new run or reinstall is needed. Undo restores the previous scripts.",
+        },
+      ],
       report: { issuesLabel: "github.com/Chrizhermann/chriz-easy-bg", chatLabel: "ChrizFader's Discord", chatChannel: "#mod-feedback" },
       text: {
         lookingForGames: "Looking for your Baldur's Gate games…",
