@@ -95,3 +95,10 @@ title = "Unidentified item pictures"
 summary = "For games with Hide Unidentified Item Appearance enabled, unknown gear shows a plain picture for its type. Cursed items blend in. Your current save and identified items stay as they are. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts."
 artifact = "chriz-bg-modpack-0.2.0-alpha.42"
 runtime = "item-pictures"
+
+[[updates]]
+mod = "chriz-bg-modpack"
+title = "SoA party XP"
+summary = "For games with the early party XP boost (695). In Shadows of Amn each extra living party member adds 70% to shared XP below 500,000 XP per character and 35% from there to 1,250,000. Only future awards change. Keep playing your save with no new run or reinstall. Close the game first. Undo restores the previous script."
+artifact = "chriz-bg-modpack-0.2.0-alpha.43"
+runtime = "soa-party-xp"

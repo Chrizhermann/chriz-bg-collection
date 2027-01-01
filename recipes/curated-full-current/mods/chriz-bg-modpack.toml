@@ -1,5 +1,5 @@
 id = "chriz-bg-modpack"
-artifact_id = "chriz-bg-modpack-0.2.0-alpha.42"
+artifact_id = "chriz-bg-modpack-0.2.0-alpha.43"
 name = "chriz-bg-modpack"
 tp2 = "setup-chriz-bg-modpack.tp2"
 language = 0
@@ -208,7 +208,7 @@ name = "Fast Traps: Find Traps checks about once per second (BG:EE, SoD, BG2:EE,
 
 [[components]]
 id = 695
-name = "BG1 early-party XP boost: +70% party XP pool per extra companion up to 16,000 XP (BG:EE and EET; Windows EEex)"
+name = "Early-party XP boost (Windows EEex) - BG1 to 16,000 XP and Shadows of Amn to 500,000 XP, then half bonus to 1,250,000 XP"
 
 [[components]]
 id = 696

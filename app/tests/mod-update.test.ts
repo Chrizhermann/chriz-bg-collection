@@ -255,7 +255,7 @@ describe("BuffBot under Updates", () => {
   });
 });
 
-it("offers the two script updates for existing BG saves only and explains Undo before applying", () => {
+it("offers both item script updates for existing BG saves only and explains Undo before applying", () => {
   for (const modId of ["randomiser", "chriz-bg-modpack"]) {
     const patch = FLAVORS.bg.modUpdates.find(item => item.modId === modId)!;
     expect(patch).toBeDefined();
@@ -265,4 +265,24 @@ it("offers the two script updates for existing BG saves only and explains Undo b
     expect(card.textContent).toContain("Undo restores the previous scripts");
     expect(card.textContent).not.toContain("to its newest release");
   }
+});
+
+it("checks and updates SoA party XP separately from the item picture update", () => {
+  const modId = "soa-party-xp";
+  const patch = FLAVORS.bg.modUpdates.find(item => item.modId === modId)!;
+  expect(FLAVORS.iwd.modUpdates.some(item => item.modId === modId)).toBe(false);
+  const callbacks = actions({
+    modUpdates: {
+      "chriz-bg-modpack": preview({ state: "up-to-date", modId: "chriz-bg-modpack" }),
+      [modId]: preview({ modId, title: patch.title, detail: patch.scope!, installedVersion: "0.2.0-alpha.42", targetVersion: "0.2.0-alpha.43" }),
+    },
+  });
+  const card = modUpdateSection(copy, patch, callbacks);
+  expect(card.textContent).toContain("early party XP boost (695)");
+  expect(card.textContent).toContain("Only future awards change.");
+  expect(card.textContent).toContain("Undo restores the previous script.");
+  fireEvent.click(getByRole(card, "button", { name: "Check for a SoA party XP update" }));
+  expect(callbacks.onCheckModUpdate).toHaveBeenCalledWith("first", modId);
+  fireEvent.click(getByRole(card, "button", { name: "Update SoA party XP" }));
+  expect(callbacks.onApplyModUpdate).toHaveBeenCalledWith(modId, true, false);
 });
