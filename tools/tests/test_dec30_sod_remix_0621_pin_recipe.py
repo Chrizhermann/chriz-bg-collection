@@ -107,7 +107,7 @@ class Dec30SodRemixV0621PinTests(unittest.TestCase):
         bg_release = json.loads(
             (ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(bg_release["version"], ("0.1.30", "0.1.31", "0.1.32"))
+        self.assertIn(bg_release["version"], ("0.1.30", "0.1.31", "0.1.32", "0.1.33"))
         bg_ledger = load(ROOT / "manifest/releases/v0.1.30/ledger.toml")
         self.assertEqual(bg_ledger, load(ROOT / "recipes/curated-full-current/releases/v0.1.30/ledger.toml"))
         self.assertEqual(
@@ -116,7 +116,7 @@ class Dec30SodRemixV0621PinTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.35", "0.1.36", "0.1.37"),
+            ("0.1.35", "0.1.36", "0.1.37", "0.1.38"),
         )
         diff_path = ROOT / "engine/tests/fixtures/updates/released-recipe-differences.json"
         (diff,) = [d for d in json.loads(diff_path.read_text(encoding="utf-8")) if d["version"] == "0.1.30"]

@@ -520,14 +520,15 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // On December 30, BG Rebalance v0.8.23, BuffBot v1.19.0, and SoD Remix v0.6.21
     // change only the artifact pins in each plan. On December 31, Chriz BG Modpack
     // v0.2.0-alpha.40 updates only its artifact pin. On January 1, SoD Remix v0.6.22
-    // updates only its artifact pin. Recommended selections stay identical.
+    // and on January 2, Chriz BG Modpack v0.2.0-alpha.41 update only their pins.
+    // Recommended selections stay identical.
     for (dir, expected_digests) in [
         (
             "../manifest",
             [
                 "dd01099d71c779106abefd7cf067290e5b1248621e44576aa47e3f83a74addb7",
                 "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
-                "cc331d70f52aa60d28a5e355533339cf82b29e57018422f37e65aab391b00dd8",
+                "4fdfaf84c8052e40373b112fbdcb7d043c12289701280fcb6237e1162c0b0e55",
             ],
         ),
         (
@@ -535,7 +536,7 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
             [
                 "1378838beba0b840ad2ff1d49ccd3fdee6837f334368f0686b81db61c577f9c0",
                 "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
-                "a8fda001cbdb85ac940782431e54334287617d87087edf1f73aaca06c42c5476",
+                "c016cc4b94a939a4d70af577786eaf52c2c233099f9159e153137b188cdc8d6a",
             ],
         ),
     ] {
