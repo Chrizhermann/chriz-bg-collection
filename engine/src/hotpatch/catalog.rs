@@ -161,6 +161,7 @@ pub enum UpdateSource {
 pub enum RuntimeUpdate {
     Randomiser,
     ItemPictures,
+    SoaPartyXp,
 }
 
 /// A mod the app can update in finished installations (see [`super::update`]).
@@ -172,6 +173,17 @@ pub struct ModUpdate {
     pub summary: String,
     pub source: UpdateSource,
     pub runtime: Option<RuntimeUpdate>,
+}
+
+impl ModUpdate {
+    /// Separate offers for the same installer have their own review and Undo history.
+    /// Keep the established Modpack ID for picture updates in older receipts.
+    pub fn id(&self) -> &str {
+        match self.runtime {
+            Some(RuntimeUpdate::SoaPartyXp) => "soa-party-xp",
+            _ => &self.mod_id,
+        }
+    }
 }
 
 /// Paths the game, its loader or installed mods write while the game runs. They never count as
@@ -208,7 +220,7 @@ impl Catalog {
         self.hotpatches.iter().find(|hotpatch| hotpatch.id == id)
     }
     pub fn update(&self, mod_id: &str) -> Option<&ModUpdate> {
-        self.updates.iter().find(|update| update.mod_id == mod_id)
+        self.updates.iter().find(|update| update.id() == mod_id)
     }
 }
 
@@ -306,9 +318,6 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
     let mut updates: Vec<ModUpdate> = Vec::new();
     for entry in file.updates {
         identifier(&entry.mod_id)?;
-        if updates.iter().any(|earlier| earlier.mod_id == entry.mod_id) {
-            return Err(format!("The update of {:?} is listed twice.", entry.mod_id));
-        }
         if entry.title.trim().is_empty() || entry.summary.trim().is_empty() {
             return Err(format!(
                 "The update of {:?} needs a title and a summary.",
@@ -339,7 +348,9 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
         if let Some(runtime) = entry.runtime {
             let expected = match runtime {
                 RuntimeUpdate::Randomiser => ("randomiser", "cir"),
-                RuntimeUpdate::ItemPictures => ("chriz-bg-modpack", "chriz-bg-modpack"),
+                RuntimeUpdate::ItemPictures | RuntimeUpdate::SoaPartyXp => {
+                    ("chriz-bg-modpack", "chriz-bg-modpack")
+                }
             };
             if entry.mod_id != expected.0
                 || !matches!(&source, UpdateSource::Pinned(a) if a.archive.publish_roots[0] == expected.1)
@@ -350,13 +361,17 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
                 ));
             }
         }
-        updates.push(ModUpdate {
+        let offer = ModUpdate {
             runtime: entry.runtime,
             mod_id: entry.mod_id,
             title: entry.title,
             summary: entry.summary,
             source,
-        });
+        };
+        if updates.iter().any(|earlier| earlier.id() == offer.id()) {
+            return Err(format!("The update of {:?} is listed twice.", offer.id()));
+        }
+        updates.push(offer);
     }
     Ok(Catalog {
         game: file.game,
@@ -398,7 +413,7 @@ fn validate_release_artifact(
 ) -> Result<(), String> {
     let archive = &artifact.archive;
     let layout = match runtime {
-        Some(RuntimeUpdate::ItemPictures) => {
+        Some(RuntimeUpdate::ItemPictures | RuntimeUpdate::SoaPartyXp) => {
             archive.publish_roots == ["chriz-bg-modpack", "setup-chriz-bg-modpack.tp2"]
                 && archive.tp2_paths == ["setup-chriz-bg-modpack.tp2"]
         }
@@ -701,6 +716,7 @@ mod tests {
                             | "iwd-0.1.54"
                             | "iwd-0.1.55"
                             | "iwd-0.1.56"
+                            | "iwd-0.1.57"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -744,6 +760,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.54").is_some());
         assert!(catalog.base("iwd-0.1.55").is_some());
         assert!(catalog.base("iwd-0.1.56").is_some());
+        assert!(catalog.base("iwd-0.1.57").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -821,6 +838,7 @@ mod tests {
                         | "iwd-0.1.54"
                         | "iwd-0.1.55"
                         | "iwd-0.1.56"
+                        | "iwd-0.1.57"
                 ))
                 .collect::<Vec<_>>()
         );
@@ -911,6 +929,7 @@ mod tests {
                             | "iwd-0.1.54"
                             | "iwd-0.1.55"
                             | "iwd-0.1.56"
+                            | "iwd-0.1.57"
                     )
                 })
                 .collect::<Vec<_>>()

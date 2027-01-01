@@ -129,6 +129,10 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
         modId: "chriz-bg-modpack", title: "Unidentified item pictures",
         scope: "For games with Hide Unidentified Item Appearance. Use plain pictures by type in your current save, including outside randomised campaigns. No new run or reinstall is needed. Undo restores the previous scripts.",
       },
+      {
+        modId: "soa-party-xp", title: "SoA party XP",
+        scope: "For games with the early party XP boost (695). In Shadows of Amn each extra living party member adds 70% to shared XP below 500,000 XP per character and 35% from there to 1,250,000. Only future awards change. Keep playing your save with no new run or reinstall. Close the game first. Undo restores the previous script.",
+      },
     ],
     report: { issuesLabel: "github.com/Chrizhermann/chriz-easy-bg", chatLabel: "ChrizFader's Discord", chatChannel: "#mod-feedback" },
     text: {

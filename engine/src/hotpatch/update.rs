@@ -151,6 +151,10 @@ impl RuntimeUpdate {
                 ("cir/prototype/FLPRSite.lua", "FLPRSite.lua"),
                 ("cir/prototype/M_FLPR.lua", "M_FLPR.lua"),
             ],
+            Self::SoaPartyXp => &[(
+                "chriz-bg-modpack/bg1-early-party-xp/m_czxpbg.lua",
+                "M_CZXPBG.lua",
+            )],
             Self::ItemPictures => &[
                 ("chriz-bg-modpack/unidentified-items/cbmid.lua", "CBMID.lua"),
                 (
@@ -164,6 +168,9 @@ impl RuntimeUpdate {
     pub(super) fn applies_to(self, tp2: &str, components: &[u32]) -> bool {
         match self {
             Self::Randomiser => tp2 == normalize_tp2_key("cir/cir.tp2") && components.contains(&0),
+            Self::SoaPartyXp => {
+                tp2 == normalize_tp2_key("setup-chriz-bg-modpack.tp2") && components.contains(&695)
+            }
             Self::ItemPictures => {
                 tp2 == normalize_tp2_key("setup-chriz-bg-modpack.tp2") && components.contains(&630)
             }
@@ -627,7 +634,7 @@ fn current_version<'a>(
             .applied_updates()
             .into_iter()
             .rev()
-            .find(|u| u.mod_id == entry.mod_id && u.runtime == entry.runtime)
+            .find(|u| u.mod_id == entry.id() && u.runtime == entry.runtime)
         {
             return Some(&previous.to_version);
         }
@@ -649,7 +656,7 @@ fn review_token(
         &serde_json::to_vec(&(
             &catalog.digest,
             "update",
-            &entry.mod_id,
+            entry.id(),
             release,
             &ctx.record.install_id,
             &ctx.record.receipt_sha256,
@@ -676,7 +683,7 @@ pub fn inspect(
     let history = History::load(&ctx.record.managed_root, &ctx.record.install_id)?;
     let mut preview = ModUpdatePreview {
         install_id: ctx.record.install_id.clone(),
-        mod_id: entry.mod_id.clone(),
+        mod_id: entry.id().to_owned(),
         title: entry.title.clone(),
         state: "refused".into(),
         detail: String::new(),
@@ -708,7 +715,7 @@ pub fn inspect(
         if target
             .update
             .as_ref()
-            .is_some_and(|update| update.mod_id == entry.mod_id)
+            .is_some_and(|update| update.mod_id == entry.id())
         {
             preview.undo_title = Some(target.title(catalog));
             preview.can_undo = transaction::undoable(ctx, catalog, target, current).is_ok();
@@ -1069,7 +1076,7 @@ pub(super) fn plan(
             },
             update: UpdateRecord {
                 runtime: Some(runtime),
-                mod_id: entry.mod_id.clone(),
+                mod_id: entry.id().to_owned(),
                 name: entry.title.clone(),
                 from_version: found.version.clone(),
                 to_version: release.version.clone(),
@@ -1168,7 +1175,7 @@ pub(super) fn plan(
         },
         update: UpdateRecord {
             runtime: None,
-            mod_id: entry.mod_id.clone(),
+            mod_id: entry.id().to_owned(),
             name: entry.title.clone(),
             from_version: found.version.clone(),
             to_version: release.version.clone(),

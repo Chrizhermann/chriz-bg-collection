@@ -29,7 +29,7 @@ MOD = "chriz-bg-modpack"
 PIN = "chriz-bg-modpack-0.2.0-alpha.21"
 ALPHA20 = "chriz-bg-modpack-0.2.0-alpha.20"
 PREVIOUS = "chriz-bg-modpack-0.2.0-alpha.19"
-SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.42"
+SUCCESSOR = "chriz-bg-modpack-0.2.0-alpha.43"
 TAG = "v0.2.0-alpha.21"
 SOURCE_COMMIT = "4e143894a8db7aef0ff4827dae096ba56aab2299"
 PIN_COMMIT = "5b178fb6ea390d52799bac5e6d00af7eeb6a8d4a"
@@ -266,7 +266,7 @@ class Nov27ModpackAlpha21CombatQuickLootTests(unittest.TestCase):
 
     def test_iwd_0_1_21_release_ledger_hotpatch_and_docs(self) -> None:
         release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56"))
+        self.assertIn(release["version"], ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57"))
         ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.21/ledger.toml")
         self.assertEqual(
             (ledger["recipe_id"], ledger["version"], ledger["supersedes"]),

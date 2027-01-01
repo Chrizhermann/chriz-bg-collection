@@ -522,22 +522,23 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // v0.2.0-alpha.40 updates only its artifact pin. On January 1, SoD Remix v0.6.22
     // and on January 2, Chriz BG Modpack v0.2.0-alpha.41 update only their pins.
     // Randomiser 1.1.3 and Modpack alpha.42 change only the archive pins.
+    // Modpack alpha.43 updates the artifact and the title and description of feature 695.
     // Recommended selections stay identical.
     for (dir, expected_digests) in [
         (
             "../manifest",
             [
-                "dd01099d71c779106abefd7cf067290e5b1248621e44576aa47e3f83a74addb7",
+                "cbb0496bb67ffdea87862fdbcf56b8c8b60c34953caf2a76a115e5432ef03478",
                 "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
-                "12649f2623288a1baae5dd0f7174eaeef0a4ce75a82659cce69e257779f3cf98",
+                "dea753819f2a30f4ba3cd4d4c6767438b846bea1cbba186c10b09063c67e71f7",
             ],
         ),
         (
             "../recipes/curated-full-current",
             [
-                "1378838beba0b840ad2ff1d49ccd3fdee6837f334368f0686b81db61c577f9c0",
+                "c57702b3e10200b2c7014f7d2f175d9167d76e165d53e2e876b62d7c42b4426d",
                 "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
-                "d0eaadc0af4dbf55e668e1d45ffe7577a8e8810617e7f3c93317782d7f84255d",
+                "c22d0c4d73fc5b27e66c9c4184207964e0a1d8f7db43456f282ceaf696385f18",
             ],
         ),
     ] {

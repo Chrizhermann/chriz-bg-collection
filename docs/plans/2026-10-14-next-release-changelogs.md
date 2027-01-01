@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **Chriz BG Modpack v0.2.0-alpha.43 (was v0.2.0-alpha.42)** extends the default party XP boost (695) to Shadows of Amn. In Easy BG 0.1.40 (collection 0.1.35) choose **SoA party XP** in Updates for existing games with 695. Only future shared awards change. Easy IWD 0.1.52 (collection 0.1.57) shares the archive without installing 695.
 - **Chriz Item Randomiser v1.1.3 (was v1.1.2)** keeps randomised drops unidentified and merchant stock identified. **Chriz BG Modpack v0.2.0-alpha.42 (was v0.2.0-alpha.41)** extends plain pictures by item type to other campaigns with component 630. Easy BG 0.1.39 ships collection 0.1.34.
 - **Chriz BG Modpack v0.2.0-alpha.41 (was v0.2.0-alpha.40)** fixes a disabled Level Up button after dual-classing with Campaign XP Caps in Easy BG 0.1.38 (collection 0.1.33). The active class can advance within the chapter limit. Easy IWD 0.1.50 (collection 0.1.55) takes the shared archive with unchanged components and defaults.
 - **Chriz BG Modpack v0.2.0-alpha.40 (was v0.2.0-alpha.39) — Dual Class confirmation fix in Campaign XP Banking** (Chriz Easy BG `0.1.36` / `0.1.31` & Chriz Easy IWD `0.1.48` / `0.1.54`, unchanged components and defaults). Fixes an EEex userdata array-read bug (`m_proficiencies:get(i)` instead of `m_proficiencies[i]`) in Campaign XP Banking (`650`/`652`, `dual_reward_receipts.lua`) that aborted opening the Dual Class character-creation screen right after confirming **Yes** on Chriz Easy BG `0.1.29`–`0.1.35`. Dual-classing now opens character creation normally, preserves active and banked XP, and completes cleanly; Icewind Dale keeps the same components and gameplay.
@@ -115,6 +116,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Mod versions
 
+- Chriz BG Modpack v0.2.0-alpha.43 adds party XP in Shadows of Amn.
 - The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.9 (was chriz.8; fixes Eldritch Knight clone spellcasting in armour and Arcane Trickster sorcerer backstab multiplier `8004`), main, NPC and tweak installers in both Chriz Easy BG recipes.
 - Bardic Wonders v2.9c-balance.9 (was balance.8), curated Chriz Easy BG.
 - BG Rebalance v0.8.23 (was v0.8.22, component `370` now handles the supported start screens and skips the second difficulty prompt).
@@ -133,6 +135,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Notes for the release integrator
 
+- [Modpack alpha.43 intake](../../manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd-alpha43.toml) covers all three profiles. The BG runtime update replaces only override/M_CZXPBG.lua and is independent of the picture update.
 - [Modpack alpha.42](../../manifest/evidence/release-intake-20270101-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml) and [Randomiser 1.1.3](../../manifest/evidence/release-intake-20270101-item-randomiser-chriz-easy-bg.toml) archive and component checks.
 - [Modpack alpha.41 intake](../../manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml) verifies the shared archive for both installers. Existing BG games with alpha.40 and Campaign XP Caps can use the [separate update](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.41).
 - `artifact:chriz-bg-modpack-0.2.0-alpha.40` updates both installers (Chriz Easy BG `0.1.36` / `0.1.31` and Chriz Easy IWD `0.1.48` / `0.1.54`). See `manifest/evidence/release-intake-20261231-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd.toml` for the archive and native order checks.

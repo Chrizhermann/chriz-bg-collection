@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.35"
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.40"
+supersedes = "0.1.34"
+
+[[changes]]
+id = "jan02-soa-party-xp"
+title = "Party XP in Shadows of Amn"
+summary = "Each extra living member adds 70% to shared XP below 500,000 XP per character, then 35% until 1,250,000 XP. For games with the early party XP boost (695), choose SoA party XP in Updates. Continue your current save with no new run or reinstall. Only future awards change."
+save_applicability = "current-save"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.43",
+  "feature:feature:chriz-bg-modpack:component-695",
+]

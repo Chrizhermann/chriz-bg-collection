@@ -1,0 +1,16 @@
+schema = 1
+recipe_id = "chriz-easy-iwd"
+version = "0.1.57"
+published_at = "2027-01-01T00:00:00Z"
+minimum_app_version = "0.1.1"
+supersedes = "0.1.56"
+
+[[changes]]
+id = "jan02-iwd-modpack-alpha43"
+title = "Shared Chriz BG Modpack download updated to v0.2.0-alpha.43"
+summary = "This release updates the shared archive. Icewind Dale does not use the party XP boost, so its XP rules and component choices stay the same."
+save_applicability = "new-game-only"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.43",
+]

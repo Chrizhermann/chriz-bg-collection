@@ -6342,8 +6342,8 @@ components = [{ run_id = "chriz-bg-modpack-bg2", component = 690 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-695"
-title = "Early-party XP boost in Baldur's Gate 1"
-description = "Scales party-divided XP in Baldur's Gate 1 by +70% per additional living companion (100% solo, 85% duo, down to 75% in a full party of six) until each character reaches 16,000 total XP (including retired dual-class XP for both protagonist and companions). Inactive in solo play, Siege of Dragonspear, Shadows of Amn, and Throne of Bhaal; works standalone and with Challenge Mode XP banking. Requires EEex."
+title = "Early party XP in BG1 and Shadows of Amn"
+description = "Each extra living party member adds 70% to shared XP below 16,000 XP in BG1 or 500,000 XP in Shadows of Amn. In Shadows of Amn the bonus then drops to 35% until 1,250,000 XP. Each character uses their own total, including banked and retired-class XP. Solo play, direct awards, Siege of Dragonspear and Throne of Bhaal stay unchanged. Requires EEex."
 category = "rules"
 source_label = "Collection fixes and NPC defaults"
 group_label = "chriz-bg-modpack: Gameplay tweaks"
