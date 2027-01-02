@@ -67,14 +67,18 @@ class Jan02SoaPartyXpPinTests(unittest.TestCase):
         ):
             self.assertIs(self.record[flag], True, flag)
 
-    def test_all_profiles_freeze_alpha43_with_unchanged_components(self) -> None:
+    def test_alpha43_xp_runtime_remains_in_bg_history(self) -> None:
         for directory in (ROOT / "manifest", ROOT / BG, self.generated, ROOT / IWD):
             with self.subTest(profile=directory):
                 is_iwd = directory == ROOT / IWD
                 mod = load(directory / f"mods/{MOD}.toml")
-                artifact = load(directory / f"artifacts/{PIN}.toml")
-                self.assertEqual(mod["artifact_id"], PIN)
-                self.assertEqual((directory / f"artifacts/{PREVIOUS}.toml").is_file(), not is_iwd)
+                self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.44")
+                archive = directory / f"artifacts/{PIN}.toml"
+                if is_iwd:
+                    self.assertFalse(archive.exists())
+                    continue
+                artifact = load(archive)
+                self.assertTrue((directory / f"artifacts/{PREVIOUS}.toml").is_file())
                 self.assertEqual(artifact["version"], VERSION)
                 self.assertEqual(artifact["source"]["reference"], TAG)
                 self.assertEqual(artifact["source"]["expected_filename"], FILENAME)
@@ -83,21 +87,14 @@ class Jan02SoaPartyXpPinTests(unittest.TestCase):
                 self.assertEqual(artifact["source"]["sha256"], SHA256)
                 collection = load(directory / "collection.toml")
                 runs = {run["run_id"]: run for run in collection["runs"] if run["mod_id"] == MOD}
-                if is_iwd:
-                    self.assertFalse({650, 651, 652, 695}.intersection(c for r in runs.values() for c in r["components"]))
-                    self.assertEqual(
-                        runs["chriz-bg-modpack-main"]["components"],
-                        [470, 690, 696, 699, 700, 701, 702, 703, 704, 705, 706, 709, 710],
-                    )
-                else:
-                    self.assertIn(695, runs["chriz-bg-modpack-bg2"]["components"])
-                    (feature,) = [f for f in collection["features"]
-                                  if f["id"] == "feature:chriz-bg-modpack:component-695"]
-                    self.assertIn("Shadows of Amn", feature["title"])
-                    self.assertEqual(feature["decision"], "default")
-                    self.assertEqual(runs["chriz-bg-modpack-campaign-xp-bg2"]["components"], [650, 651, 652])
+                self.assertIn(695, runs["chriz-bg-modpack-bg2"]["components"])
+                (feature,) = [f for f in collection["features"]
+                              if f["id"] == "feature:chriz-bg-modpack:component-695"]
+                self.assertIn("Shadows of Amn", feature["title"])
+                self.assertEqual(feature["decision"], "default")
+                self.assertEqual(runs["chriz-bg-modpack-campaign-xp-bg2"]["components"], [650, 651, 652])
 
-    def test_catalog_draft_source_ledgers_pin_list_and_versions_match_pin(self) -> None:
+    def test_alpha43_catalog_and_release_ledgers(self) -> None:
         catalog = (ROOT / "docs/curation/components/CHRIZ-BG-MODPACK.md").read_text(encoding="utf-8")
         self.assertIn(f"**{TAG}**", catalog)
         self.assertIn(f"`{TAG_COMMIT[:7]}`", catalog)
@@ -106,20 +103,8 @@ class Jan02SoaPartyXpPinTests(unittest.TestCase):
         changelog = (ROOT / "docs/plans/2026-10-14-next-release-changelogs.md").read_text(encoding="utf-8")
         self.assertIn("Chriz BG Modpack v0.2.0-alpha.43 (was v0.2.0-alpha.42", changelog)
 
-        rows = (ROOT / "manifest/mod-sources.tsv").read_text(encoding="utf-8").splitlines()
-        (source,) = [row.split("\t") for row in rows if row.startswith("CHRIZ-BG-MODPACK\t")]
-        self.assertEqual((source[3], source[4], source[7]), (TAG, "2027-01-02", URL))
-        for value in (TAG_COMMIT, str(LENGTH), SHA256):
-            self.assertIn(value, source[9])
-
-        pin_list = (ROOT / "docs/pin-list-2.7.md").read_text(encoding="utf-8")
-        self.assertEqual(
-            pin_list.count(f"| chriz-bg-modpack | {VERSION} | `{MOD}` | `{SHA256[:12]}…` |"),
-            2,
-        )
-
         bg_release = json.loads((ROOT / BG / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.35")
+        self.assertEqual(bg_release["version"], "0.1.36")
         bg_ledger = load(ROOT / "manifest/releases/v0.1.35/ledger.toml")
         self.assertEqual(bg_ledger, load(ROOT / BG / "releases/v0.1.35/ledger.toml"))
         self.assertEqual(
@@ -132,7 +117,7 @@ class Jan02SoaPartyXpPinTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.57")
+        self.assertEqual(iwd_release["version"], "0.1.58")
         iwd_ledger = load(ROOT / IWD / "releases/v0.1.57/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -145,11 +130,11 @@ class Jan02SoaPartyXpPinTests(unittest.TestCase):
 
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.40",
+            "0.1.41",
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.52",
+            "0.1.53",
         )
 
         bases = {b["id"]: b for b in load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
@@ -175,23 +160,6 @@ class Jan02SoaPartyXpPinTests(unittest.TestCase):
         )
         (change,) = load(ROOT / BG / "releases/v0.1.35/ledger.toml")["changes"]
         self.assertEqual(change["save_applicability"], "current-save")
-
-    def test_static_acceptance_records_cite_pin_commit(self) -> None:
-        for directory, run in (
-            ("manifest", "chriz-bg-modpack-bg2"),
-            (BG, "chriz-bg-modpack-bg2"),
-            (IWD, "chriz-bg-modpack-main"),
-        ):
-            with self.subTest(recipe=directory, run=run):
-                entries = load(ROOT / directory / "releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
-                (entry,) = [e for e in entries if e["subject_kind"] == "run" and e["subject_id"] == run]
-                self.assertEqual((entry["kind"], entry["status"]), ("static-test", "accepted"))
-                self.assertEqual((entry["commit"], entry["date"]), (PIN_COMMIT, "2027-01-02"))
-                self.assertEqual(
-                    entry["test_artifact"],
-                    "tools/tests/test_jan02_soa_party_xp_recipe.py",
-                )
-                self.assertIn(Path(EVIDENCE).name, entry["scope"])
 
 
 if __name__ == "__main__":

@@ -133,6 +133,10 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
         modId: "soa-party-xp", title: "SoA party XP",
         scope: "For games with the early party XP boost (695). In Shadows of Amn each extra living party member adds 70% to shared XP below 500,000 XP per character and 35% from there to 1,250,000. Only future awards change. Keep playing your save with no new run or reinstall. Close the game first. Undo restores the previous script.",
       },
+      {
+        modId: "infinity-chargen", title: "Character creation in Infinity UI++",
+        scope: "For Baldur’s Gate with Infinity UI++ and Modpack component 705. Fixes the first portrait selection in Gender & Appearance. Continue your current save. No new run or reinstall is needed. Close the game first. Undo restores the previous script.",
+      },
     ],
     report: { issuesLabel: "github.com/Chrizhermann/chriz-easy-bg", chatLabel: "ChrizFader's Discord", chatChannel: "#mod-feedback" },
     text: {

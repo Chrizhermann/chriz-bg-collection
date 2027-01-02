@@ -1732,13 +1732,14 @@ fn real_hotpatch_requirements_use_installed_components_including_player_addition
 
 #[test]
 fn runtime_updates_on_the_same_mod_keep_separate_history_and_unwind_in_order() {
-    let log = b"~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #630 // Art: v0.2.0-alpha.41\r\n~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #695 // XP: v0.2.0-alpha.41\r\n~CIR/CIR.TP2~ #0 #0 // Randomiser: 1.1.2\r\n";
+    let log = b"~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #630 // Art: v0.2.0-alpha.41\r\n~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #695 // XP: v0.2.0-alpha.41\r\n~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #705 // UI: v0.2.0-alpha.41\r\n~CIR/CIR.TP2~ #0 #0 // Randomiser: 1.1.2\r\n";
     let f = Fixture::build(log, Vec::new(), &|game| {
         write(
             &game.join("override/CBMID.lua"),
             b"player-edited picture code",
         );
         write(&game.join("override/M_CZXPBG.lua"), b"hand-edited party XP");
+        write(&game.join("override/M_CBMUIP.lua"), b"edited portrait code");
         write(&game.join("override/M_FLPR.lua"), b"old campaign code");
         write(
             &game.join("randomiser-campaigns/next.lua"),
@@ -1754,7 +1755,12 @@ fn runtime_updates_on_the_same_mod_keep_separate_history_and_unwind_in_order() {
     let ctx = f.ctx();
     let release = f.temp.path().join("release");
     let mut states = vec![f.now()];
-    let offers = ["chriz-bg-modpack", "soa-party-xp", "randomiser"];
+    let offers = [
+        "chriz-bg-modpack",
+        "soa-party-xp",
+        "infinity-chargen",
+        "randomiser",
+    ];
     for (i, id) in offers.iter().enumerate() {
         let entry = catalog.update(id).unwrap();
         let runtime = entry.runtime.unwrap();
@@ -1767,12 +1773,11 @@ fn runtime_updates_on_the_same_mod_keep_separate_history_and_unwind_in_order() {
         let pinned =
             &baseline.manifest.artifacts[&baseline.manifest.mods[&entry.mod_id].artifact_id];
         let target = update::release(entry, pinned).unwrap();
-        // The picture update stays pinned to its original release. A new XP release
-        // must not ask players to update pictures again.
-        let expected = if *id == "chriz-bg-modpack" {
-            &baseline.manifest.artifacts["chriz-bg-modpack-0.2.0-alpha.42"]
-        } else {
-            pinned
+        // Later releases must not re-offer an unrelated script.
+        let expected = match *id {
+            "chriz-bg-modpack" => &baseline.manifest.artifacts["chriz-bg-modpack-0.2.0-alpha.42"],
+            "soa-party-xp" => &baseline.manifest.artifacts["chriz-bg-modpack-0.2.0-alpha.43"],
+            _ => pinned,
         };
         assert_eq!(target.record.sha256, expected.source.sha256);
         assert_eq!(
@@ -1810,6 +1815,9 @@ fn runtime_updates_on_the_same_mod_keep_separate_history_and_unwind_in_order() {
         if *id == "soa-party-xp" {
             assert_eq!(p.saved.len(), 1);
             assert!(p.saved.contains_key("override/m_czxpbg.lua"));
+        } else if *id == "infinity-chargen" {
+            assert_eq!(p.saved.len(), 1);
+            assert!(p.saved.contains_key("override/m_cbmuip.lua"));
         } else {
             assert!(p.saved.contains_key("override/cbmid.lua"));
         }
@@ -1865,6 +1873,38 @@ fn soa_party_xp_requires_the_selected_component_and_never_installs_it_for_the_pl
         ("~OTHER.TP2~ #0 #695 // Different mod\r\n", false),
         (
             "~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #695 // Other wording\r\n",
+            true,
+        ),
+    ] {
+        let f = Fixture::build(log.as_bytes(), Vec::new(), &|_| {});
+        let mut baseline = f.baseline();
+        baseline.manifest =
+            crate::Manifest::load(&root.join("recipes/curated-full-current")).unwrap();
+        let result = update::assess_with(&f.ctx(), offer, Ok(baseline));
+        assert_eq!(result.installed.is_some(), installed);
+        assert_eq!(f.now(), f.original);
+    }
+}
+
+#[test]
+fn infinity_chargen_requires_the_selected_component_and_never_installs_it_for_the_player() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let catalog = catalog::load(&root.join("hotpatches/bg")).unwrap();
+    let offer = catalog.update("infinity-chargen").unwrap();
+    assert_eq!(offer.mod_id, "chriz-bg-modpack");
+    assert_eq!(
+        offer.runtime.unwrap().scripts(),
+        &[("chriz-bg-modpack/ui-perf/m_cbmuip.lua", "M_CBMUIP.lua")]
+    );
+    assert!(catalog::load(&root.join("hotpatches/iwd"))
+        .unwrap()
+        .update(offer.id())
+        .is_none());
+    for (log, installed) in [
+        ("~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #695 // XP\r\n", false),
+        ("~OTHER.TP2~ #0 #705 // Different mod\r\n", false),
+        (
+            "~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #705 // Other wording\r\n",
             true,
         ),
     ] {

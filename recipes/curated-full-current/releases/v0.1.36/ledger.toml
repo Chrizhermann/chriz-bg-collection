@@ -1,0 +1,17 @@
+schema = 1
+recipe_id = "chriz-bg-collection"
+version = "0.1.36"
+published_at = "2027-01-02T00:00:00Z"
+minimum_app_version = "0.1.41"
+supersedes = "0.1.35"
+
+[[changes]]
+id = "jan02-infinity-chargen"
+title = "Character creation in Infinity UI++"
+summary = "Fixes the first portrait selection in Gender & Appearance. In games with Infinity UI++ and Modpack component 705, use Updates to replace just the interface script. Continue your existing save. No new run or reinstall is needed."
+save_applicability = "current-save"
+urgency = "informational"
+covers = [
+  "artifact:chriz-bg-modpack-0.2.0-alpha.44",
+  "feature:feature:chriz-bg-modpack:component-705",
+]

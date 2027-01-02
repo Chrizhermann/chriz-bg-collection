@@ -89,7 +89,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
         for directory in [*self.bg_directories, iwd_root]:
             with self.subTest(profile=str(directory)):
                 mod = _load(directory / f"mods/{MOD}.toml")
-                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.37", "chriz-bg-modpack-0.2.0-alpha.43"))
+                self.assertIn(mod["artifact_id"], (PIN, "chriz-bg-modpack-0.2.0-alpha.37", "chriz-bg-modpack-0.2.0-alpha.44"))
                 comps = {c["id"]: c["name"] for c in mod["components"]}
                 self.assertEqual(comps[706], COMP_706_NAME)
                 if mod["artifact_id"] == PIN or directory != iwd_root:
@@ -143,7 +143,7 @@ class Dec10ModpackAlpha32DefaultUiSearchTests(unittest.TestCase):
 
     def test_iwd_0_1_40_ledger_and_hotpatch_base(self) -> None:
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57"))
+        self.assertIn(iwd_release["version"], ("0.1.40", "0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57", "0.1.58"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.40/ledger.toml")
         self.assertEqual((iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]), ("chriz-easy-iwd", "0.1.40", "0.1.39"))
         self.assertEqual(

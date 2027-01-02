@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **Chriz BG Modpack v0.2.0-alpha.44 (was v0.2.0-alpha.43)** fixes portrait selection in Infinity UI++ with component 705. Easy BG 0.1.41 (collection 0.1.36) can replace the script for existing games without a new run or reinstall. Easy IWD 0.1.53 (collection 0.1.58) keeps its character creation flow. [Archive and component checks](../../manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd-alpha44.toml).
 - **Chriz BG Modpack v0.2.0-alpha.43 (was v0.2.0-alpha.42)** extends the default party XP boost (695) to Shadows of Amn. In Easy BG 0.1.40 (collection 0.1.35) choose **SoA party XP** in Updates for existing games with 695. Only future shared awards change. Easy IWD 0.1.52 (collection 0.1.57) shares the archive without installing 695.
 - **Chriz Item Randomiser v1.1.3 (was v1.1.2)** keeps randomised drops unidentified and merchant stock identified. **Chriz BG Modpack v0.2.0-alpha.42 (was v0.2.0-alpha.41)** extends plain pictures by item type to other campaigns with component 630. Easy BG 0.1.39 ships collection 0.1.34.
 - **Chriz BG Modpack v0.2.0-alpha.41 (was v0.2.0-alpha.40)** fixes a disabled Level Up button after dual-classing with Campaign XP Caps in Easy BG 0.1.38 (collection 0.1.33). The active class can advance within the chapter limit. Easy IWD 0.1.50 (collection 0.1.55) takes the shared archive with unchanged components and defaults.
@@ -116,6 +117,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Mod versions
 
+- Chriz BG Modpack v0.2.0-alpha.44 corrects the first portrait choice in Infinity UI++ for Baldur's Gate.
 - Chriz BG Modpack v0.2.0-alpha.43 adds party XP in Shadows of Amn.
 - The Artisan's Kitpack fork v4.81a-dev.85928f9-chriz.9 (was chriz.8; fixes Eldritch Knight clone spellcasting in armour and Arcane Trickster sorcerer backstab multiplier `8004`), main, NPC and tweak installers in both Chriz Easy BG recipes.
 - Bardic Wonders v2.9c-balance.9 (was balance.8), curated Chriz Easy BG.

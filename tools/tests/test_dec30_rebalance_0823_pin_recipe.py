@@ -102,7 +102,7 @@ class Rebalance0823PinTests(unittest.TestCase):
     def test_release_ledgers_and_iwd_hotpatch_base(self):
         for directory, config, app, apps, recipe, recipes, prior in (
             (BG, "tauri.conf.json", "0.1.34", ("0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"), "0.1.29", ("0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"), "0.1.28"),
-            (IWD, "tauri.iwd.conf.json", "0.1.47", ("0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52"), "0.1.53", ("0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57"), "0.1.52"),
+            (IWD, "tauri.iwd.conf.json", "0.1.47", ("0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52"), "0.1.53", ("0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57"), "0.1.52", "0.1.53"),
         ):
             with self.subTest(recipe=directory):
                 self.assertIn(version(f"app/src-tauri/{config}"), apps)

@@ -151,6 +151,7 @@ impl RuntimeUpdate {
                 ("cir/prototype/FLPRSite.lua", "FLPRSite.lua"),
                 ("cir/prototype/M_FLPR.lua", "M_FLPR.lua"),
             ],
+            Self::InfinityChargen => &[("chriz-bg-modpack/ui-perf/m_cbmuip.lua", "M_CBMUIP.lua")],
             Self::SoaPartyXp => &[(
                 "chriz-bg-modpack/bg1-early-party-xp/m_czxpbg.lua",
                 "M_CZXPBG.lua",
@@ -168,6 +169,9 @@ impl RuntimeUpdate {
     pub(super) fn applies_to(self, tp2: &str, components: &[u32]) -> bool {
         match self {
             Self::Randomiser => tp2 == normalize_tp2_key("cir/cir.tp2") && components.contains(&0),
+            Self::InfinityChargen => {
+                tp2 == normalize_tp2_key("setup-chriz-bg-modpack.tp2") && components.contains(&705)
+            }
             Self::SoaPartyXp => {
                 tp2 == normalize_tp2_key("setup-chriz-bg-modpack.tp2") && components.contains(&695)
             }

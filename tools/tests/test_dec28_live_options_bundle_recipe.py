@@ -175,7 +175,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
                 with self.subTest(profile=str(directory), mod=spec["mod"]):
                     successor = {
                         "chriz-bg-rebalance": "chriz-bg-rebalance-0.8.23",
-                        "chriz-bg-modpack": "chriz-bg-modpack-0.2.0-alpha.43",
+                        "chriz-bg-modpack": "chriz-bg-modpack-0.2.0-alpha.44",
                     }[spec["mod"]]
                     mod = _load(directory / f"mods/{spec['mod']}.toml")
                     self.assertIn(mod["artifact_id"], (spec["pin"], successor))
@@ -222,7 +222,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
             2,
         )
         self.assertEqual(
-            pin_list.count("| chriz-bg-modpack | 0.2.0-alpha.43 | `chriz-bg-modpack` | `c45f740de373…` |"),
+            pin_list.count("| chriz-bg-modpack | 0.2.0-alpha.44 | `chriz-bg-modpack` | `65c2d4636a82…` |"),
             2,
         )
         self.assertEqual(
@@ -233,7 +233,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD_PROFILE / "release.json").read_text(encoding="utf-8"))
-        self.assertIn(iwd_release["version"], ("0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57"))
+        self.assertIn(iwd_release["version"], ("0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53", "0.1.54", "0.1.55", "0.1.56", "0.1.57", "0.1.58"))
         iwd_ledger = _load(ROOT / f"{IWD_PROFILE}/releases/v0.1.49/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -245,7 +245,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         self.assertEqual(bases["iwd-0.1.49"]["content_sha256"], DIGEST_IWD_0149)
 
         bg_release = json.loads((ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8"))
-        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
+        self.assertIn(bg_release["version"], ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
         bg_ledger = _load(ROOT / "manifest/releases/v0.1.23/ledger.toml")
         self.assertEqual(
             (bg_ledger["recipe_id"], bg_ledger["version"], bg_ledger["supersedes"]),
@@ -253,11 +253,11 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40"),
+            ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36", "0.1.37", "0.1.38", "0.1.39", "0.1.40", "0.1.41"),
         )
         self.assertIn(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            ("0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52"),
+            ("0.1.41", "0.1.42", "0.1.43", "0.1.44", "0.1.45", "0.1.46", "0.1.47", "0.1.48", "0.1.49", "0.1.50", "0.1.51", "0.1.52", "0.1.53"),
         )
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
@@ -286,7 +286,7 @@ class Dec28LiveOptionsBundleRecipeTests(unittest.TestCase):
                 elif run_id in ("chriz-bg-modpack-main", "chriz-bg-modpack-bg2"):
                     self.assertEqual(
                         entry["test_artifact"],
-                        "tools/tests/test_jan02_soa_party_xp_recipe.py",
+                        "tools/tests/test_jan02_infinity_chargen_recipe.py",
                         f"{rel_path}:{run_id}",
                     )
                 elif entry.get("test_artifact") == expected_artifact:

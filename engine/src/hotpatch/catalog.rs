@@ -162,6 +162,7 @@ pub enum RuntimeUpdate {
     Randomiser,
     ItemPictures,
     SoaPartyXp,
+    InfinityChargen,
 }
 
 /// A mod the app can update in finished installations (see [`super::update`]).
@@ -181,6 +182,7 @@ impl ModUpdate {
     pub fn id(&self) -> &str {
         match self.runtime {
             Some(RuntimeUpdate::SoaPartyXp) => "soa-party-xp",
+            Some(RuntimeUpdate::InfinityChargen) => "infinity-chargen",
             _ => &self.mod_id,
         }
     }
@@ -348,9 +350,9 @@ pub fn load(dir: &Path) -> Result<Catalog, String> {
         if let Some(runtime) = entry.runtime {
             let expected = match runtime {
                 RuntimeUpdate::Randomiser => ("randomiser", "cir"),
-                RuntimeUpdate::ItemPictures | RuntimeUpdate::SoaPartyXp => {
-                    ("chriz-bg-modpack", "chriz-bg-modpack")
-                }
+                RuntimeUpdate::ItemPictures
+                | RuntimeUpdate::SoaPartyXp
+                | RuntimeUpdate::InfinityChargen => ("chriz-bg-modpack", "chriz-bg-modpack"),
             };
             if entry.mod_id != expected.0
                 || !matches!(&source, UpdateSource::Pinned(a) if a.archive.publish_roots[0] == expected.1)
@@ -413,7 +415,11 @@ fn validate_release_artifact(
 ) -> Result<(), String> {
     let archive = &artifact.archive;
     let layout = match runtime {
-        Some(RuntimeUpdate::ItemPictures | RuntimeUpdate::SoaPartyXp) => {
+        Some(
+            RuntimeUpdate::ItemPictures
+            | RuntimeUpdate::SoaPartyXp
+            | RuntimeUpdate::InfinityChargen,
+        ) => {
             archive.publish_roots == ["chriz-bg-modpack", "setup-chriz-bg-modpack.tp2"]
                 && archive.tp2_paths == ["setup-chriz-bg-modpack.tp2"]
         }
@@ -717,6 +723,7 @@ mod tests {
                             | "iwd-0.1.55"
                             | "iwd-0.1.56"
                             | "iwd-0.1.57"
+                            | "iwd-0.1.58"
                     )
                 })
                 .collect::<Vec<_>>()
@@ -761,6 +768,7 @@ mod tests {
         assert!(catalog.base("iwd-0.1.55").is_some());
         assert!(catalog.base("iwd-0.1.56").is_some());
         assert!(catalog.base("iwd-0.1.57").is_some());
+        assert!(catalog.base("iwd-0.1.58").is_some());
 
         let quest_fix = catalog
             .hotpatch("chriz-iwd-encounters-0.3.4-quest-counters")
@@ -839,6 +847,7 @@ mod tests {
                         | "iwd-0.1.55"
                         | "iwd-0.1.56"
                         | "iwd-0.1.57"
+                        | "iwd-0.1.58"
                 ))
                 .collect::<Vec<_>>()
         );
@@ -930,6 +939,7 @@ mod tests {
                             | "iwd-0.1.55"
                             | "iwd-0.1.56"
                             | "iwd-0.1.57"
+                            | "iwd-0.1.58"
                     )
                 })
                 .collect::<Vec<_>>()
