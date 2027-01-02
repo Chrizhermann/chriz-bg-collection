@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PIN_COMMIT = "3a14a2959d9530655243421de36aa601b1e4e42f"
+PIN_COMMIT = "cbc82b54096766d569bb1bc8080541d54dcacc0b"
 ARTIFACT_ID = "cir-1.1.2"
 EXPECTED_SHA256 = "c59be752ae405f3dab6802e365362196c80caae72b706413ab8cf6141990f011"
 EXPECTED_COMPONENTS = [0, 9000, 10200, 10210, 10300]
@@ -42,7 +42,7 @@ class Dec28CirV112IntegrationRecipeTests(unittest.TestCase):
         for profile in ("manifest", "recipes/curated-full-current"):
             mod = _load(ROOT / profile / "mods/randomiser.toml")
             with self.subTest(profile=profile):
-                self.assertEqual(mod["artifact_id"], "cir-1.1.3")
+                self.assertEqual(mod["artifact_id"], "cir-1.1.4")
                 self.assertEqual(mod["tp2"], "cir/cir.tp2")
                 ids = [component["id"] for component in mod["components"]]
                 self.assertEqual(ids, EXPECTED_COMPONENTS)
@@ -92,14 +92,14 @@ class Dec28CirV112IntegrationRecipeTests(unittest.TestCase):
         release = json.loads(
             (ROOT / "recipes/curated-full-current/release.json").read_text(encoding="utf-8")
         )
-        self.assertIn(release["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35"))
+        self.assertIn(release["version"], ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31", "0.1.32", "0.1.33", "0.1.34", "0.1.35", "0.1.36"))
         ledger = _load(ROOT / "manifest/releases/v0.1.25/ledger.toml")
         self.assertEqual(ledger["supersedes"], "0.1.24")
         self.assertEqual(ledger["minimum_app_version"], "0.1.28")
 
 
     def test_static_acceptance_record_cites_pin_commit(self) -> None:
-        expected_artifact = "tools/tests/test_jan02_randomised_loot_recipe.py"
+        expected_artifact = "tools/tests/test_jan02_infinity_chargen_recipe.py"
         for rel_path in (
             "manifest/releases/v0.1.0-alpha.1/acceptance.toml",
             "recipes/curated-full-current/releases/v0.1.0-alpha.1/acceptance.toml",

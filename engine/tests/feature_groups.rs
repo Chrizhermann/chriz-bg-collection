@@ -523,22 +523,24 @@ fn production_recommended_identity_is_unchanged_by_the_challenge_mode_group() {
     // and on January 2, Chriz BG Modpack v0.2.0-alpha.41 update only their pins.
     // Randomiser 1.1.3 and Modpack alpha.42 change only the archive pins.
     // Modpack alpha.43 updates the artifact and the title and description of feature 695.
+    // Randomiser 1.1.4 fixes a crash during New Game.
+    // Modpack alpha.44 updates the archive and the UI description of component 705.
     // Recommended selections stay identical.
     for (dir, expected_digests) in [
         (
             "../manifest",
             [
-                "cbb0496bb67ffdea87862fdbcf56b8c8b60c34953caf2a76a115e5432ef03478",
+                "0fb2200ae74590bee26a63a1afe4248131af84afc994757de824409100b105cc",
                 "ae42e9ae7464a5c5bea7eb14d4fe6c65d67603b5d8839359a4b5d6d394ea96b2",
-                "dea753819f2a30f4ba3cd4d4c6767438b846bea1cbba186c10b09063c67e71f7",
+                "f00ffbe8dba2152d322bc6019b6af85ade7dfbb7239106a0b1a0cc4281865626",
             ],
         ),
         (
             "../recipes/curated-full-current",
             [
-                "c57702b3e10200b2c7014f7d2f175d9167d76e165d53e2e876b62d7c42b4426d",
+                "62f849e254f6415d4ed5e8eddd2aa2054f9779c2d1e9eaf613c73ecef0c5739f",
                 "d57f399df8faad6548f2774a585fa276d4f86dbecc6612b415c3b795441bf498",
-                "c22d0c4d73fc5b27e66c9c4184207964e0a1d8f7db43456f282ceaf696385f18",
+                "221791667c99401578eb103e358e2edc127fea79aa3821ef542298e851b53965",
             ],
         ),
     ] {

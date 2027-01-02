@@ -90,7 +90,11 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     // January 2: alpha.41 fixes Level Up after dual-classing with Campaign XP Banking.
     // Alpha.42 uses the base picture for each unidentified item type.
     // January 2: alpha.43 extends component 695 to Shadows of Amn.
-    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.43");
+    // Alpha.44 fixes the first portrait selection for Infinity UI++ (705).
+    assert_eq!(artifact_id, "chriz-bg-modpack-0.2.0-alpha.44");
+    assert!(manifest
+        .artifacts
+        .contains_key("chriz-bg-modpack-0.2.0-alpha.43"));
     assert!(manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.42"));
@@ -161,22 +165,22 @@ fn freezes_the_public_modpack_alpha_without_publishing_its_bundled_weidu() {
     assert!(!manifest
         .artifacts
         .contains_key("chriz-bg-modpack-0.2.0-alpha.5"));
-    assert_eq!(artifact.version, "0.2.0-alpha.43");
+    assert_eq!(artifact.version, "0.2.0-alpha.44");
     assert_eq!(artifact.acquisition, AcquisitionPolicy::FetchOnly);
     assert_eq!(artifact.source.kind, SourceKind::GithubRelease);
-    assert_eq!(artifact.source.reference, "v0.2.0-alpha.43");
+    assert_eq!(artifact.source.reference, "v0.2.0-alpha.44");
     assert_eq!(
         artifact.source.url,
-        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.43/chriz-bg-modpack-v0.2.0-alpha.43.zip"
+        "https://github.com/Chrizhermann/chriz-bg-modpack/releases/download/v0.2.0-alpha.44/chriz-bg-modpack-v0.2.0-alpha.44.zip"
     );
     assert_eq!(
         artifact.source.expected_filename.as_deref(),
-        Some("chriz-bg-modpack-v0.2.0-alpha.43.zip")
+        Some("chriz-bg-modpack-v0.2.0-alpha.44.zip")
     );
-    assert_eq!(artifact.source.expected_length, Some(10_360_244));
+    assert_eq!(artifact.source.expected_length, Some(10_360_828));
     assert_eq!(
         artifact.source.sha256,
-        "c45f740de373c01961b6b46d7b2dd237799fcb95920f2febd43eeff53954fcb9"
+        "65c2d4636a826eeacfa238e49630b8a9a519a41092ee661385a789f0a2c7a5a4"
     );
     assert_eq!(artifact.archive.root_rule, ArchiveRootRule::Direct);
     assert_eq!(
@@ -260,7 +264,7 @@ fn authors_all_approved_components_between_remote_console_and_buffbot() {
     assert_eq!(runs[baeloth].components, [235]);
 
     let installer = &manifest.mods["chriz-bg-modpack"];
-    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.43");
+    assert_eq!(installer.artifact_id, "chriz-bg-modpack-0.2.0-alpha.44");
     assert_eq!(installer.tp2, "setup-chriz-bg-modpack.tp2");
     assert_eq!(installer.language, 0);
     assert_eq!(installer.weidu_artifact_id, "weidu-249-amd64");

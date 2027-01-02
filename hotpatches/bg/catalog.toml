@@ -84,9 +84,9 @@ asset = "buffbot-{tag}.zip"
 # Only the listed runtime scripts change. No WeiDU reinstall or campaign regeneration.
 [[updates]]
 mod = "randomiser"
-title = "Chriz Item Randomiser loot"
-summary = "Continue your current save with the same shuffle. Unknown gear shows its basic shape. Newly randomised drops and chests start unidentified and shops sell identified items. Previously identified items stay known. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts."
-artifact = "cir-1.1.3"
+title = "Chriz Item Randomiser"
+summary = "Fixes a crash before character creation in New Game with the randomiser. Keep your current shuffle and save. New randomised loot starts unidentified, shops sell identified goods and unknown items use plain pictures. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts."
+artifact = "cir-1.1.4"
 runtime = "randomiser"
 
 [[updates]]
@@ -102,3 +102,10 @@ title = "SoA party XP"
 summary = "For games with the early party XP boost (695). In Shadows of Amn each extra living party member adds 70% to shared XP below 500,000 XP per character and 35% from there to 1,250,000. Only future awards change. Keep playing your save with no new run or reinstall. Close the game first. Undo restores the previous script."
 artifact = "chriz-bg-modpack-0.2.0-alpha.43"
 runtime = "soa-party-xp"
+
+[[updates]]
+mod = "chriz-bg-modpack"
+title = "Character creation in Infinity UI++"
+summary = "For Baldur’s Gate with Infinity UI++ and Modpack component 705. Fixes the first portrait selection in Gender & Appearance. Continue your current save. No new run or reinstall is needed. Close the game first. Undo restores the previous script."
+artifact = "chriz-bg-modpack-0.2.0-alpha.44"
+runtime = "infinity-chargen"

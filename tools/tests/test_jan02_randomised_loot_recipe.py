@@ -72,7 +72,7 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
             with self.subTest(profile=directory):
                 is_iwd = directory == ROOT / IWD
                 mod = load(directory / f"mods/{MOD}.toml")
-                self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.43")
+                self.assertEqual(mod["artifact_id"], "chriz-bg-modpack-0.2.0-alpha.44")
                 archive = directory / f"artifacts/{PIN}.toml"
                 if is_iwd:
                     self.assertFalse(archive.exists())
@@ -96,7 +96,7 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
         self.assertIn("Chriz BG Modpack v0.2.0-alpha.42 (was v0.2.0-alpha.41", changelog)
 
         bg_release = json.loads((ROOT / BG / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(bg_release["version"], "0.1.35")
+        self.assertEqual(bg_release["version"], "0.1.36")
         bg_ledger = load(ROOT / "manifest/releases/v0.1.34/ledger.toml")
         self.assertEqual(bg_ledger, load(ROOT / BG / "releases/v0.1.34/ledger.toml"))
         self.assertEqual(
@@ -109,7 +109,7 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
         )
 
         iwd_release = json.loads((ROOT / IWD / "release.json").read_text(encoding="utf-8"))
-        self.assertEqual(iwd_release["version"], "0.1.57")
+        self.assertEqual(iwd_release["version"], "0.1.58")
         iwd_ledger = load(ROOT / IWD / "releases/v0.1.56/ledger.toml")
         self.assertEqual(
             (iwd_ledger["recipe_id"], iwd_ledger["version"], iwd_ledger["supersedes"]),
@@ -122,11 +122,11 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
 
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.40",
+            "0.1.41",
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.52",
+            "0.1.53",
         )
 
         bases = {b["id"]: b for b in load(ROOT / "hotpatches/iwd/catalog.toml")["bases"]}
@@ -152,7 +152,7 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
         for directory in (ROOT / "manifest", ROOT / BG, self.generated):
             with self.subTest(recipe=directory):
                 mod = load(directory / "mods/randomiser.toml")
-                self.assertEqual(mod["artifact_id"], "cir-1.1.3")
+                self.assertEqual(mod["artifact_id"], "cir-1.1.4")
                 artifact = load(directory / "artifacts/cir-1.1.3.toml")
                 self.assertEqual(artifact["source"]["expected_filename"], "cir-v1.1.3-windows.zip")
                 self.assertEqual(artifact["source"]["sha256"], record["actual_sha256"])
@@ -164,8 +164,8 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
                 self.assertIn(630, runs["chriz-bg-modpack-bg2"]["components"])
                 entries = load(directory / "releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
                 (item,) = [e for e in entries if e["subject_id"] == "randomiser-bg2" and e["subject_kind"] == "run"]
-                self.assertEqual(item["commit"], PIN_COMMIT)
-                self.assertIn(Path(evidence).name, item["scope"])
+                self.assertEqual(item["commit"], "cbc82b54096766d569bb1bc8080541d54dcacc0b")
+                self.assertIn("release-intake-20270102-item-randomiser-chriz-easy-bg.toml", item["scope"])
         self.assertFalse((ROOT / IWD / "mods/randomiser.toml").exists())
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

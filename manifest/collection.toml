@@ -5488,8 +5488,8 @@ components = [{ run_id = "chriz-bg-modpack-scrolls-bg2", component = 704 }]
 
 [[features]]
 id = "feature:chriz-bg-modpack:component-705"
-title = "Infinity UI++ frame throttle"
-description = "Throttles Infinity UI++'s per-frame EEex effect-bar and NPC-bar area/inventory scans to a lightweight cadence and prevents repeated HUD scan overhead across loads. Requires EEex and Infinity UI++."
+title = "Infinity UI++ portrait selection and smoother HUD"
+description = "Lets you choose a portrait on your first visit to Gender & Appearance. Reduces repeated scans for the effect and NPC bars. Requires EEex and Infinity UI++."
 category = "interface"
 decision = "mandatory"
 readiness = "ready"

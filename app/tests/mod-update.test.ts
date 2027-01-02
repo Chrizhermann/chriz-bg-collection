@@ -286,3 +286,23 @@ it("checks and updates SoA party XP separately from the item picture update", ()
   fireEvent.click(getByRole(card, "button", { name: "Update SoA party XP" }));
   expect(callbacks.onApplyModUpdate).toHaveBeenCalledWith(modId, true, false);
 });
+
+it("offers the BG portrait fix independently of other Modpack updates", () => {
+  const modId = "infinity-chargen";
+  const patch = FLAVORS.bg.modUpdates.find(item => item.modId === modId)!;
+  expect(FLAVORS.iwd.modUpdates.some(item => item.modId === modId)).toBe(false);
+  const callbacks = actions({
+    modUpdates: {
+      "chriz-bg-modpack": preview({ state: "up-to-date", modId: "chriz-bg-modpack" }),
+      [modId]: preview({ modId, title: patch.title, detail: patch.scope!, installedVersion: "0.2.0-alpha.43", targetVersion: "0.2.0-alpha.44" }),
+    },
+  });
+  const card = modUpdateSection(copy, patch, callbacks);
+  expect(card.textContent).toContain("Modpack component 705");
+  expect(card.textContent).toContain("Continue your current save. No new run or reinstall is needed.");
+  expect(card.textContent).toContain("Undo restores the previous script.");
+  fireEvent.click(getByRole(card, "button", { name: "Check for a Character creation in Infinity UI++ update" }));
+  expect(callbacks.onCheckModUpdate).toHaveBeenCalledWith("first", modId);
+  fireEvent.click(getByRole(card, "button", { name: "Update Character creation in Infinity UI++" }));
+  expect(callbacks.onApplyModUpdate).toHaveBeenCalledWith(modId, true, false);
+});

@@ -122,8 +122,8 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
     modUpdates: [
       { modId: "buffbot", title: "BuffBot" },
       {
-        modId: "randomiser", title: "Chriz Item Randomiser loot",
-        scope: "For games with Chriz Item Randomiser. Keep your current shuffle and save. New randomised loot starts unidentified, shops sell identified goods and unknown items use plain pictures. No new run or reinstall is needed. Undo restores the previous scripts.",
+        modId: "randomiser", title: "Chriz Item Randomiser",
+        scope: "Fixes a crash before character creation in New Game with the randomiser. Keep your current shuffle and save. New randomised loot starts unidentified, shops sell identified goods and unknown items use plain pictures. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts.",
       },
       {
         modId: "chriz-bg-modpack", title: "Unidentified item pictures",
@@ -132,6 +132,10 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
       {
         modId: "soa-party-xp", title: "SoA party XP",
         scope: "For games with the early party XP boost (695). In Shadows of Amn each extra living party member adds 70% to shared XP below 500,000 XP per character and 35% from there to 1,250,000. Only future awards change. Keep playing your save with no new run or reinstall. Close the game first. Undo restores the previous script.",
+      },
+      {
+        modId: "infinity-chargen", title: "Character creation in Infinity UI++",
+        scope: "For Baldur’s Gate with Infinity UI++ and Modpack component 705. Fixes the first portrait selection in Gender & Appearance. Continue your current save. No new run or reinstall is needed. Close the game first. Undo restores the previous script.",
       },
     ],
     report: { issuesLabel: "github.com/Chrizhermann/chriz-easy-bg", chatLabel: "ChrizFader's Discord", chatChannel: "#mod-feedback" },

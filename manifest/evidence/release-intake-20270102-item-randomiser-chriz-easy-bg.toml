@@ -1,0 +1,23 @@
+schema = 1
+evidence_kind = "published-release-download-and-native-order-verification"
+verified_on = "2027-01-02"
+generator = "tools/prepare_own_mod_pin.py"
+command = "chriz-bg-author artifact inspect <release asset URL> --cache-root <fresh cache> --expected-tp2 <TP2 path>; chriz-bg-author artifact verify <artifact.toml> --cache-root <fresh cache>; python -I tools/check_native_component_order.py --recipe-root <recipe> --mod-id <mod> --archive <fresh downloaded ZIP>"
+scope = "Item Randomiser (our fork) v1.1.4 (published 2027-01-02 06:53 UTC, a normal GitHub release, tag commit 834628d) replaces cir-1.1.3 in manifest, recipes/curated-full-current. Each archive was downloaded anonymously into a fresh cache for the inspection and for each recipe's artifact TOML, and passed the production acquisition and extraction contracts. The superseded evidence records stay as history, and so do the superseded artifact TOMLs in manifest, recipes/curated-full-current. This is automated source/package verification, not a WeiDU install or gameplay acceptance."
+
+# 131 entries, 12,838,550 bytes uncompressed, largest entry 6,583,808 bytes, depth 7, compression ratio at most 11.9.
+[[artifacts]]
+mod_id = "randomiser"
+artifact_id = "cir-1.1.4"
+recipe_profiles = ["manifest", "recipes/curated-full-current"]
+source_reference = "v1.1.4"
+source_commit = "834628d9d614835b4ed4862d2a5b9cf26074814e"
+immutable_source_url = "https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.4/cir-v1.1.4-windows.zip"
+actual_length = 6510183
+actual_sha256 = "0f5c8eabe4c480c591207b662d3b4f2c74def99bb45850b44b30e11f24056882"
+tp2_sha256 = "6d666fc99c445c1d30e226aeb7a4a1a66f41e70ba331f37c25b01df1a1322322"
+native_components = [0, 9000, 10100, 10200, 10210, 10300]
+fresh_download = true
+fresh_extraction = true
+published_release_verified = true
+native_component_order_verified = true

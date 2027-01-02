@@ -1,9 +1,13 @@
 # RANDOMISER (Chriz Item Randomiser) — components
 
 Replaced Wisp's Item Randomiser **v8.1.1** (26 WeiDU-time components) with **Chriz Item
-Randomiser (CIR) v1.1.3** (`cir-v1.1.3-windows.zip`, commit `318e6c8`, TP2 `cir/cir.tp2`).
+Randomiser (CIR) v1.1.4** (`cir-v1.1.4-windows.zip`, commit `834628d`, TP2 `cir/cir.tp2`).
 6 entries, 4 installed by default (`10300` disabled while SCS `8040` is selected; `10100`
 excluded in favor of `10200`). Subgroup = choose one.
+
+## New Game and existing installations
+
+CIR 1.1.4 fixes a crash before character creation when loading companion equipment. Close the game, open **Updates**, select the installation and apply **Chriz Item Randomiser**. Keep the current save and shuffle. No reinstall is needed. [Verified archive](../../../manifest/evidence/release-intake-20270102-item-randomiser-chriz-easy-bg.toml).
 
 ## Recognising unidentified items
 
