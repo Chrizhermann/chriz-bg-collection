@@ -2,6 +2,14 @@
 
 Live entry point for anyone (user, future agent) picking up work on this repo.
 
+## 2027-01-02 | New Game crash and Infinity UI++ portrait selection
+
+[Chriz Easy BG 0.1.41](package-acceptance-0.1.41-2027-01-02.md) (collection 0.1.36) and [Chriz Easy IWD 0.1.53](package-acceptance-iwd-0.1.53-2027-01-02.md) (collection 0.1.58) ship [Chriz BG Modpack alpha.44](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.44) from [1ba2ec4c](https://github.com/Chrizhermann/chriz-bg-collection/commit/1ba2ec4ca2d940e4344e8df859624c56915c50c1) after [PR #270](https://github.com/Chrizhermann/chriz-bg-collection/pull/270). Both updater feeds, distribution READMEs and website downloads were verified.
+
+- CIR 1.1.4 fixes the crash before character creation. Apply **Chriz Item Randomiser** in **Updates** for existing installations. Keep the same shuffle.
+- The BG portrait list now loads before the first choice in Gender & Appearance. Existing games with 705 can apply **Character creation in Infinity UI++** under **Updates**. Undo restores the previous script. Keep the same save.
+- Icewind Dale shares the Modpack download and keeps its own character creation flow.
+
 ## 2027-01-02 | Party XP in Shadows of Amn
 
 [Chriz Easy BG 0.1.40](package-acceptance-0.1.40-2027-01-02.md) (collection 0.1.35) and [Chriz Easy IWD 0.1.52](package-acceptance-iwd-0.1.52-2027-01-02.md) (collection 0.1.57) ship [Modpack alpha.43](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.43) from [a87a0458](https://github.com/Chrizhermann/chriz-bg-collection/commit/a87a04584413d3ef315ada9c376f274c87e538b9). Both feeds, READMEs and download pages are current.
