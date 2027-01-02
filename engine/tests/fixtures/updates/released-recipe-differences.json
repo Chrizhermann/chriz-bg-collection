@@ -872,7 +872,7 @@
   {
     "version": "0.1.36",
     "from_commit": "d1a689f",
-    "to_commit": "pending",
+    "to_commit": "291c950",
     "subjects": [
       "artifact:chriz-bg-modpack-0.2.0-alpha.44",
       "feature:feature:chriz-bg-modpack:component-705"
