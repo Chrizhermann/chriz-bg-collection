@@ -36,6 +36,9 @@ original games safe:
 - **Recommended or Customize:** Start straight away with **Chris's Recommended** choices, or open
   **Customize** to pick a UI theme, add optional quests or companions, toggle **Challenge Mode**
   (Chriz Easy BG), or insert advanced manual-mod pauses.
+- **Quality of life only for BG** starts with the EE Fixpack, EEex, BuffBot, inventory tools
+  and interface improvements. See the [setup guide and import file](docs/mod-choices/) for
+  the included fixes, optional extras and in-game switches.
 - **Pause, resume & safe recovery:** Every mod download is verified by exact SHA-256 checksum. You
   can **Pause after current mod** at any time and continue later from **My installs**, while guided
   prompts handle changed downloads or single component errors without wiping finished work.

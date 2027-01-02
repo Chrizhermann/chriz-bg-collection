@@ -17,6 +17,44 @@ function evaluation(controls: FeatureControl[]): SelectionEvaluation {
   return { view: { categories: [...new Set(controls.map(c => c.category))], controls }, normalizedSelection: { platform: "windows", features: Object.fromEntries(controls.map(c => [c.id, c.selected])), inputs: {} }, findings: [], plan: { phases: [] }, selectedChoiceCount: controls.filter(c => c.selected).length };
 }
 
+describe("Quality of life setup", () => {
+  it("keeps storage alternatives and custom picks, without bulk actions on hidden mods", () => {
+    const stacks = ["feature:cdtweaks:component-3080", "feature:cdtweaks:component-3082"];
+    const e = evaluation([
+      control("mod:buffbot", { title: "BuffBot", decision: "optional" }),
+      control("mod:stratagems", { title: "SCS", selected: false }),
+      control("mod:other", { title: "Another pick" }),
+      ...stacks.map((id, index) => control(id, {
+        title: index ? "80 arrows" : "Unlimited arrows", selected: false,
+        choiceGroup: "ammo", groupLabel: "Ammo stacks", choiceAvailable: true,
+        conflicts: [stacks[1 - index]!],
+      })),
+    ]);
+    const changes: Record<string, boolean>[] = [];
+    let allMods = false;
+    let resets = 0;
+    const render = () => setupScreen(e, () => {}, () => {}, () => {}, { search: "", category: "", allMods }, {
+      change: patch => { changes.push(patch); }, reset: () => { resets++; }, toggleQolView: () => { allMods = !allMods; },
+    });
+    const page = render();
+    expect(page.textContent).toContain("Inventory and storage");
+    expect(page.textContent).toContain("Another pick");
+    expect(page.textContent).not.toContain("SCS");
+    expect(page.querySelector(".category-actions")).toBeNull();
+    expect(page.querySelector(".control-row .badge")?.textContent).toBe("Recommended");
+    const select = getByRole(page, "combobox", { name: "Ammo stacks" }) as HTMLSelectElement;
+    expect([...select.options].map(o => o.value)).toEqual(["", ...stacks]);
+    fireEvent.change(select, { target: { value: stacks[1] } });
+    expect(changes).toEqual([{ [stacks[0]!]: false, [stacks[1]!]: true }]);
+    fireEvent.click(getByRole(page, "button", { name: "Show all mods" }));
+    const full = render();
+    expect(full.textContent).toContain("SCS");
+    expect(full.textContent).not.toContain("Reset to Chriz’s setup");
+    fireEvent.click(getByRole(full, "button", { name: "Reset to QoL choices" }));
+    expect(resets).toBe(1);
+  });
+});
+
 describe("common customization bundles", () => {
   it("turns off every Artisan installer in one change while retaining child preferences", () => {
     const e = evaluation([control("mod:artisanskitpack"), control("mod:artisanskitpack-npc"), control("mod:artisanskitpack-tweak"), control("feature:artisanskitpack:component-1000")]);

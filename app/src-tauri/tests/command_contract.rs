@@ -963,6 +963,7 @@ fn packaged_profiles_are_selected_by_known_identity_only() {
         "public-alpha"
     );
     assert!(bridge.select_profile("../manifest").is_err());
+    assert!(bridge.select_profile("qol-only").is_err());
 }
 
 #[test]
@@ -978,7 +979,8 @@ fn curated_full_profile_is_default_when_packaged_and_keeps_release_validation() 
     let status = bridge.bootstrap().unwrap();
     assert_eq!(status.selected_profile, "curated-full-current");
     assert_eq!(status.profiles[0].id, "curated-full-current");
-    assert_eq!(status.profiles.len(), 2);
+    assert_eq!(status.profiles.len(), 3);
+    assert_eq!(status.profiles[1].id, "qol-only");
     assert_eq!(
         bridge
             .select_profile("public-alpha")
@@ -999,6 +1001,127 @@ fn curated_full_profile_is_default_when_packaged_and_keeps_release_validation() 
     );
     fs::remove_file(full.join("releases/v0.1.0-alpha.1/acceptance.toml")).unwrap();
     assert_eq!(bridge.bootstrap().unwrap_err().code, "validation_failed");
+}
+
+#[test]
+fn qol_profile_uses_the_full_bg_catalog_and_honors_customizations() {
+    let root = workspace_root();
+    let full = packaged_bg_bridge(&root);
+    let bridge = full.select_profile("qol-only").unwrap();
+    assert_eq!(bridge.bootstrap().unwrap().selected_profile, "qol-only");
+    assert_eq!(
+        bridge.recipe_version().unwrap(),
+        full.recipe_version().unwrap()
+    );
+    let mut selection = NormalizedSelection {
+        platform: "windows".into(),
+        features: BTreeMap::new(),
+        inputs: BTreeMap::new(),
+    };
+    let base = bridge.evaluate_build(&selection).unwrap();
+    // The downloadable choices use the stock importer, including on app versions
+    // that have no dedicated QoL profile yet.
+    let imported = full
+        .import_mod_choices(Some(
+            root.join("docs/mod-choices/Chriz-Easy-BG-Quality-of-Life-0.1.36.json"),
+        ))
+        .unwrap()
+        .unwrap();
+    assert!(imported.notes.is_empty(), "{:?}", imported.notes);
+    assert!(imported.manual_breakpoints.is_empty());
+    assert_eq!(base, imported.evaluation);
+    assert!(bridge
+        .inspect_manual_downloads(&selection)
+        .unwrap()
+        .is_empty());
+    assert!(base.findings.is_empty(), "{:?}", base.findings);
+    assert!(base.groups.iter().all(|g| g.selected_members.is_empty()));
+    let mut components = BTreeMap::<&str, Vec<u32>>::new();
+    for c in &base.manual_checkpoint_options {
+        components.entry(&c.mod_id).or_default().push(c.component);
+    }
+    assert_eq!(components["eefixpack"], [0, 2, 0, 2]);
+    assert_eq!(
+        components["chriz-bg-modpack"],
+        [135, 136, 460, 470, 697, 703, 706, 709]
+    );
+    assert_eq!(
+        components["cdtweaks"],
+        [110, 170, 182, 2010, 220, 240, 3290, 3354]
+    );
+    assert!(components.keys().all(|id| matches!(
+        *id,
+        "dlcmerger"
+            | "eefixpack"
+            | "eet"
+            | "eet-end"
+            | "eeex"
+            | "bubb-spell-menu"
+            | "cdtweaks"
+            | "hidden-gameplay-options"
+            | "chriz-overhead-text"
+            | "chriz-multiplayer-fix"
+            | "chriz-object-pool"
+            | "chriz-bg-modpack"
+            | "buffbot"
+    )));
+    #[derive(serde::Deserialize)]
+    struct Section {
+        included: Vec<String>,
+        optional: Vec<String>,
+    }
+    let sections: Vec<Section> = serde_json::from_str(include_str!("../../src/qol.json")).unwrap();
+    let mut choices = BTreeMap::new();
+    for section in sections {
+        for (id, included) in section
+            .included
+            .into_iter()
+            .map(|id| (id, true))
+            .chain(section.optional.into_iter().map(|id| (id, false)))
+        {
+            let control = base
+                .view
+                .controls
+                .iter()
+                .find(|c| c.id == id)
+                .unwrap_or_else(|| panic!("missing QoL control {id}"));
+            assert_eq!(control.selected, included, "{id}");
+            assert!(
+                choices.insert(id, included).is_none(),
+                "duplicate QoL control"
+            );
+        }
+    }
+    for control in &base.view.controls {
+        if control.selected && control.decision != bg_engine::manifest::Decision::Mandatory {
+            assert_eq!(choices.get(&control.id), Some(&true), "{}", control.id);
+        }
+    }
+    assert_eq!(
+        bridge.evaluate_build(&base.normalized_selection).unwrap(),
+        base
+    );
+    selection.features.insert("mod:buffbot".into(), false);
+    selection
+        .features
+        .insert("feature:cdtweaks:component-3040".into(), true);
+    let edited = bridge.evaluate_build(&selection).unwrap();
+    let selected = |id: &str| {
+        edited
+            .view
+            .controls
+            .iter()
+            .any(|c| c.id == id && c.selected)
+    };
+    assert!(selected("mod:eeex") && selected("feature:cdtweaks:component-3040"));
+    assert!(!selected("mod:buffbot") && !selected("mod:stratagems"));
+    selection.features.clear();
+    let restored = bridge.select_profile("curated-full-current").unwrap();
+    let original = full.evaluate_build(&selection).unwrap();
+    assert!(original.selected_choice_count > base.selected_choice_count);
+    assert_eq!(restored.evaluate_build(&selection).unwrap(), original);
+    let iwd = NativeBridge::from_resource_dir_for_flavor(&root, &root.join(".chriz-cache"), &IWD);
+    assert!(iwd.select_profile("qol-only").is_err());
 }
 
 #[test]

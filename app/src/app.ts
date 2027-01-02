@@ -441,6 +441,7 @@ class AppController implements AppHandle {
   async #resetChoices(): Promise<void> {
     if (!this.#beginIdentityEdit()) return;
     this.#dispatch({ type: "reset-selection" });
+    if (this.#status.selectedProfile === "qol-only") this.#setupView = { search: "", category: "" };
     this.#setupView.adjustedChoices = [];
     this.#setupChoicesFeedback = null;
     await this.#evaluate();
@@ -535,6 +536,7 @@ class AppController implements AppHandle {
       this.#dispatch({ type: "evaluation-requested", revision });
       this.#dispatch({ type: "evaluation-resolved", revision, evaluation: imported.evaluation });
       this.#setupView.bundleMemory = {};
+      if (this.#status.selectedProfile === "qol-only") this.#setupView = { search: "", category: "", allMods: true };
       this.#setupView.adjustedChoices = [];
       const version = this.#status.recipeVersion ?? "current";
       this.#setupChoicesFeedback = {
@@ -568,6 +570,7 @@ class AppController implements AppHandle {
       this.#status = await this.backend.selectProfile(profileId);
       this.#dispatch({ type: "reset-selection" });
       this.#setupView = { search: "", category: "" };
+      this.#setupChoicesFeedback = null;
       await this.#evaluate(false);
     } finally {
       this.#changingProfile = false;
@@ -1224,6 +1227,7 @@ class AppController implements AppHandle {
 
   async #customizeInstallation(focusTargetId?: string): Promise<void> {
     if (!this.#beginIdentityEdit()) return;
+    if (focusTargetId && this.#status.selectedProfile === "qol-only") this.#setupView.allMods = true;
     await this.navigate("setup", focusTargetId);
   }
 
@@ -2801,6 +2805,13 @@ class AppController implements AppHandle {
           break;
         }
         content = setupScreen(evaluation, (id, selected) => safely(() => this.#toggleFeature(id, selected)), () => safely(() => navigate("welcome")), () => safely(() => navigate("welcome")), this.#setupView, {
+          toggleQolView: this.#status.selectedProfile === "qol-only" ? () => {
+            this.#setupView.allMods = !this.#setupView.allMods;
+            this.#setupView.category = "";
+            this.#setupView.search = "";
+            this.#setupView.advancedOpen = true;
+            this.#render("qol-view");
+          } : undefined,
           change: (changes, focusId) => safely(() => this.#changeFeatures(changes, focusId)),
           reset: () => safely(() => this.#resetChoices()),
           input: (featureId, inputId, value, focusId) => safely(() => this.#changeInput(featureId, inputId, value, focusId)),

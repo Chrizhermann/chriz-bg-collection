@@ -23,7 +23,7 @@ use bg_engine::games::{
     Eligibility, FindingKind, GameCandidate, GameProfiles, GameRole, Storefront,
 };
 use bg_engine::loader::Manifest;
-use bg_engine::manifest::{AcquisitionPolicy, ArchiveKind, InputValue, Phase};
+use bg_engine::manifest::{AcquisitionPolicy, ArchiveKind, Decision, InputValue, Phase};
 use bg_engine::preflight::is_creator_protected_destination;
 use bg_engine::recipe_view::{FeatureControl, NormalizedSelection, RecipeView, SelectionFinding};
 use bg_engine::registry::{
@@ -501,6 +501,7 @@ pub struct NativeBridge {
     flavor: &'static AppFlavor,
     resource_root: Option<PathBuf>,
     profile_id: String,
+    profile_defaults: BTreeMap<String, bool>,
     recipe: PathBuf,
     preset: String,
     cache: PathBuf,
@@ -996,6 +997,7 @@ impl NativeBridge {
         self.flavor = flavor;
         if let Some(collection) = &flavor.standalone {
             self.profile_id = collection.profile_id.to_owned();
+            self.profile_defaults.clear();
         }
         self
     }
@@ -1037,6 +1039,11 @@ impl NativeBridge {
                 description:
                     "Your curated collection. Some mods need a manually supplied download."
                         .to_owned(),
+            });
+            profiles.push(InstallProfileResponse {
+                id: "qol-only".to_owned(),
+                label: "Quality of life only".to_owned(),
+                description: "Start with EEex, BuffBot, inventory tools and interface tweaks. No SCS or Challenge Mode by default.".to_owned(),
             });
         }
         profiles.push(InstallProfileResponse {
@@ -1085,12 +1092,50 @@ impl NativeBridge {
         next.profile_id = id.to_owned();
         next.recipe = root.join(match &self.flavor.standalone {
             Some(collection) => collection.recipe,
-            None if id == "curated-full-current" => "recipes/curated-full-current",
+            None if matches!(id, "curated-full-current" | "qol-only") => {
+                "recipes/curated-full-current"
+            }
             None => "manifest",
         });
         next.preset = "chris-recommended".to_owned();
+        next.profile_defaults.clear();
+        if id == "qol-only" {
+            // Use the signed full catalog, including its dependencies and install order.
+            // Opt in by semantic id so future additions to the full setup stay off here.
+            #[derive(serde::Deserialize)]
+            struct QolSection {
+                included: Vec<String>,
+            }
+            let sections: Vec<QolSection> =
+                serde_json::from_str(include_str!("../../src/qol.json"))
+                    .expect("bundled quality of life choices");
+            let included: BTreeSet<_> = sections.into_iter().flat_map(|s| s.included).collect();
+            let manifest = Manifest::load(&next.recipe)
+                .map_err(|error| checkpoint_command_error("recipe_load_failed", error))?;
+            next.profile_defaults = manifest
+                .collection
+                .features
+                .iter()
+                .filter(|feature| {
+                    matches!(feature.decision, Decision::Default | Decision::Optional)
+                })
+                .map(|feature| (feature.id.clone(), included.contains(&feature.id)))
+                .collect();
+        }
         runtime.reviews.clear();
         Ok(next)
+    }
+
+    fn profile_overrides(&self, selection: Option<&NormalizedSelection>) -> SelectionOverrides {
+        let mut overrides = selection.map(selection_overrides).unwrap_or_default();
+        for (id, enabled) in &self.profile_defaults {
+            if !selection.is_some_and(|state| state.features.contains_key(id)) {
+                overrides
+                    .features
+                    .push(format!("{id}={}", if *enabled { "on" } else { "off" }));
+            }
+        }
+        overrides
     }
 
     fn validation_profile(&self) -> ValidationProfile {
@@ -1207,7 +1252,7 @@ impl NativeBridge {
             &self.recipe,
             &self.preset,
             "windows",
-            &SelectionOverrides::default(),
+            &self.profile_overrides(None),
         )
         .map_err(CommandError::from_cli)?;
         Ok(BootstrapResponse {
@@ -1360,7 +1405,7 @@ impl NativeBridge {
             &self.recipe,
             &self.preset,
             &selection.platform,
-            &selection_overrides(selection),
+            &self.profile_overrides(Some(selection)),
         )
         .map_err(CommandError::from_cli)?;
         let manifest = Manifest::load(&self.recipe)
@@ -1377,7 +1422,7 @@ impl NativeBridge {
             &self.recipe,
             &self.preset,
             &selection.platform,
-            &selection_overrides(selection),
+            &self.profile_overrides(Some(selection)),
         )
         .map_err(CommandError::from_cli)?;
         self.manual_download_requirements(&report.evaluation.plan)
@@ -2360,7 +2405,7 @@ impl NativeBridge {
         manual_breakpoints: &[bg_engine::manual_checkpoint::ManualBreakpoint],
     ) -> Result<FrozenReviewResponse, CommandError> {
         let display_name = self.validate_installation_name(display_name, None)?.name;
-        let overrides = selection_overrides(selection);
+        let overrides = self.profile_overrides(Some(selection));
         let plan_report = plan_recipe(&self.recipe, &self.preset, &selection.platform, &overrides)
             .map_err(CommandError::from_cli)?;
         let manifest = Manifest::load(&self.recipe)
@@ -2726,6 +2771,7 @@ impl NativeBridge {
             flavor: crate::flavor::CURRENT,
             resource_root: None,
             profile_id: "public-alpha".to_owned(),
+            profile_defaults: BTreeMap::new(),
             recipe,
             preset,
             cache,

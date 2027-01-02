@@ -46,7 +46,7 @@ fn settings_error(path: &Path, label: &str, reason: impl Into<String>) -> Engine
 }
 
 /// The settings that the installed components in `game_root` rely on.
-fn required_settings(game_root: &Path) -> Result<Vec<Setting>> {
+fn required_settings(game_root: &Path, new_install: bool) -> Result<Vec<Setting>> {
     let path = game_root.join("WeiDU.log");
     let Some(bytes) = read_optional_regular(&path)? else {
         return Ok(Vec::new());
@@ -61,6 +61,19 @@ fn required_settings(game_root: &Path) -> Result<Vec<Setting>> {
             .any(|entry| entry.tp2_key == tp2 && components.contains(&entry.component))
     };
     let mut settings = Vec::new();
+    // EEex also receives the in-game QoL module, whose own default is Fast Traps
+    // on. Honor the installation choice without changing existing playthroughs.
+    if new_install
+        && installed("eeex/eeex.tp2", 1..=1)
+        && !installed("setup-chriz-bg-modpack.tp2", 690..=690)
+    {
+        settings.push(Setting {
+            section: "Quality of Life",
+            key: "FastTraps",
+            value: "0",
+            ownership: Ownership::Preference,
+        });
+    }
     if installed("cdtweaks/setup-cdtweaks.tp2", 3350..=3357) {
         for (key, value) in [("IntervalSaveEnabled", "1"), ("IntervalSaveCombat", "0")] {
             settings.push(Setting {
@@ -304,14 +317,17 @@ fn apply(content: &[u8], changes: &Changes) -> Vec<u8> {
 /// Writes the settings that `game_root`'s installed components need into the profile
 /// in `save_root`. Returns whether the profile changed.
 fn ensure_settings(game_root: &Path, save_root: &Path) -> Result<bool> {
-    let settings = required_settings(game_root)?;
+    write_settings(save_root, &required_settings(game_root, false)?)
+}
+
+fn write_settings(save_root: &Path, settings: &[Setting]) -> Result<bool> {
     if settings.is_empty() {
         return Ok(false);
     }
     let path = save_root.join("Baldur.lua");
     let before = read_optional_regular(&path)?;
     let bytes = before.as_deref().unwrap_or_default();
-    let changes = changes(&path, bytes, &settings)?;
+    let changes = changes(&path, bytes, settings)?;
     if changes.incomplete_comment {
         eprintln!(
             "Profile settings: kept {} because its Lua block comment is unfinished.",
@@ -385,7 +401,11 @@ pub(super) fn ensure_profile_settings(
         // a standalone game keeps its own profile file and needs none of them.
         return Ok(());
     }
-    ensure_settings(layout.game_root(), &identity.save_root).map(|_| ())
+    write_settings(
+        &identity.save_root,
+        &required_settings(layout.game_root(), true)?,
+    )
+    .map(|_| ())
 }
 
 /// Ensure the final isolated profile has the owned install state and missing defaults.
@@ -502,6 +522,34 @@ mod tests {
 
     const SEEDED: &str = "SetPrivateProfileString('Script','IntervalSaveEnabled','1')\n\
                           SetPrivateProfileString('Script','IntervalSaveCombat','0')\n";
+
+    #[test]
+    fn only_new_eeex_profiles_without_fast_traps_start_at_the_original_rate() {
+        let (_temp, game, save) = interval_fixture("");
+        let log = game.join("WeiDU.log");
+        let eeex = "~EEEX/EEEX.TP2~ #0 #1 // EEex\n";
+        fs::write(&log, eeex).unwrap();
+        assert!(!ensure_settings(&game, &save).unwrap());
+        let profile = save.join("Baldur.lua");
+        let settings = required_settings(&game, true).unwrap();
+        assert!(write_settings(&save, &settings).unwrap());
+        assert_eq!(
+            fs::read_to_string(&profile).unwrap().trim(),
+            "SetPrivateProfileString('Quality of Life','FastTraps','0')"
+        );
+        let opted_in = "SetPrivateProfileString('Quality of Life','FastTraps','1')\n";
+        fs::write(&profile, opted_in).unwrap();
+        assert!(!write_settings(&save, &settings).unwrap());
+        assert_eq!(fs::read_to_string(profile).unwrap(), opted_in);
+        fs::write(
+            &log,
+            format!("{eeex}~SETUP-CHRIZ-BG-MODPACK.TP2~ #0 #690 // Fast Traps\n"),
+        )
+        .unwrap();
+        assert!(required_settings(&game, true).unwrap().is_empty());
+        fs::write(&log, "").unwrap();
+        assert!(required_settings(&game, true).unwrap().is_empty());
+    }
 
     /// A game with CDTweaks interval saves installed and a save folder whose profile has `profile`.
     fn interval_fixture(profile: &str) -> (tempfile::TempDir, PathBuf, PathBuf) {

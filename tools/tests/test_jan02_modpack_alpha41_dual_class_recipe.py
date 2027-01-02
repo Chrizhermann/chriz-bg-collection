@@ -126,7 +126,7 @@ class Jan02ModpackAlpha41DualClassPinTests(unittest.TestCase):
 
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.41",
+            "0.1.42",
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.iwd.conf.json").read_text(encoding="utf-8"))["version"],

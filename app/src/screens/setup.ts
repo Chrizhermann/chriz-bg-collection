@@ -1,4 +1,5 @@
 import type { SelectionEvaluation } from "../contracts";
+import { qolDefaults, qolView } from "../qol";
 import { actionButton, element, screenActions, screenIntro } from "../components/app-shell";
 import { persistDisclosure } from "../components/disclosure";
 import { gameInterfaceSelector } from "../components/game-interface";
@@ -10,6 +11,7 @@ import { bulkCategoryChanges, bundleChanges, bundleSelected, commonBundles, excl
 export interface SetupViewState {
   search: string;
   category: string;
+  allMods?: boolean;
   advancedOpen?: boolean;
   commonOpen?: boolean;
   categoryOpen?: Record<string, boolean>;
@@ -40,6 +42,7 @@ export interface SetupSavedChoicesActions {
 }
 
 export interface SetupBatchActions {
+  toggleQolView?: () => void;
   change(changes: Record<string, boolean>, focusId: string): void | Promise<void>;
   reset(): void | Promise<void>;
   input?: InputChange;
@@ -78,6 +81,9 @@ export function setupScreen(
   batch?: SetupBatchActions,
 ): HTMLElement {
   const page = element("div", "screen-stack setup-screen");
+  const qol = !!batch?.toggleQolView;
+  const focused = qol && !viewState.allMods;
+  const view = focused ? qolView(evaluation.view) : evaluation.view;
   const header = element("div", "setup-toolbar");
   const top = element("div", "setup-heading");
   const done = actionButton("Done", next);
@@ -88,7 +94,9 @@ export function setupScreen(
     if (valid) invalidInputs.delete(id); else invalidInputs.add(id);
     done.disabled = invalidInputs.size > 0 || invalidPauses;
   };
-  top.append(screenIntro("", "Customize your installation", "Chriz’s setup is ready to install. Change just the things you want."), screenActions(back, done));
+  top.append(screenIntro("", "Customize your installation", qol
+    ? "Start with quality of life. Choose which tools to keep or add other mods."
+    : "Chriz’s setup is ready to install. Change just the things you want."), screenActions(back, done));
   header.append(top);
   if (invalidPauses) {
     const notice = element("p", "unavailable-reason", "A manual-mod pause needs correction. Open Advanced: Add your own mods below, then remove the pause or restore its component.");
@@ -175,14 +183,28 @@ export function setupScreen(
     }
     page.append(bar);
   }
-  // Feature groups (Challenge Mode) are the first choice on the page, above common changes.
-  if (batch) for (const group of evaluation.featureGroups ?? []) page.append(featureGroupCard(evaluation, group, batch.change));
+  if (batch?.toggleQolView) {
+    const panel = element("section", "setup-choices-bar card");
+    const copy = element("div", "setup-choices-copy");
+    copy.append(
+      element("h2", undefined, focused ? "Quality of life and your picks" : "All mods"),
+      element("p", "muted", "Container QoL includes Store All, identification and item use in bags. Switch it off in EEex Options if you prefer. Extra bags, larger stacks and faster trap checks are optional."),
+      element("p", "muted", "In game, press F11 for BuffBot. Open EEex Options > Quality of Life to adjust walking and casting outside combat, trap checks and inventory pausing."),
+    );
+    const buttons = element("div", "setup-choices-actions");
+    const toggle = actionButton(focused ? "Show all mods" : "Show QoL and my picks", batch.toggleQolView, "quiet");
+    toggle.id = "qol-view";
+    buttons.append(toggle, actionButton("Reset to QoL choices", () => void batch.reset(), "quiet"));
+    panel.append(copy, buttons);
+    page.append(panel);
+  }
+  if (batch && !focused) for (const group of evaluation.featureGroups ?? []) page.append(featureGroupCard(evaluation, group, batch.change));
   const groupByMember = featureGroupsByMember(evaluation);
   const variantByChoiceGroup = featureGroupVariantsByChoiceGroup(evaluation);
   const variantByOption = new Map([...variantByChoiceGroup.values()].map(entry => [entry.variant.option, entry] as const));
   const exclusiveGroups = batch ? exclusiveChoiceGroups(evaluation) : [];
-  const interfaceGroup = exclusiveGroups.find(group => group.id === "game-interface");
-  const bundles = batch ? commonBundles(evaluation) : [];
+  const interfaceGroup = focused ? undefined : exclusiveGroups.find(group => group.id === "game-interface");
+  const bundles = batch && !focused ? commonBundles(evaluation) : [];
   if (batch && (bundles.length > 0 || interfaceGroup)) {
     const common = element("details", "common-choices choice-group");
     common.open = viewState.commonOpen ?? true;
@@ -212,12 +234,14 @@ export function setupScreen(
       });
       choices.append(row);
     }
-    const reset = actionButton("Reset to Chriz’s setup", () => { viewState.bundleMemory = {}; void batch.reset(); }, "quiet");
-    reset.classList.add("button-quiet");
     const body = element("div", "category-body");
     body.append(choices);
     if (interfaceGroup) body.append(gameInterfaceSelector(evaluation, interfaceGroup, batch.change));
-    body.append(reset);
+    if (!qol) {
+      const reset = actionButton("Reset to Chriz’s setup", () => { viewState.bundleMemory = {}; void batch.reset(); }, "quiet");
+      reset.classList.add("button-quiet");
+      body.append(reset);
+    }
     common.append(title, body);
     page.append(common);
   }
@@ -231,7 +255,7 @@ export function setupScreen(
   }
   const advanced = element("details", "setup-advanced");
   advanced.open = viewState.advancedOpen ?? bundles.length === 0;
-  const advancedHeading = element("summary", undefined, "Advanced options by category");
+  const advancedHeading = element("summary", undefined, focused ? "Choices by category" : "Advanced options by category");
   persistDisclosure(advanced, advancedHeading, (open) => { viewState.advancedOpen = open; });
   advanced.append(advancedHeading);
   const filters = element("div", "setup-filters");
@@ -250,7 +274,7 @@ export function setupScreen(
   const allCategories = element("option", undefined, "All categories");
   allCategories.value = "";
   categorySelect.append(allCategories);
-  evaluation.view.categories.forEach((category) => {
+  view.categories.forEach((category) => {
     const option = element("option", undefined, displayCategory(category));
     option.value = category;
     categorySelect.append(option);
@@ -261,7 +285,7 @@ export function setupScreen(
   summary.setAttribute("role", "status");
   filters.append(searchLabel, categoryLabel, summary);
   advanced.append(filters);
-  if (batch) {
+  if (batch && !focused) {
     advanced.append(element("p", "category-hint bulk-actions-note",
       "Both buttons in each category affect the whole category, including choices hidden by your search. Include keeps your existing alternatives but can add challenge or experimental choices; it is not a recommendation. Required fixes stay included."));
   }
@@ -271,14 +295,14 @@ export function setupScreen(
   const filterable: { group: HTMLDetailsElement; category: string; rows: { element: HTMLElement; text: string }[] }[] = [];
   const exclusiveByControl = new Map(exclusiveGroups.flatMap(group => group.controls.map(control => [control.id, group] as const)));
   const chapterEntries: { category: string; label: string; countText: string }[] = [];
-  evaluation.view.categories.forEach((category) => {
+  view.categories.forEach((category) => {
     const section = element("details", "choice-group");
     section.dataset.category = category;
     section.open = viewState.categoryOpen?.[category] ?? true;
     const heading = element("summary", "category-heading");
     heading.append(element("span", "category-title", displayCategory(category)));
     const count = element("span", "category-count");
-    const categoryControls = evaluation.view.controls.filter((control) => control.category === category && !interfaceGroup?.controls.includes(control));
+    const categoryControls = view.controls.filter((control) => control.category === category && !interfaceGroup?.controls.includes(control));
     if (categoryControls.length === 0) return;
     const includedCount = categoryControls.filter((control) => control.selected).length;
     count.textContent = `${includedCount} / ${categoryControls.length} included`;
@@ -293,7 +317,7 @@ export function setupScreen(
     section.append(heading);
     const fieldset = element("div", "category-body");
     section.append(fieldset);
-    if (batch) {
+    if (batch && !focused) {
       const buttons = element("div", "category-actions");
       for (const [selected, label] of [[true, "Include available choices"], [false, "Exclude optional choices"]] as const) {
         const id = `category-${category}-${selected ? "include" : "exclude"}`;
@@ -307,15 +331,15 @@ export function setupScreen(
     }
     const rows: { element: HTMLElement; text: string }[] = [];
     const renderedExclusiveGroups = new Set<string>();
-    evaluation.view.controls.filter((control) => control.category === category).forEach((control) => {
-      if (interfaceGroup?.controls.includes(control)) return;
+    categoryControls.forEach((control) => {
       const exclusive = exclusiveByControl.get(control.id);
       if (exclusive) {
         if (renderedExclusiveGroups.has(exclusive.id)) return;
         renderedExclusiveGroups.add(exclusive.id);
         const row = element("div", "exclusive-choice-row");
         const selectId = choiceGroupControlId(exclusive);
-        const label = element("label", "exclusive-choice-label", exclusive.label);
+        const label = element("label", "exclusive-choice-label",
+          focused && exclusive.id === "choice:chriz-bg-modpack:unpaused-inventory-mode" ? "Unpaused inventory" : exclusive.label);
         label.htmlFor = selectId;
         // A feature group variant marks the choice it switches and the option it picks.
         const groupVariant = variantByChoiceGroup.get(exclusive.id);
@@ -334,7 +358,8 @@ export function setupScreen(
         }
         for (const optionControl of exclusive.controls) {
           const available = optionControl.selected || optionControl.choiceAvailable === true;
-          const optionLabel = `${choiceOptionLabel(exclusive, optionControl.title)}${optionControl.decision === "default" ? " (Recommended)" : ""}${groupVariant?.variant.option === optionControl.id ? ` (${groupVariant.group.title})` : ""}`;
+          const recommended = qol ? qolDefaults.has(optionControl.id) : optionControl.decision === "default";
+          const optionLabel = `${choiceOptionLabel(exclusive, optionControl.title)}${recommended ? " (Recommended)" : ""}${groupVariant?.variant.option === optionControl.id ? ` (${groupVariant.group.title})` : ""}`;
           const option = element("option", undefined, `${optionLabel}${available ? "" : " (Unavailable)"}`);
           option.value = optionControl.id;
           option.disabled = !available;
@@ -368,7 +393,7 @@ export function setupScreen(
         fieldset.append(row);
         rows.push({
           element: row,
-          text: [exclusive.label, ...exclusive.controls.flatMap(option => [option.title, option.description, option.sourceLabel ?? ""]), groupVariant?.group.title ?? ""].join(" ").toLocaleLowerCase(),
+          text: [label.textContent, ...exclusive.controls.flatMap(option => [option.title, option.description, option.sourceLabel ?? ""]), groupVariant?.group.title ?? ""].join(" ").toLocaleLowerCase(),
         });
         return;
       }
@@ -395,7 +420,9 @@ export function setupScreen(
       const label = element("label", undefined, control.title);
       label.htmlFor = input.id;
       const conditional = control.parent || control.requires?.length || control.requiresAny?.length;
-      const badge = element("span", `badge ${control.decision}`, control.decision === "mandatory" && conditional ? "Required when applicable" : decisionLabels[control.decision]);
+      const decision = qol && (control.decision === "default" || control.decision === "optional")
+        ? qolDefaults.has(control.id) ? "default" : "optional" : control.decision;
+      const badge = element("span", `badge ${decision}`, decision === "mandatory" && conditional ? "Required when applicable" : decisionLabels[decision]);
       const description = element("p", undefined, control.description);
       description.id = descriptionId;
       copy.append(label, badge);
