@@ -152,7 +152,7 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
         for directory in (ROOT / "manifest", ROOT / BG, self.generated):
             with self.subTest(recipe=directory):
                 mod = load(directory / "mods/randomiser.toml")
-                self.assertEqual(mod["artifact_id"], "cir-1.1.3")
+                self.assertEqual(mod["artifact_id"], "cir-1.1.4")
                 artifact = load(directory / "artifacts/cir-1.1.3.toml")
                 self.assertEqual(artifact["source"]["expected_filename"], "cir-v1.1.3-windows.zip")
                 self.assertEqual(artifact["source"]["sha256"], record["actual_sha256"])
@@ -164,8 +164,8 @@ class Jan02ModpackLootPinTests(unittest.TestCase):
                 self.assertIn(630, runs["chriz-bg-modpack-bg2"]["components"])
                 entries = load(directory / "releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
                 (item,) = [e for e in entries if e["subject_id"] == "randomiser-bg2" and e["subject_kind"] == "run"]
-                self.assertEqual(item["commit"], PIN_COMMIT)
-                self.assertIn(Path(evidence).name, item["scope"])
+                self.assertEqual(item["commit"], "cbc82b54096766d569bb1bc8080541d54dcacc0b")
+                self.assertIn("release-intake-20270102-item-randomiser-chriz-easy-bg.toml", item["scope"])
         self.assertFalse((ROOT / IWD / "mods/randomiser.toml").exists())
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:

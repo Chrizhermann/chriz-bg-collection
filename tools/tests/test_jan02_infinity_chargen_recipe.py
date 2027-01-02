@@ -25,7 +25,8 @@ SHA256 = "65c2d4636a826eeacfa238e49630b8a9a519a41092ee661385a789f0a2c7a5a4"
 TP2_SHA256 = "82e1eb8d8ff2793ec12eda6324e4fe85cdfa6e05efc51cefa83f18ac3dd491f4"
 LENGTH = 10_360_828
 TAG_COMMIT = "d7d814d655e9e337df88781d1928aac564704765"
-SUBJECTS = [f"artifact:{PIN}", "feature:feature:chriz-bg-modpack:component-705"]
+CIR_COMMIT = "cbc82b54096766d569bb1bc8080541d54dcacc0b"
+SUBJECTS = [f"artifact:{PIN}", "artifact:cir-1.1.4", "feature:feature:chriz-bg-modpack:component-705"]
 
 
 def load(path: Path) -> dict:
@@ -164,7 +165,7 @@ class Jan02InfinityChargenPinTests(unittest.TestCase):
         (diff,) = [d for d in json.loads(diff_path.read_text(encoding="utf-8")) if d["version"] == "0.1.36"]
         self.assertEqual(diff["from_commit"], "d1a689f")
         self.assertEqual(diff["subjects"], SUBJECTS)
-        self.assertEqual(diff["to_commit"], PIN_COMMIT[:7])
+        self.assertEqual(diff["to_commit"], CIR_COMMIT[:7])
 
     def test_bg_infinity_chargen_can_be_updated_separately(self) -> None:
         folder = ROOT / "hotpatches/bg"
@@ -178,8 +179,43 @@ class Jan02InfinityChargenPinTests(unittest.TestCase):
             load(folder / f"artifacts/{PIN}.toml"),
             load(ROOT / BG / f"artifacts/{PIN}.toml"),
         )
-        (change,) = load(ROOT / BG / "releases/v0.1.36/ledger.toml")["changes"]
-        self.assertEqual(change["save_applicability"], "current-save")
+        changes = load(ROOT / BG / "releases/v0.1.36/ledger.toml")["changes"]
+        self.assertEqual(len(changes), 2)
+        self.assertTrue(all(change["save_applicability"] == "current-save" for change in changes))
+
+    def test_randomiser_new_game_fix_for_bg(self) -> None:
+        evidence = "release-intake-20270102-item-randomiser-chriz-easy-bg.toml"
+        (record,) = load(ROOT / "manifest/evidence" / evidence)["artifacts"]
+        self.assertEqual(record["recipe_profiles"], ["manifest", BG])
+        self.assertEqual(record["source_commit"], "834628d9d614835b4ed4862d2a5b9cf26074814e")
+        self.assertEqual(record["actual_length"], 6_510_183)
+        self.assertEqual(record["actual_sha256"], "0f5c8eabe4c480c591207b662d3b4f2c74def99bb45850b44b30e11f24056882")
+        self.assertEqual(record["native_components"], [0, 9000, 10100, 10200, 10210, 10300])
+        self.assertTrue(record["native_component_order_verified"])
+        self.assertTrue(record["published_release_verified"])
+        folder = ROOT / "hotpatches/bg"
+        (offer,) = [entry for entry in load(folder / "catalog.toml")["updates"]
+                    if entry.get("runtime") == "randomiser"]
+        self.assertEqual(offer["artifact"], "cir-1.1.4")
+        self.assertIn("crash before character creation", offer["summary"])
+        self.assertIn("No new run or reinstall", offer["summary"])
+        for directory in (ROOT / "manifest", ROOT / BG, self.generated):
+            with self.subTest(recipe=directory):
+                mod = load(directory / "mods/randomiser.toml")
+                self.assertEqual(mod["artifact_id"], "cir-1.1.4")
+                artifact = load(directory / "artifacts/cir-1.1.4.toml")
+                self.assertEqual(artifact, load(folder / "artifacts/cir-1.1.4.toml"))
+                self.assertEqual(artifact["source"]["expected_filename"], "cir-v1.1.4-windows.zip")
+                self.assertEqual(artifact["source"]["sha256"], record["actual_sha256"])
+                self.assertEqual(artifact["source"]["expected_length"], record["actual_length"])
+                self.assertEqual(artifact["source"]["url"], record["immutable_source_url"])
+                self.assertEqual(artifact["archive"]["publish_roots"], ["cir"])
+                entries = load(directory / "releases/v0.1.0-alpha.1/acceptance.toml")["evidence"]
+                (entry,) = [e for e in entries if e["subject_id"] == "randomiser-bg2" and e["subject_kind"] == "run"]
+                self.assertEqual(entry["commit"], CIR_COMMIT)
+                self.assertEqual(entry["test_artifact"], "tools/tests/test_jan02_infinity_chargen_recipe.py")
+                self.assertIn(evidence, entry["scope"])
+        self.assertFalse((ROOT / IWD / "mods/randomiser.toml").exists())
 
     def test_static_acceptance_records_cite_pin_commit(self) -> None:
         for directory, run in (
