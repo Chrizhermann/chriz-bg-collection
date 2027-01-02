@@ -423,11 +423,11 @@ Engine-equivalent resolved-selection summary: 524 default/mandatory rows — con
 | `NTOTSC:0` | default | `feature:ntotsc:component-0` | conditional inactive | ntotsc → ntotsc-f0ef95323630bc38df7dd4c969a2b48a71ebec82 f0ef95323630bc38df7dd4c969a2b48a71ebec82 (f0ef95323630bc38df7dd4c969a2b48a71ebec82), component 0 | Parent mod:ntotsc is inactive. |
 | `PAINA:0` | mandatory | `feature:paina:mandatory-components` | selected for installation | paina → paina-1.9 1.9 (v1.9), component 0 |  |
 | `PPE:0` | default | `feature:ppe:component-0` | conditional inactive | ppe → ppe-417226ea6642b8c682b2d049d0ec6e86f38b7f47 417226ea6642b8c682b2d049d0ec6e86f38b7f47 (417226ea6642b8c682b2d049d0ec6e86f38b7f47), component 0 | Parent mod:ppe is inactive. |
-| `RANDOMISER:0` | mandatory | `feature:randomiser:mandatory-components` | selected for installation | randomiser → cir-1.1.3 1.1.3 (v1.1.3), component 0 |  |
-| `RANDOMISER:9000` | default | `feature:randomiser:component-9000` | selected for installation | randomiser → cir-1.1.3 1.1.3 (v1.1.3), component 9000 |  |
-| `RANDOMISER:10200` | default | `feature:randomiser:component-10200` | selected for installation | randomiser → cir-1.1.3 1.1.3 (v1.1.3), component 10200 |  |
-| `RANDOMISER:10210` | default | `feature:randomiser:component-10210` | selected for installation | randomiser → cir-1.1.3 1.1.3 (v1.1.3), component 10210 |  |
-| `RANDOMISER:10300` | default | `feature:randomiser:component-10300` | conditional inactive | randomiser → cir-1.1.3 1.1.3 (v1.1.3), component 10300 | Conflicts with feature:stratagems:mandatory-components. |
+| `RANDOMISER:0` | mandatory | `feature:randomiser:mandatory-components` | selected for installation | randomiser → cir-1.1.4 1.1.4 (v1.1.4), component 0 |  |
+| `RANDOMISER:9000` | default | `feature:randomiser:component-9000` | selected for installation | randomiser → cir-1.1.4 1.1.4 (v1.1.4), component 9000 |  |
+| `RANDOMISER:10200` | default | `feature:randomiser:component-10200` | selected for installation | randomiser → cir-1.1.4 1.1.4 (v1.1.4), component 10200 |  |
+| `RANDOMISER:10210` | default | `feature:randomiser:component-10210` | selected for installation | randomiser → cir-1.1.4 1.1.4 (v1.1.4), component 10210 |  |
+| `RANDOMISER:10300` | default | `feature:randomiser:component-10300` | conditional inactive | randomiser → cir-1.1.4 1.1.4 (v1.1.4), component 10300 | Conflicts with feature:stratagems:mandatory-components. |
 | `RR:0` | default | `feature:rr:component-0` | selected for installation | rr → rr-4.92 4.92 (v4.92), component 0 |  |
 | `RR:3` | default | `feature:rr:component-3` | selected for installation | rr → rr-4.92 4.92 (v4.92), component 3 |  |
 | `RR:7` | default | `feature:rr:component-7` | selected for installation | rr → rr-4.92 4.92 (v4.92), component 7 |  |

@@ -122,8 +122,8 @@ export const FLAVORS: Readonly<Record<FlavorId, Flavor>> = {
     modUpdates: [
       { modId: "buffbot", title: "BuffBot" },
       {
-        modId: "randomiser", title: "Chriz Item Randomiser loot",
-        scope: "For games with Chriz Item Randomiser. Keep your current shuffle and save. New randomised loot starts unidentified, shops sell identified goods and unknown items use plain pictures. No new run or reinstall is needed. Undo restores the previous scripts.",
+        modId: "randomiser", title: "Chriz Item Randomiser",
+        scope: "Fixes a crash before character creation in New Game with the randomiser. Keep your current shuffle and save. New randomised loot starts unidentified, shops sell identified goods and unknown items use plain pictures. No new run or reinstall is needed. Close the game first. Undo restores the previous scripts.",
       },
       {
         modId: "chriz-bg-modpack", title: "Unidentified item pictures",

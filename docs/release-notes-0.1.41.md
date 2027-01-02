@@ -2,6 +2,10 @@
 
 Collection **0.1.36** replaces 0.1.35. The recommended setup keeps the same 501 components across 75 runs and 59 mods.
 
+## New Game crash before character creation
+
+[Chriz Item Randomiser 1.1.4](https://github.com/Chrizhermann/chriz-item-randomiser/releases/tag/v1.1.4) fixes a crash when the game loads companion equipment before opening character creation. This affects multiple interfaces. Your current shuffle, item identification rules and saved games stay the same.
+
 ## Character creation in Infinity UI++
 
 [Chriz BG Modpack alpha.44](https://github.com/Chrizhermann/chriz-bg-modpack/releases/tag/v0.2.0-alpha.44) fixes a script error when you first open **Gender & Appearance**. The portrait list now loads before the game uses your selection. You can go back and choose a different portrait.
@@ -9,10 +13,10 @@ Collection **0.1.36** replaces 0.1.35. The recommended setup keeps the same 501 
 ## Already playing
 
 1. Close the game and update the launcher. This step leaves your game unchanged.
-2. If you use Infinity UI++ with Modpack component 705, select your game in **Updates** and check **Character creation in Infinity UI++**.
-3. Choose **Update Character creation in Infinity UI++**. Continue your current save. No new run or reinstall is needed.
+2. In **Updates**, select your installation. If you use the randomiser, check **Chriz Item Randomiser** and choose **Update Chriz Item Randomiser**. This fixes the crash.
+3. If you also use Infinity UI++ with Modpack component 705, check **Character creation in Infinity UI++** and apply that update for the portrait fix.
 
-The game update replaces one interface script. **Undo** restores the previous script. Other interfaces do not need this update.
+The updates are independent. You can continue your save without a new run or reinstall. **Undo** restores the previous scripts in reverse order.
 
 ## Installing and updating
 

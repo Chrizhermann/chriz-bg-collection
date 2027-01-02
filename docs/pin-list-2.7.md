@@ -37,7 +37,7 @@ no installer references, such as older versions, are not listed.
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.22 | `chriz-sod-remix` | `7fe5bd1729d1…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.22/chriz-sod-remix-v0.6.22.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
-| Chriz Item Randomiser | 1.1.3 | `randomiser` | `2ee747072546…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.3/cir-v1.1.3-windows.zip) |
+| Chriz Item Randomiser | 1.1.4 | `randomiser` | `0f5c8eabe4c4…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.4/cir-v1.1.4-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
 | DLC Merger | 2.1 | `dlcmerger` | `ea7584fd7285…` | [release asset](https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod) |
 | Dragonspear UI++ (anongit continuation) | 22.01.3 | `dragonspear-ui` | `81bf0403bc5f…` | [commit archive](https://codeload.github.com/anongit/DragonspearUI/zip/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0) |
@@ -114,7 +114,7 @@ no installer references, such as older versions, are not listed.
 | Chriz Overhead Text | 0.1.0 | `chriz-overhead-text` | `a7023258fbc6…` | [release asset](https://github.com/Chrizhermann/chriz-overhead-text/releases/download/v0.1.0/chriz-overhead-text-v0.1.0.zip) |
 | CHRIZ-SOD-REMIX | 0.6.22 | `chriz-sod-remix` | `7fe5bd1729d1…` | [release asset](https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.22/chriz-sod-remix-v0.6.22.zip) |
 | Chriz Summon Formations | 0.1.0 | `chriz-summon-formations` | `81b307628a17…` | [release asset](https://github.com/Chrizhermann/chriz-summon-formations/releases/download/v0.1.0/chriz-summon-formations-v0.1.0.zip) |
-| Chriz Item Randomiser | 1.1.3 | `randomiser` | `2ee747072546…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.3/cir-v1.1.3-windows.zip) |
+| Chriz Item Randomiser | 1.1.4 | `randomiser` | `0f5c8eabe4c4…` | [release asset](https://github.com/Chrizhermann/chriz-item-randomiser/releases/download/v1.1.4/cir-v1.1.4-windows.zip) |
 | Crossmod Banter Pack for Baldur's Gate II | 30 | `crossmodbg2` | `6b1555d1cf6f…` | [release asset](https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod) |
 | DLC Merger | 2.1 | `dlcmerger` | `ea7584fd7285…` | [release asset](https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod) |
 | Dragonspear UI++ (anongit continuation) | 22.01.3 | `dragonspear-ui` | `81bf0403bc5f…` | [commit archive](https://codeload.github.com/anongit/DragonspearUI/zip/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0) |
@@ -214,7 +214,7 @@ except AJANTISBG2 (language 1).
 | IEPBANTERS | v5.9 | v5.9 | unchanged (installed = latest) |
 | IWDIFICATION | v11 | v11 | unchanged (installed = latest) |
 | PAINA | — | v1.9 | upgrade ? -> v1.9 |
-| RANDOMISER | 7 | Chriz Item Randomiser v1.1.3 @ `318e6c8` | Replaces legacy Randomiser v8.1.1 in Chriz Easy BG (`post-eet-end` before `buffbot-bg2`) with automatic default preset apply and launcher button. |
+| RANDOMISER | 7 | Chriz Item Randomiser v1.1.4 @ `834628d` | Replaces legacy Randomiser v8.1.1 in Chriz Easy BG (`post-eet-end` before `buffbot-bg2`) with automatic default preset apply and launcher button. |
 | RR | v4.92 | v4.92 | unchanged (installed = latest) |
 | SAFANA | v0.5 | v05 | unchanged (tag is spelled v05); SoD-items carryover fix component still to be built |
 | SARAHTOB | v8 | v8 | Official v8 IEMOD frozen; custom portraits remain a separate blocked/manual asset decision. |

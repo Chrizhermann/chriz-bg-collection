@@ -2899,7 +2899,7 @@ fn release_0_1_35_supersedes_0_1_34_with_soa_party_xp() {
 }
 
 #[test]
-fn release_0_1_36_supersedes_0_1_35_with_infinity_portraits() {
+fn release_0_1_36_supersedes_0_1_35_with_both_chargen_fixes() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
     let curated = root.join("recipes/curated-full-current");
     let ledger = load_release(&curated.join("releases/v0.1.36/ledger.toml")).unwrap();
@@ -2922,7 +2922,7 @@ fn release_0_1_36_supersedes_0_1_35_with_infinity_portraits() {
         UpdateDisposition::MayAffectCurrentPlaythrough
     );
     assert_eq!(current.changes, ledger.changes);
-    assert_eq!(ledger.changes.len(), 1);
+    assert_eq!(ledger.changes.len(), 2);
     assert!(ledger.changes.iter().all(|change| {
         change.save_applicability == SaveApplicability::CurrentSave
             && change.urgency == Urgency::Informational
@@ -2937,7 +2937,7 @@ fn release_0_1_36_supersedes_0_1_35_with_infinity_portraits() {
         .find(|snapshot| snapshot["version"] == "0.1.36")
         .expect("the 0.1.36 differences are recorded");
     let differences = snapshot_differences(&snapshot);
-    assert_eq!(differences.len(), 2);
+    assert_eq!(differences.len(), 3);
     ensure_change_coverage(&differences, &ledger).unwrap();
     assert_eq!(
         ledger

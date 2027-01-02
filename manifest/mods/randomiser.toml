@@ -1,5 +1,5 @@
 id = "randomiser"
-artifact_id = "cir-1.1.3"
+artifact_id = "cir-1.1.4"
 name = "Chriz Item Randomiser"
 tp2 = "cir/cir.tp2"
 language = 0

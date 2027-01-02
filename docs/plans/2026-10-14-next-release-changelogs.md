@@ -14,6 +14,7 @@ candidate on 2026-11-01. The player-facing notes are in
 
 ### Changed behavior
 
+- **Chriz Item Randomiser v1.1.4 (was v1.1.3)** fixes a crash before character creation in New Game when companion equipment is loaded. Update existing games through Updates and keep the current shuffle. [Windows archive and component checks](../../manifest/evidence/release-intake-20270102-item-randomiser-chriz-easy-bg.toml).
 - **Chriz BG Modpack v0.2.0-alpha.44 (was v0.2.0-alpha.43)** fixes portrait selection in Infinity UI++ with component 705. Easy BG 0.1.41 (collection 0.1.36) can replace the script for existing games without a new run or reinstall. Easy IWD 0.1.53 (collection 0.1.58) keeps its character creation flow. [Archive and component checks](../../manifest/evidence/release-intake-20270102-chriz-bg-modpack-chriz-easy-bg-chriz-easy-iwd-alpha44.toml).
 - **Chriz BG Modpack v0.2.0-alpha.43 (was v0.2.0-alpha.42)** extends the default party XP boost (695) to Shadows of Amn. In Easy BG 0.1.40 (collection 0.1.35) choose **SoA party XP** in Updates for existing games with 695. Only future shared awards change. Easy IWD 0.1.52 (collection 0.1.57) shares the archive without installing 695.
 - **Chriz Item Randomiser v1.1.3 (was v1.1.2)** keeps randomised drops unidentified and merchant stock identified. **Chriz BG Modpack v0.2.0-alpha.42 (was v0.2.0-alpha.41)** extends plain pictures by item type to other campaigns with component 630. Easy BG 0.1.39 ships collection 0.1.34.
