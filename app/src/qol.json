@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Inventory and storage",
+    "included": [
+      "feature:chriz-bg-modpack:component-706",
+      "feature:chriz-bg-modpack:component-709",
+      "feature:cdtweaks:component-110",
+      "feature:cdtweaks:component-170",
+      "feature:cdtweaks:component-182",
+      "feature:cdtweaks:component-220"
+    ],
+    "optional": [
+      "feature:cdtweaks:component-1080",
+      "feature:cdtweaks:component-1120",
+      "feature:cdtweaks:component-3040",
+      "feature:cdtweaks:component-3080",
+      "feature:cdtweaks:component-3090",
+      "feature:cdtweaks:component-3100",
+      "feature:cdtweaks:component-3110",
+      "feature:cdtweaks:component-3205"
+    ]
+  },
+  {
+    "title": "EEex and BuffBot",
+    "included": [
+      "mod:eeex",
+      "feature:eeex:component-9",
+      "mod:buffbot",
+      "feature:bubb-spell-menu-extended:component-0",
+      "mod:chriz-bg-modpack",
+      "feature:chriz-bg-modpack:component-697"
+    ],
+    "optional": [
+      "feature:chriz-summon-formations:component-0",
+      "feature:chriz-bg-modpack:component-690",
+      "feature:chriz-bg-modpack:component-699",
+      "feature:chriz-bg-modpack:component-704",
+      "feature:cdtweaks:component-3310",
+      "feature:cdtweaks:component-4140"
+    ]
+  },
+  {
+    "title": "Interface and sound",
+    "included": [
+      "mod:hidden-gameplay-options",
+      "feature:hiddengameplayoptions:component-13",
+      "feature:hiddengameplayoptions:component-14",
+      "feature:hiddengameplayoptions:component-18",
+      "feature:hiddengameplayoptions:component-19",
+      "feature:hiddengameplayoptions:component-20",
+      "feature:hiddengameplayoptions:component-22",
+      "feature:hiddengameplayoptions:component-23",
+      "feature:hiddengameplayoptions:component-24",
+      "feature:hiddengameplayoptions:component-25",
+      "feature:hiddengameplayoptions:component-28",
+      "feature:hiddengameplayoptions:component-30",
+      "feature:hiddengameplayoptions:component-32",
+      "feature:hiddengameplayoptions:component-33",
+      "feature:hiddengameplayoptions:component-34",
+      "feature:hiddengameplayoptions:component-35",
+      "feature:hiddengameplayoptions:component-39",
+      "feature:hiddengameplayoptions:component-103",
+      "feature:chriz-overhead-text:component-0",
+      "feature:chriz-bg-modpack:component-703",
+      "feature:cdtweaks:component-2010",
+      "feature:cdtweaks:component-240"
+    ],
+    "optional": [
+      "feature:hiddengameplayoptions:component-29",
+      "feature:cdtweaks:component-130",
+      "feature:cdtweaks:component-90",
+      "feature:cdtweaks:component-140",
+      "feature:cdtweaks:component-150",
+      "feature:cdtweaks:component-160",
+      "feature:cdtweaks:component-3060",
+      "feature:cdtweaks:component-3150"
+    ]
+  },
+  {
+    "title": "Saving and loading",
+    "included": [
+      "feature:chriz-multiplayer-fix:component-1",
+      "feature:cdtweaks:component-3290",
+      "feature:cdtweaks:component-3354",
+      "feature:hiddengameplayoptions:component-38",
+      "feature:hiddengameplayoptions:component-300",
+      "feature:hiddengameplayoptions:component-301",
+      "feature:hiddengameplayoptions:component-304"
+    ],
+    "optional": [
+      "feature:cdtweaks:component-3300"
+    ]
+  },
+  {
+    "title": "Bug fixes",
+    "included": [
+      "feature:chriz-multiplayer-fix:component-0",
+      "feature:chriz-object-pool:component-0",
+      "feature:chriz-bg-modpack:component-135",
+      "feature:chriz-bg-modpack:component-136",
+      "feature:chriz-bg-modpack:component-460",
+      "feature:chriz-bg-modpack:component-470"
+    ],
+    "optional": []
+  }
+]

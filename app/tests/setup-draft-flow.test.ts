@@ -48,6 +48,7 @@ class DraftBackend extends FixtureBackend {
       profiles: [
         { id: "recommended", label: "Recommended", description: "Recommended choices" },
         { id: "full", label: "Full", description: "Full choices" },
+        { id: "qol-only", label: "Quality of life only", description: "QoL choices" },
       ],
     });
   }
@@ -113,6 +114,26 @@ afterEach(() => {
 });
 
 describe("setup drafts across application restarts", () => {
+  it("starts from QoL, keeps custom picks on restart and resets to the same profile", async () => {
+    const first = await open();
+    await first.user.selectOptions(getByRole(first.root, "combobox", { name: "Mod setup" }), "qol-only");
+    expect(first.root.textContent).toContain("EE Fixpack");
+    expect(first.root.textContent).toContain("Start Radar with the game");
+    await first.user.click(getByRole(first.root, "button", { name: "Customize" }));
+    expect(queryByRole(first.root, "checkbox", { name: "Companion conversations" })).toBeNull();
+    await first.user.click(getByRole(first.root, "button", { name: "Show all mods" }));
+    await first.user.click(getByRole(first.root, "checkbox", { name: "Companion conversations" }));
+    await first.user.click(getByRole(first.root, "button", { name: "Done" }));
+    first.root.remove();
+    const second = await open();
+    expect(second.backend.profile).toBe("qol-only");
+    await second.user.click(getByRole(second.root, "button", { name: "Customize" }));
+    expect((getByRole(second.root, "checkbox", { name: "Companion conversations" }) as HTMLInputElement).checked).toBe(true);
+    await second.user.click(getByRole(second.root, "button", { name: "Reset to QoL choices" }));
+    expect(queryByRole(second.root, "checkbox", { name: "Companion conversations" })).toBeNull();
+    expect(second.backend.profile).toBe("qol-only");
+  });
+
   it("remembers edited choices, manually selected sources, name, location, profile, and shortcut preference", async () => {
     const first = await open();
     await first.user.click(getByRole(first.root, "button", { name: "Change Baldur's Gate source" }));

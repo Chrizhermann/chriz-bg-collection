@@ -124,7 +124,7 @@ class Jan01SodRemixV0622PinTests(unittest.TestCase):
         )
         self.assertEqual(
             json.loads((ROOT / "app/src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"],
-            "0.1.41",
+            "0.1.42",
         )
         diff_path = ROOT / "engine/tests/fixtures/updates/released-recipe-differences.json"
         (diff,) = [d for d in json.loads(diff_path.read_text(encoding="utf-8")) if d["version"] == "0.1.32"]

@@ -296,11 +296,12 @@ export function installScreen(model: InstallScreenModel, actions: InstallScreenA
   settings.append(fields, element("p", "safety-note", flavor.text.installSafetyNote));
 
   const recipe = element("section", "recommended-setup card");
+  const qol = model.selectedProfile === "qol-only";
   const recipeCopy = element("div");
   const recipeSummary = element("p", "choice-summary", model.evaluation === null ? "Checking the recommended choices…" : `${model.evaluation.selectedChoiceCount} choices included`);
-  recipeCopy.append(element("h2", undefined, "Recommended setup"), recipeSummary);
+  recipeCopy.append(element("h2", undefined, (model.profiles?.length ?? 0) > 1 ? "Starting setup" : "Recommended setup"), recipeSummary);
   const customize = actionButton("Customize", actions.customize, "quiet");
-  customize.disabled = model.starting;
+  customize.disabled = model.starting || model.changingProfile === true;
   recipe.append(recipeCopy);
   if ((model.profiles?.length ?? 0) > 1 && actions.selectProfile !== undefined) {
     recipe.classList.add("has-profiles");
@@ -320,6 +321,14 @@ export function installScreen(model: InstallScreenModel, actions: InstallScreenA
     recipe.append(label, select);
   }
   recipe.append(customize);
+  if (qol) {
+    const note = element("div", "recipe-notices");
+    note.append(
+      element("p", undefined, "Start with EEex, BuffBot, inventory search, Store All and clearer icons. Includes EET, the EE Fixpack and selected bug fixes. SCS and Challenge Mode are off by default."),
+      element("p", undefined, "After installing, tick “Start Radar with the game” for damage numbers, levels and active effects."),
+    );
+    recipe.append(note);
+  }
   if (model.manualBreakpoints?.length) {
     const invalid = invalidBreakpoints(model.manualBreakpoints, model.evaluation?.manualCheckpointOptions ?? []);
     const note = element("p", invalid.length ? "unavailable-reason" : "muted", invalid.length
@@ -375,7 +384,7 @@ export function installScreen(model: InstallScreenModel, actions: InstallScreenA
   // groups, like Chriz Easy IWD's, shows no such card.
   const groups = model.evaluation?.featureGroups ?? [];
   const { changeFeatures, showGroupDetails } = actions;
-  if (groups.length > 0 && changeFeatures !== undefined && showGroupDetails !== undefined) {
+  if (groups.length > 0 && (!qol || groups.some(group => group.state !== "off")) && changeFeatures !== undefined && showGroupDetails !== undefined) {
     page.append(mainChoicesCard(groups, {
       change: changeFeatures,
       details: showGroupDetails,

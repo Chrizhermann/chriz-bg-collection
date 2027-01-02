@@ -9,3 +9,6 @@ patches/** -text
 
 # Legacy record goldens pin the exact bytes older engines wrote; never rewrite their line endings.
 engine/tests/fixtures/compat/** -text
+
+# Share saved mod choices byte for byte across platforms.
+docs/mod-choices/*.json text eol=lf
